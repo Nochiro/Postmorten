@@ -1,0 +1,26 @@
+{
+  "technologies": [
+    "docker",
+    "docker compose",
+    "prometheus",
+    "grafana"
+  ],
+  "deployment_platform": "docker_compose",
+  "services": [
+    "cart-svc",
+    "checkout-svc",
+    "frontend-svc",
+    "grafana",
+    "prometheus"
+  ],
+  "healthchecks_configured": false,
+  "sources": [
+    {
+      "path": "docker-compose.yml",
+      "sha256": "551bd4cefe5dc50abac26338d2acef8dae9bdafdaf57ac632ce369d2b5f70127"
+    }
+  ],
+  "limitations": [
+    "This inventory describes this project, not infrastructure outside the repository."
+  ]
+}

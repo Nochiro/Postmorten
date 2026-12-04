@@ -1,0 +1,7 @@
+{
+  "source": "eval/captures/e2e-20261115T015424IST-b/api-budget-final/response.json",
+  "source_sha256": "6c4e6a803d1cf8f0eafd4fbc04debb86d98330d18ed05dcb7a3ac701588867f7",
+  "kind": "distilled authentic saved incident; not a new or synthetic incident",
+  "selection": "Retains every source catalog item, metric series, lifecycle event, draft/finding/hypothesis; raw logs restricted to the 18 already selected catalog log rows. Full captures are unchanged.",
+  "state_sha256": "e31e3529d372a26b68beab20b7934ac3a5b2db69bf75f0933bb9638f7457bb3e"
+}

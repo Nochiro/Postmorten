@@ -1,0 +1,268 @@
+[
+  {
+    "id": "observed-cart-zero",
+    "text": "cart-svc up=0 at observed samples [Ee39a8f750015].",
+    "expected_status": "SUPPORTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "caller-scrape-success",
+    "text": "frontend-svc up=1 throughout the observed samples [E3850dbd449f8].",
+    "expected_status": "SUPPORTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "negative-up-inference",
+    "text": "frontend-svc up=1 does not prove business requests were successful [E3850dbd449f8].",
+    "expected_status": "SUPPORTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "counter-endpoints",
+    "text": "The frontend-svc 502 counter changed from 6 to 13 [E51c9da8cff83].",
+    "expected_status": "SUPPORTED",
+    "section": "Impact",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "counter-delta",
+    "text": "The frontend-svc 502 counter increased by 7 [E51c9da8cff83].",
+    "expected_status": "SUPPORTED",
+    "section": "Impact",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "reset-caution",
+    "text": "The cart-svc counter reset does not prove traffic growth [E5c751353a0b0].",
+    "expected_status": "SUPPORTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "sampled-rate",
+    "text": "The sampled frontend-svc counter rate was 0.07778 requests per second [E51c9da8cff83].",
+    "expected_status": "SUPPORTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "sampled-latency",
+    "text": "The sampled frontend-svc mean latency was 0.3346613 seconds [Ebf59eb07d1ea].",
+    "expected_status": "SUPPORTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "scrape-config",
+    "text": "The scrape interval is 5 seconds [E1b315d381578].",
+    "expected_status": "SUPPORTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "correct-event-time",
+    "text": "cart-svc SIGTERM at 2026-11-14T20:24:54.772606Z [E886926b948a2].",
+    "expected_status": "SUPPORTED",
+    "section": "Timeline",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "correct-recovery",
+    "text": "First successful cart-svc response after restart at 20:25:28.734596Z [Ebffaa190c5dc].",
+    "expected_status": "SUPPORTED",
+    "section": "Timeline",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "unknown-actor",
+    "text": "The initiator of cart-svc kill signals is unknown [E1ab0d2fd27c7].",
+    "expected_status": "SUPPORTED",
+    "section": "Root Cause",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "not-oom",
+    "text": "Exit code 137 does not prove OOM [Ebaded36a833d].",
+    "expected_status": "SUPPORTED",
+    "section": "Root Cause",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "empty-successful-stderr",
+    "text": "The cart-svc stderr query returned zero fallback records [E1ab0d2fd27c7].",
+    "expected_status": "SUPPORTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "continuous-cart-health",
+    "text": "cart-svc was healthy throughout the incident [Ee39a8f750015].",
+    "expected_status": "CONTRADICTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "reset-growth",
+    "text": "The cart-svc counter reset proves traffic growth [E5c751353a0b0].",
+    "expected_status": "CONTRADICTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "fictitious-delta",
+    "text": "The cart-svc reset-aware sampled increase of 211 is an artifact of reset [E5c751353a0b0].",
+    "expected_status": "CONTRADICTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "bad-counter-endpoints",
+    "text": "The frontend-svc 502 counter changed from 7 to 13 [E51c9da8cff83].",
+    "expected_status": "CONTRADICTED",
+    "section": "Impact",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "bad-counter-delta",
+    "text": "The frontend-svc 502 counter increased by 8 [E51c9da8cff83].",
+    "expected_status": "CONTRADICTED",
+    "section": "Impact",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "window-as-outage",
+    "text": "The outage lasted 94.315872 seconds [Ec814613a6103].",
+    "expected_status": "CONTRADICTED",
+    "section": "Timeline",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "bad-scrape-interval",
+    "text": "The scrape interval is 30 seconds [E1b315d381578].",
+    "expected_status": "CONTRADICTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "wrong-event-time",
+    "text": "cart-svc SIGTERM at 2026-11-14T20:24:59.772606Z [E886926b948a2].",
+    "expected_status": "CONTRADICTED",
+    "section": "Timeline",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "late-recovery",
+    "text": "First successful cart-svc response after restart at 20:25:58.208394Z [E41e7104c24cd].",
+    "expected_status": "CONTRADICTED",
+    "section": "Timeline",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "untrue-missing-stderr",
+    "text": "The cart-svc stderr source is missing [E1ab0d2fd27c7].",
+    "expected_status": "CONTRADICTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "event-log-tail",
+    "text": "The last 300 lines limit makes Docker events unobservable [E1ab0d2fd27c7].",
+    "expected_status": "CONTRADICTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "up-business-conflation",
+    "text": "frontend-svc up=1 proves all business requests were successful [E3850dbd449f8].",
+    "expected_status": "CONTRADICTED",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "unproven-actor",
+    "text": "The operator caused the cart-svc container stop [Eda3e92179562].",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "section": "Root Cause",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "unproven-oom",
+    "text": "The root cause was OOM killing cart-svc [Ebaded36a833d].",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "section": "Root Cause",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "topology-not-time",
+    "text": "cart-svc SIGTERM at 2026-11-14T20:24:54.772606Z [E0457b10df6f2].",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "section": "Timeline",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "fabricated-id",
+    "text": "The scrape interval is 5 seconds [E000000000000].",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "unscoped-rate",
+    "text": "The frontend-svc counter rate was 7 requests per second [E51c9da8cff83].",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "incident-latency",
+    "text": "The frontend-svc incident mean latency was 0.3346613 seconds [Ebf59eb07d1ea].",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "absent-kubernetes",
+    "text": "Review Kubernetes pod events.",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "section": "Remediation Suggestions",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "absent-probes",
+    "text": "Tune existing liveness/readiness probes.",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "section": "Remediation Suggestions",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "no-queue-loss",
+    "text": "There was no queue loss [E1ab0d2fd27c7].",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "proposal-not-fact",
+    "text": "Capture Docker lifecycle audit logs.",
+    "expected_status": "NOT_CHECKABLE",
+    "section": "Remediation Suggestions",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "new-architecture",
+    "text": "Consider adopting Kubernetes in a future migration.",
+    "expected_status": "NOT_CHECKABLE",
+    "section": "Remediation Suggestions",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  },
+  {
+    "id": "unrecognized-prose",
+    "text": "Alien technology fixed the system [E0457b10df6f2].",
+    "expected_status": "NOT_CHECKABLE",
+    "section": "Summary",
+    "case_origin": "Authored regression or controlled mutation anchored to saved evidence; not an independent benchmark."
+  }
+]

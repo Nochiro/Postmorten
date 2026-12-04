@@ -1,0 +1,2807 @@
+{
+  "incident_id": "e2e-20261115T015424IST-b-api-budget-final",
+  "trigger_reason": "Cart page failures and checkout errors reported",
+  "affected_services": [
+    "cart-svc",
+    "frontend-svc",
+    "checkout-svc"
+  ],
+  "start_time": "2026-11-14T20:24:24.561099+00:00",
+  "end_time": "2026-11-14T20:25:58.876971+00:00",
+  "runtime_evidence": {
+    "cart-svc": {
+      "service": "cart-svc",
+      "project": "postmortem-copilot-recovery-20261115",
+      "events": [
+        {
+          "action": "kill",
+          "timestamp": 1794687894.7726061,
+          "timestamp_utc": "2026-11-14T20:24:54.772606+00:00",
+          "container_id": "1033e84b91cf32f7c714ba4e2f17e58ad7e3dff94e1c75e27565ee680d9f69f9",
+          "signal": "15",
+          "exit_code": null
+        },
+        {
+          "action": "kill",
+          "timestamp": 1794687897.804786,
+          "timestamp_utc": "2026-11-14T20:24:57.804786+00:00",
+          "container_id": "1033e84b91cf32f7c714ba4e2f17e58ad7e3dff94e1c75e27565ee680d9f69f9",
+          "signal": "9",
+          "exit_code": null
+        },
+        {
+          "action": "stop",
+          "timestamp": 1794687898.0514731,
+          "timestamp_utc": "2026-11-14T20:24:58.051473+00:00",
+          "container_id": "1033e84b91cf32f7c714ba4e2f17e58ad7e3dff94e1c75e27565ee680d9f69f9",
+          "signal": null,
+          "exit_code": null
+        },
+        {
+          "action": "die",
+          "timestamp": 1794687898.0661132,
+          "timestamp_utc": "2026-11-14T20:24:58.066113+00:00",
+          "container_id": "1033e84b91cf32f7c714ba4e2f17e58ad7e3dff94e1c75e27565ee680d9f69f9",
+          "signal": null,
+          "exit_code": "137"
+        },
+        {
+          "action": "start",
+          "timestamp": 1794687928.5143344,
+          "timestamp_utc": "2026-11-14T20:25:28.514334+00:00",
+          "container_id": "1033e84b91cf32f7c714ba4e2f17e58ad7e3dff94e1c75e27565ee680d9f69f9",
+          "signal": null,
+          "exit_code": null
+        }
+      ],
+      "stderr_fallback_logs": [],
+      "coverage": "Docker retained events may be incomplete. Logs are limited to the last 300 lines in the window. No fallback records does not prove no queue loss.",
+      "events_read_status": "ok",
+      "stderr_read_status": "ok",
+      "stderr_fallback_records_retrieved": 0
+    },
+    "frontend-svc": {
+      "service": "frontend-svc",
+      "project": "postmortem-copilot-recovery-20261115",
+      "events": [],
+      "stderr_fallback_logs": [],
+      "coverage": "Docker retained events may be incomplete. Logs are limited to the last 300 lines in the window. No fallback records does not prove no queue loss.",
+      "events_read_status": "ok",
+      "stderr_read_status": "ok",
+      "stderr_fallback_records_retrieved": 0
+    },
+    "checkout-svc": {
+      "service": "checkout-svc",
+      "project": "postmortem-copilot-recovery-20261115",
+      "events": [],
+      "stderr_fallback_logs": [],
+      "coverage": "Docker retained events may be incomplete. Logs are limited to the last 300 lines in the window. No fallback records does not prove no queue loss.",
+      "events_read_status": "ok",
+      "stderr_read_status": "ok",
+      "stderr_fallback_records_retrieved": 0
+    }
+  },
+  "alerts": {
+    "alerts": []
+  },
+  "topology": {
+    "services": {
+      "frontend-svc": {
+        "calls": [
+          "cart-svc"
+        ]
+      },
+      "checkout-svc": {
+        "calls": [
+          "cart-svc"
+        ]
+      },
+      "cart-svc": {
+        "calls": []
+      }
+    }
+  },
+  "logs": {
+    "cart-svc": {
+      "service": "cart-svc",
+      "logs": [
+        {
+          "timestamp": 1794687864.567406,
+          "service": "cart-svc",
+          "level": "INFO",
+          "message": "GET /cart served",
+          "trace_id": "c02bc658a797",
+          "extra": {
+            "duration_ms": 0,
+            "item_count": 1
+          }
+        },
+        {
+          "timestamp": 1794687864.5728867,
+          "service": "cart-svc",
+          "level": "INFO",
+          "message": "GET /cart served",
+          "trace_id": "65e23168",
+          "extra": {
+            "duration_ms": 0,
+            "item_count": 1
+          }
+        },
+        {
+          "timestamp": 1794687897.4509604,
+          "service": "cart-svc",
+          "level": "INFO",
+          "message": "GET /cart served",
+          "trace_id": "86d1baeb",
+          "extra": {
+            "duration_ms": 0,
+            "item_count": 1
+          }
+        },
+        {
+          "timestamp": 1794687928.7345963,
+          "service": "cart-svc",
+          "level": "INFO",
+          "message": "GET /cart served",
+          "trace_id": "fe46054aba38",
+          "extra": {
+            "duration_ms": 0,
+            "item_count": 0
+          }
+        },
+        {
+          "timestamp": 1794687958.2083936,
+          "service": "cart-svc",
+          "level": "INFO",
+          "message": "GET /cart served",
+          "trace_id": "9a003e2d",
+          "extra": {
+            "duration_ms": 0,
+            "item_count": 1
+          }
+        },
+        {
+          "timestamp": 1794687958.2097886,
+          "service": "cart-svc",
+          "level": "INFO",
+          "message": "GET /cart served",
+          "trace_id": "874d7613337c",
+          "extra": {
+            "duration_ms": 0,
+            "item_count": 1
+          }
+        }
+      ]
+    },
+    "frontend-svc": {
+      "service": "frontend-svc",
+      "logs": [
+        {
+          "timestamp": 1794687864.5755594,
+          "service": "frontend-svc",
+          "level": "INFO",
+          "message": "homepage served",
+          "trace_id": "65e23168",
+          "extra": {
+            "duration_ms": 8,
+            "item_count": 1
+          }
+        },
+        {
+          "timestamp": 1794687897.452858,
+          "service": "frontend-svc",
+          "level": "INFO",
+          "message": "homepage served",
+          "trace_id": "86d1baeb",
+          "extra": {
+            "duration_ms": 7,
+            "item_count": 1
+          }
+        },
+        {
+          "timestamp": 1794687902.2092774,
+          "service": "frontend-svc",
+          "level": "ERROR",
+          "message": "failed to reach cart-svc: HTTPConnectionPool(host='cart-svc', port=5001): Max retries exceeded with url: /cart (Caused by NameResolutionError(\"HTTPConnection(host='cart-svc', port=5001): Failed to resolve 'cart-svc' ([Errno -5] No address associated with hostname)\"))",
+          "trace_id": "642691c0",
+          "extra": {
+            "duration_ms": 3999
+          }
+        },
+        {
+          "timestamp": 1794687930.06977,
+          "service": "frontend-svc",
+          "level": "ERROR",
+          "message": "failed to reach cart-svc: HTTPConnectionPool(host='cart-svc', port=5001): Max retries exceeded with url: /cart (Caused by NameResolutionError(\"HTTPConnection(host='cart-svc', port=5001): Failed to resolve 'cart-svc' ([Errno -2] Name or service not known)\"))",
+          "trace_id": "f12f7e50",
+          "extra": {
+            "duration_ms": 3864
+          }
+        },
+        {
+          "timestamp": 1794687930.82993,
+          "service": "frontend-svc",
+          "level": "INFO",
+          "message": "homepage served",
+          "trace_id": "a91ee5b6",
+          "extra": {
+            "duration_ms": 4,
+            "item_count": 1
+          }
+        },
+        {
+          "timestamp": 1794687958.2094305,
+          "service": "frontend-svc",
+          "level": "INFO",
+          "message": "homepage served",
+          "trace_id": "9a003e2d",
+          "extra": {
+            "duration_ms": 3,
+            "item_count": 1
+          }
+        }
+      ]
+    },
+    "checkout-svc": {
+      "service": "checkout-svc",
+      "logs": [
+        {
+          "timestamp": 1794687864.5774715,
+          "service": "checkout-svc",
+          "level": "INFO",
+          "message": "order placed for 1 item(s)",
+          "trace_id": "80ead0d30090",
+          "extra": {
+            "duration_ms": 9,
+            "items": [
+              "recovery-smoke"
+            ]
+          }
+        },
+        {
+          "timestamp": 1794687897.4523706,
+          "service": "checkout-svc",
+          "level": "INFO",
+          "message": "order placed for 1 item(s)",
+          "trace_id": "92398eb47ae9",
+          "extra": {
+            "duration_ms": 9,
+            "items": [
+              "recovery-smoke"
+            ]
+          }
+        },
+        {
+          "timestamp": 1794687902.2092774,
+          "service": "checkout-svc",
+          "level": "ERROR",
+          "message": "failed to reach cart-svc: HTTPConnectionPool(host='cart-svc', port=5001): Max retries exceeded with url: /cart (Caused by NameResolutionError(\"HTTPConnection(host='cart-svc', port=5001): Failed to resolve 'cart-svc' ([Errno -5] No address associated with hostname)\"))",
+          "trace_id": "be9dc9ca19f8",
+          "extra": {
+            "duration_ms": 3999
+          }
+        },
+        {
+          "timestamp": 1794687930.0697894,
+          "service": "checkout-svc",
+          "level": "ERROR",
+          "message": "failed to reach cart-svc: HTTPConnectionPool(host='cart-svc', port=5001): Max retries exceeded with url: /cart (Caused by NameResolutionError(\"HTTPConnection(host='cart-svc', port=5001): Failed to resolve 'cart-svc' ([Errno -2] Name or service not known)\"))",
+          "trace_id": "18dc220c5895",
+          "extra": {
+            "duration_ms": 3820
+          }
+        },
+        {
+          "timestamp": 1794687930.8281574,
+          "service": "checkout-svc",
+          "level": "INFO",
+          "message": "order placed for 1 item(s)",
+          "trace_id": "d0494018f714",
+          "extra": {
+            "duration_ms": 3,
+            "items": [
+              "recovery-smoke"
+            ]
+          }
+        },
+        {
+          "timestamp": 1794687958.2108142,
+          "service": "checkout-svc",
+          "level": "INFO",
+          "message": "order placed for 1 item(s)",
+          "trace_id": "874d7613337c",
+          "extra": {
+            "duration_ms": 3,
+            "items": [
+              "recovery-smoke"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "cart-svc": {
+      "requests_total": {
+        "service": "cart-svc",
+        "metric_name": "cart_requests_total",
+        "series": [
+          {
+            "labels": {
+              "endpoint": "add_item",
+              "http_status": "200",
+              "instance": "cart-svc:5001",
+              "job": "cart-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "1"
+              ],
+              [
+                1794687879.561,
+                "1"
+              ],
+              [
+                1794687894.561,
+                "1"
+              ],
+              [
+                1794687939.561,
+                "1"
+              ],
+              [
+                1794687954.561,
+                "1"
+              ]
+            ]
+          },
+          {
+            "labels": {
+              "endpoint": "get_cart",
+              "http_status": "200",
+              "instance": "cart-svc:5001",
+              "job": "cart-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "110"
+              ],
+              [
+                1794687879.561,
+                "166"
+              ],
+              [
+                1794687894.561,
+                "226"
+              ],
+              [
+                1794687939.561,
+                "35"
+              ],
+              [
+                1794687954.561,
+                "95"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_duration_seconds_sum": {
+        "service": "cart-svc",
+        "metric_name": "cart_request_duration_seconds_sum",
+        "series": [
+          {
+            "labels": {
+              "endpoint": "add_item",
+              "instance": "cart-svc:5001",
+              "job": "cart-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "0.0003247261047363281"
+              ],
+              [
+                1794687879.561,
+                "0.0003247261047363281"
+              ],
+              [
+                1794687894.561,
+                "0.0003247261047363281"
+              ],
+              [
+                1794687939.561,
+                "0.0003991127014160156"
+              ],
+              [
+                1794687954.561,
+                "0.0003991127014160156"
+              ]
+            ]
+          },
+          {
+            "labels": {
+              "endpoint": "get_cart",
+              "instance": "cart-svc:5001",
+              "job": "cart-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "0.02977132797241211"
+              ],
+              [
+                1794687879.561,
+                "0.043256521224975586"
+              ],
+              [
+                1794687894.561,
+                "0.060819387435913086"
+              ],
+              [
+                1794687939.561,
+                "0.007295370101928711"
+              ],
+              [
+                1794687954.561,
+                "0.018103599548339844"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_duration_seconds_count": {
+        "service": "cart-svc",
+        "metric_name": "cart_request_duration_seconds_count",
+        "series": [
+          {
+            "labels": {
+              "endpoint": "add_item",
+              "instance": "cart-svc:5001",
+              "job": "cart-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "1"
+              ],
+              [
+                1794687879.561,
+                "1"
+              ],
+              [
+                1794687894.561,
+                "1"
+              ],
+              [
+                1794687939.561,
+                "1"
+              ],
+              [
+                1794687954.561,
+                "1"
+              ]
+            ]
+          },
+          {
+            "labels": {
+              "endpoint": "get_cart",
+              "instance": "cart-svc:5001",
+              "job": "cart-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "110"
+              ],
+              [
+                1794687879.561,
+                "166"
+              ],
+              [
+                1794687894.561,
+                "226"
+              ],
+              [
+                1794687939.561,
+                "35"
+              ],
+              [
+                1794687954.561,
+                "95"
+              ]
+            ]
+          }
+        ]
+      },
+      "up": {
+        "service": "cart-svc",
+        "metric_name": "up",
+        "series": [
+          {
+            "labels": {
+              "instance": "cart-svc:5001",
+              "job": "cart-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "1"
+              ],
+              [
+                1794687869.561,
+                "1"
+              ],
+              [
+                1794687874.561,
+                "1"
+              ],
+              [
+                1794687879.561,
+                "1"
+              ],
+              [
+                1794687884.561,
+                "1"
+              ],
+              [
+                1794687889.561,
+                "1"
+              ],
+              [
+                1794687894.561,
+                "1"
+              ],
+              [
+                1794687899.561,
+                "0"
+              ],
+              [
+                1794687904.561,
+                "0"
+              ],
+              [
+                1794687909.561,
+                "0"
+              ],
+              [
+                1794687914.561,
+                "0"
+              ],
+              [
+                1794687919.561,
+                "0"
+              ],
+              [
+                1794687924.561,
+                "0"
+              ],
+              [
+                1794687929.561,
+                "0"
+              ],
+              [
+                1794687934.561,
+                "1"
+              ],
+              [
+                1794687939.561,
+                "1"
+              ],
+              [
+                1794687944.561,
+                "1"
+              ],
+              [
+                1794687949.561,
+                "1"
+              ],
+              [
+                1794687954.561,
+                "1"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "frontend-svc": {
+      "requests_total": {
+        "service": "frontend-svc",
+        "metric_name": "frontend_requests_total",
+        "series": [
+          {
+            "labels": {
+              "endpoint": "home",
+              "http_status": "200",
+              "instance": "frontend-svc:5000",
+              "job": "frontend-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "92"
+              ],
+              [
+                1794687879.561,
+                "112"
+              ],
+              [
+                1794687894.561,
+                "132"
+              ],
+              [
+                1794687909.561,
+                "137"
+              ],
+              [
+                1794687924.561,
+                "137"
+              ],
+              [
+                1794687939.561,
+                "148"
+              ],
+              [
+                1794687954.561,
+                "168"
+              ]
+            ]
+          },
+          {
+            "labels": {
+              "endpoint": "home",
+              "http_status": "502",
+              "instance": "frontend-svc:5000",
+              "job": "frontend-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "6"
+              ],
+              [
+                1794687879.561,
+                "6"
+              ],
+              [
+                1794687894.561,
+                "6"
+              ],
+              [
+                1794687909.561,
+                "8"
+              ],
+              [
+                1794687924.561,
+                "11"
+              ],
+              [
+                1794687939.561,
+                "13"
+              ],
+              [
+                1794687954.561,
+                "13"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_duration_seconds_sum": {
+        "service": "frontend-svc",
+        "metric_name": "frontend_request_duration_seconds_sum",
+        "series": [
+          {
+            "labels": {
+              "endpoint": "home",
+              "instance": "frontend-svc:5000",
+              "job": "frontend-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "20.059199333190918"
+              ],
+              [
+                1794687879.561,
+                "20.19569993019104"
+              ],
+              [
+                1794687894.561,
+                "20.339651346206665"
+              ],
+              [
+                1794687909.561,
+                "28.253581762313843"
+              ],
+              [
+                1794687924.561,
+                "39.96697187423706"
+              ],
+              [
+                1794687939.561,
+                "47.732234477996826"
+              ],
+              [
+                1794687954.561,
+                "47.836087465286255"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_duration_seconds_count": {
+        "service": "frontend-svc",
+        "metric_name": "frontend_request_duration_seconds_count",
+        "series": [
+          {
+            "labels": {
+              "endpoint": "home",
+              "instance": "frontend-svc:5000",
+              "job": "frontend-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "98"
+              ],
+              [
+                1794687879.561,
+                "118"
+              ],
+              [
+                1794687894.561,
+                "138"
+              ],
+              [
+                1794687909.561,
+                "145"
+              ],
+              [
+                1794687924.561,
+                "148"
+              ],
+              [
+                1794687939.561,
+                "161"
+              ],
+              [
+                1794687954.561,
+                "181"
+              ]
+            ]
+          }
+        ]
+      },
+      "up": {
+        "service": "frontend-svc",
+        "metric_name": "up",
+        "series": [
+          {
+            "labels": {
+              "instance": "frontend-svc:5000",
+              "job": "frontend-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "1"
+              ],
+              [
+                1794687869.561,
+                "1"
+              ],
+              [
+                1794687874.561,
+                "1"
+              ],
+              [
+                1794687879.561,
+                "1"
+              ],
+              [
+                1794687884.561,
+                "1"
+              ],
+              [
+                1794687889.561,
+                "1"
+              ],
+              [
+                1794687894.561,
+                "1"
+              ],
+              [
+                1794687899.561,
+                "1"
+              ],
+              [
+                1794687904.561,
+                "1"
+              ],
+              [
+                1794687909.561,
+                "1"
+              ],
+              [
+                1794687914.561,
+                "1"
+              ],
+              [
+                1794687919.561,
+                "1"
+              ],
+              [
+                1794687924.561,
+                "1"
+              ],
+              [
+                1794687929.561,
+                "1"
+              ],
+              [
+                1794687934.561,
+                "1"
+              ],
+              [
+                1794687939.561,
+                "1"
+              ],
+              [
+                1794687944.561,
+                "1"
+              ],
+              [
+                1794687949.561,
+                "1"
+              ],
+              [
+                1794687954.561,
+                "1"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "checkout-svc": {
+      "requests_total": {
+        "service": "checkout-svc",
+        "metric_name": "checkout_requests_total",
+        "series": [
+          {
+            "labels": {
+              "endpoint": "checkout",
+              "http_status": "200",
+              "instance": "checkout-svc:5003",
+              "job": "checkout-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "90"
+              ],
+              [
+                1794687879.561,
+                "104"
+              ],
+              [
+                1794687894.561,
+                "124"
+              ],
+              [
+                1794687909.561,
+                "134"
+              ],
+              [
+                1794687924.561,
+                "134"
+              ],
+              [
+                1794687939.561,
+                "140"
+              ],
+              [
+                1794687954.561,
+                "160"
+              ]
+            ]
+          },
+          {
+            "labels": {
+              "endpoint": "checkout",
+              "http_status": "502",
+              "instance": "checkout-svc:5003",
+              "job": "checkout-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "6"
+              ],
+              [
+                1794687879.561,
+                "6"
+              ],
+              [
+                1794687894.561,
+                "6"
+              ],
+              [
+                1794687909.561,
+                "7"
+              ],
+              [
+                1794687924.561,
+                "10"
+              ],
+              [
+                1794687939.561,
+                "13"
+              ],
+              [
+                1794687954.561,
+                "13"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_duration_seconds_sum": {
+        "service": "checkout-svc",
+        "metric_name": "checkout_request_duration_seconds_sum",
+        "series": [
+          {
+            "labels": {
+              "endpoint": "checkout",
+              "instance": "checkout-svc:5003",
+              "job": "checkout-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "19.751343488693237"
+              ],
+              [
+                1794687879.561,
+                "19.84219980239868"
+              ],
+              [
+                1794687894.561,
+                "19.98922848701477"
+              ],
+              [
+                1794687909.561,
+                "24.066991806030273"
+              ],
+              [
+                1794687924.561,
+                "35.79900360107422"
+              ],
+              [
+                1794687939.561,
+                "47.39930534362793"
+              ],
+              [
+                1794687954.561,
+                "47.508570194244385"
+              ]
+            ]
+          }
+        ]
+      },
+      "request_duration_seconds_count": {
+        "service": "checkout-svc",
+        "metric_name": "checkout_request_duration_seconds_count",
+        "series": [
+          {
+            "labels": {
+              "endpoint": "checkout",
+              "instance": "checkout-svc:5003",
+              "job": "checkout-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "96"
+              ],
+              [
+                1794687879.561,
+                "110"
+              ],
+              [
+                1794687894.561,
+                "130"
+              ],
+              [
+                1794687909.561,
+                "141"
+              ],
+              [
+                1794687924.561,
+                "144"
+              ],
+              [
+                1794687939.561,
+                "153"
+              ],
+              [
+                1794687954.561,
+                "173"
+              ]
+            ]
+          }
+        ]
+      },
+      "up": {
+        "service": "checkout-svc",
+        "metric_name": "up",
+        "series": [
+          {
+            "labels": {
+              "instance": "checkout-svc:5003",
+              "job": "checkout-svc"
+            },
+            "datapoints": [
+              [
+                1794687864.561,
+                "1"
+              ],
+              [
+                1794687869.561,
+                "1"
+              ],
+              [
+                1794687874.561,
+                "1"
+              ],
+              [
+                1794687879.561,
+                "1"
+              ],
+              [
+                1794687884.561,
+                "1"
+              ],
+              [
+                1794687889.561,
+                "1"
+              ],
+              [
+                1794687894.561,
+                "1"
+              ],
+              [
+                1794687899.561,
+                "1"
+              ],
+              [
+                1794687904.561,
+                "1"
+              ],
+              [
+                1794687909.561,
+                "1"
+              ],
+              [
+                1794687914.561,
+                "1"
+              ],
+              [
+                1794687919.561,
+                "1"
+              ],
+              [
+                1794687924.561,
+                "1"
+              ],
+              [
+                1794687929.561,
+                "1"
+              ],
+              [
+                1794687934.561,
+                "1"
+              ],
+              [
+                1794687939.561,
+                "1"
+              ],
+              [
+                1794687944.561,
+                "1"
+              ],
+              [
+                1794687949.561,
+                "1"
+              ],
+              [
+                1794687954.561,
+                "1"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "correlated_findings": [
+    {
+      "description": "The cart\u2011svc container was terminated and restarted during the investigation window. Two kill events (SIGTERM at 20:24:54.772606 and SIGKILL at 20:24:57.804786) were followed by a stop and die (exit code 137) at 20:24:58, and the container started again at 20:25:28.514334. This sequence explains the loss of cart\u2011svc responses observed by frontend\u2011svc and checkout\u2011svc.",
+      "services_involved": [
+        "cart-svc"
+      ],
+      "evidence_ids": [
+        "E886926b948a2",
+        "E0b34125a2f8e",
+        "Eda3e92179562",
+        "Ebaded36a833d",
+        "E0394002562ac"
+      ],
+      "significance": "high",
+      "supporting_evidence": [
+        "[E886926b948a2] container_event cart-svc {\"action\":\"kill\",\"timestamp_utc\":\"2026-11-14T20:24:54.772606+00:00\",\"signal\":\"15\",\"exit_code\":null}",
+        "[E0b34125a2f8e] container_event cart-svc {\"action\":\"kill\",\"timestamp_utc\":\"2026-11-14T20:24:57.804786+00:00\",\"signal\":\"9\",\"exit_code\":null}",
+        "[Eda3e92179562] container_event cart-svc {\"action\":\"stop\",\"timestamp_utc\":\"2026-11-14T20:24:58.051473+00:00\",\"signal\":null,\"exit_code\":null}",
+        "[Ebaded36a833d] container_event cart-svc {\"action\":\"die\",\"timestamp_utc\":\"2026-11-14T20:24:58.066113+00:00\",\"signal\":null,\"exit_code\":\"137\"}",
+        "[E0394002562ac] container_event cart-svc {\"action\":\"start\",\"timestamp_utc\":\"2026-11-14T20:25:28.514334+00:00\",\"signal\":null,\"exit_code\":null}"
+      ],
+      "finding_id": "Fc16ed367f5fd"
+    },
+    {
+      "description": "Frontend\u2011svc and checkout\u2011svc both recorded DNS resolution errors when attempting to call cart\u2011svc (NameResolutionError) starting at 20:25:02.209277 and persisting through 20:25:30. Both services\u2019 502 counters increased by 7 during the window, matching the period when cart\u2011svc was down (up metric shows value 0 from 20:24:59.561 to 20:25:29.561).",
+      "services_involved": [
+        "frontend-svc",
+        "checkout-svc",
+        "cart-svc"
+      ],
+      "evidence_ids": [
+        "Ead8819b7b937",
+        "Ef837587bb310",
+        "E48c0308085a9",
+        "Ec86391ca7979",
+        "E51c9da8cff83",
+        "E798dde7657ec",
+        "Ee39a8f750015"
+      ],
+      "significance": "high",
+      "supporting_evidence": [
+        "[Ead8819b7b937] log frontend-svc {\"utc\":\"2026-11-14T20:25:02.209277+00:00\",\"level\":\"ERROR\",\"message\":\"failed to reach cart-svc: HTTPConnectionPool(host='cart-svc', port=5001): Max retries exceeded with url: /cart (Caused by NameResolutionError(\\\"HTTPConnection(host='cart-svc', port=5001): Failed to resolve 'cart-svc' ([Errno -5] No address associated with hostname)\\\"))\",\"trace\":\"642691c0\",\"extra\":{\"duration_ms\":3999}}",
+        "[Ef837587bb310] log frontend-svc {\"utc\":\"2026-11-14T20:25:30.069770+00:00\",\"level\":\"ERROR\",\"message\":\"failed to reach cart-svc: HTTPConnectionPool(host='cart-svc', port=5001): Max retries exceeded with url: /cart (Caused by NameResolutionError(\\\"HTTPConnection(host='cart-svc', port=5001): Failed to resolve 'cart-svc' ([Errno -2] Name or service not known)\\\"))\",\"trace\":\"f12f7e50\",\"extra\":{\"duration_ms\":3864}}",
+        "[E48c0308085a9] log checkout-svc {\"utc\":\"2026-11-14T20:25:02.209277+00:00\",\"level\":\"ERROR\",\"message\":\"failed to reach cart-svc: HTTPConnectionPool(host='cart-svc', port=5001): Max retries exceeded with url: /cart (Caused by NameResolutionError(\\\"HTTPConnection(host='cart-svc', port=5001): Failed to resolve 'cart-svc' ([Errno -5] No address associated with hostname)\\\"))\",\"trace\":\"be9dc9ca19f8\",\"extra\":{\"duration_ms\":3999}}",
+        "[Ec86391ca7979] log checkout-svc {\"utc\":\"2026-11-14T20:25:30.069789+00:00\",\"level\":\"ERROR\",\"message\":\"failed to reach cart-svc: HTTPConnectionPool(host='cart-svc', port=5001): Max retries exceeded with url: /cart (Caused by NameResolutionError(\\\"HTTPConnection(host='cart-svc', port=5001): Failed to resolve 'cart-svc' ([Errno -2] Name or service not known)\\\"))\",\"trace\":\"18dc220c5895\",\"extra\":{\"duration_ms\":3820}}",
+        "[E51c9da8cff83] metric frontend-svc {\"name\":\"requests_total\",\"labels\":{\"endpoint\":\"home\",\"http_status\":\"502\"},\"first\":[1794687864.561,6.0],\"last\":[1794687954.561,13.0],\"observed_increase\":7.0,\"observed_resets\":0,\"counter_change\":\"6 -> 13; sampled increase 7\",\"business_route_failure_observed\":true}",
+        "[E798dde7657ec] metric checkout-svc {\"name\":\"requests_total\",\"labels\":{\"endpoint\":\"checkout\",\"http_status\":\"502\"},\"first\":[1794687864.561,6.0],\"last\":[1794687954.561,13.0],\"observed_increase\":7.0,\"observed_resets\":0,\"counter_change\":\"6 -> 13; sampled increase 7\",\"business_route_failure_observed\":true}",
+        "[Ee39a8f750015] metric cart-svc {\"name\":\"up\",\"labels\":{},\"sample_runs\":[{\"from_utc\":\"2026-11-14T20:24:24.561000+00:00\",\"through_utc\":\"2026-11-14T20:24:54.561000+00:00\",\"value\":\"1\"},{\"from_utc\":\"2026-11-14T20:24:59.561000+00:00\",\"through_utc\":\"2026-11-14T20:25:29.561000+00:00\",\"value\":\"0\"},{\"from_utc\":\"2026-11-14T20:25:34.561000+00:00\",\"through_utc\":\"2026-11-14T20:25:54.561000+00:00\",\"value\":\"1\"}],\"meaning\":\"scrape only; not business success or an underlying cause\"}"
+      ],
+      "finding_id": "F5b611db6e640"
+    },
+    {
+      "description": "Business\u2011level request metrics show a rise in 502 responses for both frontend\u2011svc (home endpoint) and checkout\u2011svc (checkout endpoint) by 7 each, while 200\u2011OK counts continued to increase. This indicates that the services remained reachable (up=1) but their outbound dependency (cart\u2011svc) was unavailable, causing route\u2011specific failures.",
+      "services_involved": [
+        "frontend-svc",
+        "checkout-svc"
+      ],
+      "evidence_ids": [
+        "E51c9da8cff83",
+        "E798dde7657ec",
+        "E3850dbd449f8",
+        "E7b8349ae26c4"
+      ],
+      "significance": "medium",
+      "supporting_evidence": [
+        "[E51c9da8cff83] metric frontend-svc {\"name\":\"requests_total\",\"labels\":{\"endpoint\":\"home\",\"http_status\":\"502\"},\"first\":[1794687864.561,6.0],\"last\":[1794687954.561,13.0],\"observed_increase\":7.0,\"observed_resets\":0,\"counter_change\":\"6 -> 13; sampled increase 7\",\"business_route_failure_observed\":true}",
+        "[E798dde7657ec] metric checkout-svc {\"name\":\"requests_total\",\"labels\":{\"endpoint\":\"checkout\",\"http_status\":\"502\"},\"first\":[1794687864.561,6.0],\"last\":[1794687954.561,13.0],\"observed_increase\":7.0,\"observed_resets\":0,\"counter_change\":\"6 -> 13; sampled increase 7\",\"business_route_failure_observed\":true}",
+        "[E3850dbd449f8] metric frontend-svc {\"name\":\"up\",\"labels\":{},\"sample_runs\":[{\"from_utc\":\"2026-11-14T20:24:24.561000+00:00\",\"through_utc\":\"2026-11-14T20:25:54.561000+00:00\",\"value\":\"1\"}],\"meaning\":\"scrape only; not business success or an underlying cause\"}",
+        "[E7b8349ae26c4] metric checkout-svc {\"name\":\"up\",\"labels\":{},\"sample_runs\":[{\"from_utc\":\"2026-11-14T20:24:24.561000+00:00\",\"through_utc\":\"2026-11-14T20:25:54.561000+00:00\",\"value\":\"1\"}],\"meaning\":\"scrape only; not business success or an underlying cause\"}"
+      ],
+      "finding_id": "F509f9fc5923b"
+    },
+    {
+      "description": "The first successful cart\u2011svc response after the failure appears at 20:25:28.734596 (GET /cart served). This aligns with the container start event at 20:25:28.514334, marking the earliest observable business recovery for cart\u2011svc.",
+      "services_involved": [
+        "cart-svc"
+      ],
+      "evidence_ids": [
+        "E0394002562ac",
+        "Ebffaa190c5dc"
+      ],
+      "significance": "medium",
+      "supporting_evidence": [
+        "[E0394002562ac] container_event cart-svc {\"action\":\"start\",\"timestamp_utc\":\"2026-11-14T20:25:28.514334+00:00\",\"signal\":null,\"exit_code\":null}",
+        "[Ebffaa190c5dc] log cart-svc {\"utc\":\"2026-11-14T20:25:28.734596+00:00\",\"level\":\"INFO\",\"message\":\"GET /cart served\",\"trace\":\"fe46054aba38\",\"extra\":{\"duration_ms\":0,\"item_count\":0}}"
+      ],
+      "finding_id": "F9a757797599d"
+    },
+    {
+      "description": "Metric counters for cart\u2011svc \u2018get_cart\u2019 requests show a counter reset (observed_resets=1) and a sampled increase of 211 despite the container downtime, reflecting that the scrape interval missed intermediate values; the apparent increase is an artifact of the reset, not evidence of continued service.",
+      "services_involved": [
+        "cart-svc"
+      ],
+      "evidence_ids": [
+        "E5c751353a0b0",
+        "E2d0b7c88a0ea"
+      ],
+      "significance": "low",
+      "supporting_evidence": [
+        "[E5c751353a0b0] metric cart-svc {\"name\":\"requests_total\",\"labels\":{\"endpoint\":\"get_cart\",\"http_status\":\"200\"},\"first\":[1794687864.561,110.0],\"last\":[1794687954.561,95.0],\"observed_increase\":211.0,\"observed_resets\":1,\"counter_change\":\"110 -> 95; sampled increase 211\"}",
+        "[E2d0b7c88a0ea] metric cart-svc {\"name\":\"request_duration_seconds_count\",\"labels\":{\"endpoint\":\"get_cart\"},\"first\":[1794687864.561,110.0],\"last\":[1794687954.561,95.0],\"observed_increase\":211.0,\"observed_resets\":1}"
+      ],
+      "finding_id": "F66ddee030643"
+    }
+  ],
+  "evidence_catalog": {
+    "E0457b10df6f2": {
+      "kind": "topology",
+      "value": {
+        "services": {
+          "frontend-svc": {
+            "calls": [
+              "cart-svc"
+            ]
+          },
+          "checkout-svc": {
+            "calls": [
+              "cart-svc"
+            ]
+          },
+          "cart-svc": {
+            "calls": []
+          }
+        }
+      }
+    },
+    "Ed09a75a1b93f": {
+      "kind": "current_alerts",
+      "value": {
+        "alerts": []
+      },
+      "limitation": "Current query, not historical incident alerts."
+    },
+    "Ec814613a6103": {
+      "kind": "investigation_window",
+      "start_time": "2026-11-14T20:24:24.561099+00:00",
+      "end_time": "2026-11-14T20:25:58.876971+00:00",
+      "meaning": "Observation bounds, not exact outage bounds."
+    },
+    "E1b315d381578": {
+      "kind": "metric_collection",
+      "scrape_interval_seconds": 5,
+      "availability_query_step_seconds": 5,
+      "counter_query_step_seconds": 15,
+      "meaning": "Configured demo scrape/query intervals; event timestamps can be more precise."
+    },
+    "Efcb02152a945": {
+      "kind": "request_routes",
+      "value": {
+        "frontend-svc": {
+          "home": "GET /",
+          "outbound_dependency": "GET cart-svc:/cart",
+          "dependency_failure_response": "HTTP 502, JSON error: could not load cart"
+        },
+        "checkout-svc": {
+          "checkout": "POST /checkout",
+          "outbound_dependency": "GET cart-svc:/cart",
+          "dependency_failure_response": "HTTP 502, JSON error: could not reach cart service"
+        },
+        "cart-svc": {
+          "get_cart": "GET /cart",
+          "add_item": "POST /cart/add"
+        }
+      },
+      "meaning": "Verified Flask routes. DNS exception text is in server logs, not the generic HTTP error body. Caller 502 counters describe failures of their home/checkout routes."
+    },
+    "E1ab0d2fd27c7": {
+      "kind": "runtime_coverage",
+      "service": "cart-svc",
+      "value": {
+        "service": "cart-svc",
+        "project": "postmortem-copilot-recovery-20261115",
+        "coverage": "Docker retained events may be incomplete. Logs are limited to the last 300 lines in the window. No fallback records does not prove no queue loss.",
+        "events_read_status": "ok",
+        "stderr_read_status": "ok",
+        "stderr_fallback_records_retrieved": 0
+      }
+    },
+    "E886926b948a2": {
+      "kind": "container_event",
+      "service": "cart-svc",
+      "entry": {
+        "action": "kill",
+        "timestamp": 1794687894.7726061,
+        "timestamp_utc": "2026-11-14T20:24:54.772606+00:00",
+        "container_id": "1033e84b91cf32f7c714ba4e2f17e58ad7e3dff94e1c75e27565ee680d9f69f9",
+        "signal": "15",
+        "exit_code": null
+      }
+    },
+    "E0b34125a2f8e": {
+      "kind": "container_event",
+      "service": "cart-svc",
+      "entry": {
+        "action": "kill",
+        "timestamp": 1794687897.804786,
+        "timestamp_utc": "2026-11-14T20:24:57.804786+00:00",
+        "container_id": "1033e84b91cf32f7c714ba4e2f17e58ad7e3dff94e1c75e27565ee680d9f69f9",
+        "signal": "9",
+        "exit_code": null
+      }
+    },
+    "Eda3e92179562": {
+      "kind": "container_event",
+      "service": "cart-svc",
+      "entry": {
+        "action": "stop",
+        "timestamp": 1794687898.0514731,
+        "timestamp_utc": "2026-11-14T20:24:58.051473+00:00",
+        "container_id": "1033e84b91cf32f7c714ba4e2f17e58ad7e3dff94e1c75e27565ee680d9f69f9",
+        "signal": null,
+        "exit_code": null
+      }
+    },
+    "Ebaded36a833d": {
+      "kind": "container_event",
+      "service": "cart-svc",
+      "entry": {
+        "action": "die",
+        "timestamp": 1794687898.0661132,
+        "timestamp_utc": "2026-11-14T20:24:58.066113+00:00",
+        "container_id": "1033e84b91cf32f7c714ba4e2f17e58ad7e3dff94e1c75e27565ee680d9f69f9",
+        "signal": null,
+        "exit_code": "137"
+      }
+    },
+    "E0394002562ac": {
+      "kind": "container_event",
+      "service": "cart-svc",
+      "entry": {
+        "action": "start",
+        "timestamp": 1794687928.5143344,
+        "timestamp_utc": "2026-11-14T20:25:28.514334+00:00",
+        "container_id": "1033e84b91cf32f7c714ba4e2f17e58ad7e3dff94e1c75e27565ee680d9f69f9",
+        "signal": null,
+        "exit_code": null
+      }
+    },
+    "E225035efeb4c": {
+      "kind": "runtime_coverage",
+      "service": "frontend-svc",
+      "value": {
+        "service": "frontend-svc",
+        "project": "postmortem-copilot-recovery-20261115",
+        "coverage": "Docker retained events may be incomplete. Logs are limited to the last 300 lines in the window. No fallback records does not prove no queue loss.",
+        "events_read_status": "ok",
+        "stderr_read_status": "ok",
+        "stderr_fallback_records_retrieved": 0
+      }
+    },
+    "Eca9cd5c18c46": {
+      "kind": "runtime_coverage",
+      "service": "checkout-svc",
+      "value": {
+        "service": "checkout-svc",
+        "project": "postmortem-copilot-recovery-20261115",
+        "coverage": "Docker retained events may be incomplete. Logs are limited to the last 300 lines in the window. No fallback records does not prove no queue loss.",
+        "events_read_status": "ok",
+        "stderr_read_status": "ok",
+        "stderr_fallback_records_retrieved": 0
+      }
+    },
+    "Ec137ace3d1ed": {
+      "kind": "log_coverage",
+      "service": "cart-svc",
+      "retrieved": 249,
+      "selected": 6,
+      "largest_observed_log_gap": [
+        1794687897.4509604,
+        1794687928.7345963,
+        31.28363585472107
+      ],
+      "stderr_coverage": "queried successfully: 0 fallback records",
+      "limitation": "SQLite omits stderr. Consult the separate runtime source status; zero retrieved fallbacks is not proof of no queue loss."
+    },
+    "E37e677eb183b": {
+      "kind": "log",
+      "service": "cart-svc",
+      "entry": {
+        "timestamp": 1794687864.567406,
+        "service": "cart-svc",
+        "level": "INFO",
+        "message": "GET /cart served",
+        "trace_id": "c02bc658a797",
+        "extra": {
+          "duration_ms": 0,
+          "item_count": 1
+        },
+        "timestamp_utc": "2026-11-14T20:24:24.567406+00:00"
+      }
+    },
+    "E27d3624e7188": {
+      "kind": "log",
+      "service": "cart-svc",
+      "entry": {
+        "timestamp": 1794687864.5728867,
+        "service": "cart-svc",
+        "level": "INFO",
+        "message": "GET /cart served",
+        "trace_id": "65e23168",
+        "extra": {
+          "duration_ms": 0,
+          "item_count": 1
+        },
+        "timestamp_utc": "2026-11-14T20:24:24.572887+00:00"
+      }
+    },
+    "E18013a4e024a": {
+      "kind": "log",
+      "service": "cart-svc",
+      "entry": {
+        "timestamp": 1794687897.4509604,
+        "service": "cart-svc",
+        "level": "INFO",
+        "message": "GET /cart served",
+        "trace_id": "86d1baeb",
+        "extra": {
+          "duration_ms": 0,
+          "item_count": 1
+        },
+        "timestamp_utc": "2026-11-14T20:24:57.450960+00:00"
+      }
+    },
+    "Ebffaa190c5dc": {
+      "kind": "log",
+      "service": "cart-svc",
+      "entry": {
+        "timestamp": 1794687928.7345963,
+        "service": "cart-svc",
+        "level": "INFO",
+        "message": "GET /cart served",
+        "trace_id": "fe46054aba38",
+        "extra": {
+          "duration_ms": 0,
+          "item_count": 0
+        },
+        "timestamp_utc": "2026-11-14T20:25:28.734596+00:00"
+      }
+    },
+    "E41e7104c24cd": {
+      "kind": "log",
+      "service": "cart-svc",
+      "entry": {
+        "timestamp": 1794687958.2083936,
+        "service": "cart-svc",
+        "level": "INFO",
+        "message": "GET /cart served",
+        "trace_id": "9a003e2d",
+        "extra": {
+          "duration_ms": 0,
+          "item_count": 1
+        },
+        "timestamp_utc": "2026-11-14T20:25:58.208394+00:00"
+      }
+    },
+    "E697306f19a0c": {
+      "kind": "log",
+      "service": "cart-svc",
+      "entry": {
+        "timestamp": 1794687958.2097886,
+        "service": "cart-svc",
+        "level": "INFO",
+        "message": "GET /cart served",
+        "trace_id": "874d7613337c",
+        "extra": {
+          "duration_ms": 0,
+          "item_count": 1
+        },
+        "timestamp_utc": "2026-11-14T20:25:58.209789+00:00"
+      }
+    },
+    "E784f2a1e6769": {
+      "kind": "log_coverage",
+      "service": "frontend-svc",
+      "retrieved": 88,
+      "selected": 6,
+      "largest_observed_log_gap": [
+        1794687897.452858,
+        1794687902.2092774,
+        4.75641942024231
+      ],
+      "stderr_coverage": "queried successfully: 0 fallback records",
+      "limitation": "SQLite omits stderr. Consult the separate runtime source status; zero retrieved fallbacks is not proof of no queue loss."
+    },
+    "E7d03f2d75bf0": {
+      "kind": "log",
+      "service": "frontend-svc",
+      "entry": {
+        "timestamp": 1794687864.5755594,
+        "service": "frontend-svc",
+        "level": "INFO",
+        "message": "homepage served",
+        "trace_id": "65e23168",
+        "extra": {
+          "duration_ms": 8,
+          "item_count": 1
+        },
+        "timestamp_utc": "2026-11-14T20:24:24.575559+00:00"
+      }
+    },
+    "E328569dbf1b0": {
+      "kind": "log",
+      "service": "frontend-svc",
+      "entry": {
+        "timestamp": 1794687897.452858,
+        "service": "frontend-svc",
+        "level": "INFO",
+        "message": "homepage served",
+        "trace_id": "86d1baeb",
+        "extra": {
+          "duration_ms": 7,
+          "item_count": 1
+        },
+        "timestamp_utc": "2026-11-14T20:24:57.452858+00:00"
+      }
+    },
+    "Ead8819b7b937": {
+      "kind": "log",
+      "service": "frontend-svc",
+      "entry": {
+        "timestamp": 1794687902.2092774,
+        "service": "frontend-svc",
+        "level": "ERROR",
+        "message": "failed to reach cart-svc: HTTPConnectionPool(host='cart-svc', port=5001): Max retries exceeded with url: /cart (Caused by NameResolutionError(\"HTTPConnection(host='cart-svc', port=5001): Failed to resolve 'cart-svc' ([Errno -5] No address associated with hostname)\"))",
+        "trace_id": "642691c0",
+        "extra": {
+          "duration_ms": 3999
+        },
+        "timestamp_utc": "2026-11-14T20:25:02.209277+00:00"
+      }
+    },
+    "Ef837587bb310": {
+      "kind": "log",
+      "service": "frontend-svc",
+      "entry": {
+        "timestamp": 1794687930.06977,
+        "service": "frontend-svc",
+        "level": "ERROR",
+        "message": "failed to reach cart-svc: HTTPConnectionPool(host='cart-svc', port=5001): Max retries exceeded with url: /cart (Caused by NameResolutionError(\"HTTPConnection(host='cart-svc', port=5001): Failed to resolve 'cart-svc' ([Errno -2] Name or service not known)\"))",
+        "trace_id": "f12f7e50",
+        "extra": {
+          "duration_ms": 3864
+        },
+        "timestamp_utc": "2026-11-14T20:25:30.069770+00:00"
+      }
+    },
+    "E49c998c19427": {
+      "kind": "log",
+      "service": "frontend-svc",
+      "entry": {
+        "timestamp": 1794687930.82993,
+        "service": "frontend-svc",
+        "level": "INFO",
+        "message": "homepage served",
+        "trace_id": "a91ee5b6",
+        "extra": {
+          "duration_ms": 4,
+          "item_count": 1
+        },
+        "timestamp_utc": "2026-11-14T20:25:30.829930+00:00"
+      }
+    },
+    "E9ad8dfd3cccd": {
+      "kind": "log",
+      "service": "frontend-svc",
+      "entry": {
+        "timestamp": 1794687958.2094305,
+        "service": "frontend-svc",
+        "level": "INFO",
+        "message": "homepage served",
+        "trace_id": "9a003e2d",
+        "extra": {
+          "duration_ms": 3,
+          "item_count": 1
+        },
+        "timestamp_utc": "2026-11-14T20:25:58.209430+00:00"
+      }
+    },
+    "E9dbe6d74b2e3": {
+      "kind": "log_coverage",
+      "service": "checkout-svc",
+      "retrieved": 88,
+      "selected": 6,
+      "largest_observed_log_gap": [
+        1794687897.4523706,
+        1794687902.2092774,
+        4.756906747817993
+      ],
+      "stderr_coverage": "queried successfully: 0 fallback records",
+      "limitation": "SQLite omits stderr. Consult the separate runtime source status; zero retrieved fallbacks is not proof of no queue loss."
+    },
+    "Eaab2d8648092": {
+      "kind": "log",
+      "service": "checkout-svc",
+      "entry": {
+        "timestamp": 1794687864.5774715,
+        "service": "checkout-svc",
+        "level": "INFO",
+        "message": "order placed for 1 item(s)",
+        "trace_id": "80ead0d30090",
+        "extra": {
+          "duration_ms": 9,
+          "items": [
+            "recovery-smoke"
+          ]
+        },
+        "timestamp_utc": "2026-11-14T20:24:24.577471+00:00"
+      }
+    },
+    "E21b261f7ecee": {
+      "kind": "log",
+      "service": "checkout-svc",
+      "entry": {
+        "timestamp": 1794687897.4523706,
+        "service": "checkout-svc",
+        "level": "INFO",
+        "message": "order placed for 1 item(s)",
+        "trace_id": "92398eb47ae9",
+        "extra": {
+          "duration_ms": 9,
+          "items": [
+            "recovery-smoke"
+          ]
+        },
+        "timestamp_utc": "2026-11-14T20:24:57.452371+00:00"
+      }
+    },
+    "E48c0308085a9": {
+      "kind": "log",
+      "service": "checkout-svc",
+      "entry": {
+        "timestamp": 1794687902.2092774,
+        "service": "checkout-svc",
+        "level": "ERROR",
+        "message": "failed to reach cart-svc: HTTPConnectionPool(host='cart-svc', port=5001): Max retries exceeded with url: /cart (Caused by NameResolutionError(\"HTTPConnection(host='cart-svc', port=5001): Failed to resolve 'cart-svc' ([Errno -5] No address associated with hostname)\"))",
+        "trace_id": "be9dc9ca19f8",
+        "extra": {
+          "duration_ms": 3999
+        },
+        "timestamp_utc": "2026-11-14T20:25:02.209277+00:00"
+      }
+    },
+    "Ec86391ca7979": {
+      "kind": "log",
+      "service": "checkout-svc",
+      "entry": {
+        "timestamp": 1794687930.0697894,
+        "service": "checkout-svc",
+        "level": "ERROR",
+        "message": "failed to reach cart-svc: HTTPConnectionPool(host='cart-svc', port=5001): Max retries exceeded with url: /cart (Caused by NameResolutionError(\"HTTPConnection(host='cart-svc', port=5001): Failed to resolve 'cart-svc' ([Errno -2] Name or service not known)\"))",
+        "trace_id": "18dc220c5895",
+        "extra": {
+          "duration_ms": 3820
+        },
+        "timestamp_utc": "2026-11-14T20:25:30.069789+00:00"
+      }
+    },
+    "Eefa7b2598354": {
+      "kind": "log",
+      "service": "checkout-svc",
+      "entry": {
+        "timestamp": 1794687930.8281574,
+        "service": "checkout-svc",
+        "level": "INFO",
+        "message": "order placed for 1 item(s)",
+        "trace_id": "d0494018f714",
+        "extra": {
+          "duration_ms": 3,
+          "items": [
+            "recovery-smoke"
+          ]
+        },
+        "timestamp_utc": "2026-11-14T20:25:30.828157+00:00"
+      }
+    },
+    "E635a9d4bb2ee": {
+      "kind": "log",
+      "service": "checkout-svc",
+      "entry": {
+        "timestamp": 1794687958.2108142,
+        "service": "checkout-svc",
+        "level": "INFO",
+        "message": "order placed for 1 item(s)",
+        "trace_id": "874d7613337c",
+        "extra": {
+          "duration_ms": 3,
+          "items": [
+            "recovery-smoke"
+          ]
+        },
+        "timestamp_utc": "2026-11-14T20:25:58.210814+00:00"
+      }
+    },
+    "E4deaa1903990": {
+      "kind": "metric",
+      "service": "cart-svc",
+      "metric": "requests_total",
+      "labels": {
+        "endpoint": "add_item",
+        "http_status": "200",
+        "instance": "cart-svc:5001",
+        "job": "cart-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "1"
+        ],
+        [
+          1794687879.561,
+          "1"
+        ],
+        [
+          1794687894.561,
+          "1"
+        ],
+        [
+          1794687939.561,
+          "1"
+        ],
+        [
+          1794687954.561,
+          "1"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          1.0
+        ],
+        "last_sample": [
+          1794687954.561,
+          1.0
+        ],
+        "observed_reset_aware_increase": 0.0,
+        "observed_resets": 0,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      }
+    },
+    "E5c751353a0b0": {
+      "kind": "metric",
+      "service": "cart-svc",
+      "metric": "requests_total",
+      "labels": {
+        "endpoint": "get_cart",
+        "http_status": "200",
+        "instance": "cart-svc:5001",
+        "job": "cart-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "110"
+        ],
+        [
+          1794687879.561,
+          "166"
+        ],
+        [
+          1794687894.561,
+          "226"
+        ],
+        [
+          1794687939.561,
+          "35"
+        ],
+        [
+          1794687954.561,
+          "95"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          110.0
+        ],
+        "last_sample": [
+          1794687954.561,
+          95.0
+        ],
+        "observed_reset_aware_increase": 211.0,
+        "observed_resets": 1,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      }
+    },
+    "Efc3a7460cefb": {
+      "kind": "metric",
+      "service": "cart-svc",
+      "metric": "request_duration_seconds_sum",
+      "labels": {
+        "endpoint": "add_item",
+        "instance": "cart-svc:5001",
+        "job": "cart-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "0.0003247261047363281"
+        ],
+        [
+          1794687879.561,
+          "0.0003247261047363281"
+        ],
+        [
+          1794687894.561,
+          "0.0003247261047363281"
+        ],
+        [
+          1794687939.561,
+          "0.0003991127014160156"
+        ],
+        [
+          1794687954.561,
+          "0.0003991127014160156"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          0.0003247261047363281
+        ],
+        "last_sample": [
+          1794687954.561,
+          0.0003991127014160156
+        ],
+        "observed_reset_aware_increase": 7.43865966796875e-05,
+        "observed_resets": 0,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      },
+      "latency_interpretation": "Cumulative histogram component. Interval mean requires reset-aware delta(sum)/delta(count) for matching endpoint labels and sampled interval. Do not call raw sum/count an incident mean."
+    },
+    "E27b14babab3a": {
+      "kind": "metric",
+      "service": "cart-svc",
+      "metric": "request_duration_seconds_sum",
+      "labels": {
+        "endpoint": "get_cart",
+        "instance": "cart-svc:5001",
+        "job": "cart-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "0.02977132797241211"
+        ],
+        [
+          1794687879.561,
+          "0.043256521224975586"
+        ],
+        [
+          1794687894.561,
+          "0.060819387435913086"
+        ],
+        [
+          1794687939.561,
+          "0.007295370101928711"
+        ],
+        [
+          1794687954.561,
+          "0.018103599548339844"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          0.02977132797241211
+        ],
+        "last_sample": [
+          1794687954.561,
+          0.018103599548339844
+        ],
+        "observed_reset_aware_increase": 0.04915165901184082,
+        "observed_resets": 1,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      },
+      "latency_interpretation": "Cumulative histogram component. Interval mean requires reset-aware delta(sum)/delta(count) for matching endpoint labels and sampled interval. Do not call raw sum/count an incident mean."
+    },
+    "E523d9226f8d9": {
+      "kind": "metric",
+      "service": "cart-svc",
+      "metric": "request_duration_seconds_count",
+      "labels": {
+        "endpoint": "add_item",
+        "instance": "cart-svc:5001",
+        "job": "cart-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "1"
+        ],
+        [
+          1794687879.561,
+          "1"
+        ],
+        [
+          1794687894.561,
+          "1"
+        ],
+        [
+          1794687939.561,
+          "1"
+        ],
+        [
+          1794687954.561,
+          "1"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          1.0
+        ],
+        "last_sample": [
+          1794687954.561,
+          1.0
+        ],
+        "observed_reset_aware_increase": 0.0,
+        "observed_resets": 0,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      },
+      "latency_interpretation": "Cumulative histogram component. Interval mean requires reset-aware delta(sum)/delta(count) for matching endpoint labels and sampled interval. Do not call raw sum/count an incident mean."
+    },
+    "E2d0b7c88a0ea": {
+      "kind": "metric",
+      "service": "cart-svc",
+      "metric": "request_duration_seconds_count",
+      "labels": {
+        "endpoint": "get_cart",
+        "instance": "cart-svc:5001",
+        "job": "cart-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "110"
+        ],
+        [
+          1794687879.561,
+          "166"
+        ],
+        [
+          1794687894.561,
+          "226"
+        ],
+        [
+          1794687939.561,
+          "35"
+        ],
+        [
+          1794687954.561,
+          "95"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          110.0
+        ],
+        "last_sample": [
+          1794687954.561,
+          95.0
+        ],
+        "observed_reset_aware_increase": 211.0,
+        "observed_resets": 1,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      },
+      "latency_interpretation": "Cumulative histogram component. Interval mean requires reset-aware delta(sum)/delta(count) for matching endpoint labels and sampled interval. Do not call raw sum/count an incident mean."
+    },
+    "Ee39a8f750015": {
+      "kind": "metric",
+      "service": "cart-svc",
+      "metric": "up",
+      "labels": {
+        "instance": "cart-svc:5001",
+        "job": "cart-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "1"
+        ],
+        [
+          1794687869.561,
+          "1"
+        ],
+        [
+          1794687874.561,
+          "1"
+        ],
+        [
+          1794687879.561,
+          "1"
+        ],
+        [
+          1794687884.561,
+          "1"
+        ],
+        [
+          1794687889.561,
+          "1"
+        ],
+        [
+          1794687894.561,
+          "1"
+        ],
+        [
+          1794687899.561,
+          "0"
+        ],
+        [
+          1794687904.561,
+          "0"
+        ],
+        [
+          1794687909.561,
+          "0"
+        ],
+        [
+          1794687914.561,
+          "0"
+        ],
+        [
+          1794687919.561,
+          "0"
+        ],
+        [
+          1794687924.561,
+          "0"
+        ],
+        [
+          1794687929.561,
+          "0"
+        ],
+        [
+          1794687934.561,
+          "1"
+        ],
+        [
+          1794687939.561,
+          "1"
+        ],
+        [
+          1794687944.561,
+          "1"
+        ],
+        [
+          1794687949.561,
+          "1"
+        ],
+        [
+          1794687954.561,
+          "1"
+        ]
+      ],
+      "interpretation": "Scrape reachability: 0=failed scrape, 1=successful scrape. Not business success or proof of why a process stopped. Query steps/scrapes bound timing."
+    },
+    "Eb5a55ab1fdbc": {
+      "kind": "sampled_latency",
+      "service": "cart-svc",
+      "labels": {
+        "endpoint": "get_cart",
+        "instance": "cart-svc:5001",
+        "job": "cart-svc"
+      },
+      "covered_mean_seconds": 0.00023294625124095175,
+      "maximum_interval_mean": [
+        1794687879.561,
+        1794687894.561,
+        0.00029271443684895834
+      ],
+      "limitation": "Computed delta(sum)/delta(count) over matching sampled intervals. Mixed statuses. Not an exact incident mean; unsampled reset increments may be missed."
+    },
+    "E5a996ca120af": {
+      "kind": "metric",
+      "service": "frontend-svc",
+      "metric": "requests_total",
+      "labels": {
+        "endpoint": "home",
+        "http_status": "200",
+        "instance": "frontend-svc:5000",
+        "job": "frontend-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "92"
+        ],
+        [
+          1794687879.561,
+          "112"
+        ],
+        [
+          1794687894.561,
+          "132"
+        ],
+        [
+          1794687909.561,
+          "137"
+        ],
+        [
+          1794687924.561,
+          "137"
+        ],
+        [
+          1794687939.561,
+          "148"
+        ],
+        [
+          1794687954.561,
+          "168"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          92.0
+        ],
+        "last_sample": [
+          1794687954.561,
+          168.0
+        ],
+        "observed_reset_aware_increase": 76.0,
+        "observed_resets": 0,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      }
+    },
+    "E51c9da8cff83": {
+      "kind": "metric",
+      "service": "frontend-svc",
+      "metric": "requests_total",
+      "labels": {
+        "endpoint": "home",
+        "http_status": "502",
+        "instance": "frontend-svc:5000",
+        "job": "frontend-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "6"
+        ],
+        [
+          1794687879.561,
+          "6"
+        ],
+        [
+          1794687894.561,
+          "6"
+        ],
+        [
+          1794687909.561,
+          "8"
+        ],
+        [
+          1794687924.561,
+          "11"
+        ],
+        [
+          1794687939.561,
+          "13"
+        ],
+        [
+          1794687954.561,
+          "13"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          6.0
+        ],
+        "last_sample": [
+          1794687954.561,
+          13.0
+        ],
+        "observed_reset_aware_increase": 7.0,
+        "observed_resets": 0,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      }
+    },
+    "E83c48c5bd017": {
+      "kind": "metric",
+      "service": "frontend-svc",
+      "metric": "request_duration_seconds_sum",
+      "labels": {
+        "endpoint": "home",
+        "instance": "frontend-svc:5000",
+        "job": "frontend-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "20.059199333190918"
+        ],
+        [
+          1794687879.561,
+          "20.19569993019104"
+        ],
+        [
+          1794687894.561,
+          "20.339651346206665"
+        ],
+        [
+          1794687909.561,
+          "28.253581762313843"
+        ],
+        [
+          1794687924.561,
+          "39.96697187423706"
+        ],
+        [
+          1794687939.561,
+          "47.732234477996826"
+        ],
+        [
+          1794687954.561,
+          "47.836087465286255"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          20.059199333190918
+        ],
+        "last_sample": [
+          1794687954.561,
+          47.836087465286255
+        ],
+        "observed_reset_aware_increase": 27.776888132095337,
+        "observed_resets": 0,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      },
+      "latency_interpretation": "Cumulative histogram component. Interval mean requires reset-aware delta(sum)/delta(count) for matching endpoint labels and sampled interval. Do not call raw sum/count an incident mean."
+    },
+    "E3cb289fff495": {
+      "kind": "metric",
+      "service": "frontend-svc",
+      "metric": "request_duration_seconds_count",
+      "labels": {
+        "endpoint": "home",
+        "instance": "frontend-svc:5000",
+        "job": "frontend-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "98"
+        ],
+        [
+          1794687879.561,
+          "118"
+        ],
+        [
+          1794687894.561,
+          "138"
+        ],
+        [
+          1794687909.561,
+          "145"
+        ],
+        [
+          1794687924.561,
+          "148"
+        ],
+        [
+          1794687939.561,
+          "161"
+        ],
+        [
+          1794687954.561,
+          "181"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          98.0
+        ],
+        "last_sample": [
+          1794687954.561,
+          181.0
+        ],
+        "observed_reset_aware_increase": 83.0,
+        "observed_resets": 0,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      },
+      "latency_interpretation": "Cumulative histogram component. Interval mean requires reset-aware delta(sum)/delta(count) for matching endpoint labels and sampled interval. Do not call raw sum/count an incident mean."
+    },
+    "E3850dbd449f8": {
+      "kind": "metric",
+      "service": "frontend-svc",
+      "metric": "up",
+      "labels": {
+        "instance": "frontend-svc:5000",
+        "job": "frontend-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "1"
+        ],
+        [
+          1794687869.561,
+          "1"
+        ],
+        [
+          1794687874.561,
+          "1"
+        ],
+        [
+          1794687879.561,
+          "1"
+        ],
+        [
+          1794687884.561,
+          "1"
+        ],
+        [
+          1794687889.561,
+          "1"
+        ],
+        [
+          1794687894.561,
+          "1"
+        ],
+        [
+          1794687899.561,
+          "1"
+        ],
+        [
+          1794687904.561,
+          "1"
+        ],
+        [
+          1794687909.561,
+          "1"
+        ],
+        [
+          1794687914.561,
+          "1"
+        ],
+        [
+          1794687919.561,
+          "1"
+        ],
+        [
+          1794687924.561,
+          "1"
+        ],
+        [
+          1794687929.561,
+          "1"
+        ],
+        [
+          1794687934.561,
+          "1"
+        ],
+        [
+          1794687939.561,
+          "1"
+        ],
+        [
+          1794687944.561,
+          "1"
+        ],
+        [
+          1794687949.561,
+          "1"
+        ],
+        [
+          1794687954.561,
+          "1"
+        ]
+      ],
+      "interpretation": "Scrape reachability: 0=failed scrape, 1=successful scrape. Not business success or proof of why a process stopped. Query steps/scrapes bound timing."
+    },
+    "Ebf59eb07d1ea": {
+      "kind": "sampled_latency",
+      "service": "frontend-svc",
+      "labels": {
+        "endpoint": "home",
+        "instance": "frontend-svc:5000",
+        "job": "frontend-svc"
+      },
+      "covered_mean_seconds": 0.3346613027963294,
+      "maximum_interval_mean": [
+        1794687909.561,
+        1794687924.561,
+        3.9044633706410727
+      ],
+      "limitation": "Computed delta(sum)/delta(count) over matching sampled intervals. Mixed statuses. Not an exact incident mean; unsampled reset increments may be missed."
+    },
+    "E25686e79100a": {
+      "kind": "metric",
+      "service": "checkout-svc",
+      "metric": "requests_total",
+      "labels": {
+        "endpoint": "checkout",
+        "http_status": "200",
+        "instance": "checkout-svc:5003",
+        "job": "checkout-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "90"
+        ],
+        [
+          1794687879.561,
+          "104"
+        ],
+        [
+          1794687894.561,
+          "124"
+        ],
+        [
+          1794687909.561,
+          "134"
+        ],
+        [
+          1794687924.561,
+          "134"
+        ],
+        [
+          1794687939.561,
+          "140"
+        ],
+        [
+          1794687954.561,
+          "160"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          90.0
+        ],
+        "last_sample": [
+          1794687954.561,
+          160.0
+        ],
+        "observed_reset_aware_increase": 70.0,
+        "observed_resets": 0,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      }
+    },
+    "E798dde7657ec": {
+      "kind": "metric",
+      "service": "checkout-svc",
+      "metric": "requests_total",
+      "labels": {
+        "endpoint": "checkout",
+        "http_status": "502",
+        "instance": "checkout-svc:5003",
+        "job": "checkout-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "6"
+        ],
+        [
+          1794687879.561,
+          "6"
+        ],
+        [
+          1794687894.561,
+          "6"
+        ],
+        [
+          1794687909.561,
+          "7"
+        ],
+        [
+          1794687924.561,
+          "10"
+        ],
+        [
+          1794687939.561,
+          "13"
+        ],
+        [
+          1794687954.561,
+          "13"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          6.0
+        ],
+        "last_sample": [
+          1794687954.561,
+          13.0
+        ],
+        "observed_reset_aware_increase": 7.0,
+        "observed_resets": 0,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      }
+    },
+    "E529eeb9a36d5": {
+      "kind": "metric",
+      "service": "checkout-svc",
+      "metric": "request_duration_seconds_sum",
+      "labels": {
+        "endpoint": "checkout",
+        "instance": "checkout-svc:5003",
+        "job": "checkout-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "19.751343488693237"
+        ],
+        [
+          1794687879.561,
+          "19.84219980239868"
+        ],
+        [
+          1794687894.561,
+          "19.98922848701477"
+        ],
+        [
+          1794687909.561,
+          "24.066991806030273"
+        ],
+        [
+          1794687924.561,
+          "35.79900360107422"
+        ],
+        [
+          1794687939.561,
+          "47.39930534362793"
+        ],
+        [
+          1794687954.561,
+          "47.508570194244385"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          19.751343488693237
+        ],
+        "last_sample": [
+          1794687954.561,
+          47.508570194244385
+        ],
+        "observed_reset_aware_increase": 27.757226705551147,
+        "observed_resets": 0,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      },
+      "latency_interpretation": "Cumulative histogram component. Interval mean requires reset-aware delta(sum)/delta(count) for matching endpoint labels and sampled interval. Do not call raw sum/count an incident mean."
+    },
+    "E43340fe082a1": {
+      "kind": "metric",
+      "service": "checkout-svc",
+      "metric": "request_duration_seconds_count",
+      "labels": {
+        "endpoint": "checkout",
+        "instance": "checkout-svc:5003",
+        "job": "checkout-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "96"
+        ],
+        [
+          1794687879.561,
+          "110"
+        ],
+        [
+          1794687894.561,
+          "130"
+        ],
+        [
+          1794687909.561,
+          "141"
+        ],
+        [
+          1794687924.561,
+          "144"
+        ],
+        [
+          1794687939.561,
+          "153"
+        ],
+        [
+          1794687954.561,
+          "173"
+        ]
+      ],
+      "sample_summary": {
+        "first_sample": [
+          1794687864.561,
+          96.0
+        ],
+        "last_sample": [
+          1794687954.561,
+          173.0
+        ],
+        "observed_reset_aware_increase": 77.0,
+        "observed_resets": 0,
+        "interpretation": "Cumulative counter. Increase covers sampled boundaries only; first-sample increments and between-scrape resets may be missed. Not an exact incident request count or rate."
+      },
+      "latency_interpretation": "Cumulative histogram component. Interval mean requires reset-aware delta(sum)/delta(count) for matching endpoint labels and sampled interval. Do not call raw sum/count an incident mean."
+    },
+    "E7b8349ae26c4": {
+      "kind": "metric",
+      "service": "checkout-svc",
+      "metric": "up",
+      "labels": {
+        "instance": "checkout-svc:5003",
+        "job": "checkout-svc"
+      },
+      "datapoints": [
+        [
+          1794687864.561,
+          "1"
+        ],
+        [
+          1794687869.561,
+          "1"
+        ],
+        [
+          1794687874.561,
+          "1"
+        ],
+        [
+          1794687879.561,
+          "1"
+        ],
+        [
+          1794687884.561,
+          "1"
+        ],
+        [
+          1794687889.561,
+          "1"
+        ],
+        [
+          1794687894.561,
+          "1"
+        ],
+        [
+          1794687899.561,
+          "1"
+        ],
+        [
+          1794687904.561,
+          "1"
+        ],
+        [
+          1794687909.561,
+          "1"
+        ],
+        [
+          1794687914.561,
+          "1"
+        ],
+        [
+          1794687919.561,
+          "1"
+        ],
+        [
+          1794687924.561,
+          "1"
+        ],
+        [
+          1794687929.561,
+          "1"
+        ],
+        [
+          1794687934.561,
+          "1"
+        ],
+        [
+          1794687939.561,
+          "1"
+        ],
+        [
+          1794687944.561,
+          "1"
+        ],
+        [
+          1794687949.561,
+          "1"
+        ],
+        [
+          1794687954.561,
+          "1"
+        ]
+      ],
+      "interpretation": "Scrape reachability: 0=failed scrape, 1=successful scrape. Not business success or proof of why a process stopped. Query steps/scrapes bound timing."
+    },
+    "Ed622f4797103": {
+      "kind": "sampled_latency",
+      "service": "checkout-svc",
+      "labels": {
+        "endpoint": "checkout",
+        "instance": "checkout-svc:5003",
+        "job": "checkout-svc"
+      },
+      "covered_mean_seconds": 0.36048346370845646,
+      "maximum_interval_mean": [
+        1794687909.561,
+        1794687924.561,
+        3.910670598347982
+      ],
+      "limitation": "Computed delta(sum)/delta(count) over matching sampled intervals. Mixed statuses. Not an exact incident mean; unsampled reset increments may be missed."
+    }
+  },
+  "hypotheses": [
+    {
+      "root_cause": "The cart-svc container was terminated (SIGTERM, SIGKILL) and died (exit code 137) before being restarted, causing it to be unavailable for its dependents.",
+      "confidence": "high",
+      "supporting_findings": [
+        "Fc16ed367f5fd",
+        "F5b611db6e640",
+        "F9a757797599d"
+      ],
+      "evidence_ids": [
+        "E886926b948a2",
+        "E0b34125a2f8e",
+        "Eda3e92179562",
+        "Ebaded36a833d",
+        "E0394002562ac",
+        "Ead8819b7b937",
+        "Ef837587bb310",
+        "E48c0308085a9",
+        "Ec86391ca7979",
+        "Ebffaa190c5dc"
+      ],
+      "contributing_factors": [
+        "Container kill signals (SIGTERM then SIGKILL) indicate an external termination request.",
+        "Exit code 137 (128+9) confirms the process was killed by SIGKILL.",
+        "The up metric for cart-svc shows value 0 from 20:24:59 to 20:25:29, matching the downtime.",
+        "Frontend and checkout services logged NameResolutionError while cart-svc was down, leading to 502 counters increasing by 7 each."
+      ],
+      "limitations": [
+        "The initiator of the kill signals is not captured in the logs; we cannot determine whether it was an orchestrator, health\u2011check, or manual action.",
+        "Logs are limited to the last 300 lines; any preceding events that might explain the termination are unobservable."
+      ]
+    },
+    {
+      "root_cause": "DNS resolution failures observed in frontend\u2011svc and checkout\u2011svc are downstream symptoms of the cart\u2011svc container being stopped; the DNS infrastructure itself is not identified as faulty.",
+      "confidence": "medium",
+      "supporting_findings": [
+        "F5b611db6e640",
+        "F509f9fc5923b"
+      ],
+      "evidence_ids": [
+        "Ead8819b7b937",
+        "Ef837587bb310",
+        "E48c0308085a9",
+        "Ec86391ca7979",
+        "E51c9da8cff83",
+        "E798dde7657ec",
+        "E3850dbd449f8",
+        "E7b8349ae26c4"
+      ],
+      "contributing_factors": [
+        "Both services recorded NameResolutionError starting at 20:25:02, persisting until the cart\u2011svc container restarted at 20:25:28.",
+        "The 502 counters for their business routes increased exactly during the cart\u2011svc outage window.",
+        "The up metrics for frontend\u2011svc and checkout\u2011svc remain 1, indicating they were reachable but their outbound dependency failed."
+      ],
+      "limitations": [
+        "The logs do not contain DNS server responses; we cannot rule out a transient DNS cache miss versus the container simply being unreachable.",
+        "Without visibility into the orchestrator or network layer, we cannot attribute the DNS errors to a broader DNS infrastructure fault."
+      ]
+    }
+  ],
+  "draft": "# Postmortem \u2013 Cart Service Outage (2026\u201111\u201114)\n\n## Summary\nOn 2026\u201111\u201114 a brief outage of **cart\u2011svc** caused dependent services **frontend\u2011svc** and **checkout\u2011svc** to return HTTP\u202f502 errors for their primary routes. The incident was observed between 20:24:24\u202fUTC and 20:25:58\u202fUTC (investigation window)\u202f[Ec814613a6103]. The root cause is a confirmed container termination of cart\u2011svc (SIGTERM \u2192 SIGKILL \u2192 exit\u202f137) followed by a restart, after which service recovered. The initiator of the kill signals is not captured in the logs, so the precise trigger remains unknown.\n\n## Timeline\n| Event | Timestamp (UTC) | Evidence |\n|-------|-----------------|----------|\n| Observation window start (first logs) | 2026\u201111\u201114T20:24:24.561099 | [Ec814613a6103] |\n| Cart\u2011svc receives normal request (GET /cart) | 2026\u201111\u201114T20:24:24.567406 | [E37e677eb183b] |\n| First kill signal (SIGTERM) sent to cart\u2011svc | 2026\u201111\u201114T20:24:54.772606 | [E886926b948a2] |\n| Second kill signal (SIGKILL) sent to cart\u2011svc | 2026\u201111\u201114T20:24:57.804786 | [E0b34125a2f8e] |\n| Container stop event | 2026\u201111\u201114T20:24:58.051473 | [Eda3e92179562] |\n| Container die (exit\u202f137) | 2026\u201111\u201114T20:24:58.066113 | [Ebaded36a833d] |\n| **First observed failure** \u2013 up metric for cart\u2011svc drops to 0 (scrape interval) | 2026\u201111\u201114T20:24:59.561000 \u2192 2026\u201111\u201114T20:25:29.561000 | [Ee39a8f750015] |\n| Frontend\u2011svc logs DNS resolution error when calling cart\u2011svc | 2026\u201111\u201114T20:25:02.209277 | [Ead8819b7b937] |\n| Checkout\u2011svc logs identical DNS error | 2026\u201111\u201114T20:25:02.209277 | [E48c0308085a9] |\n| 502 counters for frontend\u2011svc (home) and checkout\u2011svc (checkout) each increase by 7 | 2026\u201111\u201114T20:24:24 \u2192 2026\u201111\u201114T20:25:54 (sampled) | [E51c9da8cff83], [E798dde7657ec] |\n| Cart\u2011svc container start event | 2026\u201111\u201114T20:25:28.514334 | [E0394002562ac] |\n| First successful cart\u2011svc response after restart | 2026\u201111\u201114T20:25:28.734596 | [Ebffaa190c5dc] |\n| Frontend\u2011svc resumes normal operation (homepage served) | 2026\u201111\u201114T20:25:30.829930 | [E49c998c19427] |\n| Checkout\u2011svc resumes normal operation (order placed) | 2026\u201111\u201114T20:25:30.828157 | [Eefa7b2598354] |\n| Observation window end (last logs) | 2026\u201111\u201114T20:25:58.876971 | [Ec814613a6103] |\n\n**Uncertainty bounds** \u2013 The scrape interval for the `up` metric is 5\u202fs, so the exact moment of unavailability is bounded between the last `up=1` sample (20:24:54.561) and the first `up=0` sample (20:24:59.561). Recovery is bounded between the last `up=0` sample (20:25:29.561) and the first `up=1` sample after restart (20:25:34.561). Business\u2011level recovery is observed at the first logged GET /cart at 20:25:28.734596.\n\n## Impact\n* **Failed request paths** \u2013 `frontend\u2011svc` home (`GET /`) and `checkout\u2011svc` checkout (`POST /checkout`) each returned HTTP\u202f502 for 7 requests while cart\u2011svc was down. The 502 counters rose from 6\u219213 for both services\u202f[E51c9da8cff83], [E798dde7657ec].\n* **Sampled counters** \u2013 `cart\u2011svc` `up` metric showed 0 for a 30\u2011second window\u202f[Ee39a8f750015]; `frontend\u2011svc` and `checkout\u2011svc` `up` remained 1 throughout, indicating they were reachable but their outbound dependency failed.\n* **Affected services** \u2013 cart\u2011svc (unavailable), frontend\u2011svc and checkout\u2011svc (served 502 errors on outbound calls). No other services reported anomalies.\n\n## Root Cause\nThe container running **cart\u2011svc** was terminated by external kill signals (SIGTERM then SIGKILL) and exited with code\u202f137\u202f[Ebaded36a833d]. The container was subsequently restarted, restoring service. The logs do not contain information about *who* issued the kill signals (orchestrator, health\u2011check, manual action), so the ultimate trigger remains unknown.\n\n## Contributing Factors\n* **External termination request** \u2013 Two kill events (SIGTERM at 20:24:54.772606\u202f[E886926b948a2] and SIGKILL at 20:24:57.804786\u202f[E0b34125a2f8e]) indicate an orchestrated shutdown rather than an internal crash.\n* **Metric visibility gap** \u2013 The `up` metric only samples every 5\u202fs; the exact moment of failure is bounded but not pinpointed.\n* **DNS\u2011resolution errors** \u2013 Frontend\u2011svc and checkout\u2011svc logged `NameResolutionError` while cart\u2011svc was down\u202f[Ead8819b7b937], [E48c0308085a9]. These are symptoms of the container being unreachable, not evidence of a DNS infrastructure fault.\n* **Log coverage limits** \u2013 Docker logs are limited to the last 300 lines; any preceding events that might explain why the kill signals were sent are not observable\u202f[E1ab0d2fd27c7], [Eca9cd5c18c46].\n\n## Remediation Suggestions\n1. **Capture termination initiator** \u2013 Enable audit logging on the container orchestrator (e.g., Kubernetes events, Docker daemon) to record the source of SIGTERM/SIGKILL actions.\n2. **Graceful shutdown handling** \u2013 Ensure the cart\u2011svc process intercepts SIGTERM and completes in\u2011flight requests before exiting, reducing the window of unavailability.\n3. **Health\u2011check tuning** \u2013 Review liveness/readiness probe configurations to avoid premature termination if they are the source of the kill signals.\n4. **Increase scrape frequency for critical services** \u2013 A shorter scrape interval (e.g., 1\u202fs) would narrow the uncertainty window for `up` metrics.\n5. **Add circuit\u2011breaker / fallback** \u2013 Frontend\u2011svc and checkout\u2011svc could return cached cart data or a user\u2011friendly error when the cart dependency is unavailable, preventing 502 propagation.\n6. **Post\u2011incident alerting** \u2013 Create an alert on sudden `up=0` for cart\u2011svc combined with a spike in 502 counters on dependent services to accelerate detection.\n\n**Additional evidence needed** to fully close the root\u2011cause loop:\n* Orchestrator event logs (e.g., Kubernetes pod lifecycle events) around 20:24:50\u201120:25:00\u202fUTC.\n* Network\u2011layer logs to rule out external connectivity or DNS server failures.\n* Any automated deployment or scaling actions that may have triggered the kill signals.\n",
+  "review_status": "needs_review"
+}

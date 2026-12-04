@@ -1,0 +1,19 @@
+{
+  "expected_failure": "cart-svc unavailable during middle phase",
+  "mechanism": "controlled service stop",
+  "provenance": "HAND-AUTHORED SYNTHETIC replay, not a recorded live incident",
+  "phases": {
+    "baseline": [
+      1767225600,
+      1767225630
+    ],
+    "outage": [
+      1767225630,
+      1767225660
+    ],
+    "recovery": [
+      1767225660,
+      1767225690
+    ]
+  }
+}

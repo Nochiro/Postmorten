@@ -1,0 +1,6 @@
+# Install on top of the pinned runtime; never update the runtime as a side effect.
+-r ../backend/requirements.in
+Flask==3.1.3
+prometheus-client==0.26.0
+# Used directly by ASGI integration tests (also a runtime transitive dependency).
+httpx==0.28.1

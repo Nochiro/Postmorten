@@ -1,0 +1,1387 @@
+{
+  "kind": "synthetic",
+  "collector": {
+    "input": {
+      "incident_id": "capture",
+      "trigger_reason": "Cart page failures reported",
+      "affected_services": [
+        "cart-svc",
+        "frontend-svc",
+        "checkout-svc"
+      ],
+      "start_time": "2026-01-01T00:00:00+00:00",
+      "end_time": "2026-01-01T00:01:30+00:00"
+    },
+    "tool_calls": [
+      {
+        "tool": "list_active_alerts",
+        "arguments": {},
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"alerts\": []}"
+          }
+        ]
+      },
+      {
+        "tool": "get_service_topology",
+        "arguments": {},
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"services\": {\"frontend-svc\": {\"calls\": [\"cart-svc\"]}, \"checkout-svc\": {\"calls\": [\"cart-svc\"]}, \"cart-svc\": {\"calls\": []}}}"
+          }
+        ]
+      },
+      {
+        "tool": "query_logs",
+        "arguments": {
+          "service": "cart-svc",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"cart-svc\", \"logs\": [{\"timestamp\": 1767225605, \"service\": \"cart-svc\", \"level\": \"INFO\", \"message\": \"GET /cart served\", \"trace_id\": \"trace-1767225605\", \"extra\": {}}, {\"timestamp\": 1767225665, \"service\": \"cart-svc\", \"level\": \"INFO\", \"message\": \"GET /cart served\", \"trace_id\": \"trace-1767225665\", \"extra\": {}}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "arguments": {
+          "service": "cart-svc",
+          "metric_name": "cart_requests_total",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"cart-svc\", \"metric_name\": \"cart_requests_total\", \"series\": [{\"labels\": {\"job\": \"cart-svc\", \"endpoint\": \"handler\", \"http_status\": \"200\"}, \"datapoints\": [[1767225605, \"1\"], [1767225635, \"3\"], [1767225665, \"5\"]]}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "arguments": {
+          "service": "cart-svc",
+          "metric_name": "cart_request_duration_seconds_sum",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"cart-svc\", \"metric_name\": \"cart_request_duration_seconds_sum\", \"series\": [{\"labels\": {\"job\": \"cart-svc\", \"endpoint\": \"handler\"}, \"datapoints\": [[1767225605, \"1\"], [1767225635, \"3\"], [1767225665, \"5\"]]}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "arguments": {
+          "service": "cart-svc",
+          "metric_name": "cart_request_duration_seconds_count",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"cart-svc\", \"metric_name\": \"cart_request_duration_seconds_count\", \"series\": [{\"labels\": {\"job\": \"cart-svc\", \"endpoint\": \"handler\"}, \"datapoints\": [[1767225605, \"1\"], [1767225635, \"3\"], [1767225665, \"5\"]]}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_logs",
+        "arguments": {
+          "service": "frontend-svc",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"frontend-svc\", \"logs\": [{\"timestamp\": 1767225605, \"service\": \"frontend-svc\", \"level\": \"INFO\", \"message\": \"homepage served\", \"trace_id\": \"trace-1767225605\", \"extra\": {}}, {\"timestamp\": 1767225635, \"service\": \"frontend-svc\", \"level\": \"ERROR\", \"message\": \"failed to reach cart-svc: Connection refused\", \"trace_id\": \"trace-1767225635\", \"extra\": {}}, {\"timestamp\": 1767225665, \"service\": \"frontend-svc\", \"level\": \"INFO\", \"message\": \"homepage served\", \"trace_id\": \"trace-1767225665\", \"extra\": {}}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "arguments": {
+          "service": "frontend-svc",
+          "metric_name": "frontend_requests_total",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"frontend-svc\", \"metric_name\": \"frontend_requests_total\", \"series\": [{\"labels\": {\"job\": \"frontend-svc\", \"endpoint\": \"handler\", \"http_status\": \"200\"}, \"datapoints\": [[1767225605, \"1\"], [1767225635, \"3\"], [1767225665, \"5\"]]}, {\"labels\": {\"job\": \"frontend-svc\", \"endpoint\": \"handler\", \"http_status\": \"502\"}, \"datapoints\": [[1767225605, \"0\"], [1767225635, \"3\"], [1767225665, \"5\"]]}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "arguments": {
+          "service": "frontend-svc",
+          "metric_name": "frontend_request_duration_seconds_sum",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"frontend-svc\", \"metric_name\": \"frontend_request_duration_seconds_sum\", \"series\": [{\"labels\": {\"job\": \"frontend-svc\", \"endpoint\": \"handler\"}, \"datapoints\": [[1767225605, \"1\"], [1767225635, \"3\"], [1767225665, \"5\"]]}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "arguments": {
+          "service": "frontend-svc",
+          "metric_name": "frontend_request_duration_seconds_count",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"frontend-svc\", \"metric_name\": \"frontend_request_duration_seconds_count\", \"series\": [{\"labels\": {\"job\": \"frontend-svc\", \"endpoint\": \"handler\"}, \"datapoints\": [[1767225605, \"1\"], [1767225635, \"3\"], [1767225665, \"5\"]]}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_logs",
+        "arguments": {
+          "service": "checkout-svc",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"checkout-svc\", \"logs\": [{\"timestamp\": 1767225605, \"service\": \"checkout-svc\", \"level\": \"ERROR\", \"message\": \"checkout attempted with empty cart\", \"trace_id\": \"trace-1767225605\", \"extra\": {}}, {\"timestamp\": 1767225635, \"service\": \"checkout-svc\", \"level\": \"ERROR\", \"message\": \"failed to reach cart-svc: Connection refused\", \"trace_id\": \"trace-1767225635\", \"extra\": {}}, {\"timestamp\": 1767225665, \"service\": \"checkout-svc\", \"level\": \"ERROR\", \"message\": \"checkout attempted with empty cart\", \"trace_id\": \"trace-1767225665\", \"extra\": {}}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "arguments": {
+          "service": "checkout-svc",
+          "metric_name": "checkout_requests_total",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"checkout-svc\", \"metric_name\": \"checkout_requests_total\", \"series\": [{\"labels\": {\"job\": \"checkout-svc\", \"endpoint\": \"handler\", \"http_status\": \"400\"}, \"datapoints\": [[1767225605, \"1\"], [1767225635, \"3\"], [1767225665, \"5\"]]}, {\"labels\": {\"job\": \"checkout-svc\", \"endpoint\": \"handler\", \"http_status\": \"502\"}, \"datapoints\": [[1767225605, \"0\"], [1767225635, \"3\"], [1767225665, \"5\"]]}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "arguments": {
+          "service": "checkout-svc",
+          "metric_name": "checkout_request_duration_seconds_sum",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"checkout-svc\", \"metric_name\": \"checkout_request_duration_seconds_sum\", \"series\": [{\"labels\": {\"job\": \"checkout-svc\", \"endpoint\": \"handler\"}, \"datapoints\": [[1767225605, \"1\"], [1767225635, \"3\"], [1767225665, \"5\"]]}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "arguments": {
+          "service": "checkout-svc",
+          "metric_name": "checkout_request_duration_seconds_count",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"checkout-svc\", \"metric_name\": \"checkout_request_duration_seconds_count\", \"series\": [{\"labels\": {\"job\": \"checkout-svc\", \"endpoint\": \"handler\"}, \"datapoints\": [[1767225605, \"1\"], [1767225635, \"3\"], [1767225665, \"5\"]]}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "arguments": {
+          "service": "cart-svc",
+          "metric_name": "up",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"cart-svc\", \"metric_name\": \"up\", \"series\": [{\"labels\": {\"job\": \"cart-svc\"}, \"datapoints\": [[1767225605, \"1\"], [1767225635, \"0\"], [1767225665, \"1\"]]}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "arguments": {
+          "service": "frontend-svc",
+          "metric_name": "up",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"frontend-svc\", \"metric_name\": \"up\", \"series\": [{\"labels\": {\"job\": \"frontend-svc\"}, \"datapoints\": [[1767225605, \"1\"], [1767225635, \"1\"], [1767225665, \"1\"]]}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_metrics",
+        "arguments": {
+          "service": "checkout-svc",
+          "metric_name": "up",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"checkout-svc\", \"metric_name\": \"up\", \"series\": [{\"labels\": {\"job\": \"checkout-svc\"}, \"datapoints\": [[1767225605, \"1\"], [1767225635, \"1\"], [1767225665, \"1\"]]}]}"
+          }
+        ]
+      },
+      {
+        "tool": "query_runtime_evidence",
+        "arguments": {
+          "service": "cart-svc",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"cart-svc\", \"events\": [{\"action\": \"stop\", \"timestamp\": 1767225630, \"timestamp_utc\": \"2026-01-01T00:00:30Z\"}, {\"action\": \"start\", \"timestamp\": 1767225660, \"timestamp_utc\": \"2026-01-01T00:01:00Z\"}], \"stderr_fallback_logs\": [], \"coverage\": \"Explicitly synthetic runtime evidence for offline tests.\"}"
+          }
+        ]
+      },
+      {
+        "tool": "query_runtime_evidence",
+        "arguments": {
+          "service": "frontend-svc",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"frontend-svc\", \"events\": [], \"stderr_fallback_logs\": [], \"coverage\": \"Explicitly synthetic runtime evidence for offline tests.\"}"
+          }
+        ]
+      },
+      {
+        "tool": "query_runtime_evidence",
+        "arguments": {
+          "service": "checkout-svc",
+          "start_time": "2026-01-01T00:00:00+00:00",
+          "end_time": "2026-01-01T00:01:30+00:00"
+        },
+        "response": [
+          {
+            "type": "text",
+            "text": "{\"service\": \"checkout-svc\", \"events\": [], \"stderr_fallback_logs\": [], \"coverage\": \"Explicitly synthetic runtime evidence for offline tests.\"}"
+          }
+        ]
+      }
+    ],
+    "collector_output": {
+      "alerts": {
+        "alerts": []
+      },
+      "topology": {
+        "services": {
+          "frontend-svc": {
+            "calls": [
+              "cart-svc"
+            ]
+          },
+          "checkout-svc": {
+            "calls": [
+              "cart-svc"
+            ]
+          },
+          "cart-svc": {
+            "calls": []
+          }
+        }
+      },
+      "logs": {
+        "cart-svc": {
+          "service": "cart-svc",
+          "logs": [
+            {
+              "timestamp": 1767225605,
+              "service": "cart-svc",
+              "level": "INFO",
+              "message": "GET /cart served",
+              "trace_id": "trace-1767225605",
+              "extra": {}
+            },
+            {
+              "timestamp": 1767225665,
+              "service": "cart-svc",
+              "level": "INFO",
+              "message": "GET /cart served",
+              "trace_id": "trace-1767225665",
+              "extra": {}
+            }
+          ]
+        },
+        "frontend-svc": {
+          "service": "frontend-svc",
+          "logs": [
+            {
+              "timestamp": 1767225605,
+              "service": "frontend-svc",
+              "level": "INFO",
+              "message": "homepage served",
+              "trace_id": "trace-1767225605",
+              "extra": {}
+            },
+            {
+              "timestamp": 1767225635,
+              "service": "frontend-svc",
+              "level": "ERROR",
+              "message": "failed to reach cart-svc: Connection refused",
+              "trace_id": "trace-1767225635",
+              "extra": {}
+            },
+            {
+              "timestamp": 1767225665,
+              "service": "frontend-svc",
+              "level": "INFO",
+              "message": "homepage served",
+              "trace_id": "trace-1767225665",
+              "extra": {}
+            }
+          ]
+        },
+        "checkout-svc": {
+          "service": "checkout-svc",
+          "logs": [
+            {
+              "timestamp": 1767225605,
+              "service": "checkout-svc",
+              "level": "ERROR",
+              "message": "checkout attempted with empty cart",
+              "trace_id": "trace-1767225605",
+              "extra": {}
+            },
+            {
+              "timestamp": 1767225635,
+              "service": "checkout-svc",
+              "level": "ERROR",
+              "message": "failed to reach cart-svc: Connection refused",
+              "trace_id": "trace-1767225635",
+              "extra": {}
+            },
+            {
+              "timestamp": 1767225665,
+              "service": "checkout-svc",
+              "level": "ERROR",
+              "message": "checkout attempted with empty cart",
+              "trace_id": "trace-1767225665",
+              "extra": {}
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "cart-svc": {
+          "requests_total": {
+            "service": "cart-svc",
+            "metric_name": "cart_requests_total",
+            "series": [
+              {
+                "labels": {
+                  "job": "cart-svc",
+                  "endpoint": "handler",
+                  "http_status": "200"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "1"
+                  ],
+                  [
+                    1767225635,
+                    "3"
+                  ],
+                  [
+                    1767225665,
+                    "5"
+                  ]
+                ]
+              }
+            ]
+          },
+          "request_duration_seconds_sum": {
+            "service": "cart-svc",
+            "metric_name": "cart_request_duration_seconds_sum",
+            "series": [
+              {
+                "labels": {
+                  "job": "cart-svc",
+                  "endpoint": "handler"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "1"
+                  ],
+                  [
+                    1767225635,
+                    "3"
+                  ],
+                  [
+                    1767225665,
+                    "5"
+                  ]
+                ]
+              }
+            ]
+          },
+          "request_duration_seconds_count": {
+            "service": "cart-svc",
+            "metric_name": "cart_request_duration_seconds_count",
+            "series": [
+              {
+                "labels": {
+                  "job": "cart-svc",
+                  "endpoint": "handler"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "1"
+                  ],
+                  [
+                    1767225635,
+                    "3"
+                  ],
+                  [
+                    1767225665,
+                    "5"
+                  ]
+                ]
+              }
+            ]
+          },
+          "up": {
+            "service": "cart-svc",
+            "metric_name": "up",
+            "series": [
+              {
+                "labels": {
+                  "job": "cart-svc"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "1"
+                  ],
+                  [
+                    1767225635,
+                    "0"
+                  ],
+                  [
+                    1767225665,
+                    "1"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "frontend-svc": {
+          "requests_total": {
+            "service": "frontend-svc",
+            "metric_name": "frontend_requests_total",
+            "series": [
+              {
+                "labels": {
+                  "job": "frontend-svc",
+                  "endpoint": "handler",
+                  "http_status": "200"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "1"
+                  ],
+                  [
+                    1767225635,
+                    "3"
+                  ],
+                  [
+                    1767225665,
+                    "5"
+                  ]
+                ]
+              },
+              {
+                "labels": {
+                  "job": "frontend-svc",
+                  "endpoint": "handler",
+                  "http_status": "502"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "0"
+                  ],
+                  [
+                    1767225635,
+                    "3"
+                  ],
+                  [
+                    1767225665,
+                    "5"
+                  ]
+                ]
+              }
+            ]
+          },
+          "request_duration_seconds_sum": {
+            "service": "frontend-svc",
+            "metric_name": "frontend_request_duration_seconds_sum",
+            "series": [
+              {
+                "labels": {
+                  "job": "frontend-svc",
+                  "endpoint": "handler"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "1"
+                  ],
+                  [
+                    1767225635,
+                    "3"
+                  ],
+                  [
+                    1767225665,
+                    "5"
+                  ]
+                ]
+              }
+            ]
+          },
+          "request_duration_seconds_count": {
+            "service": "frontend-svc",
+            "metric_name": "frontend_request_duration_seconds_count",
+            "series": [
+              {
+                "labels": {
+                  "job": "frontend-svc",
+                  "endpoint": "handler"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "1"
+                  ],
+                  [
+                    1767225635,
+                    "3"
+                  ],
+                  [
+                    1767225665,
+                    "5"
+                  ]
+                ]
+              }
+            ]
+          },
+          "up": {
+            "service": "frontend-svc",
+            "metric_name": "up",
+            "series": [
+              {
+                "labels": {
+                  "job": "frontend-svc"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "1"
+                  ],
+                  [
+                    1767225635,
+                    "1"
+                  ],
+                  [
+                    1767225665,
+                    "1"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "checkout-svc": {
+          "requests_total": {
+            "service": "checkout-svc",
+            "metric_name": "checkout_requests_total",
+            "series": [
+              {
+                "labels": {
+                  "job": "checkout-svc",
+                  "endpoint": "handler",
+                  "http_status": "400"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "1"
+                  ],
+                  [
+                    1767225635,
+                    "3"
+                  ],
+                  [
+                    1767225665,
+                    "5"
+                  ]
+                ]
+              },
+              {
+                "labels": {
+                  "job": "checkout-svc",
+                  "endpoint": "handler",
+                  "http_status": "502"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "0"
+                  ],
+                  [
+                    1767225635,
+                    "3"
+                  ],
+                  [
+                    1767225665,
+                    "5"
+                  ]
+                ]
+              }
+            ]
+          },
+          "request_duration_seconds_sum": {
+            "service": "checkout-svc",
+            "metric_name": "checkout_request_duration_seconds_sum",
+            "series": [
+              {
+                "labels": {
+                  "job": "checkout-svc",
+                  "endpoint": "handler"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "1"
+                  ],
+                  [
+                    1767225635,
+                    "3"
+                  ],
+                  [
+                    1767225665,
+                    "5"
+                  ]
+                ]
+              }
+            ]
+          },
+          "request_duration_seconds_count": {
+            "service": "checkout-svc",
+            "metric_name": "checkout_request_duration_seconds_count",
+            "series": [
+              {
+                "labels": {
+                  "job": "checkout-svc",
+                  "endpoint": "handler"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "1"
+                  ],
+                  [
+                    1767225635,
+                    "3"
+                  ],
+                  [
+                    1767225665,
+                    "5"
+                  ]
+                ]
+              }
+            ]
+          },
+          "up": {
+            "service": "checkout-svc",
+            "metric_name": "up",
+            "series": [
+              {
+                "labels": {
+                  "job": "checkout-svc"
+                },
+                "datapoints": [
+                  [
+                    1767225605,
+                    "1"
+                  ],
+                  [
+                    1767225635,
+                    "1"
+                  ],
+                  [
+                    1767225665,
+                    "1"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "runtime_evidence": {
+        "cart-svc": {
+          "service": "cart-svc",
+          "events": [
+            {
+              "action": "stop",
+              "timestamp": 1767225630,
+              "timestamp_utc": "2026-01-01T00:00:30Z"
+            },
+            {
+              "action": "start",
+              "timestamp": 1767225660,
+              "timestamp_utc": "2026-01-01T00:01:00Z"
+            }
+          ],
+          "stderr_fallback_logs": [],
+          "coverage": "Explicitly synthetic runtime evidence for offline tests."
+        },
+        "frontend-svc": {
+          "service": "frontend-svc",
+          "events": [],
+          "stderr_fallback_logs": [],
+          "coverage": "Explicitly synthetic runtime evidence for offline tests."
+        },
+        "checkout-svc": {
+          "service": "checkout-svc",
+          "events": [],
+          "stderr_fallback_logs": [],
+          "coverage": "Explicitly synthetic runtime evidence for offline tests."
+        }
+      }
+    }
+  },
+  "model_visible_evidence": {
+    "alerts": {
+      "alerts": []
+    },
+    "topology": {
+      "services": {
+        "frontend-svc": {
+          "calls": [
+            "cart-svc"
+          ]
+        },
+        "checkout-svc": {
+          "calls": [
+            "cart-svc"
+          ]
+        },
+        "cart-svc": {
+          "calls": []
+        }
+      }
+    },
+    "logs": {
+      "cart-svc": {
+        "service": "cart-svc",
+        "logs": [
+          {
+            "timestamp": 1767225605,
+            "service": "cart-svc",
+            "level": "INFO",
+            "message": "GET /cart served",
+            "trace_id": "trace-1767225605",
+            "extra": {}
+          },
+          {
+            "timestamp": 1767225665,
+            "service": "cart-svc",
+            "level": "INFO",
+            "message": "GET /cart served",
+            "trace_id": "trace-1767225665",
+            "extra": {}
+          }
+        ]
+      },
+      "frontend-svc": {
+        "service": "frontend-svc",
+        "logs": [
+          {
+            "timestamp": 1767225605,
+            "service": "frontend-svc",
+            "level": "INFO",
+            "message": "homepage served",
+            "trace_id": "trace-1767225605",
+            "extra": {}
+          },
+          {
+            "timestamp": 1767225635,
+            "service": "frontend-svc",
+            "level": "ERROR",
+            "message": "failed to reach cart-svc: Connection refused",
+            "trace_id": "trace-1767225635",
+            "extra": {}
+          },
+          {
+            "timestamp": 1767225665,
+            "service": "frontend-svc",
+            "level": "INFO",
+            "message": "homepage served",
+            "trace_id": "trace-1767225665",
+            "extra": {}
+          }
+        ]
+      },
+      "checkout-svc": {
+        "service": "checkout-svc",
+        "logs": [
+          {
+            "timestamp": 1767225605,
+            "service": "checkout-svc",
+            "level": "ERROR",
+            "message": "checkout attempted with empty cart",
+            "trace_id": "trace-1767225605",
+            "extra": {}
+          },
+          {
+            "timestamp": 1767225635,
+            "service": "checkout-svc",
+            "level": "ERROR",
+            "message": "failed to reach cart-svc: Connection refused",
+            "trace_id": "trace-1767225635",
+            "extra": {}
+          },
+          {
+            "timestamp": 1767225665,
+            "service": "checkout-svc",
+            "level": "ERROR",
+            "message": "checkout attempted with empty cart",
+            "trace_id": "trace-1767225665",
+            "extra": {}
+          }
+        ]
+      }
+    },
+    "metrics": {
+      "cart-svc": {
+        "requests_total": {
+          "service": "cart-svc",
+          "metric_name": "cart_requests_total",
+          "series": [
+            {
+              "labels": {
+                "job": "cart-svc",
+                "endpoint": "handler",
+                "http_status": "200"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "1"
+                ],
+                [
+                  1767225635,
+                  "3"
+                ],
+                [
+                  1767225665,
+                  "5"
+                ]
+              ]
+            }
+          ]
+        },
+        "request_duration_seconds_sum": {
+          "service": "cart-svc",
+          "metric_name": "cart_request_duration_seconds_sum",
+          "series": [
+            {
+              "labels": {
+                "job": "cart-svc",
+                "endpoint": "handler"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "1"
+                ],
+                [
+                  1767225635,
+                  "3"
+                ],
+                [
+                  1767225665,
+                  "5"
+                ]
+              ]
+            }
+          ]
+        },
+        "request_duration_seconds_count": {
+          "service": "cart-svc",
+          "metric_name": "cart_request_duration_seconds_count",
+          "series": [
+            {
+              "labels": {
+                "job": "cart-svc",
+                "endpoint": "handler"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "1"
+                ],
+                [
+                  1767225635,
+                  "3"
+                ],
+                [
+                  1767225665,
+                  "5"
+                ]
+              ]
+            }
+          ]
+        },
+        "up": {
+          "service": "cart-svc",
+          "metric_name": "up",
+          "series": [
+            {
+              "labels": {
+                "job": "cart-svc"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "1"
+                ],
+                [
+                  1767225635,
+                  "0"
+                ],
+                [
+                  1767225665,
+                  "1"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "frontend-svc": {
+        "requests_total": {
+          "service": "frontend-svc",
+          "metric_name": "frontend_requests_total",
+          "series": [
+            {
+              "labels": {
+                "job": "frontend-svc",
+                "endpoint": "handler",
+                "http_status": "200"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "1"
+                ],
+                [
+                  1767225635,
+                  "3"
+                ],
+                [
+                  1767225665,
+                  "5"
+                ]
+              ]
+            },
+            {
+              "labels": {
+                "job": "frontend-svc",
+                "endpoint": "handler",
+                "http_status": "502"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "0"
+                ],
+                [
+                  1767225635,
+                  "3"
+                ],
+                [
+                  1767225665,
+                  "5"
+                ]
+              ]
+            }
+          ]
+        },
+        "request_duration_seconds_sum": {
+          "service": "frontend-svc",
+          "metric_name": "frontend_request_duration_seconds_sum",
+          "series": [
+            {
+              "labels": {
+                "job": "frontend-svc",
+                "endpoint": "handler"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "1"
+                ],
+                [
+                  1767225635,
+                  "3"
+                ],
+                [
+                  1767225665,
+                  "5"
+                ]
+              ]
+            }
+          ]
+        },
+        "request_duration_seconds_count": {
+          "service": "frontend-svc",
+          "metric_name": "frontend_request_duration_seconds_count",
+          "series": [
+            {
+              "labels": {
+                "job": "frontend-svc",
+                "endpoint": "handler"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "1"
+                ],
+                [
+                  1767225635,
+                  "3"
+                ],
+                [
+                  1767225665,
+                  "5"
+                ]
+              ]
+            }
+          ]
+        },
+        "up": {
+          "service": "frontend-svc",
+          "metric_name": "up",
+          "series": [
+            {
+              "labels": {
+                "job": "frontend-svc"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "1"
+                ],
+                [
+                  1767225635,
+                  "1"
+                ],
+                [
+                  1767225665,
+                  "1"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "checkout-svc": {
+        "requests_total": {
+          "service": "checkout-svc",
+          "metric_name": "checkout_requests_total",
+          "series": [
+            {
+              "labels": {
+                "job": "checkout-svc",
+                "endpoint": "handler",
+                "http_status": "400"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "1"
+                ],
+                [
+                  1767225635,
+                  "3"
+                ],
+                [
+                  1767225665,
+                  "5"
+                ]
+              ]
+            },
+            {
+              "labels": {
+                "job": "checkout-svc",
+                "endpoint": "handler",
+                "http_status": "502"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "0"
+                ],
+                [
+                  1767225635,
+                  "3"
+                ],
+                [
+                  1767225665,
+                  "5"
+                ]
+              ]
+            }
+          ]
+        },
+        "request_duration_seconds_sum": {
+          "service": "checkout-svc",
+          "metric_name": "checkout_request_duration_seconds_sum",
+          "series": [
+            {
+              "labels": {
+                "job": "checkout-svc",
+                "endpoint": "handler"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "1"
+                ],
+                [
+                  1767225635,
+                  "3"
+                ],
+                [
+                  1767225665,
+                  "5"
+                ]
+              ]
+            }
+          ]
+        },
+        "request_duration_seconds_count": {
+          "service": "checkout-svc",
+          "metric_name": "checkout_request_duration_seconds_count",
+          "series": [
+            {
+              "labels": {
+                "job": "checkout-svc",
+                "endpoint": "handler"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "1"
+                ],
+                [
+                  1767225635,
+                  "3"
+                ],
+                [
+                  1767225665,
+                  "5"
+                ]
+              ]
+            }
+          ]
+        },
+        "up": {
+          "service": "checkout-svc",
+          "metric_name": "up",
+          "series": [
+            {
+              "labels": {
+                "job": "checkout-svc"
+              },
+              "datapoints": [
+                [
+                  1767225605,
+                  "1"
+                ],
+                [
+                  1767225635,
+                  "1"
+                ],
+                [
+                  1767225665,
+                  "1"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "runtime_evidence": {
+      "cart-svc": {
+        "service": "cart-svc",
+        "events": [
+          {
+            "action": "stop",
+            "timestamp": 1767225630,
+            "timestamp_utc": "2026-01-01T00:00:30Z"
+          },
+          {
+            "action": "start",
+            "timestamp": 1767225660,
+            "timestamp_utc": "2026-01-01T00:01:00Z"
+          }
+        ],
+        "stderr_fallback_logs": [],
+        "coverage": "Explicitly synthetic runtime evidence for offline tests."
+      },
+      "frontend-svc": {
+        "service": "frontend-svc",
+        "events": [],
+        "stderr_fallback_logs": [],
+        "coverage": "Explicitly synthetic runtime evidence for offline tests."
+      },
+      "checkout-svc": {
+        "service": "checkout-svc",
+        "events": [],
+        "stderr_fallback_logs": [],
+        "coverage": "Explicitly synthetic runtime evidence for offline tests."
+      }
+    }
+  },
+  "traffic": [
+    {
+      "service": "cart-svc",
+      "phase": "baseline",
+      "start": 1767225605,
+      "end": 1767225605.1,
+      "status": 200
+    },
+    {
+      "service": "frontend-svc",
+      "phase": "baseline",
+      "start": 1767225605,
+      "end": 1767225605.1,
+      "status": 200
+    },
+    {
+      "service": "checkout-svc",
+      "phase": "baseline",
+      "start": 1767225605,
+      "end": 1767225605.1,
+      "status": 400
+    },
+    {
+      "service": "cart-svc",
+      "phase": "outage",
+      "start": 1767225635,
+      "end": 1767225635.1,
+      "status": null
+    },
+    {
+      "service": "frontend-svc",
+      "phase": "outage",
+      "start": 1767225635,
+      "end": 1767225635.1,
+      "status": 502
+    },
+    {
+      "service": "checkout-svc",
+      "phase": "outage",
+      "start": 1767225635,
+      "end": 1767225635.1,
+      "status": 502
+    },
+    {
+      "service": "cart-svc",
+      "phase": "recovery",
+      "start": 1767225665,
+      "end": 1767225665.1,
+      "status": 200
+    },
+    {
+      "service": "frontend-svc",
+      "phase": "recovery",
+      "start": 1767225665,
+      "end": 1767225665.1,
+      "status": 200
+    },
+    {
+      "service": "checkout-svc",
+      "phase": "recovery",
+      "start": 1767225665,
+      "end": 1767225665.1,
+      "status": 400
+    }
+  ],
+  "supplemental": {
+    "availability": {
+      "status": "success",
+      "data": {
+        "result": [
+          {
+            "metric": {
+              "job": "cart-svc"
+            },
+            "values": [
+              [
+                1767225605,
+                "1"
+              ],
+              [
+                1767225635,
+                "0"
+              ],
+              [
+                1767225665,
+                "1"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
