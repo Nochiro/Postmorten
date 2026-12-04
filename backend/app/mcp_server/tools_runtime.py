@@ -2,19 +2,16 @@
 import json
 import subprocess
 from datetime import datetime, timezone
+from ..investigation import EvidenceScope, SUPPORTED_SERVICES
 
 PROJECT = 'postmortem-copilot-recovery-20261115'
-SERVICES = {'cart-svc','frontend-svc','checkout-svc'}
+SERVICES = SUPPORTED_SERVICES
 
 
 def query_runtime_evidence(service: str, start_time: str, end_time: str):
-    if service not in SERVICES:
-        return {'error':'Unknown demo service'}
     try:
-        start=datetime.fromisoformat(start_time.replace('Z','+00:00'))
-        end=datetime.fromisoformat(end_time.replace('Z','+00:00'))
-        if start.tzinfo is None or end.tzinfo is None or not 0 < (end-start).total_seconds() <= 900:
-            return {'error':'Runtime evidence requires a timezone-aware window of at most 15 minutes'}
+        scope = EvidenceScope(affected_services=[service], start_time=start_time, end_time=end_time)
+        start_time, end_time = scope.start_time, scope.end_time
     except ValueError as exc:
         return {'error':f'Invalid runtime evidence window: {exc}'}
     name=f'{PROJECT}-{service}-1'

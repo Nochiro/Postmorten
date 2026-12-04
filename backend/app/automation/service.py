@@ -12,6 +12,7 @@ from pathlib import Path
 
 from backend.app.agent.graph import graph
 from backend.app.agent.nodes import gather_evidence, review
+from ..investigation import AUTOMATIC_MAX_WINDOW_SECONDS, InvestigationRequest, parse_timestamp
 from .models import SERVICES
 from .store import IncidentStore
 
@@ -69,13 +70,15 @@ class Automation:
 
     def state(self, record, end):
         alerts = list(record['alerts'].values())
-        start = min(datetime.fromisoformat(a['startsAt']).timestamp() for a in alerts) - 20
-        if end - start > 890:
+        start = min(parse_timestamp(a['startsAt']).timestamp() for a in alerts) - 20
+        if end - start > AUTOMATIC_MAX_WINDOW_SECONDS:
             raise ValueError('Incident exceeds bounded runtime evidence window; manual investigation required')
-        return {'incident_id': record['incident_id'], 'trigger_reason': ', '.join(sorted({
+        request = InvestigationRequest.model_validate({'incident_id': record['incident_id'], 'trigger_reason': ', '.join(sorted({
                     a['labels']['alertname'] + ':' + a['labels']['service'] for a in alerts})),
                 # Include the known callers of cart; otherwise downstream impact is invisible.
-                'affected_services': list(SERVICES), 'start_time': utc(start), 'end_time': utc(end),
+                'affected_services': list(SERVICES), 'start_time': utc(start), 'end_time': utc(end)},
+                context={'now': datetime.fromtimestamp(self.clock(), timezone.utc)})
+        return {**request.model_dump(),
                 'triggered_alerts': alerts, 'review_status': 'pending', 'review_notes': '',
                 'correlated_findings': [], 'hypotheses': [], 'draft': ''}
 

@@ -1,30 +1,24 @@
-from datetime import datetime, timezone
-
 import requests
 from mcp.server.fastmcp import FastMCP
+from ..investigation import parse_timestamp, validate_service
 
 
 mcp = FastMCP("postmortem-copilot-metrics")
 
 
 def _parse_iso8601_timestamp(value: str) -> float:
-	normalized_value = value.replace("Z", "+00:00")
-	parsed_value = datetime.fromisoformat(normalized_value)
-
-	if parsed_value.tzinfo is None:
-		parsed_value = parsed_value.replace(tzinfo=timezone.utc)
-
-	return parsed_value.timestamp()
+	return parse_timestamp(value).timestamp()
 
 
 @mcp.tool()
 def query_metrics(service: str, metric_name: str, start_time: str, end_time: str):
 	"""Query Prometheus for a time range of a named metric for one service."""
 	try:
+		validate_service(service)
 		start_timestamp = _parse_iso8601_timestamp(start_time)
 		end_timestamp = _parse_iso8601_timestamp(end_time)
 	except ValueError as exc:
-		return {"error": f"invalid ISO 8601 timestamp: {exc}"}
+		return {"error": f"invalid evidence query: {exc}"}
 
 	query = f'{metric_name}{{job="{service}"}}'
 

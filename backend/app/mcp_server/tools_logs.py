@@ -2,33 +2,28 @@ import json
 import os
 import sqlite3
 from contextlib import closing
-from datetime import datetime, timezone
 from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
+from ..investigation import parse_timestamp, validate_service
 
 
 mcp = FastMCP("postmortem-copilot-logs")
 
 
 def _parse_iso8601_timestamp(value: str) -> float:
-	normalized_value = value.replace("Z", "+00:00")
-	parsed_value = datetime.fromisoformat(normalized_value)
-
-	if parsed_value.tzinfo is None:
-		parsed_value = parsed_value.replace(tzinfo=timezone.utc)
-
-	return parsed_value.timestamp()
+	return parse_timestamp(value).timestamp()
 
 
 @mcp.tool()
 def query_logs(service: str, start_time: str, end_time: str, level: str = None):
 	"""Query log entries for a service over a time range, optionally filtered by level."""
 	try:
+		validate_service(service)
 		start_timestamp = _parse_iso8601_timestamp(start_time)
 		end_timestamp = _parse_iso8601_timestamp(end_time)
 	except ValueError as exc:
-		return {"error": f"invalid ISO 8601 timestamp: {exc}"}
+		return {"error": f"invalid evidence query: {exc}"}
 
 	db_path = Path(os.environ.get(
 		"LOG_DB_PATH",

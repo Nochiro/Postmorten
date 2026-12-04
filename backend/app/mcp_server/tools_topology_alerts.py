@@ -1,5 +1,6 @@
 import requests
 from mcp.server.fastmcp import FastMCP
+from ..investigation import SERVICE_TOPOLOGY
 
 
 mcp = FastMCP("postmortem-copilot-topology-alerts")
@@ -9,11 +10,7 @@ mcp = FastMCP("postmortem-copilot-topology-alerts")
 def get_service_topology():
 	"""Return the static service dependency topology for the demo application."""
 	return {
-		"services": {
-			"frontend-svc": {"calls": ["cart-svc"]},
-			"checkout-svc": {"calls": ["cart-svc"]},
-			"cart-svc": {"calls": []},
-		}
+		"services": {service: {"calls": list(calls)} for service, calls in SERVICE_TOPOLOGY.items()}
 	}
 
 

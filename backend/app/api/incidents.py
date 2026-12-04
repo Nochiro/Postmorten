@@ -10,18 +10,13 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from backend.app.api.alerts import automation_for
-from pydantic import BaseModel
+from backend.app.investigation import IncidentID, InvestigationRequest
 
 from backend.app.agent.graph import graph
 from backend.app.agent.state import IncidentState
 
 
-class CreateIncidentRequest(BaseModel):
-	incident_id: str
-	trigger_reason: str
-	affected_services: list[str]
-	start_time: str
-	end_time: str
+CreateIncidentRequest = InvestigationRequest
 
 
 # V1 in-memory placeholder. This will need to be swapped for persistent storage
@@ -88,8 +83,8 @@ async def create_incident(request: CreateIncidentRequest) -> dict[str, str]:
 	if request.incident_id in INCIDENTS:
 		raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="incident_id already exists")
 
-	INCIDENTS[request.incident_id] = {"status": "running", "result": None}
 	state = _build_initial_state(request)
+	INCIDENTS[request.incident_id] = {"status": "running", "result": None}
 
 	# Use asyncio.create_task so the request can return immediately while the
 	# graph continues running on the event loop in the background.
@@ -101,7 +96,7 @@ async def create_incident(request: CreateIncidentRequest) -> dict[str, str]:
 
 
 @router.get("/{incident_id}")
-async def get_incident(incident_id: str) -> dict[str, Any]:
+async def get_incident(incident_id: IncidentID) -> dict[str, Any]:
 	"""Return the current incident status/result exactly as it is stored."""
 	record = INCIDENTS.get(incident_id)
 	if record is None:

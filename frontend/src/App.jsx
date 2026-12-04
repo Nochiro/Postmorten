@@ -4,14 +4,9 @@ import IncidentTimeline from "./components/IncidentTimeline";
 import ChatPanel from "./components/ChatPanel";
 import ExportButton from "./components/ExportButton";
 
-const KNOWN_SERVICES = ["cart-svc", "frontend-svc", "checkout-svc"];
+import { KNOWN_SERVICES, INCIDENT_ID_PATTERN, defaultTimes, prepareInvestigation } from "./investigation";
 
-function defaultTimes() {
-	const end = new Date();
-	const start = new Date(end.getTime() - 30 * 60 * 1000);
-	const iso = (d) => d.toISOString().replace(/\.\d+Z$/, "Z");
-	return { start: iso(start), end: iso(end) };
-}
+import { createIncidentPoller } from "./polling";
 
 export default function App() {
 	const [form, setForm] = useState(() => {
@@ -26,9 +21,29 @@ export default function App() {
 	});
 	const [incident, setIncident] = useState(null);
 	const [error, setError] = useState(null);
-	const pollRef = useRef(null);
+	const [submitting, setSubmitting] = useState(false);
+	const [latestWindow, setLatestWindow] = useState(true);
+	const pollerRef = useRef(null);
+	const submissionRef = useRef(null);
 
-	useEffect(() => () => clearInterval(pollRef.current), []);
+	useEffect(() => {
+		const poller = createIncidentPoller({
+			getStatus: getIncident,
+			onStatus: (data) => setIncident(data),
+			onError: (err, id) => {
+				setError(`Status check failed for ${id}: ${err.message}. The investigation may still be running.`);
+				setIncident({ status: "unknown", result: null });
+			},
+		});
+		pollerRef.current = poller;
+		return () => {
+			poller.stop();
+			if (pollerRef.current === poller) {
+				pollerRef.current = null;
+				submissionRef.current = null;
+			}
+		};
+	}, []);
 
 	function toggleService(svc) {
 		setForm((f) => ({
@@ -41,25 +56,32 @@ export default function App() {
 
 	async function handleSubmit(e) {
 		e.preventDefault();
+		const poller = pollerRef.current;
+		if (!poller || submissionRef.current || incident?.status === "running") return;
+		const attempt = {};
+		submissionRef.current = attempt;
+		const isCurrent = () => submissionRef.current === attempt && pollerRef.current === poller;
+		poller.stop();
 		setError(null);
 		setIncident(null);
+		setSubmitting(true);
 		try {
-			await createIncident(form);
+			const payload = prepareInvestigation(form, latestWindow);
+			setForm(payload);
+			const accepted = await createIncident(payload);
+			if (!isCurrent()) return;
 			setIncident({ status: "running", result: null });
-			pollRef.current = setInterval(async () => {
-				try {
-					const data = await getIncident(form.incident_id);
-					setIncident(data);
-					if (data.status === "complete" || data.status === "failed") {
-						clearInterval(pollRef.current);
-					}
-				} catch (err) {
-					setError(err.message);
-					clearInterval(pollRef.current);
-				}
-			}, 3000);
+			poller.start(accepted.incident_id);
 		} catch (err) {
-			setError(err.message);
+			if (isCurrent()) {
+				setIncident(null);
+				setError(err.message);
+			}
+		} finally {
+			if (isCurrent()) {
+				submissionRef.current = null;
+				setSubmitting(false);
+			}
 		}
 	}
 
@@ -76,6 +98,9 @@ export default function App() {
 					<div>
 						<label className="mb-1 block text-xs text-muted">Incident ID</label>
 						<input
+							required
+							maxLength={128}
+							pattern={INCIDENT_ID_PATTERN}
 							value={form.incident_id}
 							onChange={(e) => setForm((f) => ({ ...f, incident_id: e.target.value }))}
 							className="w-full rounded border border-line bg-surface2 px-3 py-2 font-mono text-sm text-ink outline-none focus:border-accent"
@@ -86,6 +111,8 @@ export default function App() {
 							What was reported (symptom, not diagnosis)
 						</label>
 						<input
+							required
+							maxLength={2000}
 							value={form.trigger_reason}
 							onChange={(e) => setForm((f) => ({ ...f, trigger_reason: e.target.value }))}
 							placeholder="e.g. users reporting cart page failing to load"
@@ -111,10 +138,22 @@ export default function App() {
 							))}
 						</div>
 					</div>
+					<label className="flex items-center gap-2 text-xs text-muted">
+						<input type="checkbox" checked={latestWindow} onChange={(e) => {
+							setLatestWindow(e.target.checked);
+							if (e.target.checked) {
+								const { start, end } = defaultTimes();
+								setForm((f) => ({ ...f, start_time: start, end_time: end }));
+							}
+						}} />
+						Use the latest 15 minutes at submission (uncheck for historical times)
+					</label>
 					<div className="grid grid-cols-2 gap-4">
 						<div>
 							<label className="mb-1 block text-xs text-muted">Start time (UTC)</label>
 							<input
+								required
+								disabled={latestWindow}
 								value={form.start_time}
 								onChange={(e) => setForm((f) => ({ ...f, start_time: e.target.value }))}
 								className="w-full rounded border border-line bg-surface2 px-3 py-2 font-mono text-xs text-ink outline-none focus:border-accent"
@@ -123,6 +162,8 @@ export default function App() {
 						<div>
 							<label className="mb-1 block text-xs text-muted">End time (UTC)</label>
 							<input
+								required
+								disabled={latestWindow}
 								value={form.end_time}
 								onChange={(e) => setForm((f) => ({ ...f, end_time: e.target.value }))}
 								className="w-full rounded border border-line bg-surface2 px-3 py-2 font-mono text-xs text-ink outline-none focus:border-accent"
@@ -131,10 +172,10 @@ export default function App() {
 					</div>
 					<button
 						type="submit"
-						disabled={incident?.status === "running"}
+						disabled={submitting || incident?.status === "running"}
 						className="rounded bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
 					>
-						{incident?.status === "running" ? "Running…" : "Run investigation"}
+						{submitting ? "Submitting…" : incident?.status === "running" ? "Running…" : "Run investigation"}
 					</button>
 				</form>
 
