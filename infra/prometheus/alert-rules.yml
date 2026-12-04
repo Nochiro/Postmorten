@@ -1,0 +1,45 @@
+groups:
+  - name: demo-incident-detection
+    interval: 5s
+    rules:
+      - alert: DemoServiceDown
+        expr: up{job=~"(cart|frontend|checkout)-svc"} == 0
+        for: 10s
+        labels:
+          service: '{{ $labels.job }}'
+          cluster: recovery
+          incident_family: demo-checkout
+          severity: critical
+        annotations:
+          summary: '{{ $labels.job }} failed Prometheus scrapes'
+          description: 'Scrape reachability failure; does not establish a root cause.'
+      - alert: DemoHigh5xx
+        expr: |
+          (sum by (job) (rate({__name__=~"(cart|frontend|checkout)_requests_total",http_status=~"5.."}[30s]))
+          / clamp_min(sum by (job) (rate({__name__=~"(cart|frontend|checkout)_requests_total"}[30s])), 0.001) > 0.2)
+          and on (job)
+          (sum by (job) (increase({__name__=~"(cart|frontend|checkout)_requests_total",http_status=~"5.."}[30s])) >= 3)
+        for: 10s
+        labels:
+          service: '{{ $labels.job }}'
+          cluster: recovery
+          incident_family: demo-checkout
+          severity: warning
+        annotations:
+          summary: '{{ $labels.job }} sustained HTTP 5xx ratio above 20%'
+          description: 'At least three estimated 5xx increments in 30 seconds. Downstream symptom, not proof of cause.'
+      - alert: DemoHighLatency
+        expr: |
+          (sum by (job) (rate({__name__=~"(cart|frontend|checkout)_request_duration_seconds_sum"}[30s]))
+          / clamp_min(sum by (job) (rate({__name__=~"(cart|frontend|checkout)_request_duration_seconds_count"}[30s])), 0.001) > 1)
+          and on (job)
+          (sum by (job) (increase({__name__=~"(cart|frontend|checkout)_request_duration_seconds_count"}[30s])) >= 3)
+        for: 15s
+        labels:
+          service: '{{ $labels.job }}'
+          cluster: recovery
+          incident_family: demo-checkout
+          severity: warning
+        annotations:
+          summary: '{{ $labels.job }} sustained mean request latency above one second'
+          description: 'Reset-aware histogram rate(sum)/rate(count) over 30 seconds; not a percentile.'

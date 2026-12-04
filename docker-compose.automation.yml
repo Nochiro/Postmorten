@@ -1,0 +1,21 @@
+# Opt-in overlay. Do not apply to the existing Prometheus with `up`:
+# use the documented hot reload to preserve its container identity.
+services:
+  prometheus:
+    volumes:
+      - ./infra/prometheus/automation-prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/prometheus/alert-rules.yml:/etc/prometheus/alert-rules.yml:ro
+  alertmanager:
+    image: prom/alertmanager:v0.29.0
+    profiles: [automation]
+    ports:
+      - '127.0.0.1:9093:9093'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    volumes:
+      - ./infra/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - ./backend/data/webhook-token:/run/secrets/incident-webhook-token:ro
+    command:
+      - '--config.file=/etc/alertmanager/alertmanager.yml'
+      - '--storage.path=/alertmanager'
+      - '--cluster.listen-address='

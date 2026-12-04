@@ -1,0 +1,6 @@
+# Keep forensic and runtime data out of every service build context.
+*.db
+*.db-*
+log-data/
+**/__pycache__/
+**/*.pyc

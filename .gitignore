@@ -1,0 +1,32 @@
+# Secrets
+.env
+.env.*
+!.env.example
+**/webhook-token
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Frontend
+node_modules/
+dist/
+
+# Databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Runtime and private evidence
+.runtime/
+backend/data/
+eval/captures/
+*.log
+*.pid
+*.lock

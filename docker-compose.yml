@@ -1,0 +1,64 @@
+# Share the whole log directory: SQLite journals must be shared with the DB.
+# The legacy demo-services/shared_logs.db is incident evidence; never mount it.
+services:
+  cart-svc:
+    build:
+      context: ./demo-services
+      dockerfile: cart-svc/Dockerfile
+    ports:
+      - "5001:5001"
+    environment:
+      LOG_DB_PATH: /app/log-data/shared_logs.db
+    volumes:
+      - ./demo-services/shared:/app/shared:ro
+      - ./demo-services/log-data:/app/log-data
+
+# Checkout service calls the cart service and exposes its API on port 5003.
+  checkout-svc:
+    build:
+      context: ./demo-services
+      dockerfile: checkout-svc/Dockerfile
+    ports:
+      - "5003:5003"
+    depends_on:
+      - cart-svc
+    environment:
+      LOG_DB_PATH: /app/log-data/shared_logs.db
+      # CART_SVC_URL overrides the app's localhost default so containers reach the cart service by Compose service name.
+      CART_SVC_URL: http://cart-svc:5001
+    volumes:
+      - ./demo-services/shared:/app/shared:ro
+      - ./demo-services/log-data:/app/log-data
+
+# Frontend service calls the cart service and exposes the user-facing API on port 5000.
+  frontend-svc:
+    build:
+      context: ./demo-services
+      dockerfile: frontend-svc/Dockerfile
+    ports:
+      - "5000:5000"
+    depends_on:
+      - cart-svc
+    environment:
+      LOG_DB_PATH: /app/log-data/shared_logs.db
+      # CART_SVC_URL overrides the app's localhost default so containers reach the cart service by Compose service name.
+      CART_SVC_URL: http://cart-svc:5001
+    volumes:
+      - ./demo-services/shared:/app/shared:ro
+      - ./demo-services/log-data:/app/log-data
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
