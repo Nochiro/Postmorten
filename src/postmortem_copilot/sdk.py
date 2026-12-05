@@ -70,6 +70,11 @@ class Copilot:
         lifecycle=AutomaticLifecycle(self,settings,config,embedded_worker=embedded_worker)
         lifecycle.start();self.automatic=lifecycle;return lifecycle
 
+    def export_bundle(self,incident_id,output,**options):
+        if not self.automatic:raise ValueError('automatic lifecycle not enabled')
+        from .bundles import export_incident
+        return export_incident(self.automatic.store,incident_id,output,configuration=self.automatic.config,**options)
+
     def signal_failure(self,group='application'):
         return bool(self.automatic and self.automatic.offer('explicit',group))
 

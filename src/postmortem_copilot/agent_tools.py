@@ -40,10 +40,15 @@ class ToolCatalog:
         for name in ('logs','metrics','runtime','alerts'):
             if getattr(config.evidence,name)!='disabled':self.available.add(name)
         if config.evidence.logs=='recorder' and not config.mcp.enabled:self.available.update(('requests','aggregates','captures'))
+        self.native_exception_filter=config.evidence.logs=='recorder' and not config.mcp.enabled
+        capabilities=getattr(getattr(providers,'logs',None),'available_tools',None)
+        if isinstance(capabilities,(set,frozenset,list,tuple)):
+            self.available=set(capabilities)&{'logs','requests','aggregates','captures','metrics','runtime','topology','alerts'}
+            self.native_exception_filter=getattr(providers.logs,'native_exception_filter',False) is True
     def description(self):
         return dict(tools=sorted(self.available),services=self.request['affected_services'],
             metrics={name:list(self.registry.require(name).metrics) for name in self.request['affected_services']},
-            record_limit=min(self.config.investigation.max_records,self.config.limits.log_records),window={k:self.request[k] for k in ('start_time','end_time')},native_exception_filter=self.config.evidence.logs=='recorder' and not self.config.mcp.enabled,read_only=True)
+            record_limit=min(self.config.investigation.max_records,self.config.limits.log_records),window={k:self.request[k] for k in ('start_time','end_time')},native_exception_filter=self.native_exception_filter,read_only=True)
     def authorize(self,proposal):
         action=EvidenceAction.model_validate(proposal.model_dump() if isinstance(proposal,EvidenceAction) else proposal)
         if action.tool not in self.available:raise Rejected('tool_unavailable')
@@ -57,7 +62,7 @@ class ToolCatalog:
         elif action.metric is not None:raise Rejected('unexpected_metric')
         if action.tool not in ('logs','requests') and (action.levels or action.statuses or action.exception_only):raise Rejected('unexpected_filter')
         if any(type(code) is not int or not 100<=code<=599 for code in action.statuses):raise Rejected('status_filter')
-        if action.exception_only and (self.config.evidence.logs!='recorder' or self.config.mcp.enabled):raise Rejected('exception_filter_unavailable')
+        if action.exception_only and not self.native_exception_filter:raise Rejected('exception_filter_unavailable')
         return action.model_copy(update=dict(start_time=utc(start.timestamp()),end_time=utc(end.timestamp()),levels=sorted(set(action.levels)),statuses=sorted(set(action.statuses))))
     async def execute(self,action):
         # Always authorize at dispatch, even if a caller already validated a proposal.
@@ -78,6 +83,8 @@ class ToolCatalog:
             return EvidenceResult('truncated' if cut and result.status in ('ok','empty') else 'empty' if not filtered and result.status=='ok' else result.status,
                 dict(result.data,logs=filtered[:action.limit]),result.source,result.detail)
         if kind=='captures':
+            captured=getattr(self.providers.logs,'captures',None)
+            if captured is not None:return await captured(service,scope,limit=action.limit)
             def read():
                 rows=inspect_storage(self.config.evidence.recorder_path,'captures',limit=64)
                 rows=[row for row in rows if row['service']==service.name and row['start']<=parse_timestamp(scope['end_time']).timestamp() and row['end']>=parse_timestamp(scope['start_time']).timestamp()]

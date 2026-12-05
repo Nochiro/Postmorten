@@ -192,7 +192,7 @@ class AgentController:
         for record in self.history.values():mandatory.update(record['supporting']+record['contradictory'])
         for ident,item in items.items():
             if item['kind'].startswith(('agent_aggregates:','agent_recorder_coverage:')) or item['kind'] in ('source_coverage','runtime_coverage','log_source_error','metric_source_error','investigation_window','agent_capture_metadata') or item['kind']=='log' and item['entry'].get('level') in ('ERROR','CRITICAL'):mandatory.add(ident)
-        visible={ident:items[ident] for ident in mandatory if ident in items}
+        visible={ident:items[ident] for ident in sorted(mandatory) if ident in items}
         missing=mandatory-set(items)
         # Never quietly drop an old contradiction which fell out of canonical selection.
         if missing:raise Stop('context_reference_gap')

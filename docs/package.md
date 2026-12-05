@@ -1,7 +1,7 @@
 # Package configuration and integration
 
 The public namespace is `postmortem_copilot`; the local distribution name is
-`postmortem-copilot`. Version 0.6.0 is a local development artifact, not a PyPI release.
+`postmortem-copilot`. Version 0.7.0 is a local development artifact, not a PyPI release.
 Core imports/configuration require only Pydantic; install optional extras only for
 interfaces used. Build dependencies belong in a disposable build environment.
 
@@ -132,3 +132,7 @@ legacy demo automation database. Detection-only needs no engine/model extra.
 
 Version 2 atomic verification and the pure `postmortem verify` command are described
 in [verification](verification.md). The fixed strategy remains the default.
+
+[Portable incident bundles](bundles.md) add explicit read-only export and frozen
+providers, offline verification and differentiated replay modes. Importing these
+APIs never opens storage, starts workers or contacts a model.

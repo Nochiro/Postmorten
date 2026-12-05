@@ -44,7 +44,7 @@ class InvestigationEngine:
             from .agent import AgentController
             return await AgentController(self,validated).run()
         state = {**validated, 'review_status': 'pending', 'review_notes': '', 'draft': '', 'correlated_findings': [], 'hypotheses': [], 'verification_context': self.config.implementation,
-                 'evidence_policy': {}, 'model_metadata': {'simulated': isinstance(self.model, DeterministicModel)}}
+                 'evidence_policy': {}, 'model_metadata': {'simulated': getattr(self.model,'simulated',False) is True}}
         last = dict(state)
         def validate(data): return self.validate({key: data[key] for key in InvestigationRequest.model_fields}).model_dump()
         async def gather(data):

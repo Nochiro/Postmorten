@@ -12,6 +12,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog='postmortem')
     parser.add_argument('--version', action='version', version=__version__)
     commands = parser.add_subparsers(dest='command', required=True)
+    from .bundle_cli import register
+    register(commands)
     config = commands.add_parser('config'); sub = config.add_subparsers(dest='action', required=True)
     validate = sub.add_parser('validate'); validate.add_argument('path', type=Path)
     verify = commands.add_parser('verify',help='pure offline verification of an explicit saved state')
@@ -40,6 +42,9 @@ def main(argv=None):
     incidents.add_argument('--acknowledge-duplicate-call-risk',action='store_true')
     args = parser.parse_args(argv)
     try:
+        if args.command=='bundle':
+            from .bundle_cli import run
+            return run(args,parser)
         if args.command=='verify':
             from .verification import verify_postmortem
             from .verification_v2 import MAX_INPUT_BYTES
