@@ -1,7 +1,7 @@
 # Package configuration and integration
 
 The public namespace is `postmortem_copilot`; the local distribution name is
-`postmortem-copilot`. Version 0.5.0 is a local development artifact, not a PyPI release.
+`postmortem-copilot`. Version 0.6.0 is a local development artifact, not a PyPI release.
 Core imports/configuration require only Pydantic; install optional extras only for
 interfaces used. Build dependencies belong in a disposable build environment.
 
@@ -86,7 +86,7 @@ citation/schema checks and the existing claim gate. Production adapter calls rem
 explicit; the deterministic adapter is labelled simulated and deliberately avoids
 inventing an underlying cause. Engine failures return blocked error results.
 
-`postmortem_copilot.verification` exposes the existing deterministic verifier and
+`postmortem_copilot.verification` exposes the versioned deterministic verifier and
 catalog functions. The rule grammar is finite and conservative; unrecognized
 critical statements fail closed. Evidence IDs are deterministic fingerprints, not
 semantic proof. External service recognition uses configured names. No built-in
@@ -129,3 +129,6 @@ scope. The active recovery stack is not migrated by these source changes.
 Standalone automatic lifecycle configuration and CLI are documented in
 [Automatic incidents](automatic.md); its separate bounded store does not open the
 legacy demo automation database. Detection-only needs no engine/model extra.
+
+Version 2 atomic verification and the pure `postmortem verify` command are described
+in [verification](verification.md). The fixed strategy remains the default.

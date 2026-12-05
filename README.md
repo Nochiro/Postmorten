@@ -13,6 +13,8 @@ Standalone automatic detection, bounded capture, durable background jobs and
 persistent drafts with claim verification are also available with explicit model opt-in.
 A selectable verification-driven agent adds bounded targeted evidence queries, structured
 hypothesis revisions and durable investigation traces; the fixed pipeline remains the default.
+Versioned atomic verification now checks typed HTTP/exception observations, recorded-population
+statistics, sampled metrics and temporal ordering, with explicit uncertainty and coverage.
 This package is **not published to PyPI**.
 
 ## Install locally and run the offline example
@@ -80,6 +82,7 @@ open application databases or contact a provider. Real evidence/LLM use requires
 explicit sources and an investigation invocation. No command starts a stack or
 runs chaos. Generated drafts always require human review.
 
+- [Atomic verification, numerical/temporal rules and offline CLI](docs/verification.md)
 - [Verification-driven agent, budgets and trace CLI](docs/agent.md)
 - [Standalone automatic incidents and worker CLI](docs/automatic.md)
 - [Phase 3B throughput, aggregation and counter results](docs/phase3b.md)
@@ -94,6 +97,6 @@ Uvicorn). Real Groq credentials are read only from the specifically configured
 environment variable when model execution is explicitly requested; no `.env`
 discovery occurs in the reusable package.
 
-Future work includes broader claim verification, independent real-model accuracy
+Future work includes broader natural-language verification, independent real-model accuracy
 evaluation, portable replay and a complete human approval UI. Those features are not claimed by this release. The compatibility
 demo's in-memory manual store, lifecycle restrictions and known limitations remain.

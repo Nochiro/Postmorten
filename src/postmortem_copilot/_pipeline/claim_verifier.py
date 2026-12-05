@@ -695,7 +695,7 @@ def basis_digest(state, implementation):
                                      sort_keys=True, default=str).encode()).hexdigest()
 
 
-def verify_postmortem(state, implementation=None, include_analysis=True):
+def verify_postmortem_v1(state, implementation=None, include_analysis=True):
     """Return an auditable report. This function is incapable of external I/O."""
     implementation = implementation or {}
     verifier = Verifier(state, implementation)
@@ -742,3 +742,11 @@ def verify_postmortem(state, implementation=None, include_analysis=True):
                            'NOT_CHECKABLE is abstention, not factual support.',
                            'Sources are bounded observations; no exact physical outage or universal absence is inferred.',
                            'No model correction is attempted; revise the saved draft explicitly and re-run the gate.']}
+
+
+def verify_postmortem(state, implementation=None, include_analysis=True, *, version='2.0'):
+    """Current pure verifier; legacy rules remain explicit for comparisons/history."""
+    if version=='1.1':return verify_postmortem_v1(state,implementation,include_analysis)
+    if version!='2.0':raise ValueError('unsupported verifier version')
+    from ..verification_v2 import verify
+    return verify(state,implementation,include_analysis)

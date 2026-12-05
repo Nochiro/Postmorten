@@ -266,7 +266,7 @@ class AgentController:
             history.append(dict(iteration=len(self.iterations)+1,assessment=assessment,supporting=list(data['supporting']),contradictory=list(data['contradictory'])))
             data.update(assessment=assessment,revisions=history[-self.settings.max_iterations:],verification=dict(statuses),confidence_semantics='No calibrated probability; model explanations remain proposals.')
             self.history[data['id']]=data
-            outcomes.append(dict(id=data['id'],assessment=assessment,statuses=dict(statuses),contradictory=data['contradictory']))
+            outcomes.append(dict(id=data['id'],assessment=assessment,statuses=dict(statuses),contradictory=data['contradictory'],verifier_version=report['verifier_version'],gaps=[dict(claim_id=c.get('claim_id'),type=c['claim_type'],reason=c.get('verdict_reason','')[:180],suggested_evidence=c.get('suggested_evidence',[])[:2]) for c in report['claims'] if c['status']!='SUPPORTED'][:4]))
         if len(self.history)>8:raise Stop('hypothesis_budget')
         self.verification=dict(hypotheses=outcomes,source_gaps={k:v['status'] for k,v in self.state['collection_status'].items() if v['status'] not in ('ok','empty')})
         return outcomes
@@ -319,6 +319,7 @@ class AgentController:
             if self.stop_reason in ('model_stop','no_new_evidence','repeated_query','repeated_hypotheses'):self.stop_reason=str(error)
         except Exception as error:self.finalization='partial_draft_invalid:'+type(error).__name__
         self.state['evidence_catalog']=self.records
+        self.state['agent_hypotheses']=list(self.history.values())
         verification=verify_postmortem(self.state,self.config.implementation)
         gaps=any(v['status'] not in ('ok','empty') for v in self.state['collection_status'].values())
         if gaps or self.finalization!='model_draft' or self.stop_reason not in ('model_stop','no_new_evidence','repeated_query','repeated_hypotheses'):

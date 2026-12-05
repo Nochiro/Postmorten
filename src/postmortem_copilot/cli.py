@@ -14,6 +14,10 @@ def main(argv=None):
     commands = parser.add_subparsers(dest='command', required=True)
     config = commands.add_parser('config'); sub = config.add_subparsers(dest='action', required=True)
     validate = sub.add_parser('validate'); validate.add_argument('path', type=Path)
+    verify = commands.add_parser('verify',help='pure offline verification of an explicit saved state')
+    verify.add_argument('--state',type=Path,required=True)
+    verify.add_argument('--version',choices=['1.1','2.0'],default='2.0')
+    verify.add_argument('--output',type=Path)
     investigate = commands.add_parser('investigate')
     investigate.add_argument('--config', type=Path, required=True)
     investigate.add_argument('--request', type=Path, required=True)
@@ -27,7 +31,7 @@ def main(argv=None):
     recorder.add_argument('--limit', type=int, default=100)
     recorder.add_argument('--pre', type=float, default=60)
     incidents=commands.add_parser('incidents')
-    incidents.add_argument('operation',choices=['list','inspect','timeline','result','worker-status','worker','retry','cancel','trace'])
+    incidents.add_argument('operation',choices=['list','inspect','timeline','result','worker-status','worker','retry','cancel','trace','verification'])
     incidents.add_argument('--storage',type=Path,required=True)
     incidents.add_argument('--incident')
     incidents.add_argument('--limit',type=int,default=50)
@@ -36,6 +40,19 @@ def main(argv=None):
     incidents.add_argument('--acknowledge-duplicate-call-risk',action='store_true')
     args = parser.parse_args(argv)
     try:
+        if args.command=='verify':
+            from .verification import verify_postmortem
+            from .verification_v2 import MAX_INPUT_BYTES
+            if args.output and args.output.exists():raise ValueError('output must be new')
+            with args.state.open('rb') as source:raw=source.read(MAX_INPUT_BYTES+1)
+            if len(raw)>MAX_INPUT_BYTES:raise ValueError('state byte limit')
+            value=json.loads(raw)
+            if not isinstance(value,dict):raise ValueError('state object required')
+            encoded=json.dumps(verify_postmortem(value,version=args.version),indent=2)
+            if args.output:
+                with args.output.open('x') as target:target.write(encoded+'\n')
+            else:print(encoded)
+            return 0
         if args.command=='incidents':
             from .automatic_models import AutomaticSettings
             from .incident_store import LifecycleStore
@@ -84,6 +101,10 @@ def main(argv=None):
                 elif operation=='trace':
                     result=(record['result'].get('agent_trace',{'strategy':'fixed','termination_reason':'fixed_pipeline_completed'}) if record['result'] else record.get('partial_trace'))
                     if result is None:parser.exit(3,'Investigation trace not available.\n')
+                elif operation=='verification':
+                    if not record['result']:parser.exit(3,'Investigation result not available.\n')
+                    result=record['result'].get('claim_verification')
+                    if result is None:parser.exit(3,'Stored verification not available.\n')
                 elif operation=='result':
                     result=record['result']
                     if result is None:parser.exit(3,'Investigation result not available.\n')

@@ -1,4 +1,4 @@
-# Verification-driven investigation (local 0.5.0)
+# Verification-driven investigation (local 0.6.0)
 
 The existing `InvestigationEngine` selects `fixed` (default, unchanged pipeline) or
 `agentic`. Neither successful generation nor a supported observation establishes
@@ -40,7 +40,7 @@ waits on a model, agent query or control-store transaction.
 
 The controller starts with a small bounded log slice per affected service plus
 configured topology. A strict structured decision proposes hypotheses and up to
-three actions. The existing conservative deterministic claim verifier checks
+three actions. The versioned conservative deterministic claim verifier checks
 hypothesis claims before follow-up. Verification statuses and missing/source gaps
 are model-visible; accepted actions require a gap. Queries add trusted provider
 observations, then the next iteration revises the hypothesis. Equivalent queries
@@ -56,7 +56,8 @@ alternatives, factual claims and bounded revision history. The model cannot supp
 trusted verification, a causal finding or calibrated confidence. Deterministic
 assessments are unresolved, contradicted or supported_observation. Causal promotion
 is deliberately deferred: root_cause_assessment remains unknown, including when a
-symptom is supported. No broader Phase 6 verifier rules are added.
+symptom is supported. Version 2 [atomic verification](verification.md) supplies claim IDs, rule versions and
+structured gaps to the next decision. Causal promotion remains unsupported.
 
 Evidence IDs hash canonical observations. Repeated observations reuse IDs with
 query provenance. Full accepted observations remain separate from the bounded

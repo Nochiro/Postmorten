@@ -83,6 +83,8 @@ def catalog(state):
         if not isinstance(payload,dict) or 'error' in payload:
             add('log_source_error',{'service':service,'value':payload})
             continue
+        for summary in payload.get('request_aggregates',[])[:200]:
+            add('request_aggregate',{'service':service,'summary':summary,'meaning':'coarse retained window; never individual requests'})
         entries = payload.get('logs',[])
         runtime = state.get('runtime_evidence',{}).get(service,{})
         stderr_coverage = ('queried successfully: '+str(runtime.get('stderr_fallback_records_retrieved',len(runtime.get('stderr_fallback_logs',[]))))+' fallback records'
@@ -106,6 +108,8 @@ def catalog(state):
             for series in value['series']:
                 item = {'service':service,'metric':name,'labels':series.get('labels',{}),
                         'datapoints':series.get('datapoints',[])}
+                if isinstance(value.get('provenance'),dict):item['provenance']=value['provenance']
+                if isinstance(value.get('unit'),str):item['unit']=value['unit']
                 if name == 'up':
                     item['interpretation'] = 'Scrape reachability: 0=failed scrape, 1=successful scrape. Not business success or proof of why a process stopped. Query steps/scrapes bound timing.'
                 elif name.endswith(('_total', '_sum', '_count')):
