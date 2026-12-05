@@ -34,14 +34,15 @@ async def check():
             return []
     # Capture the production configuration without executing tools or the graph.
     with patch.object(nodes, 'MultiServerMCPClient', InspectClient):
-        await nodes.gather_evidence({'affected_services': []})
+        await nodes.gather_evidence({'affected_services': ['cart-svc'],
+            'start_time': '1970-01-01T00:00:00Z', 'end_time': '1970-01-01T00:00:02Z'})
     config = captured['postmortem-copilot']
     assert config['command'] == sys.executable
     with tempfile.TemporaryDirectory(prefix='postmortem-mcp-check-') as directory:
         path = Path(directory) / 'logs.db'
         with contextlib.closing(sqlite3.connect(path)) as db:
             db.execute('CREATE TABLE logs (timestamp REAL,service TEXT,level TEXT,message TEXT,trace_id TEXT,extra TEXT)')
-            db.execute("INSERT INTO logs VALUES (1,'environment-check','INFO','disposable record',NULL,'{}')")
+            db.execute("INSERT INTO logs VALUES (1,'cart-svc','INFO','disposable record',NULL,'{}')")
             db.commit()
         # Explicit env is essential for LOG_DB_PATH; production currently omits it.
         params = StdioServerParameters(command=sys.executable,
@@ -55,7 +56,7 @@ async def check():
                     assert {t.name for t in tools.tools} == {'query_logs', 'query_metrics', 'query_runtime_evidence', 'get_service_topology', 'list_active_alerts'}
                     topology = await session.call_tool('get_service_topology', {})
                     assert not topology.isError
-                    logs = await session.call_tool('query_logs', {'service':'environment-check',
+                    logs = await session.call_tool('query_logs', {'service':'cart-svc',
                             'start_time':'1970-01-01T00:00:00Z','end_time':'1970-01-01T00:00:02Z'})
                     assert not logs.isError
                     result = json.loads(''.join(c.text for c in logs.content if c.type == 'text'))

@@ -14,12 +14,14 @@ from dotenv import load_dotenv
 load_dotenv()
 
 try:
+	from ..investigation import EvidenceScope
 	from .evidence import catalog, check_draft, check_ids, evidence_id, render_evidence
 	from .claim_verifier import verify_postmortem
 	from .verification_context import read_implementation_context
 	from .prompts import CorrelationOutput, HypothesisOutput, PostmortemDraft, build_correlate_prompt, build_draft_prompt, build_hypothesize_prompt
 	from .state import IncidentState
 except ImportError:  # Allow direct script execution from the repository root.
+	from backend.app.investigation import EvidenceScope
 	from backend.app.agent.evidence import catalog, check_draft, check_ids, evidence_id, render_evidence
 	from backend.app.agent.claim_verifier import verify_postmortem
 	from backend.app.agent.verification_context import read_implementation_context
@@ -95,6 +97,9 @@ async def gather_evidence(state: IncidentState) -> dict:
 		return {key: state["prefetched_evidence"][key] for key in
 		        ("alerts", "topology", "logs", "metrics", "runtime_evidence")
 		        if key in state["prefetched_evidence"]}
+	# Fail before constructing a client, including direct collector callers.
+	scope = EvidenceScope.model_validate({key: state[key] for key in EvidenceScope.model_fields if key in state})
+	state = {**state, **scope.model_dump()}
 	# Use stdio so the MCP server is launched as a local subprocess alongside the backend.
 	client = MultiServerMCPClient(
 		{

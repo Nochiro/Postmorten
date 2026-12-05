@@ -2,8 +2,9 @@
 from datetime import datetime, timezone
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from ..investigation import SUPPORTED_SERVICES
 
-SERVICES = ('cart-svc', 'frontend-svc', 'checkout-svc')
+SERVICES = SUPPORTED_SERVICES
 ALERT_NAMES = {'DemoServiceDown', 'DemoHigh5xx', 'DemoHighLatency'}
 
 
