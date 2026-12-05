@@ -37,23 +37,28 @@ class OverloadTests(unittest.TestCase):
             self.assertEqual(event_class(event)[0],expected)
 
     def test_reservations_and_critical_exhaustion(self):
+        # Shared admission supersedes Phase 3's rigid reservation contract.
         with self.stalled():
             for _ in range(30): self.cp.record_event('normal')
-            self.assertEqual(self.cp.stats()['queued'],12)
+            self.assertEqual(self.cp.stats()['queued'],16)
             self.assertTrue(self.cp.record_event('warning',level='WARNING'))
             self.assertTrue(self.cp.record_event('error',level='ERROR'))
             try: raise RuntimeError('do not persist')
             except RuntimeError as error: self.assertTrue(self.cp.record_event('exception',exception=error))
             self.assertIsNotNone(self.cp.mark_incident('reserved',pre_seconds=1,post_seconds=0,wait=False))
+            for _ in range(12): self.assertTrue(self.cp.record_event('fill',exception=RuntimeError()))
+            # Higher priority evicted normal, warning and error before exhaustion.
+            for _ in range(2): self.assertTrue(self.cp.record_event('fill',exception=RuntimeError()))
             self.assertFalse(self.cp.record_event('another',exception=RuntimeError()))
             self.assertIsNone(self.cp.mark_incident('exhausted',wait=False))
-            stats=self.cp.stats(); self.assertEqual(stats['queued'],16)
+            stats=self.cp.stats();self.assertEqual(stats['queued'],16)
             self.assertEqual(stats['drops_by_priority']['critical'],2)
             self.assertEqual(stats['drops_by_type']['capture'],1)
+            self.assertEqual(stats['evicted'],18)
         events=inspect_storage(self.temp.name,'events')['events']
         self.assertTrue(any(e['event']=='exception' for e in events))
         capture=inspect_storage(self.temp.name,'inspect',incident_id='reserved')['capture']
-        self.assertFalse(capture['evidence_complete']); self.assertTrue(capture['loss_counters'])
+        self.assertFalse(capture['evidence_complete']);self.assertTrue(capture['loss_counters'])
 
     def test_level_limits_fifo_and_bound(self):
         q=ReservedQueue(16)
@@ -89,4 +94,6 @@ class OverloadTests(unittest.TestCase):
         with self.stalled():
             client=app.test_client()
             for _ in range(30): self.assertEqual(client.get('/').data,b'unchanged')
-        self.assertGreater(self.cp.stats()['drop_normal_http'],0)
+        self.assertGreater(self.cp.stats()['aggregate_committed'],0)
+        self.assertEqual(self.cp.stats()['dropped'],0)
+        self.assertEqual(self.cp.stats()['request_counters']['requests'],30)

@@ -14,6 +14,7 @@ import threading
 import time
 import uuid
 from .privacy import Privacy
+from .request_summary import RequestSummary
 
 SCHEMA = 1
 
@@ -50,12 +51,14 @@ class RecorderSettings:
     shutdown_seconds: float = 5
     max_captures: int = 8
     max_capture_seconds: float = 900
+    aggregate_capacity: int = 128
+    aggregate_routine: bool = True
 
     def __post_init__(self):
-        integers = ('max_events','max_database_bytes','max_payload_bytes','queue_size','batch_size','max_captures')
+        integers = ('max_events','max_database_bytes','max_payload_bytes','queue_size','batch_size','max_captures','aggregate_capacity')
         if any(type(getattr(self, key)) is not int for key in integers):
             raise ValueError('recorder count/byte bounds must be integers')
-        bounds = ((self.retention_seconds, .01, 604800), (self.max_events, 1, 1000000),
+        bounds = ((self.aggregate_capacity,1,1024), (self.retention_seconds, .01, 604800), (self.max_events, 1, 1000000),
                   (self.max_database_bytes, 131072, 1073741824), (self.max_payload_bytes, 512, 65536),
                   (self.queue_size, 1, 100000), (self.batch_size, 1, 1000), (self.flush_interval, .001, 5),
                   (self.shutdown_seconds, .01, 30), (self.max_captures, 1, 64), (self.max_capture_seconds, 0, 900))
@@ -87,15 +90,43 @@ class ReservedQueue(queue.Queue):
         super()._put(item)
 
 
+class SharedQueue(queue.Queue):
+    """Shared bounded FIFO, evict oldest lowest-priority telemetry, never controls."""
+    def __init__(self, capacity, evict):
+        super().__init__(capacity);self.evict=evict;self.counts=[0]*5
+    @staticmethod
+    def rank(item):return PRIORITIES.index(item[1][3]) if item[0]=='event' else 4
+    def can_admit(self,priority):
+        rank=PRIORITIES.index(priority)
+        with self.mutex:return self._qsize()<self.maxsize or any(self.counts[:rank])
+    def _get(self):
+        item=super()._get();self.counts[self.rank(item)]-=1;return item
+    def _put(self,item):
+        super()._put(item);self.counts[self.rank(item)]+=1
+    def put_nowait(self, item):
+        rank=self.rank(item)
+        with self.not_full:
+            if self._qsize()>=self.maxsize:
+                candidates=self.counts[:rank]
+                if not any(candidates):raise queue.Full
+                target=next(i for i,count in enumerate(candidates) if count)
+                index=next(i for i,old in enumerate(self.queue) if old[0]=='event' and self.rank(old)==target)
+                old=self.queue[index];del self.queue[index];self.counts[target]-=1
+                self.unfinished_tasks-=1;self.evict(old)
+            self._put(item);self.unfinished_tasks+=1;self.not_empty.notify()
+
+
 class Recorder:
     """Explicit construction acquires a writer lease. Do not share across fork/workers."""
     def __init__(self, storage, settings=None, privacy=None):
         self.settings = settings or RecorderSettings(); self.privacy = privacy or Privacy()
         self.storage = Path(storage).resolve(); self.storage.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.pid = os.getpid(); self._closed = False
-        self._lock = threading.Lock(); self._stats = dict(submitted=0, committed=0, dropped=0, storage_errors=0, rejected_captures=0, pruned=0, queue_high_water=0)
+        self._lock = threading.RLock(); self._stats = dict(submitted=0, committed=0, dropped=0, storage_errors=0, rejected_captures=0, pruned=0, queue_high_water=0)
         self._stats.update({f'drop_{priority}_{kind}':0 for priority in PRIORITIES for kind in EVENT_TYPES})
-        self._queue = ReservedQueue(self.settings.queue_size)
+        self._stats.update(dict(attempted=0,evicted=0,evicted_to_aggregate=0,evicted_to_loss=0,aggregated=0,aggregate_committed=0,aggregate_lost=0))
+        self._summary=RequestSummary(self.settings.aggregate_capacity)
+        self._queue = SharedQueue(self.settings.queue_size,self._evict)
         self._lease = os.fdopen(os.open(self.storage / 'writer.lock', os.O_WRONLY | os.O_CREAT, 0o600), 'a')
         try:
             fcntl.flock(self._lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -134,7 +165,8 @@ class Recorder:
                 CREATE TABLE health(id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL);
                 PRAGMA user_version=1;''')
             saved = db.execute('SELECT payload FROM health WHERE id=1').fetchone()
-            if saved: self._stats.update(json.loads(saved[0]))
+            if saved:
+                self._stats.update({k:v for k,v in json.loads(saved[0]).items() if k in self._stats})
             db.execute("UPDATE captures SET state='interrupted' WHERE state='collecting'")
             db.commit()
 
@@ -146,21 +178,44 @@ class Recorder:
     def stats(self):
         if os.getpid() != self.pid:
             return dict(self._stats, queued=None, closed=True, writer_alive=False, process_supported=False)
-        with self._lock: result = dict(self._stats)
+        with self._lock: result = dict(self._stats,request_counters=self._summary.counters())
         return dict(result, queue_capacity=self.settings.queue_size, batch_capacity=self.settings.batch_size, drops_by_priority={p:sum(result[f'drop_{p}_{k}'] for k in EVENT_TYPES) for p in PRIORITIES}, drops_by_type={k:sum(result[f'drop_{p}_{k}'] for p in PRIORITIES) for k in EVENT_TYPES}, queued=self._queue.qsize(), closed=self._closed, writer_alive=self._thread.is_alive(), process_supported=os.getpid() == self.pid)
 
     def _loss(self, priority, kind, count=1):
         def update():
             if kind!='capture': self._stats['dropped'] += count
+            if kind=='invalid': self._stats['attempted'] += count
             self._stats[f'drop_{priority}_{kind}'] += count
         if os.getpid()!=self.pid: update()
         else:
             with self._lock: update()
 
-    def submit(self, event):
+    def _aggregate(self,event):
+        if self.settings.aggregate_routine and event.get('event')=='http.request' and not event.get('exception') and event.get('status',500)<500:
+            if self._summary.add(event):
+                self._stats['aggregated']+=1; return True
+        return False
+
+    def _evict(self,item):
+        data=item[1];self._stats['evicted']+=1
+        if self._aggregate(json.loads(data[2])):self._stats['evicted_to_aggregate']+=1
+        else:
+            self._stats['evicted_to_loss']+=1;self._loss(data[3],data[4])
+
+    def observe_request(self,status):
+        if os.getpid()!=self.pid:return
+        with self._lock:self._summary.observe(dict(event='http.request',status=status))
+
+    def submit(self, event, *, counter_observed=False):
         priority, kind = event_class(event)
         if os.getpid() != self.pid:
             self._loss(priority,kind); return False
+        with self._lock:
+            self._stats['attempted']+=1
+            if not counter_observed:self._summary.observe(event)
+            if not self._closed and self._thread.is_alive() and not self._queue.can_admit(priority):
+                if self._aggregate(event):self._stats['submitted']+=1;return True
+                self._loss(priority,kind);return False
         try:
             payload = json.dumps(dict(event, collection_priority=priority), separators=(',', ':'), allow_nan=False)
             if len(payload.encode()) > self.settings.max_payload_bytes:
@@ -172,7 +227,12 @@ class Recorder:
                 self._stats['submitted'] += 1
                 self._stats['queue_high_water'] = max(self._stats['queue_high_water'], self._queue.qsize())
             return True
-        except (queue.Full, ValueError, TypeError, KeyError):
+        except queue.Full:
+            with self._lock:
+                if self._aggregate(event):
+                    self._stats['submitted']+=1;return True
+            self._loss(priority,kind);return False
+        except (ValueError, TypeError, KeyError):
             self._loss(priority,kind); return False
 
     def _command(self, kind, data=None, wait=True):
@@ -222,7 +282,7 @@ class Recorder:
 
     def _prune(self, db, reserve=0):
         db.execute("UPDATE captures SET state='complete' WHERE state='collecting' AND end<=?", (time.time(),))
-        pinned = 'NOT EXISTS(SELECT 1 FROM captures c WHERE c.service=events.service AND events.timestamp BETWEEN c.start AND c.end)'
+        pinned = "NOT EXISTS(SELECT 1 FROM captures c WHERE c.service=events.service AND (events.timestamp BETWEEN c.start AND c.end OR (json_extract(events.payload,'$.event')='http.aggregate' AND json_extract(events.payload,'$.summary.window_start')<=c.end AND json_extract(events.payload,'$.summary.window_end')>=c.start)))"
         deleted = db.execute(f'DELETE FROM events WHERE timestamp<? AND {pinned}', (time.time()-self.settings.retention_seconds,)).rowcount
         pruned = deleted
         count = db.execute('SELECT count(*) FROM events').fetchone()[0]
@@ -230,6 +290,28 @@ class Recorder:
             deleted = db.execute(f'DELETE FROM events WHERE id IN (SELECT id FROM events WHERE {pinned} ORDER BY timestamp,id LIMIT ?)', (count-self.settings.max_events+reserve,)).rowcount
             pruned += deleted
         return pruned
+
+    def _drain_summaries(self,db):
+        with self._lock: groups=self._summary.take()
+        if not groups: return True
+        represented=accounted=pruned_total=0
+        try:
+            for group in groups:
+                pruned_total+=self._prune(db,reserve=1)
+                if db.execute('SELECT count(*) FROM events').fetchone()[0]>=self.settings.max_events:
+                    self._inc('aggregate_lost',group['requests']);self._loss('normal','http',group['requests']);accounted+=group['requests'];continue
+                event=dict(timestamp=group['window_end'],service=group['service'],event='http.aggregate',level='INFO',summary=group,collection_priority='normal')
+                payload=json.dumps(event,separators=(',',':'))
+                if len(payload.encode())>self.settings.max_payload_bytes:
+                    self._inc('aggregate_lost',group['requests']);self._loss('normal','http',group['requests']);accounted+=group['requests'];continue
+                db.execute('INSERT INTO events(timestamp,service,payload) VALUES(?,?,?)',(event['timestamp'],event['service'],payload))
+                represented+=group['requests']
+            db.commit();self._inc('aggregate_committed',represented);self._inc('pruned',pruned_total)
+            return accounted==0
+        except sqlite3.Error:
+            db.rollback();lost=sum(g['requests'] for g in groups)-accounted
+            self._inc('aggregate_lost',lost);self._loss('normal','http',lost);self._inc('storage_errors')
+            return False
 
     def _run(self):
         stop = False
@@ -242,6 +324,7 @@ class Recorder:
                     try: item = self._queue.get(timeout=self.settings.flush_interval)
                     except queue.Empty:
                         try:
+                            self._drain_summaries(db)
                             pruned = self._prune(db)
                             count = db.execute('SELECT count(*) FROM events').fetchone()[0]
                             maintenance = time.monotonic()+self.settings.flush_interval
@@ -257,9 +340,10 @@ class Recorder:
                     while len(batch) < self.settings.batch_size and batch[-1][0] == 'event':
                         try: batch.append(self._queue.get_nowait())
                         except queue.Empty: break
-                    acknowledgements = []; committed = pruned = 0; rejected_rows = set()
+                    acknowledgements = []; committed = pruned = 0; rejected_rows = set(); details_committed=False
                     try:
-                        if time.monotonic() >= maintenance or any(item[0]!='event' for item in batch):
+                        maintenance_due=time.monotonic() >= maintenance or any(item[0]!='event' for item in batch)
+                        if maintenance_due:
                             pruned += self._prune(db)
                             count = db.execute('SELECT count(*) FROM events').fetchone()[0]
                             maintenance = time.monotonic()+self.settings.flush_interval
@@ -290,15 +374,19 @@ class Recorder:
                                 if kind == 'capture' and not success and ack[0] is None:
                                     self._inc('rejected_captures'); self._loss('critical','capture')
                                 acknowledgements.append((ack, success))
-                        self._save(db, committed, pruned); db.commit()
+                        db.commit();details_committed=True
                         self._inc('committed', committed); self._inc('pruned', pruned)
+                        if maintenance_due:
+                            if not self._drain_summaries(db): raise sqlite3.OperationalError('summary persistence incomplete')
+                            count=db.execute('SELECT count(*) FROM events').fetchone()[0]
+                            self._save(db);db.commit()
                     except sqlite3.Error:
                         db.rollback(); self._inc('storage_errors')
                         count = -1
                         maintenance = 0
                         # Capacity-rejected rows were already counted; all other event rows rolled back.
                         for kind, data, _ in batch:
-                            if kind=='event':
+                            if kind=='event' and not details_committed:
                                 if id(data) not in rejected_rows: self._loss(data[3],data[4])
                         for kind, _, ack in batch:
                             if kind == 'capture' and ack and ack[0] is None:
@@ -330,6 +418,7 @@ class Recorder:
         stats = self.stats(); stats = {key: stats[key] for key in self._stats}
         stats['committed'] += pending
         stats['pruned'] += pruned
+        with self._lock: stats['request_counters']=self._summary.counters()
         db.execute('INSERT OR REPLACE INTO health VALUES(1,?)', (json.dumps(stats),))
 
     def __enter__(self): return self
@@ -348,7 +437,7 @@ def inspect_storage(storage, operation='status', *, service=None, start=0, end=N
             capture = db.execute('SELECT * FROM captures WHERE id=?', (incident_id,)).fetchone()
             if not capture: raise ValueError('missing capture')
             service, start, end = capture['service'], capture['start'], capture['end']
-        rows = db.execute('SELECT id,substr(payload,1,65536) AS payload FROM events WHERE (? IS NULL OR service=?) AND timestamp BETWEEN ? AND ? ORDER BY timestamp,id LIMIT ?', (service, service, start, time.time() if end is None else end, limit+1)).fetchall()
+        rows = db.execute('SELECT id,substr(payload,1,65536) AS payload FROM events WHERE (? IS NULL OR service=?) AND (timestamp BETWEEN ? AND ? OR (json_extract(payload,"$.event")="http.aggregate" AND json_extract(payload,"$.summary.window_start")<=? AND json_extract(payload,"$.summary.window_end")>=?)) ORDER BY timestamp,id LIMIT ?', (service, service, start, time.time() if end is None else end, time.time() if end is None else end, start, limit+1)).fetchall()
         events = [dict(json.loads(row['payload']), recorder_id=row['id']) for row in rows[:limit]]
         result = dict(events=events, truncated=len(rows)>limit)
         if incident_id:
@@ -357,5 +446,5 @@ def inspect_storage(storage, operation='status', *, service=None, start=0, end=N
             counters = json.loads(stats[0]) if stats else {}
             result['capture']['dropped_since_marker'] = max(0, counters.get('dropped',0)-capture['drops']) if stats else None
             result['capture']['loss_counters'] = {k:v for k,v in counters.items() if k.startswith('drop_')}
-            result['capture']['evidence_complete'] = bool(stats and capture['state']=='complete' and not capture['missing_pre'] and not counters.get('dropped') and not counters.get('storage_errors') and not counters.get('rejected_captures'))
+            result['capture']['evidence_complete'] = bool(stats and capture['state']=='complete' and not capture['missing_pre'] and not counters.get('dropped') and not counters.get('storage_errors') and not counters.get('rejected_captures') and not counters.get('aggregated'))
         return result

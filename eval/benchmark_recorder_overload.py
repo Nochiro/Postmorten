@@ -54,8 +54,8 @@ def scenario(mode, count):
                 elapsed=time.perf_counter()-start
                 marker=cp.mark_incident('overload-marker',pre_seconds=60,post_seconds=0,wait=False)
                 release.set()
-            tick=time.perf_counter();flushed=cp.flush();flush=time.perf_counter()-tick
-            closed=cp.close();stats=cp.stats()
+                tick=time.perf_counter();flushed=cp.flush();flush=time.perf_counter()-tick
+                closed=cp.close();stats=cp.stats()
             # Critical count must query all bounded rows, not only the display slice.
             from postmortem_copilot.recorder import read
             from contextlib import closing
@@ -63,8 +63,16 @@ def scenario(mode, count):
                 critical=db.execute("SELECT count(*) FROM events WHERE json_extract(payload,'$.collection_priority')='critical'").fetchone()[0]
                 high=db.execute("SELECT count(*) FROM events WHERE json_extract(payload,'$.collection_priority')='high'").fetchone()[0]
             captures=inspect_storage(directory,'captures')
+            assert stats['request_counters']['requests']==count
+            expected_failures=10 if mode=='saturated' else count//10 if mode=='mixed' else 0
+            assert stats['request_counters']['failures']==expected_failures
+            assert stats['attempted']==stats['committed']+stats['aggregate_committed']+stats['dropped']
+            assert stats['queue_high_water']<=1024
+            if mode=='unavailable':assert stats['storage_errors']>0
+            if mode in ('slow','unavailable'):assert calls>0
+
             ordered=sorted(durations)
-            return dict(mode=mode,requests=count,workers=8 if mode=='concurrent' else 1,pace_seconds=.002 if mode=='moderate' else 0,
+            return dict(mode=mode,maintenance_fault_calls=calls,requests=count,workers=8 if mode=='concurrent' else 1,pace_seconds=.002 if mode=='moderate' else 0,
                         median_ms=statistics.median(ordered),p95_ms=ordered[int(.95*(count-1))],p99_ms=ordered[int(.99*(count-1))],throughput=count/elapsed,
                         stats=stats,critical_events_committed=critical,critical_events_expected=10 if mode=='saturated' else 0,high_events_committed=high,high_events_expected=count//10 if mode=='mixed' else 0,
                         marker_queued=bool(marker),marker_preserved=bool(captures),flush_seconds=flush,flushed=flushed,closed=closed)

@@ -31,6 +31,8 @@ class Copilot:
     def record_event(self, name, *, metadata=None, level='INFO', exception=None, **internal):
         # Public names are identifiers, not arbitrary messages. Internal fields are allowlisted.
         try:
+            counter_observed=isinstance(name,str) and name=='http.request'
+            if counter_observed:self.recorder.observe_request(internal.get('status'))
             if not isinstance(name, str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_.-]{0,63}', name):
                 self.recorder._loss('normal','invalid'); return False
             event = dict(timestamp=time.time(), timestamp_utc=utc(), service=self.service_name, event=name,
@@ -51,7 +53,7 @@ class Copilot:
                     tb = tb.tb_next
                 event['exception'] = dict(type=self.privacy.text(type(exception).__name__), frames=frames)
                 if self.privacy.capture_messages: event['exception']['message'] = self.privacy.text(str(exception))
-            result = self.recorder.submit(event)
+            result = self.recorder.submit(event,counter_observed=counter_observed)
             if self.trigger_errors and (exception is not None or event['level'] in ('ERROR','CRITICAL')):
                 now = time.monotonic()
                 if now-self._last_trigger >= 30:
@@ -86,10 +88,16 @@ class Copilot:
             @app.before_request
             def start():
                 g._copilot = (time.monotonic(), _context.set(self._context(request.headers.get('X-Request-ID'), request.headers.get('X-Correlation-ID'))))
+            # Observe responses even when an earlier application hook short-circuits.
+            app.before_request_funcs[None].remove(start)
+            app.before_request_funcs[None].insert(0,start)
             @app.after_request
             def response(response):
                 g._copilot_status = response.status_code
                 return response
+            # Flask runs after-request hooks in reverse; observe final status last.
+            app.after_request_funcs[None].remove(response)
+            app.after_request_funcs[None].insert(0,response)
             @app.teardown_request
             def finish(error):
                 state = getattr(g, '_copilot', None)
@@ -167,15 +175,20 @@ class UnavailableRecorder:
     """Fail open for storage availability; invalid configuration still fails early."""
     def __init__(self, error_type):
         self.error_type = error_type
+        from .request_summary import RequestSummary
+        self._summary=RequestSummary(1)
         self._lock = threading.Lock()
         self._stats = dict(dropped=0, rejected_captures=0, storage_errors=1)
     def _inc(self, key, count=1):
         with self._lock: self._stats[key] = self._stats.get(key,0)+count
     def stats(self):
-        with self._lock: return dict(self._stats, writer_alive=False, queued=0, unavailable=True, error_type=self.error_type)
+        with self._lock: return dict(self._stats, writer_alive=False, queued=0, unavailable=True, error_type=self.error_type,request_counters=self._summary.counters())
     def _loss(self, priority, kind, count=1):
         self._inc('dropped',count); self._inc(f'drop_{priority}_{kind}',count)
-    def submit(self, event):
+    def observe_request(self,status):
+        with self._lock:self._summary.observe(dict(event='http.request',status=status))
+    def submit(self, event, *, counter_observed=False):
+        if not counter_observed and event.get('event')=='http.request':self.observe_request(event.get('status'))
         from .recorder import event_class
         self._loss(*event_class(event)); return False
     def flush(self): return False

@@ -54,7 +54,8 @@ assert copilot.close()
 See [instrumentation, privacy, storage, captures and CLI](docs/recorder.md).
 `examples/flight_recorder.py` demonstrates actual recorded telemetry and an
 explicitly simulated investigation outside the source tree. Collection is bounded;
-full queues/storage drop events with counters. One process per recorder directory.
+shared priority admission and pressure summaries preserve routine request totals
+where possible; exhausted capacity/storage still causes counted loss. One process per recorder directory.
 
 ## Python API
 
@@ -75,6 +76,7 @@ open application databases or contact a provider. Real evidence/LLM use requires
 explicit sources and an investigation invocation. No command starts a stack or
 runs chaos. Generated drafts always require human review.
 
+- [Phase 3B throughput, aggregation and counter results](docs/phase3b.md)
 - [Configuration, providers, MCP, CLI and API](docs/package.md)
 - [Independent offline integration](examples/external_app/README.md)
 - [Isolated development and guarded regression tests](docs/development.md)

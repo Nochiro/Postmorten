@@ -205,22 +205,66 @@ and exact proposed files are in [the Phase 3 report](phase3.md). No arbitrary
 performance threshold is claimed. This is not a production traffic benchmark.
 
 
-## Overload admission and loss
+## Shared capacity, summaries and detection counters (Phase 3B)
 
-Queue space is reserved by severity: debug 50%, routine success/info 75%, warning
-87.5%, HTTP 5xx/error 93.75%, exception/marker 100%. These are shared FIFO admission
-ceilings, not separate allocations; small queues round up to one slot. Marker,
-flush and completion ordering is preserved. No request hook waits for disk or queue
-space. Exhausted critical capacity rejects new critical evidence and counts it;
-there is no lossless or priority-durability guarantee. Queue remains 1024 plus at
-most 64 in-flight rows by default. Retention maintenance is periodic or at controls;
-ordinary writes use a parameterized multi-row INSERT per batch.
+The queue now shares all 1024 slots. When full, higher-priority arrivals evict the
+oldest event at the lowest strictly lower priority. Remaining items keep FIFO
+order; control messages cannot be evicted. Exceptions/markers are critical,
+HTTP 5xx/error logs high, warnings medium, success/info normal and debug low.
+No request handler waits for disk, sleeps to yield the writer, or changes the
+process scheduler. Full critical capacity rejects new arrivals immediately.
+At most 64 dequeued events are owned by the writer in addition to queue capacity.
+Disk limits/pins still apply to every priority; critical is not lossless.
 
-Stats expose priority/type loss maps and persistent flat counters. `dropped` counts
-telemetry; `rejected_captures` counts markers, whose losses also appear in the
-critical/capture maps. Capture inspection reports cumulative counters and a
-conservative evidence_complete flag; rejected markers also block provider coverage.
-Sampling/aggregation is not implemented. Retained logs are severity-biased: they
-cannot supply accurate traffic counts or error rates after any loss. See the latest
-[overload results](phase3.md#targeted-overload-improvements-latest-validation),
-including substantial normal burst loss, p99 and storage-fault scenarios.
+`RecorderSettings(aggregate_routine=True, aggregate_capacity=128)` is the default.
+A routine HTTP event which cannot retain detail, including an evicted event, can
+be represented by a bounded summary keyed by sanitized service, route template
+and UTC second. The active map holds at most 128 groups; the writer can own a
+second bounded map while flushing. When cardinality/payload/storage limits are
+exhausted, loss is counted. Set aggregate_routine=False for explicit detail-only
+admission with loss counting. No random sampling is implemented.
+
+Summary rows have `event="http.aggregate"`, explicit actual first/last timestamps,
+request/success/failure counts, exact status-code counts and duration count/sum/
+minimum/maximum. Success means HTTP <400; failure means HTTP >=400; server_failures
+separately counts >=500. No percentile is inferred from these summaries. The
+provider exposes `request_aggregates` separately from individual `logs`, labels
+coarse windows, applies its count/byte bounds, and keeps claim approval blocked
+when detail has been aggregated or lost. Overlapping aggregate windows are pinned
+and queried by interval overlap. Captures with aggregate coverage do not claim
+complete individual evidence. Results for partial query windows can include a
+whole overlapping summary: its counts must not be prorated or treated as exact
+counts for the requested sub-window.
+
+`copilot.stats()['request_counters']` observes HTTP status before redaction,
+serialization, queue admission or storage. It reports current-epoch request,
+success/failure/server-failure and status-code counts independently of retained
+detail. Flask short-circuit hooks and final response status are covered. Invalid
+statuses and signed-64-bit counter saturation expose counter_loss. Process restart
+starts a new UUID epoch and zero counters. Health snapshots persist best effort;
+unflushed counters can be lost on crash, and a reader can see a stale snapshot
+while the process continues. A detector must check epoch, counter_loss and writer
+health. These are observed response counters, not proof of the cause of an abrupt
+process termination, nor a durable Phase 4 detection lifecycle.
+
+After a successful flush in an uninterrupted epoch, accounting is:
+`attempted = committed + aggregate_committed + dropped`.
+`committed` counts individually persisted telemetry, not summary rows.
+`aggregate_committed` counts requests represented by persisted summaries.
+`aggregated` includes admitted summaries that may later fail storage;
+`aggregate_lost` is already included in dropped. `evicted` is diagnostic overlap,
+not another term to add: evicted_to_aggregate/evicted_to_loss record its admission
+destination. Later summary storage loss can still occur. Capture rejections remain
+separate from telemetry dropped, with critical/capture loss counters. Existing
+cumulative snapshots can have unknown in-flight gaps after abrupt death; do not
+apply the healthy-epoch equation across a crash. Retention intentionally removes
+old rows, so cumulative committed counts are not the retained row count.
+
+Multi-row parameterized batches and FULL/DELETE durability remain. Maintenance is
+periodic or at control boundaries; health/aggregate snapshots are outside the
+ordinary per-batch hot path. Shared priority occupancy counts avoid linear scans
+on routine rejection; detail that can only be summarized avoids JSON serialization.
+Redaction still runs before aggregation, and eviction only examines scrubbed data.
+The bounded writer can still fall behind a tight producer, particularly around
+SQLite/Python scheduling boundaries. Accurate totals do not mean full detail was
+retained. See [measured throughput, accounting and limits](phase3b.md).

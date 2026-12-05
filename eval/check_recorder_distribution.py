@@ -15,6 +15,7 @@ def main():
     parser.add_argument('--example',type=Path,required=True);parser.add_argument('--benchmark',type=Path,required=True)
     parser.add_argument('--report',type=Path,required=True)
     parser.add_argument('--overload',type=Path)
+    parser.add_argument('--throughput',type=Path)
     args=parser.parse_args()
     with zipfile.ZipFile(args.wheel) as archive:
         names=archive.namelist()
@@ -23,9 +24,10 @@ def main():
     with tempfile.TemporaryDirectory(prefix='copilot-flight-wheel-') as directory:
         outside=Path(directory);shutil.copyfile(args.example,outside/'application.py');shutil.copyfile(args.benchmark,outside/'benchmark.py')
         if args.overload: shutil.copyfile(args.overload,outside/'overload.py')
+        if args.throughput: shutil.copyfile(args.throughput,outside/'throughput.py')
         env={'PATH':str(args.python.parent)+os.pathsep+os.defpath,'PYTHONDONTWRITEBYTECODE':'1','LANGCHAIN_TRACING_V2':'false','LANGSMITH_TRACING':'false'}
         def run(argv):
-            process=subprocess.run(argv,cwd=outside,env=env,text=True,capture_output=True,timeout=120)
+            process=subprocess.run(argv,cwd=outside,env=env,text=True,capture_output=True,timeout=240)
             if process.returncode: raise RuntimeError('Installed recorder check failed: '+process.stderr[-2500:])
             return process.stdout
         probe=json.loads(run([str(args.python),'-c',"import json,sys,postmortem_copilot as p; assert not any(k in sys.modules for k in ['flask','fastapi','langgraph','mcp']); print(json.dumps({'version':p.__version__,'module':p.__file__}))"]))
@@ -54,6 +56,7 @@ print(json.dumps({'recorded_logs':len(result['logs']['inventory-api']['logs']),'
                     demo=demo,installed_recorder_mcp=mcp,cli_operations=cli_results,cli_investigation=True,benchmark=benchmark,
                     live_incidents=0,groq_requests=0,external_network_requests=0)
         if args.overload: report['overload']=json.loads(run([str(args.python),'overload.py']))
+        if args.throughput: report['throughput']=json.loads(run([str(args.python),'throughput.py']))
         with args.report.open('x') as file: json.dump(report,file,indent=2);file.write('\n')
         print(json.dumps(report,indent=2))
 

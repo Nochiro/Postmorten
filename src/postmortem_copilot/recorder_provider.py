@@ -22,8 +22,17 @@ class RecorderProvider:
             try:
                 result = inspect_storage(path, 'events', service=service.name, start=start, end=end, limit=min(1000,self.config.limits.log_records))
                 health = inspect_storage(path)
-                logs = []; size = 0
+                logs = []; aggregates=[]; size = 0
                 for event in result['events']:
+                    if event.get('event')=='http.aggregate':
+                        summary=event.get('summary',{})
+                        accepted={key:summary[key] for key in ('requests','successes','failures','server_failures','window_start','window_end','duration_count','duration_sum_ms','duration_min_ms','duration_max_ms') if isinstance(summary.get(key),(int,float)) and math.isfinite(summary[key])}
+                        accepted['route']=self.privacy.text(summary.get('route','<unknown>'))
+                        accepted['service']=service.name
+                        accepted['status_counts']={str(key):value for key,value in summary.get('status_counts',{}).items() if str(key).isdigit() and 100<=int(key)<=599 and type(value) is int and value>=0}
+                        size+=len(json.dumps(accepted).encode())
+                        if size>self.config.limits.log_bytes: result['truncated']=True;break
+                        aggregates.append(accepted);continue
                     # Preserve only SDK schema fields; scrub strings again at the trust boundary.
                     extra = {'recorder_id': event['recorder_id'], 'metadata':self.privacy.metadata(event.get('metadata',{}))}
                     for key in ('method','route','request_id','correlation_id'):
@@ -44,9 +53,9 @@ class RecorderProvider:
                 captures = inspect_storage(path, 'captures', limit=64)
                 captures = [capture for capture in captures if capture['service']==service.name and capture['start']<=end and capture['end']>=start]
                 gaps = any(capture['state'] in ('interrupted','partial') or capture['missing_pre'] for capture in captures)
-                losses = health['persisted_stats'].get('dropped',0) or health['persisted_stats'].get('storage_errors',0) or health['persisted_stats'].get('rejected_captures',0) or gaps
+                losses = health['persisted_stats'].get('dropped',0) or health['persisted_stats'].get('storage_errors',0) or health['persisted_stats'].get('rejected_captures',0) or gaps or aggregates
                 return EvidenceResult('truncated' if result['truncated'] or losses else 'ok' if logs else 'empty',
-                    {'logs':logs, 'recorder_health':health, 'capture_coverage':[{'state':c['state'],'missing_pre':bool(c['missing_pre'])} for c in captures], 'coverage':'rolling local observations only; process downtime and unflushed memory are unknown'},
+                    {'logs':logs, 'request_aggregates':aggregates, 'aggregate_semantics':'coarse bounded windows, not individual requests; min/max/sum/count only, no percentiles', 'recorder_health':health, 'capture_coverage':[{'state':c['state'],'missing_pre':bool(c['missing_pre'])} for c in captures], 'coverage':'rolling local observations only; process downtime and unflushed memory are unknown'},
                     'local flight recorder schema=1; stable recorder_id plus service/timestamp', 'recorded loss, capture gap or query limit' if losses or result['truncated'] else '')
             except (OSError, sqlite3.Error, ValueError, KeyError):
                 return EvidenceResult('failed', {}, 'local flight recorder', 'recorder read failed; no absence inference')
