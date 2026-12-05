@@ -18,6 +18,7 @@ def main(argv=None):
     investigate.add_argument('--config', type=Path, required=True)
     investigate.add_argument('--request', type=Path, required=True)
     investigate.add_argument('--output', type=Path)
+    investigate.add_argument('--strategy',choices=['fixed','agentic'])
     recorder = commands.add_parser('recorder')
     recorder.add_argument('operation', choices=['status','events','captures','capture','inspect','complete','delete'])
     recorder.add_argument('--storage', type=Path, required=True)
@@ -26,7 +27,7 @@ def main(argv=None):
     recorder.add_argument('--limit', type=int, default=100)
     recorder.add_argument('--pre', type=float, default=60)
     incidents=commands.add_parser('incidents')
-    incidents.add_argument('operation',choices=['list','inspect','timeline','result','worker-status','worker','retry','cancel'])
+    incidents.add_argument('operation',choices=['list','inspect','timeline','result','worker-status','worker','retry','cancel','trace'])
     incidents.add_argument('--storage',type=Path,required=True)
     incidents.add_argument('--incident')
     incidents.add_argument('--limit',type=int,default=50)
@@ -80,6 +81,9 @@ def main(argv=None):
                     import time
                     result=store.cancel(args.incident,time.time())
                 elif operation=='timeline':result=dict(timeline=record['timeline'],capture_id=record['capture_id'],capture_status=record['capture_status'])
+                elif operation=='trace':
+                    result=(record['result'].get('agent_trace',{'strategy':'fixed','termination_reason':'fixed_pipeline_completed'}) if record['result'] else record.get('partial_trace'))
+                    if result is None:parser.exit(3,'Investigation trace not available.\n')
                 elif operation=='result':
                     result=record['result']
                     if result is None:parser.exit(3,'Investigation result not available.\n')
@@ -108,6 +112,7 @@ def main(argv=None):
             print(json.dumps({'valid':True, 'services':[service.name for service in value.services]})); return 0
         from .engine import InvestigationEngine
         value = load_config(args.config)
+        if args.strategy:value.investigation.strategy=args.strategy
         engine = InvestigationEngine(value)
         request = json.loads(args.request.read_text())
         validated = engine.validate(request)

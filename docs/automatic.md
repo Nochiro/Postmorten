@@ -1,4 +1,4 @@
-# Standalone automatic incidents (local 0.4.0 wheel)
+# Standalone automatic incidents (local 0.5.0 wheel)
 
 Build the package in a disposable build environment and install its local wheel
 with `[flask,engine]` for Flask or `[http,engine]` for FastAPI. Detection-only use
@@ -39,6 +39,33 @@ model execution later does not retroactively run captured records. Manual SDK
 events, captures and investigations retain their existing APIs. Lifecycle settings
 are explicit Pydantic objects; no environment/configuration discovery occurs.
 Initialization is once before serving. Use a new Copilot after closing an instance.
+
+## Select the agentic strategy
+
+The fixed pipeline remains the default. To use bounded verification-driven queries:
+
+```python
+from pathlib import Path
+from postmortem_copilot import CopilotConfig
+
+config = CopilotConfig(
+    services=[{"name": "payment-api", "metrics": {}}],
+    evidence={"logs": "recorder", "recorder_path": Path("./copilot-data").resolve()},
+    investigation={"strategy": "agentic", "max_iterations": 3, "max_tool_calls": 8},
+)
+# Instead of the default enable call above, enable once before serving:
+automatic = copilot.enable_automatic_investigation(
+    AutomaticSettings(automatic_model=True), config=config
+)
+```
+
+Detection, captures, quotas, single ownership and model opt-in still apply.
+Agent budgets are per attempt; incident-attempt and hourly quotas additionally
+bound retries. The worker checkpoints a scrubbed bounded trace before model/tool
+calls and after queries/iterations. `incidents trace` reads completed or in-progress
+traces. On interruption, recovery retains at most three attempt budget/last-query
+summaries; it does not resume a model conversation or preserve its full old trace.
+Real-model uncertain outcomes still fail closed. Details: [agent](agent.md).
 
 ## Detection and correlation
 
@@ -176,6 +203,7 @@ writes a safe simulated worker-config.json in its disposable directory.
 postmortem incidents list --storage ./copilot-data --limit 20
 postmortem incidents inspect --storage ./copilot-data --incident SDK_INCIDENT_ID
 postmortem incidents timeline --storage ./copilot-data --incident SDK_INCIDENT_ID
+postmortem incidents trace --storage ./copilot-data --incident SDK_INCIDENT_ID
 postmortem incidents result --storage ./copilot-data --incident SDK_INCIDENT_ID --output postmortem.json
 postmortem incidents worker-status --storage ./copilot-data
 postmortem incidents worker --storage ./copilot-data --config worker-config.json

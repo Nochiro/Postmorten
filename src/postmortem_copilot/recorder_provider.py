@@ -12,6 +12,8 @@ from .validation import parse_timestamp
 class RecorderProvider:
     def __init__(self, config, privacy=None): self.config = config; self.privacy = privacy or Privacy()
     async def logs(self, service, scope):
+        return await self.query(service,scope)
+    async def query(self, service, scope, *, limit=None,levels=(),statuses=(),event_kind=None,exception_only=False):
         if service.name not in {s.name for s in self.config.services}: raise ValueError('unregistered service')
         start, end = (parse_timestamp(scope[key]).timestamp() for key in ('start_time','end_time'))
         if end <= start or end-start > self.config.limits.max_window_seconds: raise ValueError('invalid recorder window')
@@ -20,7 +22,7 @@ class RecorderProvider:
             if path is None or not (path / 'recorder.sqlite3').exists():
                 return EvidenceResult('unavailable', {}, 'local flight recorder', 'missing recorder database')
             try:
-                result = inspect_storage(path, 'events', service=service.name, start=start, end=end, limit=min(1000,self.config.limits.log_records))
+                result = inspect_storage(path, 'events', service=service.name, start=start, end=end, limit=min(1000,self.config.limits.log_records,limit or self.config.limits.log_records),levels=levels,statuses=statuses,event_kind=event_kind,exception_only=exception_only)
                 health = inspect_storage(path)
                 logs = []; aggregates=[]; size = 0
                 for event in result['events']:

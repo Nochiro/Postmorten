@@ -205,9 +205,12 @@ def check_ids(ids, state):
         raise ValueError(f'Unknown evidence IDs: {sorted(unknown)}')
 
 
-def check_draft(text,state):
+def check_draft(text,state,*,known_catalog=None):
     ids = EVIDENCE_ID.findall(text)
-    check_ids(ids,state)
+    if known_catalog is None:check_ids(ids,state)
+    else:
+        if not ids or any(evidence_id(value)!=key for key,value in known_catalog.items()) or set(ids)-set(known_catalog):
+            raise ValueError('Missing or invalid trusted evidence citations')
     for section in ['Summary','Timeline','Impact','Root Cause','Contributing Factors','Remediation Suggestions']:
         if not re.search(r'^#{1,6}\s+'+re.escape(section)+r'\s*$',text,re.M):
             raise ValueError(f'Missing postmortem section: {section}')

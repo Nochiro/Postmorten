@@ -1,7 +1,7 @@
 # Package configuration and integration
 
 The public namespace is `postmortem_copilot`; the local distribution name is
-`postmortem-copilot`. Version 0.4.0 is a local development artifact, not a PyPI release.
+`postmortem-copilot`. Version 0.5.0 is a local development artifact, not a PyPI release.
 Core imports/configuration require only Pydantic; install optional extras only for
 interfaces used. Build dependencies belong in a disposable build environment.
 
@@ -43,6 +43,9 @@ See `examples/external_app/config.json` for a complete safe fixture example.
   validation nor import creates it. An explicit --output overrides that directory;
   existing files are refused before model execution. The Python engine returns
   results without creating a new persistence architecture.
+- `investigation`: selectable `fixed` (default) or `agentic` strategy and bounded
+  iterations, calls, evidence/context/trace bytes, tokens, retries and deadline.
+  See [agent configuration and limits](agent.md).
 - `implementation`: optional explicit inspected deployment metadata for the claim
   verifier; absent metadata is unknown, not proof of infrastructure absence.
 - `alert_names` and `alert_scope`: select the existing compatibility webhook
@@ -74,8 +77,9 @@ SQLiteLogs (parameterized, read-only URI, bounded cursor/bytes), Prometheus
 and RegistryTopology. Source status/provenance enters the evidence catalog.
 Source errors/deadlines remain explicit. Incomplete coverage blocks approval.
 
-The engine and legacy manual/automatic APIs reuse the same graph factory,
+The fixed engine and legacy manual/automatic APIs reuse the same graph factory,
 correlation/hypothesis/drafting steps, evidence ID functions and claim verifier.
+The selectable agent controller shares this engine, providers, evidence IDs and verifier.
 There is no second verifier or fake CLI reporting path. `ModelExecutor.execute`
 receives the Pydantic output schema, prompt and state; injected outputs still pass
 citation/schema checks and the existing claim gate. Production adapter calls remain

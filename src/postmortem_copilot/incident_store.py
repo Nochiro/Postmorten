@@ -173,6 +173,13 @@ class LifecycleStore:
             db.execute("INSERT INTO attempts(incident_id,started,outcome) VALUES(?,?,'running')",(ident,now))
             self._save(db,record);return record
 
+    def checkpoint(self,ident,owner,trace):
+        with self.transaction() as db:
+            job=db.execute('SELECT owner,state FROM jobs WHERE id=?',(ident,)).fetchone()
+            if job!=(owner,'running'):return False
+            record=self._get(db,ident);record['partial_trace']=trace
+            self._save(db,record);return True
+
     def finish(self,ident,owner,now,*,result=None,error=None):
         with self.transaction() as db:
             job=db.execute('SELECT owner,state FROM jobs WHERE id=?',(ident,)).fetchone()
@@ -180,6 +187,7 @@ class LifecycleStore:
             record=self._get(db,ident)
             state='completed' if result else 'failed';self._transition(record,state,now,'generation '+state)
             record.update(result=result,error=error,investigation_status=state,human_review_status='required')
+            if result:record.pop('partial_trace',None)
             if error:record['duplicate_call_risk']=True
             db.execute('UPDATE jobs SET state=?,owner=NULL,lease_until=NULL,updated=? WHERE id=?',(state,now,ident))
             db.execute("UPDATE attempts SET outcome=? WHERE incident_id=? AND outcome='running'",(state,ident))
@@ -191,6 +199,11 @@ class LifecycleStore:
                 record=self._get(db,ident);self._transition(record,'failed',now,'interrupted worker; external call outcome unknown')
                 record['investigation_status']='failed';record['error']='interrupted; duplicate model call risk'
                 record['duplicate_call_risk']=True
+                partial=record.pop('partial_trace',None)
+                if partial:
+                    summaries=record.get('interrupted_attempts',[])
+                    summaries.append(dict(attempt=record['attempts'],budget=partial.get('budget',{}),termination_reason='interrupted',last_query_ids=[q['id'] for q in partial.get('queries',[])][-32:],last_iteration=len(partial.get('iterations',[]))))
+                    record['interrupted_attempts']=summaries[-3:]
                 if simulated and self.settings.retry_interrupted_simulated and record['attempts']<self.settings.max_attempts:
                     self._transition(record,'queued',now,'explicit simulated restart policy');record['investigation_status']='queued'
                 db.execute('UPDATE jobs SET state=?,owner=NULL,lease_until=NULL,updated=? WHERE id=?',(record['investigation_status'],now,ident))

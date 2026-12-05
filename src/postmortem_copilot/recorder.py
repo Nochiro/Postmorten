@@ -425,7 +425,7 @@ class Recorder:
     def __exit__(self, *args): self.close()
 
 
-def inspect_storage(storage, operation='status', *, service=None, start=0, end=None, limit=100, incident_id=None):
+def inspect_storage(storage, operation='status', *, service=None, start=0, end=None, limit=100, incident_id=None, levels=(), statuses=(), event_kind=None,exception_only=False):
     if not 1 <= limit <= 1000: raise ValueError('limit must be 1..1000')
     with closing(read(storage)) as db:
         if operation == 'status':
@@ -437,7 +437,20 @@ def inspect_storage(storage, operation='status', *, service=None, start=0, end=N
             capture = db.execute('SELECT * FROM captures WHERE id=?', (incident_id,)).fetchone()
             if not capture: raise ValueError('missing capture')
             service, start, end = capture['service'], capture['start'], capture['end']
-        rows = db.execute('SELECT id,substr(payload,1,65536) AS payload FROM events WHERE (? IS NULL OR service=?) AND (timestamp BETWEEN ? AND ? OR (json_extract(payload,"$.event")="http.aggregate" AND json_extract(payload,"$.summary.window_start")<=? AND json_extract(payload,"$.summary.window_end")>=?)) ORDER BY timestamp,id LIMIT ?', (service, service, start, time.time() if end is None else end, time.time() if end is None else end, start, limit+1)).fetchall()
+        clauses=['(? IS NULL OR service=?)','(timestamp BETWEEN ? AND ? OR (json_extract(payload,"$.event")="http.aggregate" AND json_extract(payload,"$.summary.window_start")<=? AND json_extract(payload,"$.summary.window_end")>=?))']
+        until=time.time() if end is None else end
+        params=[service,service,start,until,until,start]
+        if len(levels)>5 or any(level not in ('DEBUG','INFO','WARNING','ERROR','CRITICAL') for level in levels):raise ValueError('invalid level filter')
+        if len(statuses)>8 or any(type(status) is not int or not 100<=status<=599 for status in statuses):raise ValueError('invalid status filter')
+        for values,column in ((levels,'level'),(statuses,'status')):
+            if values:
+                clauses.append('json_extract(payload, ? ) IN ('+','.join('?' for _ in values)+')');params.extend(['$.'+column,*values])
+        if event_kind is not None:
+            if event_kind not in ('http.request','http.aggregate'):raise ValueError('invalid event kind')
+            clauses.append('json_extract(payload, ?) = ?');params.extend(['$.event',event_kind])
+        if exception_only:clauses.append("json_type(payload, '$.exception')='object'")
+        params.append(limit+1)
+        rows=db.execute('SELECT id,substr(payload,1,65536) AS payload FROM events WHERE '+' AND '.join(clauses)+' ORDER BY timestamp,id LIMIT ?',params).fetchall()
         events = [dict(json.loads(row['payload']), recorder_id=row['id']) for row in rows[:limit]]
         result = dict(events=events, truncated=len(rows)>limit)
         if incident_id:

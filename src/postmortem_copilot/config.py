@@ -14,6 +14,9 @@ class Settings(BaseModel):
     model_config = ConfigDict(extra="forbid", validate_assignment=True, hide_input_in_errors=True)
 
 
+from .agent_models import AgentSettings
+
+
 class Service(Settings):
     name: str
     description: str = Field(default="", max_length=2000)
@@ -141,6 +144,7 @@ class CopilotConfig(Settings):
     alert_names: list[str] = Field(default_factory=list)
     alert_scope: dict[str, str] = Field(default_factory=dict)
     implementation: dict = Field(default_factory=dict)
+    investigation: "AgentSettings" = Field(default_factory=lambda: AgentSettings())
 
     @model_validator(mode="after")
     def registry(self):

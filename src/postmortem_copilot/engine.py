@@ -22,8 +22,9 @@ def build_graph(validate, gather, correlate, hypothesize, draft, verify, review,
 
 
 class InvestigationEngine:
-    def __init__(self, config: CopilotConfig, providers=None, model=None):
+    def __init__(self, config: CopilotConfig, providers=None, model=None,trace_sink=None):
         self.config = config
+        self.trace_sink=trace_sink
         if providers is None and config.mcp.enabled:
             from .mcp import mcp_providers
             providers = mcp_providers(config)
@@ -39,6 +40,9 @@ class InvestigationEngine:
 
     async def ainvestigate(self, request):
         validated = self.validate(request).model_dump()
+        if self.config.investigation.strategy=='agentic':
+            from .agent import AgentController
+            return await AgentController(self,validated).run()
         state = {**validated, 'review_status': 'pending', 'review_notes': '', 'draft': '', 'correlated_findings': [], 'hypotheses': [], 'verification_context': self.config.implementation,
                  'evidence_policy': {}, 'model_metadata': {'simulated': isinstance(self.model, DeterministicModel)}}
         last = dict(state)
@@ -62,7 +66,9 @@ class InvestigationEngine:
             return {**checked, 'review_status': 'blocked' if checked['claim_verification']['approval_blocked'] else 'needs_review', 'review_notes': 'Human review required; generated results are never automatically approved.'}
         graph = build_graph(validate, gather, correlate, hypothesize, draft, verify, review, steps.route_after_review)
         try:
-            return await graph.ainvoke(state, config={'recursion_limit': 12})
+            result=await graph.ainvoke(state, config={'recursion_limit': 12})
+            result['investigation_strategy']='fixed'
+            return result
         except Exception as exc:
             # Keep the evidence/explicit failure without exposing provider credentials.
             return {**last, 'draft': '', 'error': 'Investigation execution failed: ' + type(exc).__name__, 'review_status': 'blocked',

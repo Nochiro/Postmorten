@@ -105,6 +105,13 @@ class AutomaticWorker:
                 self.engine=InvestigationEngine(self.config)
             request=dict(incident_id=ident,affected_services=[record['service']],start_time=utc(record['start_time']),
                          end_time=utc(max(record['end_time'],record['start_time']+.001)),trigger_reason='Automatic detector: '+','.join(sorted(record['signals'])))
+            if self.config.investigation.strategy=='agentic':
+                from .agent_tools import scrub,encoded
+                def checkpoint(trace):
+                    safe=scrub(trace,replace(self.privacy,max_text=4096))
+                    encoded(safe,min(self.config.investigation.trace_bytes,self.settings.max_result_bytes//2))
+                    return self.store.checkpoint(ident,self.owner,safe)
+                self.engine.trace_sink=checkpoint
             result=await asyncio.wait_for(self.engine.ainvestigate(request),self.settings.investigation_timeout)
             if result.get('error') or not result.get('draft'):raise ValueError('investigation failed')
             from ._pipeline.steps import verify_claims
