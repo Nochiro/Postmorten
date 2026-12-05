@@ -3,8 +3,10 @@ import json
 import subprocess
 from datetime import datetime, timezone
 from ..investigation import EvidenceScope, SUPPORTED_SERVICES
+from ..demo import compatibility_config
+from postmortem_copilot.config import ServiceRegistry
 
-PROJECT = 'postmortem-copilot-recovery-20261115'
+PROJECT = compatibility_config().evidence.docker_project
 SERVICES = SUPPORTED_SERVICES
 
 
@@ -14,7 +16,10 @@ def query_runtime_evidence(service: str, start_time: str, end_time: str):
         start_time, end_time = scope.start_time, scope.end_time
     except ValueError as exc:
         return {'error':f'Invalid runtime evidence window: {exc}'}
-    name=f'{PROJECT}-{service}-1'
+    config = compatibility_config()
+    if config.evidence.runtime != 'docker':
+        return {'error':'Runtime evidence provider is disabled; no event absence is inferred'}
+    name = ServiceRegistry(config).require(service).runtime['container']
     result={'service':service,'project':PROJECT,'events':[],'stderr_fallback_logs':[],
             'coverage':'Docker retained events may be incomplete. Logs are limited to the last 300 lines in the window. No fallback records does not prove no queue loss.'}
     commands={

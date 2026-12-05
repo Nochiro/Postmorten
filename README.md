@@ -1,23 +1,71 @@
 # Incident Postmortem Copilot
 
-Local incident-evidence collection, Groq-assisted postmortem drafting, and a
-deterministic claim-consistency gate for a three-service Flask demo.
+An installable Python developer tool for evidence-backed incident investigations
+and postmortems. The Python API and `postmortem` CLI are primary interfaces;
+FastAPI and the React dashboard are optional supporting interfaces. The Flask
+checkout demo is a reference integration, not a required application topology.
 
-- [Development environment and offline regression tests](docs/development.md)
-- [Phase 1 dependency/testing report](docs/phase1-report.md)
-- [Existing recovery-stack startup and shutdown](docs/startup.md)
+Implemented locally: configurable service registries, read-only/fixture evidence
+providers, bounded MCP stdio collection, an injected-model LangGraph pipeline,
+deterministic evidence IDs and claim verification, and a working installed CLI.
+This package is **not published to PyPI**.
 
-The validated development target is CPython 3.11 on Linux x86_64, with pinned,
-wheel-hashed runtime/test dependencies. Node 24.19.0 and the committed npm lockfile
-describe the frontend setup. No provider credential, Docker daemon, active database
-or historical capture is needed for the guarded offline regression suite.
+## Install locally and run the offline example
 
-The existing recovery launcher requires previously created recovery containers,
-databases and authentication configuration. It is not a fresh-machine deployment
-bootstrap, and still selects the existing system Python. Installing `.venv-dev`
-does not migrate a running backend or change that launcher.
+Use a new Python 3.11+ virtual environment. From this checkout:
 
-Do not run historical chaos/demo scripts against preserved incident containers.
-Do not commit `.env`, token files, databases, `.runtime`, virtual environments or
-private evidence captures. Human approval and automatic-incident frontend views
-remain incomplete; completed generation is not approval.
+```bash
+python3.11 -m venv /tmp/copilot-example-venv
+/tmp/copilot-example-venv/bin/python -m pip install '.[engine,mcp]'
+cp -R examples/external_app /tmp/copilot-external-example
+cd /tmp/copilot-external-example
+/tmp/copilot-example-venv/bin/postmortem --version
+/tmp/copilot-example-venv/bin/postmortem config validate config.json
+/tmp/copilot-example-venv/bin/postmortem investigate --config config.json --request request.json --output result.json
+/tmp/copilot-example-venv/bin/python investigate.py
+```
+
+Choose unused temporary paths/output files. The example's `payments-api` and
+`ledger-worker` services, observations and deterministic model responses are
+**SIMULATED**, not a production integration. It executes the actual pipeline and
+claim verifier. Disabled runtime evidence remains explicitly unavailable; a blocked
+review is an honest result, not a failed command or automatic approval.
+
+A wheel can also be built with `python -m build --wheel` in an isolated build
+environment, then installed with `python -m pip install 'PATH_TO_WHEEL[engine,mcp]'`.
+Installed use requires neither an editable install nor PYTHONPATH configuration.
+
+## Python API
+
+```python
+from postmortem_copilot import InvestigationEngine, load_config
+import json
+
+config = load_config("config.json")
+engine = InvestigationEngine(config)
+result = engine.investigate(json.load(open("request.json")))
+# In an async application: result = await engine.ainvestigate(request)
+print(result["draft"])
+print(result["review_status"], result["claim_verification"])
+```
+
+Configuration/import/help operations do not start servers, search for credentials,
+open application databases or contact a provider. Real evidence/LLM use requires
+explicit sources and an investigation invocation. No command starts a stack or
+runs chaos. Generated drafts always require human review.
+
+- [Configuration, providers, MCP, CLI and API](docs/package.md)
+- [Independent offline integration](examples/external_app/README.md)
+- [Isolated development and guarded regression tests](docs/development.md)
+- [Existing recovery launcher](docs/startup.md) — existing demo workspace only
+
+The core installation needs Pydantic. Optional extras are `engine` (LangGraph),
+`mcp` (MCP v1 stdio), `evidence` (bounded HTTP sources), `groq` (explicit Groq model adapter), and `http` (FastAPI/
+Uvicorn). Real Groq credentials are read only from the specifically configured
+environment variable when model execution is explicitly requested; no `.env`
+discovery occurs in the reusable package.
+
+Future work includes iterative agentic investigation, broader independent accuracy
+evaluation, durable general application lifecycle management and a complete human
+approval UI. Those features are not claimed by this release. The compatibility
+demo's in-memory manual store, lifecycle restrictions and known limitations remain.

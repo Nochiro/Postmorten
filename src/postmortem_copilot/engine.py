@@ -1,0 +1,72 @@
+"""Reusable investigation execution; no dependency on HTTP routes or a demo stack."""
+import asyncio
+from .config import CopilotConfig
+from .validation import InvestigationRequest, validate_request
+from .providers import configured_providers
+from .collection import collect
+from .models import DeterministicModel, GroqModel
+from ._pipeline import steps
+
+
+def build_graph(validate, gather, correlate, hypothesize, draft, verify, review, route):
+    from langgraph.graph import END, StateGraph
+    from ._pipeline.state import IncidentState
+    workflow = StateGraph(IncidentState)
+    for name, node in [('validate_investigation', validate), ('gather_evidence', gather), ('correlate', correlate), ('hypothesize', hypothesize), ('draft', draft), ('verify_claims', verify), ('review', review)]:
+        workflow.add_node(name, node)
+    workflow.set_entry_point('validate_investigation')
+    chain = ['validate_investigation','gather_evidence','correlate','hypothesize','draft','verify_claims','review']
+    for first, second in zip(chain, chain[1:]): workflow.add_edge(first, second)
+    workflow.add_conditional_edges('review', route, {'draft': 'draft', 'end_review': END})
+    return workflow.compile()
+
+
+class InvestigationEngine:
+    def __init__(self, config: CopilotConfig, providers=None, model=None):
+        self.config = config
+        if providers is None and config.mcp.enabled:
+            from .mcp import mcp_providers
+            providers = mcp_providers(config)
+        self.providers = providers or configured_providers(config)
+        self.model = model or (DeterministicModel() if config.llm.mode == 'deterministic' else GroqModel(config.llm))
+
+    def validate(self, request):
+        return validate_request(request, self.config)
+
+    async def collect(self, request):
+        data = self.validate(request).model_dump()
+        return await collect(self.config, self.providers, data)
+
+    async def ainvestigate(self, request):
+        validated = self.validate(request).model_dump()
+        state = {**validated, 'review_status': 'pending', 'review_notes': '', 'draft': '', 'correlated_findings': [], 'hypotheses': [], 'verification_context': self.config.implementation,
+                 'evidence_policy': {}, 'model_metadata': {'simulated': isinstance(self.model, DeterministicModel)}}
+        last = dict(state)
+        def validate(data): return self.validate({key: data[key] for key in InvestigationRequest.model_fields}).model_dump()
+        async def gather(data):
+            evidence = await collect(self.config, self.providers, data)
+            last.update(evidence)
+            return evidence
+        async def correlate(data): return await steps.correlate(data, self.model.execute)
+        async def hypothesize(data): return await steps.hypothesize(data, self.model.execute)
+        async def draft(data): return await steps.draft(data, self.model.execute)
+        def verify(data):
+            checked = steps.verify_claims(data)
+            gaps = [key for key, value in data.get('collection_status', {}).items() if value['status'] not in {'ok', 'empty'}]
+            if gaps:
+                checked['claim_verification']['approval_blocked'] = True
+                checked['claim_verification']['gate_errors'].append('Incomplete evidence sources: ' + ', '.join(gaps))
+            return checked
+        def review(data):
+            checked = verify(data)
+            return {**checked, 'review_status': 'blocked' if checked['claim_verification']['approval_blocked'] else 'needs_review', 'review_notes': 'Human review required; generated results are never automatically approved.'}
+        graph = build_graph(validate, gather, correlate, hypothesize, draft, verify, review, steps.route_after_review)
+        try:
+            return await graph.ainvoke(state, config={'recursion_limit': 12})
+        except Exception as exc:
+            # Keep the evidence/explicit failure without exposing provider credentials.
+            return {**last, 'draft': '', 'error': 'Investigation execution failed: ' + type(exc).__name__, 'review_status': 'blocked',
+                    'claim_verification': {'approval_blocked': True, 'human_review_required': True, 'gate_errors': ['Pipeline execution failed; no verified postmortem.']}}
+
+    def investigate(self, request):
+        return asyncio.run(self.ainvestigate(request))

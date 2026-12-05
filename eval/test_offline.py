@@ -11,6 +11,7 @@ import time
 import unittest
 
 from eval.offline_guard import ROOT, SITE, install
+sys.path.insert(0, str(ROOT / "src"))
 
 
 def flatten(suite):
@@ -41,7 +42,7 @@ def main():
         for key in ('GROQ_BASE_URL', 'GROQ_API_BASE', 'INCIDENT_WEBHOOK_TOKEN',
                     'INCIDENT_WEBHOOK_TOKEN_FILE', 'AUTOMATION_DB_PATH', 'LANGSMITH_API_KEY', 'LANGCHAIN_API_KEY'):
             os.environ.pop(key, None)
-        os.environ['PYTHONPATH'] = os.pathsep.join((str(SITE), str(ROOT)))
+        os.environ['PYTHONPATH'] = os.pathsep.join((str(SITE), str(ROOT), str(ROOT / "src")))
         tempfile.tempdir = workspace
         policy = install(workspace, report)
         suite = unittest.TestSuite()

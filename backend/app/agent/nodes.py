@@ -10,6 +10,14 @@ from typing import Any
 from langchain_groq import ChatGroq
 from groq import RateLimitError
 from langchain_mcp_adapters.client import MultiServerMCPClient
+from .._package import ensure_package
+ensure_package()
+from postmortem_copilot._pipeline import steps as _steps
+from postmortem_copilot.mcp import client_configuration
+from postmortem_copilot.collection import bound_result, encoded_size
+from postmortem_copilot.providers import EvidenceResult
+from postmortem_copilot.config import ServiceRegistry
+from ..demo import compatibility_config, legacy_state
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -91,7 +99,7 @@ def _parse_tool_result(value: Any) -> Any:
 	return value
 
 
-async def gather_evidence(state: IncidentState) -> dict:
+async def _collect_compat_evidence(state: IncidentState) -> dict:
 	"""Gather alerts, topology, logs, and metrics for the affected services via MCP tools."""
 	if state.get("prefetched_evidence") is not None:
 		return {key: state["prefetched_evidence"][key] for key in
@@ -101,20 +109,29 @@ async def gather_evidence(state: IncidentState) -> dict:
 	scope = EvidenceScope.model_validate({key: state[key] for key in EvidenceScope.model_fields if key in state})
 	state = {**state, **scope.model_dump()}
 	# Use stdio so the MCP server is launched as a local subprocess alongside the backend.
-	client = MultiServerMCPClient(
-		{
-			"postmortem-copilot": {
-				"command": sys.executable,
-				"args": ["-m", "app.mcp_server.server"],
-				"transport": "stdio",
-				"cwd": str(Path(__file__).resolve().parents[2]),  # Needed because the subprocess relies on backend-relative imports.
-			}
-		}
-	)
+	client = MultiServerMCPClient(client_configuration(compatibility_config()))
 
 	# Load the MCP tools once so we can resolve them by name inside the workflow.
-	tools = await client.get_tools()
-	tool_map = {tool.name: tool for tool in tools}
+	tools = await asyncio.wait_for(client.get_tools(), compatibility_config().limits.tool_timeout_seconds)
+	class BoundedTool:
+		def __init__(self, inner): self.inner, self.name = inner, inner.name
+		async def ainvoke(self, arguments):
+			limits = compatibility_config().limits
+			value = await asyncio.wait_for(self.inner.ainvoke(arguments), limits.tool_timeout_seconds)
+			if encoded_size(value) > limits.tool_bytes:
+				return {"error": "MCP response byte limit exceeded"}
+			value = _parse_tool_result(value)
+			if isinstance(value, dict) and 'status' in value and 'data' in value:
+				status = value['status']; data = value['data']
+				if status not in {'ok', 'empty'}:
+					data = {**data, 'error': 'MCP evidence ' + status, 'source_status': status}
+				value = data
+			if not isinstance(value, dict) or 'error' in value:
+				return value
+			kind = {'query_logs':'logs', 'query_metrics':'metrics', 'query_runtime_evidence':'runtime', 'list_active_alerts':'alerts'}.get(self.name, 'topology')
+			bounded = bound_result(EvidenceResult('ok', value, 'MCP'), kind, limits)
+			return bounded.data if bounded.status == 'ok' else {**bounded.data, 'error':'MCP evidence truncated', 'source_status':'truncated'}
+	tool_map = {tool.name: BoundedTool(tool) for tool in tools}
 
 	result: dict[str, Any] = {
 		"alerts": [],
@@ -180,9 +197,10 @@ async def gather_evidence(state: IncidentState) -> dict:
 				result["metrics"][service][suffix] = {"error": "tool not found: query_metrics"}
 			continue
 
-		suffixes = [*METRIC_SUFFIXES, "up"] if state.get("collect_availability", True) else METRIC_SUFFIXES
+		registered = ServiceRegistry(compatibility_config()).require(service)
+		suffixes = [name for name in registered.metrics if name != "up" or state.get("collect_availability", True)]
 		for suffix in suffixes:
-			full_metric_name = "up" if suffix == "up" else f"{prefix}_{suffix}"
+			full_metric_name = registered.metrics[suffix]
 			try:
 				value = _parse_tool_result(await metric_tool.ainvoke(
 					{
@@ -200,87 +218,47 @@ async def gather_evidence(state: IncidentState) -> dict:
 	return result
 
 
-async def correlate(state: IncidentState) -> dict:
-	"""Use an LLM to correlate alerts, topology, logs, and metrics into evidence-backed findings."""
-	model = _model()
-	structured_model = _structured(model, CorrelationOutput)
-
-	prompt = build_correlate_prompt(state)
+async def gather_evidence(state):
 	try:
-		result = await _invoke(structured_model, prompt)
-		for finding in result.findings:
-			check_ids(finding.evidence_ids, state)
-	except Exception as exc:
-		raise RuntimeError(f"Correlation failed: {exc}") from exc
-
-	findings = [finding.model_dump() for finding in result.findings]
-	canonical = {line[1:14]: line for line in render_evidence(state).splitlines()}
-	for finding in findings:
-		# Evidence quotations come from source data, not model-generated strings.
-		finding["supporting_evidence"] = [canonical[key] for key in finding["evidence_ids"]]
-		finding["finding_id"] = "F" + evidence_id(finding)[1:]
-	return {"correlated_findings": findings, "evidence_catalog": catalog(state)}
+		result = await asyncio.wait_for(_collect_compat_evidence(state), compatibility_config().limits.collection_timeout_seconds)
+	except asyncio.TimeoutError:
+		return {'alerts': {'error': 'overall MCP collection deadline exceeded'}, 'topology': {'error':'overall MCP collection deadline exceeded'}, 'logs': {}, 'metrics': {}, 'runtime_evidence': {}}
+	if encoded_size(result) > compatibility_config().limits.total_bytes:
+		return {'alerts': {'error': 'total evidence budget exceeded'}, 'topology': {'error':'total evidence budget exceeded'}, 'logs': {}, 'metrics': {}, 'runtime_evidence': {}}
+	return result
 
 
-async def hypothesize(state: IncidentState) -> dict:
-	"""Use an LLM to turn correlated findings into candidate root-cause hypotheses."""
-	model = _model()
-	structured_model = _structured(model, HypothesisOutput)
-
-	prompt = build_hypothesize_prompt(state)
-	try:
-		result = await _invoke(structured_model, prompt)
-		known_findings = {f["finding_id"] for f in state.get("correlated_findings", [])}
-		for hypothesis in result.hypotheses:
-			check_ids(hypothesis.evidence_ids, state)
-			if not hypothesis.supporting_findings or set(hypothesis.supporting_findings) - known_findings:
-				raise ValueError("Hypothesis cites missing or fabricated correlated findings")
-	except Exception as exc:
-		raise RuntimeError(f"Hypothesis generation failed: {exc}") from exc
-
-	return {"hypotheses": [hypothesis.model_dump() for hypothesis in result.hypotheses]}
+async def _execute(schema, prompt, state):
+	if os.getenv('POSTMORTEM_CONFIG_FILE'):
+		from postmortem_copilot.models import DeterministicModel, GroqModel
+		settings = compatibility_config().llm
+		model = DeterministicModel() if settings.mode == 'deterministic' else GroqModel(settings)
+		return await model.execute(schema, prompt, state)
+	return await _invoke(_structured(_model(), schema), prompt)
 
 
-async def draft(state: IncidentState) -> dict:
-	"""Use an LLM to turn evidence and hypotheses into a markdown postmortem draft."""
-	model = _model()
-	structured_model = _structured(model, PostmortemDraft)
-
-	prompt = build_draft_prompt(state)
-	try:
-		result = await _invoke(structured_model, prompt)
-		check_draft(result.markdown_body, state)
-	except Exception as exc:
-		raise RuntimeError(f"Draft generation failed: {exc}") from exc
-
-	return {"draft": f"# {result.title}\n\n{result.markdown_body}"}
+async def correlate(state):
+	return await _steps.correlate(legacy_state(state), _execute)
 
 
-def verify_claims(state: IncidentState) -> dict:
-	"""Local consistency gate; never call a model or recollect live evidence."""
-	context = state.get("verification_context") or read_implementation_context()
-	return {"claim_verification": verify_postmortem(state, context), "verification_context": context}
+async def hypothesize(state):
+	return await _steps.hypothesize(legacy_state(state), _execute)
 
 
-def review(state: IncidentState) -> dict:
-	"""An explicit approval cannot bypass contradictions, absent evidence or errors."""
-	# Recompute rather than trust a stale or externally supplied 'passed' report.
-	checked = verify_claims(state)
-	report = checked["claim_verification"]
-	if report["approval_blocked"]:
-		failures = [f"Claim {number}: " + "; ".join(
-			check["explanation"] for check in report["claims"][number-1]["checks"]
-			if check["status"] != "SUPPORTED") for number in report["blocking_claim_numbers"]]
-		return {**checked, "review_status": "blocked", "review_notes": "\n".join(report["gate_errors"] + failures)}
-	status = state.get("review_status")
-	if status != "approved":
-		status = "needs_review"
-	return {**checked, "review_status": status, "review_notes": state.get("review_notes", "")}
+async def draft(state):
+	return await _steps.draft(legacy_state(state), _execute)
 
 
-def route_after_review(state: IncidentState) -> str:
-	"""No automatic model correction: expose exact failures for an explicit revision."""
-	return "end_review"
+def verify_claims(state):
+	return _steps.verify_claims({**state, "verification_context": (compatibility_config().implementation if os.getenv("POSTMORTEM_CONFIG_FILE") else state.get("verification_context") or read_implementation_context())})
+
+
+def review(state):
+	return _steps.review({**state, "verification_context": (compatibility_config().implementation if os.getenv("POSTMORTEM_CONFIG_FILE") else state.get("verification_context") or read_implementation_context())})
+
+
+def route_after_review(state):
+	return _steps.route_after_review(state)
 
 
 if __name__ == "__main__":

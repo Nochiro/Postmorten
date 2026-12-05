@@ -1,0 +1,81 @@
+"""Shared pipeline stages; model execution and evidence collection are injected."""
+from .evidence import catalog, check_draft, check_ids, evidence_id, render_evidence
+from .claim_verifier import verify_postmortem
+from .prompts import CorrelationOutput, HypothesisOutput, PostmortemDraft, build_correlate_prompt, build_draft_prompt, build_hypothesize_prompt
+from .state import IncidentState
+
+async def correlate(state: IncidentState, execute) -> dict:
+	"""Use an LLM to correlate alerts, topology, logs, and metrics into evidence-backed findings."""
+
+	prompt = build_correlate_prompt(state)
+	try:
+		result = await execute(CorrelationOutput, prompt, state)
+		for finding in result.findings:
+			check_ids(finding.evidence_ids, state)
+	except Exception as exc:
+		raise RuntimeError(f"Correlation failed: {exc}") from exc
+
+	findings = [finding.model_dump() for finding in result.findings]
+	canonical = {line[1:14]: line for line in render_evidence(state).splitlines()}
+	for finding in findings:
+		# Evidence quotations come from source data, not model-generated strings.
+		finding["supporting_evidence"] = [canonical[key] for key in finding["evidence_ids"]]
+		finding["finding_id"] = "F" + evidence_id(finding)[1:]
+	return {"correlated_findings": findings, "evidence_catalog": catalog(state)}
+
+
+async def hypothesize(state: IncidentState, execute) -> dict:
+	"""Use an LLM to turn correlated findings into candidate root-cause hypotheses."""
+
+	prompt = build_hypothesize_prompt(state)
+	try:
+		result = await execute(HypothesisOutput, prompt, state)
+		known_findings = {f["finding_id"] for f in state.get("correlated_findings", [])}
+		for hypothesis in result.hypotheses:
+			check_ids(hypothesis.evidence_ids, state)
+			if not hypothesis.supporting_findings or set(hypothesis.supporting_findings) - known_findings:
+				raise ValueError("Hypothesis cites missing or fabricated correlated findings")
+	except Exception as exc:
+		raise RuntimeError(f"Hypothesis generation failed: {exc}") from exc
+
+	return {"hypotheses": [hypothesis.model_dump() for hypothesis in result.hypotheses]}
+
+
+async def draft(state: IncidentState, execute) -> dict:
+	"""Use an LLM to turn evidence and hypotheses into a markdown postmortem draft."""
+
+	prompt = build_draft_prompt(state)
+	try:
+		result = await execute(PostmortemDraft, prompt, state)
+		check_draft(result.markdown_body, state)
+	except Exception as exc:
+		raise RuntimeError(f"Draft generation failed: {exc}") from exc
+
+	return {"draft": f"# {result.title}\n\n{result.markdown_body}"}
+
+
+def verify_claims(state: IncidentState) -> dict:
+	"""Local consistency gate; never call a model or recollect live evidence."""
+	context = state.get("verification_context") or {}
+	return {"claim_verification": verify_postmortem(state, context), "verification_context": context}
+
+
+def review(state: IncidentState) -> dict:
+	"""An explicit approval cannot bypass contradictions, absent evidence or errors."""
+	# Recompute rather than trust a stale or externally supplied 'passed' report.
+	checked = verify_claims(state)
+	report = checked["claim_verification"]
+	if report["approval_blocked"]:
+		failures = [f"Claim {number}: " + "; ".join(
+			check["explanation"] for check in report["claims"][number-1]["checks"]
+			if check["status"] != "SUPPORTED") for number in report["blocking_claim_numbers"]]
+		return {**checked, "review_status": "blocked", "review_notes": "\n".join(report["gate_errors"] + failures)}
+	status = state.get("review_status")
+	if status != "approved":
+		status = "needs_review"
+	return {**checked, "review_status": status, "review_notes": state.get("review_notes", "")}
+
+
+def route_after_review(state: IncidentState) -> str:
+	"""No automatic model correction: expose exact failures for an explicit revision."""
+	return "end_review"

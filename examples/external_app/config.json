@@ -1,0 +1,92 @@
+{
+  "services": [
+    {
+      "name": "payments-api",
+      "description": "SIMULATED external payment API",
+      "dependencies": [
+        "ledger-worker"
+      ],
+      "metrics": {
+        "up": "up"
+      }
+    },
+    {
+      "name": "ledger-worker",
+      "description": "SIMULATED external worker",
+      "metrics": {
+        "up": "up"
+      }
+    }
+  ],
+  "evidence": {
+    "logs": "fixture",
+    "metrics": "fixture",
+    "runtime": "disabled",
+    "alerts": "fixture",
+    "fixture": {
+      "logs": {
+        "payments-api": {
+          "logs": [
+            {
+              "timestamp": 1794700801.0,
+              "service": "payments-api",
+              "level": "ERROR",
+              "message": "SIMULATED payment request failed",
+              "trace_id": "synthetic-1",
+              "extra": {}
+            }
+          ]
+        },
+        "ledger-worker": {
+          "logs": []
+        }
+      },
+      "metrics": {
+        "payments-api": {
+          "up": {
+            "series": [
+              {
+                "labels": {
+                  "job": "payments-api"
+                },
+                "datapoints": [
+                  [
+                    1794700800.0,
+                    "1"
+                  ],
+                  [
+                    1794700805.0,
+                    "0"
+                  ],
+                  [
+                    1794700810.0,
+                    "1"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "alerts": {
+        "alerts": []
+      }
+    }
+  },
+  "llm": {
+    "mode": "deterministic"
+  },
+  "storage": {
+    "results_directory": "results"
+  },
+  "implementation": {
+    "services": [
+      "payments-api",
+      "ledger-worker"
+    ],
+    "technologies": [],
+    "limitations": [
+      "SIMULATED offline example; no external production system was contacted."
+    ]
+  }
+}

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 from ..investigation import parse_timestamp, validate_service
+from ..demo import compatibility_config
 
 
 mcp = FastMCP("postmortem-copilot-logs")
@@ -25,9 +26,11 @@ def query_logs(service: str, start_time: str, end_time: str, level: str = None):
 	except ValueError as exc:
 		return {"error": f"invalid evidence query: {exc}"}
 
+	if not os.environ.get("LOG_DB_PATH") and compatibility_config().evidence.sqlite_path is None:
+		return {"error": "SQLite source is disabled; configure an explicit path"}
 	db_path = Path(os.environ.get(
 		"LOG_DB_PATH",
-		Path(__file__).resolve().parents[3] / "demo-services" / "log-data" / "shared_logs.db",
+		compatibility_config().evidence.sqlite_path or "",
 	))
 
 	query = """

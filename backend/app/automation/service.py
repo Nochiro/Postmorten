@@ -14,6 +14,7 @@ from backend.app.agent.graph import graph
 from backend.app.agent.nodes import gather_evidence, review
 from ..investigation import AUTOMATIC_MAX_WINDOW_SECONDS, InvestigationRequest, parse_timestamp
 from .models import SERVICES
+from ..demo import compatibility_config
 from .store import IncidentStore
 
 
@@ -71,13 +72,13 @@ class Automation:
     def state(self, record, end):
         alerts = list(record['alerts'].values())
         start = min(parse_timestamp(a['startsAt']).timestamp() for a in alerts) - 20
-        if end - start > AUTOMATIC_MAX_WINDOW_SECONDS:
+        if end - start > compatibility_config().limits.automatic_window_seconds:
             raise ValueError('Incident exceeds bounded runtime evidence window; manual investigation required')
         request = InvestigationRequest.model_validate({'incident_id': record['incident_id'], 'trigger_reason': ', '.join(sorted({
                     a['labels']['alertname'] + ':' + a['labels']['service'] for a in alerts})),
                 # Include the known callers of cart; otherwise downstream impact is invisible.
-                'affected_services': list(SERVICES), 'start_time': utc(start), 'end_time': utc(end)},
-                context={'now': datetime.fromtimestamp(self.clock(), timezone.utc)})
+                'affected_services': [service.name for service in compatibility_config().services], 'start_time': utc(start), 'end_time': utc(end)},
+                context={'now': datetime.fromtimestamp(self.clock(), timezone.utc), 'config': compatibility_config()})
         return {**request.model_dump(),
                 'triggered_alerts': alerts, 'review_status': 'pending', 'review_notes': '',
                 'correlated_findings': [], 'hypotheses': [], 'draft': ''}
@@ -112,7 +113,7 @@ class Automation:
                 # partial coverage remains explicitly represented in the claim gate.
                 if not isinstance(evidence.get('topology'), dict) or 'services' not in evidence['topology']:
                     raise ValueError('MCP topology is unavailable')
-                for service in SERVICES:
+                for service in [item.name for item in compatibility_config().services]:
                     logs = evidence.get('logs', {}).get(service, {})
                     metrics = evidence.get('metrics', {}).get(service, {})
                     if 'error' in logs or 'logs' not in logs or not metrics.get('up', {}).get('series'):
