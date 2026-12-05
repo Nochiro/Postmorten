@@ -25,8 +25,70 @@ def main(argv=None):
     recorder.add_argument('--incident')
     recorder.add_argument('--limit', type=int, default=100)
     recorder.add_argument('--pre', type=float, default=60)
+    incidents=commands.add_parser('incidents')
+    incidents.add_argument('operation',choices=['list','inspect','timeline','result','worker-status','worker','retry','cancel'])
+    incidents.add_argument('--storage',type=Path,required=True)
+    incidents.add_argument('--incident')
+    incidents.add_argument('--limit',type=int,default=50)
+    incidents.add_argument('--config',type=Path,help='explicit JSON with automatic and engine sections')
+    incidents.add_argument('--output',type=Path)
+    incidents.add_argument('--acknowledge-duplicate-call-risk',action='store_true')
     args = parser.parse_args(argv)
     try:
+        if args.command=='incidents':
+            from .automatic_models import AutomaticSettings
+            from .incident_store import LifecycleStore
+            settings=AutomaticSettings();engine_config=None
+            if args.config:
+                configuration=json.loads(args.config.read_text())
+                if set(configuration)!={'automatic','engine'}:raise ValueError('explicit automatic/engine sections required')
+                settings=AutomaticSettings.model_validate(configuration['automatic'])
+                from .config import CopilotConfig
+                engine_config=CopilotConfig.model_validate(configuration['engine'])
+                recorder_path=engine_config.evidence.recorder_path
+                if recorder_path is not None and not recorder_path.is_absolute():
+                    engine_config.evidence.recorder_path=(args.config.parent/recorder_path).resolve()
+            store=LifecycleStore(args.storage,settings,initialize=False)
+            operation=args.operation
+            if operation=='list':
+                rows=store.list(args.limit)
+                result=[{key:row[key] for key in ('id','service','group','state','recovery_status','investigation_status','human_review_status','attempts')} for row in rows]
+            elif operation=='worker-status':result=store.status()
+            elif operation=='worker':
+                if engine_config is None:raise ValueError('worker requires explicit config and opt-in')
+                from .automatic import AutomaticWorker
+                import signal,time
+                worker=AutomaticWorker(store,engine_config,settings);worker.start()
+                stop=__import__('threading').Event()
+                previous={sig:signal.signal(sig,lambda *a:stop.set()) for sig in (signal.SIGINT,signal.SIGTERM)}
+                try:
+                    while not stop.wait(.2):pass
+                finally:
+                    stopped=worker.close()
+                    for sig,handler in previous.items():signal.signal(sig,handler)
+                return 0 if stopped else 1
+            else:
+                if not args.incident:raise ValueError('incident ID required')
+                record=store.get(args.incident)
+                if record is None:parser.exit(3,'Incident not found.\n')
+                if operation=='retry':
+                    if engine_config is None:raise ValueError('retry requires explicit config')
+                    import time
+                    result=store.retry(args.incident,time.time(),args.acknowledge_duplicate_call_risk)
+                    if not result:parser.exit(3,'Retry ineligible, disabled or duplicate-risk acknowledgement required.\n')
+                elif operation=='cancel':
+                    import time
+                    result=store.cancel(args.incident,time.time())
+                elif operation=='timeline':result=dict(timeline=record['timeline'],capture_id=record['capture_id'],capture_status=record['capture_status'])
+                elif operation=='result':
+                    result=record['result']
+                    if result is None:parser.exit(3,'Investigation result not available.\n')
+                else:result={k:v for k,v in record.items() if k!='result'}
+            encoded=json.dumps(result,default=str,indent=2)
+            if args.output:
+                with args.output.open('x') as handle:handle.write(encoded+'\n')
+            else:print(encoded)
+            return 0
         if args.command == 'recorder':
             from .recorder import Recorder, inspect_storage
             if args.operation in ('capture', 'complete', 'delete'):

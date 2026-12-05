@@ -1,7 +1,7 @@
 # Package configuration and integration
 
 The public namespace is `postmortem_copilot`; the local distribution name is
-`postmortem-copilot`. Version 0.3.0 is a local development artifact, not a PyPI release.
+`postmortem-copilot`. Version 0.4.0 is a local development artifact, not a PyPI release.
 Core imports/configuration require only Pydantic; install optional extras only for
 interfaces used. Build dependencies belong in a disposable build environment.
 
@@ -121,3 +121,7 @@ separately approved environment. Core package code has no recovery project or
 repository database default. Legacy raw log/metric helpers retain their broader
 historical query range; investigations and configured MCP tools enforce the bounded
 scope. The active recovery stack is not migrated by these source changes.
+
+Standalone automatic lifecycle configuration and CLI are documented in
+[Automatic incidents](automatic.md); its separate bounded store does not open the
+legacy demo automation database. Detection-only needs no engine/model extra.

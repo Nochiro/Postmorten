@@ -202,9 +202,9 @@ class Recorder:
         else:
             self._stats['evicted_to_loss']+=1;self._loss(data[3],data[4])
 
-    def observe_request(self,status):
+    def observe_request(self,status,duration_ms=None):
         if os.getpid()!=self.pid:return
-        with self._lock:self._summary.observe(dict(event='http.request',status=status))
+        with self._lock:self._summary.observe(dict(event='http.request',status=status,duration_ms=duration_ms))
 
     def submit(self, event, *, counter_observed=False):
         priority, kind = event_class(event)

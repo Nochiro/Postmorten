@@ -9,6 +9,8 @@ Implemented locally: configurable service registries, read-only/fixture evidence
 providers, bounded MCP stdio collection, an injected-model LangGraph pipeline,
 deterministic evidence IDs and claim verification, a working installed CLI, and Flask/ASGI instrumentation with a bounded durable
 SQLite incident flight recorder.
+Standalone automatic detection, bounded capture, durable background jobs and
+persistent drafts with claim verification are also available with explicit model opt-in.
 This package is **not published to PyPI**.
 
 ## Install locally and run the offline example
@@ -76,6 +78,7 @@ open application databases or contact a provider. Real evidence/LLM use requires
 explicit sources and an investigation invocation. No command starts a stack or
 runs chaos. Generated drafts always require human review.
 
+- [Standalone automatic incidents and worker CLI](docs/automatic.md)
 - [Phase 3B throughput, aggregation and counter results](docs/phase3b.md)
 - [Configuration, providers, MCP, CLI and API](docs/package.md)
 - [Independent offline integration](examples/external_app/README.md)

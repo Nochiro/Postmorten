@@ -26,13 +26,13 @@ class Copilot:
         except BlockingIOError: raise  # Explicitly reject shared writers.
         except (OSError, sqlite3.Error) as error:
             self.recorder = UnavailableRecorder(type(error).__name__)
-        self._handlers = {}; self._last_trigger = 0
+        self._handlers = {}; self._last_trigger = 0; self.automatic=None
 
     def record_event(self, name, *, metadata=None, level='INFO', exception=None, **internal):
         # Public names are identifiers, not arbitrary messages. Internal fields are allowlisted.
         try:
             counter_observed=isinstance(name,str) and name=='http.request'
-            if counter_observed:self.recorder.observe_request(internal.get('status'))
+            if counter_observed:self.recorder.observe_request(internal.get('status'),internal.get('duration_ms'))
             if not isinstance(name, str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_.-]{0,63}', name):
                 self.recorder._loss('normal','invalid'); return False
             event = dict(timestamp=time.time(), timestamp_utc=utc(), service=self.service_name, event=name,
@@ -46,6 +46,7 @@ class Copilot:
             if 'status' in internal: event['status'] = int(internal['status'])
             if 'duration_ms' in internal: event['duration_ms'] = max(0, round(float(internal['duration_ms']), 4))
             if exception is not None:
+                if self.automatic:self.automatic.offer('exception')
                 frames = []; tb = exception.__traceback__
                 while tb and len(frames) < 16:
                     frames.append(dict(file=self.privacy.text(Path(tb.tb_frame.f_code.co_filename).name),
@@ -62,6 +63,23 @@ class Copilot:
             return result
         except Exception:
             self.recorder._loss('normal','invalid'); return False
+
+    def enable_automatic_investigation(self,settings=None,config=None,*,embedded_worker=True):
+        if self.automatic:return self.automatic
+        from .automatic import AutomaticLifecycle
+        lifecycle=AutomaticLifecycle(self,settings,config,embedded_worker=embedded_worker)
+        lifecycle.start();self.automatic=lifecycle;return lifecycle
+
+    def signal_failure(self,group='application'):
+        return bool(self.automatic and self.automatic.offer('explicit',group))
+
+    def incidents(self,limit=50):
+        if not self.automatic:raise ValueError('automatic lifecycle not enabled')
+        return self.automatic.store.list(limit)
+
+    def incident(self,incident_id):
+        if not self.automatic:raise ValueError('automatic lifecycle not enabled')
+        return self.automatic.store.get(incident_id)
 
     def mark_incident(self, incident_id=None, **kwargs):
         return self.recorder.capture(incident_id, service=self.service_name, **kwargs)
@@ -129,8 +147,9 @@ class Copilot:
     def flush(self): return self.recorder.flush()
     def stats(self): return self.recorder.stats()
     def close(self):
+        stopped=self.automatic.close() if self.automatic else True
         for logger in list(self._handlers): self.detach_logging(logger)
-        return self.recorder.close()
+        return self.recorder.close() if stopped else False
     def __enter__(self): return self
     def __exit__(self, *args): self.close()
 
@@ -185,8 +204,8 @@ class UnavailableRecorder:
         with self._lock: return dict(self._stats, writer_alive=False, queued=0, unavailable=True, error_type=self.error_type,request_counters=self._summary.counters())
     def _loss(self, priority, kind, count=1):
         self._inc('dropped',count); self._inc(f'drop_{priority}_{kind}',count)
-    def observe_request(self,status):
-        with self._lock:self._summary.observe(dict(event='http.request',status=status))
+    def observe_request(self,status,duration_ms=None):
+        with self._lock:self._summary.observe(dict(event='http.request',status=status,duration_ms=duration_ms))
     def submit(self, event, *, counter_observed=False):
         if not counter_observed and event.get('event')=='http.request':self.observe_request(event.get('status'))
         from .recorder import event_class

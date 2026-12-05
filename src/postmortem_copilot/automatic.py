@@ -1,0 +1,249 @@
+"""Standalone detector coordinator and owned durable background worker."""
+import asyncio
+from collections import Counter,deque
+from contextlib import closing
+from dataclasses import replace
+import fcntl
+import json
+import math
+import os
+from pathlib import Path
+import queue
+import re
+import sqlite3
+import threading
+import time
+import uuid
+from .automatic_models import AutomaticSettings
+from .config import CopilotConfig,ServiceRegistry
+from .detectors import Detectors
+from .incident_store import LifecycleStore,TERMINAL
+from .privacy import Privacy
+from .recorder import inspect_storage,utc
+
+
+def automatic_config(service,storage):
+    return CopilotConfig(services=[{'name':service,'metrics':{}}],evidence={'logs':'recorder','recorder_path':Path(storage).resolve()})
+
+
+def check_config(config,storage):
+    if config.evidence.logs!='recorder' or config.evidence.recorder_path is None or config.evidence.recorder_path.resolve()!=Path(storage).resolve():
+        raise ValueError('automatic mode requires this explicit recorder source')
+    if config.mcp.enabled or any(getattr(config.evidence,key)!='disabled' for key in ('metrics','runtime','alerts')):
+        raise ValueError('standalone automatic mode uses recorder evidence; other sources must be disabled')
+
+
+def sanitized_result(result,privacy,limit):
+    if len(json.dumps(result,default=str).encode())>limit:raise ValueError('result byte cap')
+    policy=replace(privacy,max_text=4096);changed=False;nodes=0
+    def scrub(value,depth=0):
+        nonlocal nodes,changed
+        nodes+=1
+        if nodes>20000 or depth>24:raise ValueError('result structure cap')
+        if isinstance(value,str):
+            safe=policy.text(value);changed|=safe!=value;return safe
+        if isinstance(value,dict):return {policy.text(str(k)):scrub(v,depth+1) for k,v in value.items()}
+        if isinstance(value,(list,tuple)):return [scrub(v,depth+1) for v in value]
+        if value is None or isinstance(value,(bool,int,float)):return value
+        raise ValueError('unsupported result value')
+    safe=scrub(result)
+    gate=safe.get('claim_verification')
+    if not safe.get('draft') or not isinstance(gate,dict) or not gate.get('human_review_required'):raise ValueError('missing deterministic verification')
+    safe['review_status']='blocked' if gate.get('approval_blocked') or changed else 'needs_review'
+    if changed:
+        gate['approval_blocked']=True;gate.setdefault('gate_errors',[]).append('Result privacy transformation; verification requires human review.')
+    return safe
+
+
+class AutomaticWorker:
+    """One lease-holding worker. Claims are atomic; uncertain external calls never auto replay."""
+    def __init__(self,store,config,settings,*,privacy=None,clock=time.time,engine=None):
+        check_config(config,store.directory)
+        self.store=store;self.config=config;self.settings=settings;self.clock=clock;self.privacy=privacy or Privacy()
+        self.engine=engine;self.owner=uuid.uuid4().hex;self.lease=None;self.closed=threading.Event();self.thread=None;self.errors=0;self.tick_lock=threading.Lock()
+    def acquire(self):
+        if self.lease and not self.lease.closed:return
+        if not self.settings.automatic_model:raise ValueError('automatic model execution requires explicit opt-in')
+        self.lease=os.fdopen(os.open(self.store.directory/'sdk_worker.lock',os.O_CREAT|os.O_RDWR,0o600),'a')
+        try:
+            fcntl.flock(self.lease,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            self.store.recover(self.clock(),self.config.llm.mode=='deterministic')
+        except BaseException:self.lease.close();self.lease=None;raise
+    def start(self):
+        if self.closed.is_set():raise ValueError('create a new worker after close')
+        if self.thread and self.thread.is_alive():return
+        self.acquire();self.thread=threading.Thread(target=self._run,name='copilot-investigator',daemon=True);self.thread.start()
+    def heartbeat(self,state):
+        with self.store.transaction() as db:self.store._status(db,'worker',dict(owner=self.owner,recorded_state=state,at=self.clock(),lease_until=self.clock()+self.settings.investigation_timeout+5))
+    async def tick(self):
+        if self.lease is None or self.lease.closed:raise ValueError('worker lease required')
+        if not self.tick_lock.acquire(blocking=False):return False
+        try:return await self._tick()
+        finally:
+            self.tick_lock.release()
+            if self.closed.is_set() and self.thread is None and self.lease:
+                self.lease.close();self.lease=None
+
+    async def _tick(self):
+        now=self.clock()
+        # If the SDK owner died, the hard deadline can still finalize known captures.
+        for record in self.store.list(self.settings.max_incidents,active=True):
+            if record['state']=='detected' and now>=record['capture_deadline']:
+                self.store.capture(record['id'],'owner interrupted before capture acknowledgement',now)
+            self.store.advance(record['id'],now,deadline_only=True)
+        # No prior tick is executing here; an owned running row means persistence failed.
+        with closing(self.store.connect(True)) as db:
+            stuck=[row[0] for row in db.execute("SELECT id FROM jobs WHERE state='running' AND owner=?",(self.owner,))]
+        for ident in stuck:self.store.finish(ident,self.owner,now,error='Previous result persistence uncertain; no automatic replay')
+        self.heartbeat('idle')
+        record=self.store.claim(self.owner,now)
+        if not record:return False
+        ident=record['id'];self.heartbeat('investigating')
+        try:
+            if self.engine is None:
+                from .engine import InvestigationEngine
+                self.engine=InvestigationEngine(self.config)
+            request=dict(incident_id=ident,affected_services=[record['service']],start_time=utc(record['start_time']),
+                         end_time=utc(max(record['end_time'],record['start_time']+.001)),trigger_reason='Automatic detector: '+','.join(sorted(record['signals'])))
+            result=await asyncio.wait_for(self.engine.ainvestigate(request),self.settings.investigation_timeout)
+            if result.get('error') or not result.get('draft'):raise ValueError('investigation failed')
+            from ._pipeline.steps import verify_claims
+            old_errors=result.get('claim_verification',{}).get('gate_errors',[])
+            result.update(verify_claims(result))
+            if old_errors:
+                result['claim_verification']['approval_blocked']=True
+                result['claim_verification'].setdefault('gate_errors',[]).extend(e for e in old_errors if e not in result['claim_verification']['gate_errors'])
+            # The canonical engine already executes the deterministic verifier. Keep actual
+            # claim results, and additionally block if capture/reset/concurrent signals are uncertain.
+            current=self.store.get(ident)
+            gaps=[]
+            try:
+                captured=inspect_storage(self.store.directory,'inspect',incident_id=record['capture_id'],limit=1)
+                capture=captured['capture']
+                if not capture.get('evidence_complete'):gaps.append('Capture partial, coarse, interrupted or missing pre-window evidence.')
+            except (ValueError,OSError,sqlite3.Error):gaps.append('Capture unavailable; evidence absence is unknown.')
+            if current['version']!=record['version']:gaps.append('New signals arrived during investigation; snapshot may be stale.')
+            detector_metadata=self.store.status()['metadata'].get('detector',{})
+            if detector_metadata.get('signal_drops'):gaps.append('Detector signal loss reported; coverage incomplete.')
+            if detector_metadata.get('epoch')!=record['observation'].get('epoch'):gaps.append('Counter epoch changed or detector observation unavailable.')
+            if not record['observation'].get('complete'):gaps.append('Detector observation window incomplete or signal-only.')
+            if gaps:
+                result['claim_verification']['approval_blocked']=True
+                result['claim_verification'].setdefault('gate_errors',[]).extend(gaps)
+            result['automatic_context']=dict(capture_id=record['capture_id'],signals=record['signals'],observation=record['observation'],
+                recovery_status=current['recovery_status'],attempt=record['attempts'],duplicate_call_risk=record.get('duplicate_call_risk',False),coverage_gaps=gaps)
+            result=sanitized_result(result,self.privacy,self.settings.max_result_bytes)
+            self.store.finish(ident,self.owner,self.clock(),result=result)
+        except asyncio.CancelledError:
+            self.store.finish(ident,self.owner,self.clock(),error='interrupted; external call outcome unknown')
+            raise
+        except Exception as error:
+            self.store.finish(ident,self.owner,self.clock(),error='Investigation failed: '+type(error).__name__)
+        return True
+    async def run(self):
+        while not self.closed.is_set():
+            try:await self.tick()
+            except Exception:self.errors+=1
+            await asyncio.sleep(self.settings.poll_seconds)
+    def _run(self):
+        try:asyncio.run(self.run())
+        finally:
+            if self.lease:self.lease.close();self.lease=None
+    def close(self):
+        self.closed.set()
+        if self.thread:self.thread.join(min(30,self.settings.investigation_timeout+self.settings.poll_seconds+1))
+        if self.thread is None and self.lease and not self.tick_lock.locked():self.lease.close();self.lease=None
+        return not self.tick_lock.locked() and (not self.thread or not self.thread.is_alive())
+
+
+class AutomaticLifecycle:
+    def __init__(self,copilot,settings=None,config=None,*,clock=time.time,embedded_worker=True):
+        self.copilot=copilot;self.settings=settings or AutomaticSettings();self.clock=clock;self.pid=os.getpid()
+        storage=getattr(copilot.recorder,'storage',None)
+        if storage is None:raise ValueError('automatic startup requires available recorder storage')
+        self.config=config or automatic_config(copilot.service_name,storage);check_config(self.config,storage)
+        ServiceRegistry(self.config).require(copilot.service_name)
+        if any(copilot.privacy.text(value)!=value for value in self.settings.signal_groups.values()):raise ValueError('signal groups must be nonsecret static identifiers')
+        if self.settings.pre_seconds+self.settings.deadline_seconds>min(copilot.recorder.settings.max_capture_seconds,self.config.limits.max_window_seconds):
+            raise ValueError('automatic windows exceed recorder capture bounds')
+        self.store=LifecycleStore(storage,self.settings);self.detectors=Detectors(self.settings)
+        self.signals=queue.Queue(self.settings.signal_capacity);self.signal_drops=0;self.signal_lock=threading.Lock();self.exceptions=deque(maxlen=math.ceil(self.settings.window_seconds/self.settings.poll_seconds)+3);self.errors=0;self.inflight_signals=0;self.last_signal={};self.closed=threading.Event();self.thread=None;self.shutdown_drained=False;self.shutdown_ok=True
+        self.worker=AutomaticWorker(self.store,self.config,self.settings,privacy=copilot.privacy,clock=clock) if embedded_worker and self.settings.automatic_model else None
+    def offer(self,kind,group=None):
+        if os.getpid()!=self.pid or self.closed.is_set():return False
+        if kind not in ('exception','explicit'):raise ValueError('unsupported application signal')
+        if group is not None and not re.fullmatch(r'[A-Za-z][A-Za-z0-9_.-]{0,63}',group):raise ValueError('invalid signal group')
+        if group is not None and self.copilot.privacy.text(group)!=group:
+            with self.signal_lock:self.signal_drops+=1
+            return False
+        try:self.signals.put_nowait((kind,group));return True
+        except queue.Full:
+            with self.signal_lock:self.signal_drops+=1
+            return False
+    def start(self):
+        if self.thread and self.thread.is_alive():return self
+        if self.worker:self.worker.start()
+        self.thread=threading.Thread(target=self._run,name='copilot-detector',daemon=True);self.thread.start();return self
+    def tick(self):
+        self.inflight_signals=0
+        try:return self._tick()
+        except Exception:
+            self.errors+=1
+            with self.signal_lock:self.signal_drops+=self.inflight_signals
+            raise
+        finally:self.inflight_signals=0
+
+    def _tick(self):
+        now=self.clock();counters=self.copilot.stats()['request_counters']
+        fired,recovered,observation=self.detectors.evaluate(counters,now)
+        pending=Counter()
+        for _ in range(self.settings.signal_capacity):
+            try:pending[self.signals.get_nowait()]+=1
+            except queue.Empty:break
+        self.inflight_signals=sum(pending.values())
+        exceptions=sum(count for (kind,_),count in pending.items() if kind=='exception')
+        self.exceptions.append((now,exceptions))
+        while self.exceptions and self.exceptions[0][0]<now-self.settings.window_seconds:self.exceptions.popleft()
+        for (kind,group),count in pending.items():
+            if kind=='exception' and sum(item[1] for item in self.exceptions)<self.settings.exception_minimum:
+                self.inflight_signals-=count;continue
+            family=group or self.settings.signal_groups.get(kind,'application')
+            if len(self.last_signal)<self.settings.max_active or family in self.last_signal:self.last_signal[family]=now
+            for _ in range(count):
+                self.store.signal(self.copilot.service_name,family,kind,now,dict(observation,signal_count=count));self.inflight_signals-=1
+        for kind in fired:
+            family=self.settings.signal_groups[kind]
+            if len(self.last_signal)<self.settings.max_active or family in self.last_signal:self.last_signal[family]=now
+            self.store.signal(self.copilot.service_name,family,kind,now,observation)
+        for record in self.store.monitoring():
+            ident=record['id']
+            if record['state']=='detected':
+                exists=any(c['id']==ident for c in inspect_storage(self.store.directory,'captures',limit=64))
+                capture=ident if exists else self.copilot.mark_incident(ident,pre_seconds=self.settings.pre_seconds,
+                    post_seconds=self.settings.deadline_seconds,detected_at=utc(record['detected_at']),trigger='automatic')
+                self.store.capture(ident,'acknowledged' if capture else 'failed',now)
+            kinds=set(record['signals'])
+            rate_ok=all(recovered.get(kind,False) for kind in kinds if kind in ('http_5xx','latency'))
+            quiet_ok=not kinds.intersection({'exception','explicit'}) or now-record['last_signal_at']>=self.settings.quiet_seconds
+            is_recovered=rate_ok and quiet_ok
+            self.store.advance(ident,now,recovered=is_recovered,recovery_status='observed_recovery' if kinds.intersection({'http_5xx','latency'}) else 'observed_quiet')
+            current=self.store.get(ident)
+            if current.get('end_time') and record.get('end_time') is None:
+                self.copilot.recorder.complete(ident)
+        with self.store.transaction() as db:self.store._status(db,'detector',dict(at=now,observation_status=self.detectors.status,resets=self.detectors.resets,signal_drops=self.signal_drops,errors=self.errors,epoch=counters['epoch']))
+    def _run(self):
+        while not self.closed.wait(self.settings.poll_seconds):
+            try:self.tick()
+            except Exception:pass
+    def close(self):
+        self.closed.set()
+        if self.worker:self.worker.closed.set()
+        if self.thread:self.thread.join(self.settings.poll_seconds+self.copilot.recorder.settings.shutdown_seconds+1)
+        monitor_stopped=not self.thread or not self.thread.is_alive()
+        if monitor_stopped and not self.shutdown_drained:
+            try:self.tick()
+            except Exception:self.shutdown_ok=False
+            self.shutdown_drained=True
+        worker_stopped=self.worker.close() if self.worker else True
+        return monitor_stopped and worker_stopped and self.shutdown_ok
+    def status(self):return dict(self.store.status(),monitor_alive=bool(self.thread and self.thread.is_alive()),storage_errors=self.errors,signal_drops=self.signal_drops)
