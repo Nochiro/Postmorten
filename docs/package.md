@@ -1,7 +1,7 @@
 # Package configuration and integration
 
 The public namespace is `postmortem_copilot`; the local distribution name is
-`postmortem-copilot`. Version 0.2.0 is a local development artifact, not a PyPI release.
+`postmortem-copilot`. Version 0.3.0 is a local development artifact, not a PyPI release.
 Core imports/configuration require only Pydantic; install optional extras only for
 interfaces used. Build dependencies belong in a disposable build environment.
 
@@ -22,7 +22,8 @@ See `examples/external_app/config.json` for a complete safe fixture example.
   duplicate registrations/dependencies, unknown dependencies and metric expressions
   are rejected. Dependency cycles are permitted; services can call one another.
 - `evidence`: each of logs/metrics/runtime/alerts is explicitly selected. Logs:
-  disabled/fixture/sqlite plus explicit sqlite_path. Metrics and alerts:
+  disabled/fixture/sqlite plus explicit sqlite_path, or recorder with explicit
+  recorder_path (see [instrumentation and flight recorder](recorder.md)). Metrics and alerts:
   disabled/fixture/prometheus plus prometheus_url. Runtime: disabled/fixture/docker
   plus docker_project and per-service container names. No Docker is needed for
   disabled/fixture integrations. Fixture data is supplied by the operator.

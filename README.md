@@ -7,7 +7,8 @@ checkout demo is a reference integration, not a required application topology.
 
 Implemented locally: configurable service registries, read-only/fixture evidence
 providers, bounded MCP stdio collection, an injected-model LangGraph pipeline,
-deterministic evidence IDs and claim verification, and a working installed CLI.
+deterministic evidence IDs and claim verification, a working installed CLI, and Flask/ASGI instrumentation with a bounded durable
+SQLite incident flight recorder.
 This package is **not published to PyPI**.
 
 ## Install locally and run the offline example
@@ -35,6 +36,26 @@ A wheel can also be built with `python -m build --wheel` in an isolated build
 environment, then installed with `python -m pip install 'PATH_TO_WHEEL[engine,mcp]'`.
 Installed use requires neither an editable install nor PYTHONPATH configuration.
 
+## Instrument your Python application
+
+Install the local wheel with `[flask]` or `[http]` for FastAPI. No monitoring stack
+or LLM key is needed:
+
+```python
+from postmortem_copilot import Copilot
+copilot = Copilot(service_name="payment-api", storage_path="./copilot-data")
+copilot.instrument(app)  # Flask or FastAPI, before serving
+copilot.record_event("payment.checked", metadata={"count": 1})
+# During shutdown, after draining requests:
+assert copilot.flush()
+assert copilot.close()
+```
+
+See [instrumentation, privacy, storage, captures and CLI](docs/recorder.md).
+`examples/flight_recorder.py` demonstrates actual recorded telemetry and an
+explicitly simulated investigation outside the source tree. Collection is bounded;
+full queues/storage drop events with counters. One process per recorder directory.
+
 ## Python API
 
 ```python
@@ -59,7 +80,7 @@ runs chaos. Generated drafts always require human review.
 - [Isolated development and guarded regression tests](docs/development.md)
 - [Existing recovery launcher](docs/startup.md) — existing demo workspace only
 
-The core installation needs Pydantic. Optional extras are `engine` (LangGraph),
+The core installation needs Pydantic. Optional extras are `flask` (Flask instrumentation), `engine` (LangGraph),
 `mcp` (MCP v1 stdio), `evidence` (bounded HTTP sources), `groq` (explicit Groq model adapter), and `http` (FastAPI/
 Uvicorn). Real Groq credentials are read only from the specifically configured
 environment variable when model execution is explicitly requested; no `.env`

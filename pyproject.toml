@@ -4,13 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "postmortem-copilot"
-version = "0.2.0"
+version = "0.3.0"
 description = "Configurable evidence-backed incident investigations with a deterministic claim gate"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["pydantic==2.13.4"]
 
 [project.optional-dependencies]
+flask = ["Flask==3.1.3"]
 evidence = ["httpx==0.28.1"]
 engine = ["langgraph==1.2.11"]
 mcp = ["mcp>=1.28,<2", "langchain-mcp-adapters==0.3.2"]

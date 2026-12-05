@@ -198,6 +198,9 @@ class DockerRuntime:
 def configured_providers(config):
     disabled = DisabledProvider(); fixture = FixtureProvider(config.evidence.fixture)
     logs = SQLiteLogs(config) if config.evidence.logs == 'sqlite' else fixture if config.evidence.logs == 'fixture' else disabled
+    if config.evidence.logs == "recorder":
+        from .recorder_provider import RecorderProvider
+        logs = RecorderProvider(config)
     prometheus = Prometheus(config)
     metrics = prometheus if config.evidence.metrics == 'prometheus' else fixture if config.evidence.metrics == 'fixture' else disabled
     alerts = prometheus if config.evidence.alerts == 'prometheus' else fixture if config.evidence.alerts == 'fixture' else disabled

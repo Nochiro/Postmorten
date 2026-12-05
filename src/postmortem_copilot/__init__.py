@@ -1,11 +1,14 @@
 """Small public API. Importing the package performs no application I/O."""
 from .config import CopilotConfig, Service, ServiceRegistry, load_config
 
-__version__ = "0.2.0"
-__all__ = ["CopilotConfig", "Service", "ServiceRegistry", "load_config", "InvestigationEngine"]
+__version__ = "0.3.0"
+__all__ = ["CopilotConfig", "Service", "ServiceRegistry", "load_config", "InvestigationEngine", "Copilot"]
 
 
 def __getattr__(name):
+    if name == "Copilot":
+        from .sdk import Copilot
+        return Copilot
     if name == "InvestigationEngine":
         from .engine import InvestigationEngine
         return InvestigationEngine

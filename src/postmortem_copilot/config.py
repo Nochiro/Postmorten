@@ -60,11 +60,12 @@ class Limits(Settings):
 
 
 class EvidenceSettings(Settings):
-    logs: Literal["disabled", "fixture", "sqlite"] = "disabled"
+    logs: Literal["disabled", "fixture", "sqlite", "recorder"] = "disabled"
     metrics: Literal["disabled", "fixture", "prometheus"] = "disabled"
     runtime: Literal["disabled", "fixture", "docker"] = "disabled"
     alerts: Literal["disabled", "fixture", "prometheus"] = "disabled"
     sqlite_path: Path | None = None
+    recorder_path: Path | None = None
     prometheus_url: str | None = None
     docker_project: str | None = None
     fixture: dict = Field(default_factory=dict)
@@ -88,6 +89,8 @@ class EvidenceSettings(Settings):
 
     @model_validator(mode="after")
     def sources(self):
+        if self.logs == "recorder" and self.recorder_path is None:
+            raise ValueError("recorder logs require an explicit recorder_path")
         if self.logs == "sqlite" and self.sqlite_path is None:
             raise ValueError("sqlite logs require an explicit sqlite_path")
         if (self.metrics == "prometheus" or self.alerts == "prometheus") and not self.prometheus_url:
@@ -169,7 +172,7 @@ class ServiceRegistry:
 def load_config(path: str | Path) -> CopilotConfig:
     path = Path(path).resolve()
     config = CopilotConfig.model_validate_json(path.read_bytes())
-    for owner, field in [(config.evidence, "sqlite_path"), (config.storage, "results_directory")]:
+    for owner, field in [(config.evidence, "recorder_path"), (config.evidence, "sqlite_path"), (config.storage, "results_directory")]:
         value = getattr(owner, field)
         if value is not None and not value.is_absolute():
             setattr(owner, field, (path.parent / value).resolve())
