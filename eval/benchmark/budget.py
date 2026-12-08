@@ -67,12 +67,28 @@ class Ledger:
         return json.loads(row[0]) if row else {}
     def delay(self,estimated):
         q=self.quota();now=self.clock()
-        if q.get('daily_exhausted'):raise BudgetStop('provider.daily_quota_exhausted')
+        if q.get('daily_exhausted') and not q.get('probe_once'):raise BudgetStop('provider.daily_quota_exhausted')
         if q.get('token_limit') and estimated>q['token_limit']:raise BudgetStop('request.exceeds_observed_account_tpm')
         delay=max(0,q.get('retry_until',0)-now)
         if q.get('remaining_requests',1)<=0:delay=max(delay,q.get('requests_reset_at',q.get('observed_at',now)+60)-now)
         if q.get('remaining_tokens',estimated)>=0 and q.get('remaining_tokens',estimated)<estimated:delay=max(delay,q.get('tokens_reset_at',q.get('observed_at',now)+60)-now)
         return max(0,delay)
+    def authorize_quota_recheck(self,*,free_plan_verified=False,model_available=False):
+        """Explicit operator-authorized one-request recheck, never an automatic renewal."""
+        if free_plan_verified is not True or model_available is not True:raise BudgetStop('quota_recheck.proof_required')
+        with self.exclusive(),self.db() as db:
+            q=self.quota()
+            if not q.get('daily_exhausted'):raise BudgetStop('quota_recheck.not_exhausted')
+            if q.get('probe_once') or q.get('probe_attempt'):raise BudgetStop('quota_recheck.already_authorized')
+            boundary=q.get('retry_until')
+            if not boundary or self.clock()<boundary:raise BudgetStop('quota_recheck.provider_reset_pending')
+            if db.execute("SELECT 1 FROM attempts WHERE state IN ('pending','unknown') AND id NOT IN (SELECT id FROM acknowledgements)").fetchone():raise BudgetStop('quota_recheck.unknown_outcome')
+            old=db.execute("SELECT value FROM metadata WHERE key='quota_rechecks'").fetchone()
+            history=json.loads(old[0]) if old else []
+            history.append(dict(authorized_at=self.clock(),prior_quota=q,policy='Explicit manual one-request recheck after provider retry information elapsed; all accounting retained.'))
+            q=dict(q,probe_once=True)
+            db.execute("INSERT OR REPLACE INTO metadata VALUES('quota_rechecks',?)",(json.dumps(history,sort_keys=True),))
+            db.execute("INSERT OR REPLACE INTO metadata VALUES('quota',?)",(json.dumps(q,sort_keys=True),))
     def reserve(self,run,input_upper,output_cap,*,estimated=None,wait=0):
         if any(type(n) is not int or n<0 for n in (input_upper,output_cap)):raise BudgetStop('reservation.invalid')
         estimated=estimated if estimated is not None else input_upper+output_cap
@@ -82,6 +98,10 @@ class Ledger:
             if db.execute('SELECT COUNT(*) FROM attempts WHERE run=?',(run,)).fetchone()[0]>=6:raise BudgetStop('investigation.six_attempt_limit')
             if self.delay(estimated)>0:raise BudgetStop('provider.reset_pending')
             cur=db.execute("INSERT INTO attempts(run,started,reserved,estimated,output_cap,state,wait) VALUES(?,?,?,?,?,'pending',?)",(run,self.clock(),input_upper+output_cap,estimated,output_cap,wait))
+            q=self.quota()
+            if q.get('probe_once'):
+                q.update(probe_once=False,probe_attempt=cur.lastrowid)
+                db.execute("INSERT OR REPLACE INTO metadata VALUES('quota',?)",(json.dumps(q,sort_keys=True),))
             return cur.lastrowid
     def finish(self,ident,*,usage=None,status=None,headers=None,error=None):
         normalized=normalize_usage(usage);now=self.clock();headers={str(k).lower():v for k,v in (headers or {}).items()};q=self.quota()
@@ -90,6 +110,9 @@ class Ledger:
             except (KeyError,ValueError,TypeError):pass
         for name,field in [('x-ratelimit-reset-requests','requests_reset_at'),('x-ratelimit-reset-tokens','tokens_reset_at')]:
             if name in headers:q[field]=now+reset_seconds(headers[name])
+        if q.get('probe_attempt')==ident:
+            q.pop('probe_attempt')
+            q['daily_exhausted']=not (status is not None and 200<=status<300)
         q['observed_at']=now
         if q.get('request_limit') and q.get('remaining_requests')==0:q['daily_exhausted']=True
         if status==429:

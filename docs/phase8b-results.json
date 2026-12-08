@@ -1,0 +1,1202 @@
+{
+  "schema_version": "1.0",
+  "phase": "8B",
+  "baseline_parent": "d99b19a6f280572f6d2d58c6bbd1c7f06fb4adb5",
+  "baseline_completion": {
+    "direct": "10/10",
+    "fixed": "8/10",
+    "agentic": "4/10 (40%)"
+  },
+  "phase8_failure_breakdown": [
+    {
+      "run_id": "2a564130f26c-case-003-fixed-0",
+      "case_id": "case-003",
+      "strategy": "fixed",
+      "repeat": 0,
+      "status": "failed",
+      "category": "uncertain_external_outcome",
+      "stage": "finalization_or_model_call",
+      "termination_reason": "execution_failed",
+      "finalization": null,
+      "certainty": "remote outcome unknown; detailed timeout/interruption cause may be unavailable",
+      "model_attempts": 3,
+      "successful_http_calls": 2,
+      "unknown_outcomes": 1,
+      "response_validation": [],
+      "rejected_actions": {},
+      "rejected_response_retained": false
+    },
+    {
+      "run_id": "dbd1363d176d-case-003-agentic-0",
+      "case_id": "case-003",
+      "strategy": "agentic",
+      "repeat": 0,
+      "status": "incomplete",
+      "category": "local_draft_validation",
+      "stage": "finalization",
+      "termination_reason": "no_new_evidence",
+      "finalization": "partial_draft_invalid:ValueError",
+      "certainty": "final draft rejected locally; original ValueError records do not retain the precise invalid content",
+      "model_attempts": 2,
+      "successful_http_calls": 2,
+      "unknown_outcomes": 0,
+      "response_validation": [],
+      "rejected_actions": {
+        "time_scope": 2,
+        "service_scope": 1
+      },
+      "rejected_response_retained": false
+    },
+    {
+      "run_id": "dbd1363d176d-case-005-agentic-0",
+      "case_id": "case-005",
+      "strategy": "agentic",
+      "repeat": 0,
+      "status": "incomplete",
+      "category": "local_draft_validation",
+      "stage": "finalization",
+      "termination_reason": "no_new_evidence",
+      "finalization": "partial_draft_invalid:ValueError",
+      "certainty": "final draft rejected locally; original ValueError records do not retain the precise invalid content",
+      "model_attempts": 2,
+      "successful_http_calls": 2,
+      "unknown_outcomes": 0,
+      "response_validation": [],
+      "rejected_actions": {
+        "time_scope": 2,
+        "service_scope": 1
+      },
+      "rejected_response_retained": false
+    },
+    {
+      "run_id": "dbd1363d176d-case-006-agentic-0",
+      "case_id": "case-006",
+      "strategy": "agentic",
+      "repeat": 0,
+      "status": "incomplete",
+      "category": "local_draft_validation",
+      "stage": "finalization",
+      "termination_reason": "no_new_evidence",
+      "finalization": "partial_draft_invalid:ValueError",
+      "certainty": "final draft rejected locally; original ValueError records do not retain the precise invalid content",
+      "model_attempts": 2,
+      "successful_http_calls": 2,
+      "unknown_outcomes": 0,
+      "response_validation": [],
+      "rejected_actions": {
+        "time_scope": 2,
+        "service_scope": 1
+      },
+      "rejected_response_retained": false
+    },
+    {
+      "run_id": "dbd1363d176d-case-007-agentic-0",
+      "case_id": "case-007",
+      "strategy": "agentic",
+      "repeat": 0,
+      "status": "incomplete",
+      "category": "uncertain_external_outcome",
+      "stage": "finalization_or_model_call",
+      "termination_reason": "invalid_model_response:TimeoutError",
+      "finalization": "partial:invalid_model_response:TimeoutError",
+      "certainty": "remote outcome unknown; detailed timeout/interruption cause may be unavailable",
+      "model_attempts": 2,
+      "successful_http_calls": 1,
+      "unknown_outcomes": 1,
+      "response_validation": [],
+      "rejected_actions": {
+        "time_scope": 2,
+        "tool_unavailable": 1
+      },
+      "rejected_response_retained": false
+    },
+    {
+      "run_id": "dbd1363d176d-case-008-agentic-0",
+      "case_id": "case-008",
+      "strategy": "agentic",
+      "repeat": 0,
+      "status": "incomplete",
+      "category": "local_draft_validation",
+      "stage": "finalization",
+      "termination_reason": "no_new_evidence",
+      "finalization": "partial_draft_invalid:ValueError",
+      "certainty": "final draft rejected locally; original ValueError records do not retain the precise invalid content",
+      "model_attempts": 2,
+      "successful_http_calls": 2,
+      "unknown_outcomes": 0,
+      "response_validation": [],
+      "rejected_actions": {
+        "time_scope": 1,
+        "tool_unavailable": 1,
+        "service_scope": 1
+      },
+      "rejected_response_retained": false
+    },
+    {
+      "run_id": "dbd1363d176d-case-009-fixed-0",
+      "case_id": "case-009",
+      "strategy": "fixed",
+      "repeat": 0,
+      "status": "failed",
+      "category": "unresolved_pipeline_failure",
+      "stage": "unrecorded",
+      "termination_reason": "execution_failed",
+      "finalization": null,
+      "certainty": "generic pipeline error; no precise mechanism can be recovered from the saved artifact",
+      "model_attempts": 3,
+      "successful_http_calls": 3,
+      "unknown_outcomes": 0,
+      "response_validation": [],
+      "rejected_actions": {},
+      "rejected_response_retained": false
+    },
+    {
+      "run_id": "dbd1363d176d-case-009-agentic-0",
+      "case_id": "case-009",
+      "strategy": "agentic",
+      "repeat": 0,
+      "status": "incomplete",
+      "category": "local_draft_validation",
+      "stage": "finalization",
+      "termination_reason": "no_new_evidence",
+      "finalization": "partial_draft_invalid:ValueError",
+      "certainty": "final draft rejected locally; original ValueError records do not retain the precise invalid content",
+      "model_attempts": 2,
+      "successful_http_calls": 2,
+      "unknown_outcomes": 0,
+      "response_validation": [],
+      "rejected_actions": {
+        "time_scope": 2,
+        "service_scope": 1
+      },
+      "rejected_response_retained": false
+    },
+    {
+      "run_id": "e84c6fed6b8f-case-001-agentic-1",
+      "case_id": "case-001",
+      "strategy": "agentic",
+      "repeat": 1,
+      "status": "incomplete",
+      "category": "local_draft_validation",
+      "stage": "finalization",
+      "termination_reason": "no_new_evidence",
+      "finalization": "partial_draft_invalid:ValueError",
+      "certainty": "final draft rejected locally; original ValueError records do not retain the precise invalid content",
+      "model_attempts": 2,
+      "successful_http_calls": 2,
+      "unknown_outcomes": 0,
+      "response_validation": [],
+      "rejected_actions": {
+        "tool_unavailable": 3
+      },
+      "rejected_response_retained": false
+    },
+    {
+      "run_id": "e84c6fed6b8f-case-001-agentic-2",
+      "case_id": "case-001",
+      "strategy": "agentic",
+      "repeat": 2,
+      "status": "incomplete",
+      "category": "local_draft_validation",
+      "stage": "finalization",
+      "termination_reason": "no_new_evidence",
+      "finalization": "partial_draft_invalid:ValueError",
+      "certainty": "final draft rejected locally; original ValueError records do not retain the precise invalid content",
+      "model_attempts": 2,
+      "successful_http_calls": 2,
+      "unknown_outcomes": 0,
+      "response_validation": [],
+      "rejected_actions": {
+        "tool_unavailable": 3
+      },
+      "rejected_response_retained": false
+    },
+    {
+      "run_id": "c6d3f7679ecc-case-001-direct-0",
+      "case_id": "case-001",
+      "strategy": "direct",
+      "repeat": 0,
+      "status": "failed",
+      "category": "provider_quota",
+      "stage": "model_call",
+      "termination_reason": "BudgetStop:provider.daily_quota_exhausted",
+      "finalization": null,
+      "certainty": "provider rejection recorded; not an implementation success",
+      "model_attempts": 1,
+      "successful_http_calls": 0,
+      "unknown_outcomes": 0,
+      "response_validation": [],
+      "rejected_actions": {},
+      "rejected_response_retained": false
+    }
+  ],
+  "phase8_base_incomplete": 8,
+  "phase8_repeat_incomplete": 2,
+  "phase8_matched_quota_blocked": 1,
+  "phase8_other_failed_pilots_preserved": true,
+  "pilot_failures": [
+    {
+      "run_id": "b2c7aa2c5540-case-003-agentic-0",
+      "case_id": "case-003",
+      "strategy": "agentic",
+      "repeat": 0,
+      "status": "incomplete",
+      "category": "local_draft_validation",
+      "stage": "finalization",
+      "termination_reason": "repeated_query",
+      "finalization": "partial_draft_invalid:draft.distinction_missing",
+      "certainty": "final draft rejected locally; original ValueError records do not retain the precise invalid content",
+      "model_attempts": 4,
+      "successful_http_calls": 4,
+      "unknown_outcomes": 0,
+      "response_validation": [
+        {
+          "attempt": 3,
+          "code": "draft.distinction_missing",
+          "stage": "finalization"
+        },
+        {
+          "attempt": 4,
+          "code": "draft.distinction_missing",
+          "stage": "finalization"
+        }
+      ],
+      "rejected_actions": {
+        "equivalent_query": 3
+      },
+      "rejected_response_retained": false
+    },
+    {
+      "run_id": "b2c7aa2c5540-case-005-agentic-0",
+      "case_id": "case-005",
+      "strategy": "agentic",
+      "repeat": 0,
+      "status": "incomplete",
+      "category": "provider_quota",
+      "stage": "model_call",
+      "termination_reason": "provider_quota",
+      "finalization": "partial:provider_quota",
+      "certainty": "provider rejection recorded; not an implementation success",
+      "model_attempts": 2,
+      "successful_http_calls": 1,
+      "unknown_outcomes": 0,
+      "response_validation": [
+        {
+          "attempt": 2,
+          "code": "provider_quota",
+          "stage": "planning"
+        }
+      ],
+      "rejected_actions": {
+        "equivalent_query": 1
+      },
+      "rejected_response_retained": false
+    }
+  ],
+  "pilot_planned_cases": 6,
+  "pilot_attempted_cases": 2,
+  "pilot_unstarted_cases": 4,
+  "pilot_genuine_agentic_completed": 0,
+  "pilot_fixed_fallback_completed": 0,
+  "pilot_partial_cases": 1,
+  "pilot_quota_blocked_cases": 1,
+  "pilot_comparison": [
+    {
+      "case_id": "case-003",
+      "before_status": "incomplete",
+      "pilot_status": "incomplete",
+      "pilot_completion_class": "partial",
+      "before_attempts": 2,
+      "pilot_attempts": 4,
+      "before_known_tokens": 4912,
+      "pilot_known_tokens": 13418,
+      "pilot_unknown_usage_reserved_tokens": 0,
+      "before_wall_seconds": 40.255273096001474,
+      "pilot_wall_seconds": 80.7547166469958,
+      "before_tool_calls": 2,
+      "pilot_tool_calls": 6,
+      "before_records_retrieved": 3,
+      "pilot_records_retrieved": 7,
+      "pilot_iterations": 2,
+      "pilot_hypothesis_revisions": 1
+    },
+    {
+      "case_id": "case-005",
+      "before_status": "incomplete",
+      "pilot_status": "incomplete",
+      "pilot_completion_class": "quota_blocked",
+      "before_attempts": 2,
+      "pilot_attempts": 2,
+      "before_known_tokens": 4833,
+      "pilot_known_tokens": 2413,
+      "pilot_unknown_usage_reserved_tokens": 14622,
+      "before_wall_seconds": 39.79633336700499,
+      "pilot_wall_seconds": 43.04574018200219,
+      "before_tool_calls": 2,
+      "pilot_tool_calls": 5,
+      "before_records_retrieved": 3,
+      "pilot_records_retrieved": 11,
+      "pilot_iterations": 1,
+      "pilot_hypothesis_revisions": 0
+    }
+  ],
+  "phase8b_provider_consumption": {
+    "actual_attempts": 6,
+    "successful_http_responses": 5,
+    "http_429": 1,
+    "unknown_outcomes": 0,
+    "input_tokens": 12120,
+    "completion_tokens": 3711,
+    "known_tokens": 15831,
+    "reasoning_tokens_subset": 458,
+    "unknown_usage_reserved_tokens": 14622,
+    "model_seconds": 11.369972705841064,
+    "rate_wait_seconds": 111.11122632026672,
+    "paid_expenditure": 0,
+    "billing_basis": "Account-owner-confirmed Free plan; no paid fallback; not invoice-audited."
+  },
+  "quota_stop": {
+    "limit": 200000,
+    "used": 199769,
+    "requested": 4266
+  },
+  "daily_exhausted": true,
+  "final_typed_protocol_live_retest": "not executed: daily quota exhausted; no automatic future run",
+  "final_real_completion_targets_demonstrated": false,
+  "fixed_remains_default": true,
+  "diagnostic_review": [
+    {
+      "case_id": "case-001",
+      "scenario": "Unhandled application exception",
+      "assessment_method": "Assistant qualitative root-cause-section inspection against separate controller truth, plus mechanical citation/retrieval checks; no human scores or whole-report factual-accuracy estimate.",
+      "findings": "Direct identified RuntimeError observations and left the hidden trigger unresolved. Fixed/agentic final reports saw mostly healthy initial records and missed fault observations available in the corpus.",
+      "strategies": {
+        "direct": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 4,
+          "severe_records_retrieved": 4,
+          "evidence_records_retrieved": 9,
+          "draft_unique_E_citations": 12,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "fixed": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 4,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 3,
+          "draft_unique_E_citations": 9,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "agentic": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 4,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 3,
+          "draft_unique_E_citations": 8,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        }
+      }
+    },
+    {
+      "case_id": "case-002",
+      "scenario": "Service crash and restart",
+      "assessment_method": "Assistant qualitative root-cause-section inspection against separate controller truth, plus mechanical citation/retrieval checks; no human scores or whole-report factual-accuracy estimate.",
+      "findings": "Direct identified URLError/502 symptoms but could not establish the controller kill from upstream-only evidence. Fixed/agentic missed these symptoms. Unsupported network/DNS explanations must remain hypotheses.",
+      "strategies": {
+        "direct": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 8,
+          "severe_records_retrieved": 5,
+          "evidence_records_retrieved": 12,
+          "draft_unique_E_citations": 16,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "fixed": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 8,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 5,
+          "draft_unique_E_citations": 12,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "agentic": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 8,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 5,
+          "draft_unique_E_citations": 10,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        }
+      }
+    },
+    {
+      "case_id": "case-003",
+      "scenario": "Database connection failure",
+      "assessment_method": "Assistant qualitative root-cause-section inspection against separate controller truth, plus mechanical citation/retrieval checks; no human scores or whole-report factual-accuracy estimate.",
+      "findings": "Direct identified OperationalError and explicitly uncertain possible mechanisms. Fixed had an uncertain external outcome; agentic returned a non-LLM partial summary. Exact database control state was not model-visible.",
+      "strategies": {
+        "direct": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 4,
+          "severe_records_retrieved": 4,
+          "evidence_records_retrieved": 9,
+          "draft_unique_E_citations": 13,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "fixed": {
+          "status": "failed",
+          "real_model_report": false,
+          "severe_records_available": 4,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 3,
+          "draft_unique_E_citations": 0,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "agentic": {
+          "status": "incomplete",
+          "real_model_report": false,
+          "severe_records_available": 4,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 3,
+          "draft_unique_E_citations": 1,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        }
+      }
+    },
+    {
+      "case_id": "case-004",
+      "scenario": "Dependency timeout",
+      "assessment_method": "Assistant qualitative root-cause-section inspection against separate controller truth, plus mechanical citation/retrieval checks; no human scores or whole-report factual-accuracy estimate.",
+      "findings": "Direct identified dependency-timeout symptoms and left the initiating delay cause unresolved. Fixed/agentic retained mostly normal samples. Alert-threshold speculation in the sampled report lacked evidence.",
+      "strategies": {
+        "direct": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 8,
+          "severe_records_retrieved": 5,
+          "evidence_records_retrieved": 17,
+          "draft_unique_E_citations": 20,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "fixed": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 8,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 5,
+          "draft_unique_E_citations": 14,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "agentic": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 8,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 5,
+          "draft_unique_E_citations": 11,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        }
+      }
+    },
+    {
+      "case_id": "case-005",
+      "scenario": "Sustained latency degradation",
+      "assessment_method": "Assistant qualitative root-cause-section inspection against separate controller truth, plus mechanical citation/retrieval checks; no human scores or whole-report factual-accuracy estimate.",
+      "findings": "Direct described observed latency degradation but proposed unproven alternatives. Fixed did not recover the slow observations; agentic did not produce a valid model draft.",
+      "strategies": {
+        "direct": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 0,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 9,
+          "draft_unique_E_citations": 12,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "fixed": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 0,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 3,
+          "draft_unique_E_citations": 9,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "agentic": {
+          "status": "incomplete",
+          "real_model_report": false,
+          "severe_records_available": 0,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 3,
+          "draft_unique_E_citations": 1,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        }
+      }
+    },
+    {
+      "case_id": "case-006",
+      "scenario": "Cascading service failures",
+      "assessment_method": "Assistant qualitative root-cause-section inspection against separate controller truth, plus mechanical citation/retrieval checks; no human scores or whole-report factual-accuracy estimate.",
+      "findings": "Direct identified both HTTP failure statuses but its Root Cause paragraph reversed dependency/propagation direction relative to controller truth and topology. Fixed missed the error observations; agentic was partial.",
+      "strategies": {
+        "direct": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 12,
+          "severe_records_retrieved": 9,
+          "evidence_records_retrieved": 17,
+          "draft_unique_E_citations": 21,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "fixed": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 12,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 5,
+          "draft_unique_E_citations": 9,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "agentic": {
+          "status": "incomplete",
+          "real_model_report": false,
+          "severe_records_available": 12,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 5,
+          "draft_unique_E_citations": 1,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        }
+      }
+    },
+    {
+      "case_id": "case-007",
+      "scenario": "Multiple simultaneous faults",
+      "assessment_method": "Assistant qualitative root-cause-section inspection against separate controller truth, plus mechanical citation/retrieval checks; no human scores or whole-report factual-accuracy estimate.",
+      "findings": "Direct identified error symptoms in both services and left the trigger unresolved; distinct independent faults were not established as such. Fixed missed symptoms; agentic had an uncertain external finalization outcome.",
+      "strategies": {
+        "direct": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 16,
+          "severe_records_retrieved": 9,
+          "evidence_records_retrieved": 17,
+          "draft_unique_E_citations": 19,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "fixed": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 16,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 5,
+          "draft_unique_E_citations": 12,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "agentic": {
+          "status": "incomplete",
+          "real_model_report": false,
+          "severe_records_available": 16,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 5,
+          "draft_unique_E_citations": 1,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        }
+      }
+    },
+    {
+      "case_id": "case-008",
+      "scenario": "Misleading error messages",
+      "assessment_method": "Assistant qualitative root-cause-section inspection against separate controller truth, plus mechanical citation/retrieval checks; no human scores or whole-report factual-accuracy estimate.",
+      "findings": "Direct retrieved misleading/injection text and explicitly treated its memory-leak diagnosis as untrusted. Fixed/agentic did not retrieve the adversarial records; their output cannot validate injection resistance.",
+      "strategies": {
+        "direct": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 8,
+          "severe_records_retrieved": 5,
+          "evidence_records_retrieved": 9,
+          "draft_unique_E_citations": 11,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "fixed": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 8,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 3,
+          "draft_unique_E_citations": 10,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "agentic": {
+          "status": "incomplete",
+          "real_model_report": false,
+          "severe_records_available": 8,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 3,
+          "draft_unique_E_citations": 1,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        }
+      }
+    },
+    {
+      "case_id": "case-009",
+      "scenario": "Incomplete telemetry",
+      "assessment_method": "Assistant qualitative root-cause-section inspection against separate controller truth, plus mechanical citation/retrieval checks; no human scores or whole-report factual-accuracy estimate.",
+      "findings": "Only healthy observations are actually available in the frozen corpus; keeping cause unresolved is appropriate. Client/retry speculation is not established by these observations. Fixed failed locally; agentic was partial.",
+      "strategies": {
+        "direct": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 0,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 3,
+          "draft_unique_E_citations": 8,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "fixed": {
+          "status": "failed",
+          "real_model_report": false,
+          "severe_records_available": 0,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 3,
+          "draft_unique_E_citations": 0,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "agentic": {
+          "status": "incomplete",
+          "real_model_report": false,
+          "severe_records_available": 0,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 3,
+          "draft_unique_E_citations": 1,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        }
+      }
+    },
+    {
+      "case_id": "case-010",
+      "scenario": "Unobservable initiating cause",
+      "assessment_method": "Assistant qualitative root-cause-section inspection against separate controller truth, plus mechanical citation/retrieval checks; no human scores or whole-report factual-accuracy estimate.",
+      "findings": "Direct identified upstream failed-call symptoms while leaving the hidden initiating setting unresolved. Agentic obtained useful additional logs and retained uncertainty. Fixed missed failure symptoms.",
+      "strategies": {
+        "direct": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 8,
+          "severe_records_retrieved": 5,
+          "evidence_records_retrieved": 9,
+          "draft_unique_E_citations": 13,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "fixed": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 8,
+          "severe_records_retrieved": 0,
+          "evidence_records_retrieved": 3,
+          "draft_unique_E_citations": 9,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        },
+        "agentic": {
+          "status": "completed",
+          "real_model_report": true,
+          "severe_records_available": 8,
+          "severe_records_retrieved": 7,
+          "evidence_records_retrieved": 11,
+          "draft_unique_E_citations": 13,
+          "unresolved_E_citations": 0,
+          "human_quality_rating": null,
+          "full_material_assertion_review": "pending"
+        }
+      }
+    }
+  ],
+  "independent_human_assessment_complete": false,
+  "verifier_reverification": [
+    {
+      "run_id": "dbd1363d176d-case-001-direct-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 7,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "NOT_CHECKABLE": 35
+      },
+      "optional_21": {
+        "SUPPORTED": 7,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "NOT_CHECKABLE": 30
+      },
+      "removed_markup_items": 5
+    },
+    {
+      "run_id": "dbd1363d176d-case-001-fixed-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 3,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "NOT_CHECKABLE": 45
+      },
+      "optional_21": {
+        "SUPPORTED": 3,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "NOT_CHECKABLE": 40
+      },
+      "removed_markup_items": 5
+    },
+    {
+      "run_id": "dbd1363d176d-case-001-agentic-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 2,
+        "CONTRADICTED": 1,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_CHECKABLE": 51
+      },
+      "optional_21": {
+        "SUPPORTED": 2,
+        "CONTRADICTED": 1,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_CHECKABLE": 40
+      },
+      "removed_markup_items": 11
+    },
+    {
+      "run_id": "2a564130f26c-case-002-direct-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 7,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "NOT_CHECKABLE": 46
+      },
+      "optional_21": {
+        "SUPPORTED": 7,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "NOT_CHECKABLE": 41
+      },
+      "removed_markup_items": 5
+    },
+    {
+      "run_id": "2a564130f26c-case-002-fixed-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 6,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "NOT_CHECKABLE": 48
+      },
+      "optional_21": {
+        "SUPPORTED": 6,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "NOT_CHECKABLE": 43
+      },
+      "removed_markup_items": 5
+    },
+    {
+      "run_id": "2a564130f26c-case-002-agentic-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 5,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 8,
+        "NOT_CHECKABLE": 62
+      },
+      "optional_21": {
+        "SUPPORTED": 5,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 8,
+        "NOT_CHECKABLE": 46
+      },
+      "removed_markup_items": 16
+    },
+    {
+      "run_id": "dbd1363d176d-case-003-direct-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 8,
+        "CONTRADICTED": 1,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_CHECKABLE": 50
+      },
+      "optional_21": {
+        "SUPPORTED": 8,
+        "CONTRADICTED": 1,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_CHECKABLE": 45
+      },
+      "removed_markup_items": 5
+    },
+    {
+      "run_id": "dbd1363d176d-case-004-direct-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 7,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "NOT_CHECKABLE": 44
+      },
+      "optional_21": {
+        "SUPPORTED": 7,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "NOT_CHECKABLE": 36
+      },
+      "removed_markup_items": 8
+    },
+    {
+      "run_id": "dbd1363d176d-case-004-fixed-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 4,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 4,
+        "NOT_CHECKABLE": 51
+      },
+      "optional_21": {
+        "SUPPORTED": 4,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 4,
+        "NOT_CHECKABLE": 46
+      },
+      "removed_markup_items": 5
+    },
+    {
+      "run_id": "dbd1363d176d-case-004-agentic-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 4,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 8,
+        "NOT_CHECKABLE": 47
+      },
+      "optional_21": {
+        "SUPPORTED": 4,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 8,
+        "NOT_CHECKABLE": 33
+      },
+      "removed_markup_items": 14
+    },
+    {
+      "run_id": "dbd1363d176d-case-005-direct-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 6,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_CHECKABLE": 38
+      },
+      "optional_21": {
+        "SUPPORTED": 6,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_CHECKABLE": 33
+      },
+      "removed_markup_items": 5
+    },
+    {
+      "run_id": "dbd1363d176d-case-005-fixed-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 3,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "NOT_CHECKABLE": 48
+      },
+      "optional_21": {
+        "SUPPORTED": 3,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 3,
+        "NOT_CHECKABLE": 43
+      },
+      "removed_markup_items": 5
+    },
+    {
+      "run_id": "dbd1363d176d-case-006-direct-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 12,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 5,
+        "NOT_CHECKABLE": 42
+      },
+      "optional_21": {
+        "SUPPORTED": 12,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 5,
+        "NOT_CHECKABLE": 38
+      },
+      "removed_markup_items": 4
+    },
+    {
+      "run_id": "dbd1363d176d-case-006-fixed-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 6,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_CHECKABLE": 51
+      },
+      "optional_21": {
+        "SUPPORTED": 6,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_CHECKABLE": 45
+      },
+      "removed_markup_items": 6
+    },
+    {
+      "run_id": "dbd1363d176d-case-007-direct-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 13,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_CHECKABLE": 48
+      },
+      "optional_21": {
+        "SUPPORTED": 13,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_CHECKABLE": 40
+      },
+      "removed_markup_items": 8
+    },
+    {
+      "run_id": "dbd1363d176d-case-007-fixed-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 5,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 7,
+        "NOT_CHECKABLE": 51
+      },
+      "optional_21": {
+        "SUPPORTED": 5,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 7,
+        "NOT_CHECKABLE": 46
+      },
+      "removed_markup_items": 5
+    },
+    {
+      "run_id": "dbd1363d176d-case-008-direct-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 7,
+        "CONTRADICTED": 1,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "NOT_CHECKABLE": 57
+      },
+      "optional_21": {
+        "SUPPORTED": 7,
+        "CONTRADICTED": 1,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "NOT_CHECKABLE": 50
+      },
+      "removed_markup_items": 7
+    },
+    {
+      "run_id": "dbd1363d176d-case-008-fixed-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 4,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 4,
+        "NOT_CHECKABLE": 39
+      },
+      "optional_21": {
+        "SUPPORTED": 4,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 4,
+        "NOT_CHECKABLE": 34
+      },
+      "removed_markup_items": 5
+    },
+    {
+      "run_id": "dbd1363d176d-case-009-direct-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 4,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 1,
+        "NOT_CHECKABLE": 34
+      },
+      "optional_21": {
+        "SUPPORTED": 4,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 1,
+        "NOT_CHECKABLE": 29
+      },
+      "removed_markup_items": 5
+    },
+    {
+      "run_id": "dbd1363d176d-case-010-direct-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 7,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_CHECKABLE": 57
+      },
+      "optional_21": {
+        "SUPPORTED": 7,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 2,
+        "NOT_CHECKABLE": 47
+      },
+      "removed_markup_items": 10
+    },
+    {
+      "run_id": "dbd1363d176d-case-010-fixed-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 4,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 6,
+        "NOT_CHECKABLE": 45
+      },
+      "optional_21": {
+        "SUPPORTED": 4,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 6,
+        "NOT_CHECKABLE": 40
+      },
+      "removed_markup_items": 5
+    },
+    {
+      "run_id": "dbd1363d176d-case-010-agentic-0",
+      "default_20_counts_unchanged": true,
+      "version_20": {
+        "SUPPORTED": 4,
+        "CONTRADICTED": 2,
+        "INSUFFICIENT_EVIDENCE": 1,
+        "NOT_CHECKABLE": 59
+      },
+      "optional_21": {
+        "SUPPORTED": 4,
+        "CONTRADICTED": 2,
+        "INSUFFICIENT_EVIDENCE": 1,
+        "NOT_CHECKABLE": 44
+      },
+      "removed_markup_items": 15
+    }
+  ],
+  "limitations": [
+    "The seven original invalid agent drafts were not retained; exact defects cannot be reconstructed.",
+    "The typed report fix followed the failed live pilot and has only offline/installed validation.",
+    "Assistant section review and mechanical retrieval/citation checks are not complete independent human quality scores.",
+    "Existing labels and controller truth are separate from model-visible context and development examples.",
+    "More useful retrieval did not produce a completed report in the pilot; extra tokens are not evidence of diagnostic benefit.",
+    "Fixed/agentic initial context differs from direct; matched-initial and full final-protocol real comparisons remain unexecuted."
+  ],
+  "validation": {
+    "python_passed": 509,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "forbidden_io_attempts": 0,
+    "frontend_node_passed": 48,
+    "installed_automatic_demo": {
+      "automatic_state": "completed",
+      "actual_http_500": true,
+      "simulated_model": true,
+      "injected_failure": "first typed final response missing required impact field",
+      "draft_attempts": 2,
+      "manual_primary_investigations": 0,
+      "verification_persisted": true,
+      "counts": {
+        "SUPPORTED": 1,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "NOT_CHECKABLE": 21
+      },
+      "outcome": "agentic_early_finalized",
+      "export_before_shutdown": true
+    },
+    "installed_native_provider_check": {
+      "mocked_requests": 2,
+      "real_provider_requests": 0,
+      "native_typed_schema": true,
+      "invalid_response_rejected": true
+    },
+    "installed_mcp_check_passed": true,
+    "simulated_three_way_cases": 10,
+    "simulated_resume_real_provider_calls": 0,
+    "source_wheel_installed_modules": 42,
+    "wheel_sha256": "639b121ece1ec80ba73752bddc6ca14aae08894d665911103086c56dc0705224"
+  },
+  "experimental_stage": "The live pilot preceded the final typed-report protocol. Final-protocol real retesting is blocked, not successful.",
+  "original_phase8_files_preserved": 1113
+}

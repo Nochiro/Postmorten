@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import statistics
+import random
 
 ROOT_CAUSE_LABELS=('correct','partial','incorrect','appropriately_unresolved','inappropriately_unresolved','unsupported_accidentally_correct')
 FACT_LABELS=('supported','contradicted','unsupported','not_assessable','non_factual')
@@ -35,7 +36,9 @@ def indicators(result,truth):
 
 def worksheets(directory,runs,truths):
     directory=Path(directory);directory.mkdir(exist_ok=True);mapping=[];claims=[]
-    for run in sorted((r for r in runs if 'run_id' in r and 'case_id' in r),key=lambda row:row['run_id']):
+    ordered=sorted((r for r in runs if 'run_id' in r and 'case_id' in r),key=lambda row:row['run_id'])
+    random.Random(8043).shuffle(ordered)
+    for run in ordered:
         blind='review-'+hashlib.sha256(run['run_id'].encode()).hexdigest()[:12]
         origin=report_origin(run)
         mapping.append(dict(blind_id=blind,run_id=run['run_id'],case_id=run['case_id'],strategy=run['strategy'],report_origin=origin))
@@ -48,6 +51,8 @@ def worksheets(directory,runs,truths):
         rubric=json.loads(Path(__file__).with_name('rubric.json').read_text())
         instructions=dict(service_aliases={name:'service-'+hashlib.sha256(name.encode()).hexdigest()[:12] for name in truth.get('services',[])},operator_truth=truth,required_findings=rubric['essential_findings'].get(truth.get('scenario'),[]),measurement_limits=rubric['measurement_limits'])
         (directory/(blind+'.truth.json')).write_text(json.dumps(instructions,indent=2)+'\n')
+    instructions={'seed':8043,'human_review_completed':False,'workflow':['Review reports and separate operator truth before opening verifier verdicts or the unblind map.','Score cause correctness only to the visibility justified by retained evidence, not an accidentally correct control-setting guess.','Score every material factual assertion including those omitted by extraction; check citation source, service, time scope and numerical meaning.','Rate coverage/grounding/uncertainty/recovery/actionability from 0 (absent or misleading) to 4 (complete and appropriately qualified).','Document unavailable evidence and unresolved judgments; do not fill missing ratings with zero.','Writing style can reveal strategy; random order and opaque IDs do not guarantee perfect blinding.']}
+    (directory/'instructions.json').write_text(json.dumps(instructions,indent=2)+'\n')
     existing={}
     if (directory/'claim-labels.csv').exists():
         with (directory/'claim-labels.csv').open(newline='') as f:existing={(r['blind_id'],r['claim_number']):r for r in csv.DictReader(f)}

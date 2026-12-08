@@ -17,7 +17,7 @@ class ReplayBudgetError(ValueError):pass
 
 class BoundedModel:
     def __init__(self,model,budget):
-        self.inner=model;self.budget=budget;self.simulated=bool(getattr(model,'simulated',False));self.calls=0;self.attempts=0;self.input_charge=0;self.output_charge=0;self.provider_input=0;self.provider_output=0;self.started=time.monotonic()
+        self.inner=model;self.budget=budget;self.simulated=bool(getattr(model,'simulated',False));self.structured_agent_draft=getattr(model,'structured_agent_draft',False) is True;self.calls=0;self.attempts=0;self.input_charge=0;self.output_charge=0;self.provider_input=0;self.provider_output=0;self.started=time.monotonic()
     async def _run(self,schema,prompt,state,allowance=None,with_usage=False):
         self.attempts+=1
         remaining=self.budget.deadline_seconds-(time.monotonic()-self.started)
@@ -29,7 +29,12 @@ class BoundedModel:
         self.calls+=1;self.input_charge+=charge
         limited=getattr(self.inner,'execute_limited',None)
         call=limited(schema,prompt,copy.deepcopy(state),cap) if limited else self.inner.execute(schema,prompt,copy.deepcopy(state))
-        response=await asyncio.wait_for(call,remaining);usage={}
+        try:response=await asyncio.wait_for(call,remaining)
+        except BaseException as error:
+            usage=getattr(error,'usage',{});reported=usage.get('output_tokens')
+            self.output_charge+=reported if type(reported) is int and reported>=0 else cap
+            raise
+        usage={}
         if isinstance(response,tuple):response,usage=response
         data=response.model_dump() if hasattr(response,'model_dump') else response
         try:shape(data,BundleLimits())

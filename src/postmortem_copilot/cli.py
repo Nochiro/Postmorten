@@ -18,7 +18,7 @@ def main(argv=None):
     validate = sub.add_parser('validate'); validate.add_argument('path', type=Path)
     verify = commands.add_parser('verify',help='pure offline verification of an explicit saved state')
     verify.add_argument('--state',type=Path,required=True)
-    verify.add_argument('--version',choices=['1.1','2.0'],default='2.0')
+    verify.add_argument('--version',choices=['1.1','2.0','2.1'],default='2.0')
     verify.add_argument('--output',type=Path)
     investigate = commands.add_parser('investigate')
     investigate.add_argument('--config', type=Path, required=True)

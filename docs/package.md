@@ -140,3 +140,27 @@ APIs never opens storage, starts workers or contacts a model.
 The optional Groq adapter accepts an explicit asynchronous HTTP client for bounded
 experiment transport. Native strict schemas, token/byte separation and bounded
 document redaction are validated by [Phase 8 experiments](benchmark.md).
+
+
+### Investigation reliability (0.8.1 development candidate)
+
+Native Groq agent reports use bounded typed sections rendered into the existing
+required headings. Custom executors retain the AgentDraft contract unless they
+explicitly advertise `structured_agent_draft=True` and implement AgentSections.
+All drafts retain citation checks and mandatory verification. One final formatting
+correction is permitted within existing investigation limits; it cannot repair
+substantive facts into supported claims. Provider timeouts/connection uncertainty
+stop further inference and retain a clearly marked deterministic partial summary.
+
+Results distinguish `agentic_completed`, `agentic_early_finalized`, `partial`,
+`quota_blocked`, `fixed_completed` and `terminal_failure`. No automatic fixed
+fallback is enabled. A valid final draft is not an approval or diagnostic score.
+In-flight agent output reservations are checkpointed before dispatch; uncertain
+remote outcomes, local process crashes and human review remain limitations.
+
+Verifier 2.0 remains the default and historical 1.1/2.0 remain available. Opt-in
+2.1 removes standalone Markdown separators/list numerals from extraction; factual
+rules remain 2.0. Use `postmortem verify --state state.json --version 2.1` or
+`postmortem bundle verify --bundle incident.zip --verifier-version 2.1`. This
+formatting change does not establish diagnostic accuracy or improve causal entailment.
+See [Phase 8B results and remaining blockers](phase8b.md).

@@ -3,15 +3,16 @@ from .evidence import catalog, check_draft, check_ids, evidence_id, render_evide
 from .claim_verifier import verify_postmortem
 from .prompts import CorrelationOutput, HypothesisOutput, PostmortemDraft, build_correlate_prompt, build_draft_prompt, build_hypothesize_prompt
 from .state import IncidentState
+from ..reliability import validated_stage
 
 async def correlate(state: IncidentState, execute) -> dict:
 	"""Use an LLM to correlate alerts, topology, logs, and metrics into evidence-backed findings."""
 
 	prompt = build_correlate_prompt(state)
 	try:
-		result = await execute(CorrelationOutput, prompt, state)
-		for finding in result.findings:
-			check_ids(finding.evidence_ids, state)
+		def validate(value):
+			for finding in value.findings:check_ids(finding.evidence_ids,state)
+		result=await validated_stage(CorrelationOutput,prompt,state,execute,validate,'correlation')
 	except Exception as exc:
 		raise RuntimeError(f"Correlation failed: {exc}") from exc
 
@@ -29,12 +30,12 @@ async def hypothesize(state: IncidentState, execute) -> dict:
 
 	prompt = build_hypothesize_prompt(state)
 	try:
-		result = await execute(HypothesisOutput, prompt, state)
-		known_findings = {f["finding_id"] for f in state.get("correlated_findings", [])}
-		for hypothesis in result.hypotheses:
-			check_ids(hypothesis.evidence_ids, state)
-			if not hypothesis.supporting_findings or set(hypothesis.supporting_findings) - known_findings:
-				raise ValueError("Hypothesis cites missing or fabricated correlated findings")
+		def validate(value):
+			known_findings={f['finding_id'] for f in state.get('correlated_findings',[])}
+			for hypothesis in value.hypotheses:
+				check_ids(hypothesis.evidence_ids,state)
+				if not hypothesis.supporting_findings or set(hypothesis.supporting_findings)-known_findings:raise ValueError('invalid finding reference')
+		result=await validated_stage(HypothesisOutput,prompt,state,execute,validate,'hypothesis')
 	except Exception as exc:
 		raise RuntimeError(f"Hypothesis generation failed: {exc}") from exc
 
@@ -46,8 +47,7 @@ async def draft(state: IncidentState, execute) -> dict:
 
 	prompt = build_draft_prompt(state)
 	try:
-		result = await execute(PostmortemDraft, prompt, state)
-		check_draft(result.markdown_body, state)
+		result=await validated_stage(PostmortemDraft,prompt,state,execute,lambda value:check_draft(value.markdown_body,state),'finalization')
 	except Exception as exc:
 		raise RuntimeError(f"Draft generation failed: {exc}") from exc
 

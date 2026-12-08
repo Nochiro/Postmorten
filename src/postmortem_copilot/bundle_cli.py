@@ -14,7 +14,7 @@ def register(commands):
     parser.add_argument('--allow-partial',action='store_true')
     parser.add_argument('--mode',choices=['fresh','recorded'],default='fresh')
     parser.add_argument('--strategy',choices=['fixed','agentic'],default='fixed')
-    parser.add_argument('--verifier-version',choices=['1.1','2.0'],default='2.0')
+    parser.add_argument('--verifier-version',choices=['1.1','2.0','2.1'],default='2.0')
     parser.add_argument('--budgets',type=Path)
     parser.add_argument('--model-config',type=Path)
     parser.add_argument('--allow-external-model',action='store_true')

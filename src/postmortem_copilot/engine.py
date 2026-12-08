@@ -6,6 +6,7 @@ from .providers import configured_providers
 from .collection import collect
 from .models import DeterministicModel, GroqModel
 from ._pipeline import steps
+from .reliability import StageExecutor,failure_code
 
 
 def build_graph(validate, gather, correlate, hypothesize, draft, verify, review, route):
@@ -46,14 +47,22 @@ class InvestigationEngine:
         state = {**validated, 'review_status': 'pending', 'review_notes': '', 'draft': '', 'correlated_findings': [], 'hypotheses': [], 'verification_context': self.config.implementation,
                  'evidence_policy': {}, 'model_metadata': {'simulated': getattr(self.model,'simulated',False) is True}}
         last = dict(state)
+        execution=StageExecutor(self.model,self.config)
+        stage='validation'
         def validate(data): return self.validate({key: data[key] for key in InvestigationRequest.model_fields}).model_dump()
         async def gather(data):
             evidence = await collect(self.config, self.providers, data)
             last.update(evidence)
             return evidence
-        async def correlate(data): return await steps.correlate(data, self.model.execute)
-        async def hypothesize(data): return await steps.hypothesize(data, self.model.execute)
-        async def draft(data): return await steps.draft(data, self.model.execute)
+        async def correlate(data):
+            nonlocal stage
+            stage='correlation';value=await steps.correlate(data,execution.execute);last.update(value);return value
+        async def hypothesize(data):
+            nonlocal stage
+            stage='hypothesis';value=await steps.hypothesize(data,execution.execute);last.update(value);return value
+        async def draft(data):
+            nonlocal stage
+            stage='finalization';value=await steps.draft(data,execution.execute);last.update(value);return value
         def verify(data):
             checked = steps.verify_claims(data)
             gaps = [key for key, value in data.get('collection_status', {}).items() if value['status'] not in {'ok', 'empty'}]
@@ -68,10 +77,12 @@ class InvestigationEngine:
         try:
             result=await graph.ainvoke(state, config={'recursion_limit': 12})
             result['investigation_strategy']='fixed'
+            result['execution_trace']=execution.trace()
+            result['investigation_outcome']='fixed_completed'
             return result
         except Exception as exc:
             # Keep the evidence/explicit failure without exposing provider credentials.
-            return {**last, 'draft': '', 'error': 'Investigation execution failed: ' + type(exc).__name__, 'review_status': 'blocked',
+            return {**last, 'draft': '', 'error': 'Investigation execution failed: ' + type(exc).__name__, 'failure':dict(stage=stage,code=failure_code(exc)), 'execution_trace':execution.trace(), 'investigation_outcome':'quota_blocked' if failure_code(exc)=='provider_quota' else 'terminal_failure', 'review_status': 'blocked',
                     'claim_verification': {'approval_blocked': True, 'human_review_required': True, 'gate_errors': ['Pipeline execution failed; no verified postmortem.']}}
 
     def investigate(self, request):

@@ -55,7 +55,7 @@ class ToolCatalog:
     def description(self):
         return dict(tools=sorted(self.available),services=self.request['affected_services'],
             metrics={name:list(self.registry.require(name).metrics) for name in self.request['affected_services']},
-            record_limit=min(self.config.investigation.max_records,self.config.limits.log_records),window={k:self.request[k] for k in ('start_time','end_time')},native_exception_filter=self.native_exception_filter,read_only=True)
+            action_rules={'global_tools':['topology','alerts'],'global_service':None,'window':'Use null start_time/end_time to use the exact incident window. Never round or widen timestamps.','filters':'levels/statuses only for logs or requests; exception_only requires native_exception_filter; metrics require registered metric.'},record_limit=min(self.config.investigation.max_records,self.config.limits.log_records),window={k:self.request[k] for k in ('start_time','end_time')},native_exception_filter=self.native_exception_filter,read_only=True)
     def authorize(self,proposal):
         action=EvidenceAction.model_validate(proposal.model_dump() if isinstance(proposal,EvidenceAction) else proposal)
         if action.tool not in self.available:raise Rejected('tool_unavailable')

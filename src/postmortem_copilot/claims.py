@@ -35,7 +35,7 @@ class AtomicClaim:
 def identifier(*parts):return 'C'+hashlib.sha256(repr(parts).encode()).hexdigest()[:16]
 
 
-def extract(state,include_analysis=True):
+def extract(state,include_analysis=True,*,skip_markup=False):
     claims=[];limitations=[];omitted_inventory=[];seen_material=0;section='Preamble';fields=[];processed=0
     draft=state.get('draft','')
     if not isinstance(draft,str):draft='';limitations.append('invalid_draft_type')
@@ -49,6 +49,7 @@ def extract(state,include_analysis=True):
     for line_no,line in enumerate(draft.splitlines(keepends=True),1):
         clean=line.rstrip('\r\n');heading=re.match(r'^#{1,6}\s+(.+)$',clean)
         if heading:flush();section=heading[1].strip()
+        elif skip_markup and re.fullmatch(r'\s*(?:[-*_]\s*){3,}',clean):flush()
         elif not clean.strip():flush()
         elif clean.lstrip().startswith('|') or re.match(r'^\s*(?:[-*]|\d+\.)\s+',clean):
             flush()
@@ -90,7 +91,7 @@ def extract(state,include_analysis=True):
             spans.append((0,len(body)))
         for begin,end in spans:
             text=body[begin:end].strip();left=begin+len(body[begin:end])-len(body[begin:end].lstrip())
-            if not text:continue
+            if not text or skip_markup and re.fullmatch(r'\d+[.)]',text):continue
             seen_material+=1
             if len(claims)>=MAX_CLAIMS:limitations.append('claim_limit');continue
             if len(text)>MAX_ATOM:limitations.append('atomic_character_limit');text=text[:MAX_ATOM]

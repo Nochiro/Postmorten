@@ -104,3 +104,5 @@ discovery occurs in the reusable package.
 Future work includes broader natural-language verification, independent real-model accuracy
 evaluation, complete historical replay where future captures support it, and a complete human approval UI. Those features are not claimed by this release. The compatibility
 demo's in-memory manual store, lifecycle restrictions and known limitations remain.
+
+Phase 8B reliability changes and release limitations: [investigation assessment](docs/phase8b.md). This remains a development candidate, not an approved public release.

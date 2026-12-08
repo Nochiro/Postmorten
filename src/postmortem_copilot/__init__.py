@@ -1,7 +1,7 @@
 """Small public API. Importing the package performs no application I/O."""
 from .config import CopilotConfig, Service, ServiceRegistry, load_config
 
-__version__ = "0.8.0"
+__version__ = "0.8.1"
 __all__ = ["CopilotConfig", "Service", "ServiceRegistry", "load_config", "InvestigationEngine", "Copilot", "AutomaticSettings"]
 
 

@@ -2,6 +2,7 @@
 import os
 from typing import Protocol
 from ._pipeline.evidence import catalog
+from .reliability import ModelResponseError
 
 
 class ModelExecutor(Protocol):
@@ -54,6 +55,7 @@ def strict_json_schema(schema):
 
 
 class GroqModel:
+    structured_agent_draft=True
     def __init__(self, settings, *, http_async_client=None):
         self.settings=settings;self.http_async_client=http_async_client
     async def execute_limited(self,schema,prompt,state,output_tokens):
@@ -70,8 +72,13 @@ class GroqModel:
         method = {'method': 'json_schema', 'strict': True} if self.settings.model in {'openai/gpt-oss-20b','openai/gpt-oss-120b'} else {}
         declared=strict_json_schema(schema) if method else schema
         response=await model.with_structured_output(declared,include_raw=True,**method).ainvoke(prompt)
-        if response.get('parsed') is None:raise ValueError('Provider structured response could not be parsed')
-        parsed=response['parsed'];parsed=schema.model_validate(parsed) if isinstance(parsed,dict) else parsed
+        raw=response.get('raw');usage=getattr(raw,'usage_metadata',None) or {}
+        usage={key:usage[key] for key in ('input_tokens','output_tokens') if type(usage.get(key)) is int and usage[key]>=0}
+        finish=(getattr(raw,'response_metadata',None) or {}).get('finish_reason')
+        if finish=='length':raise ModelResponseError('response.truncated',usage)
+        if response.get('parsed') is None:raise ModelResponseError('response.malformed',usage)
+        try:
+            parsed=response['parsed'];parsed=schema.model_validate(parsed.model_dump() if hasattr(parsed,'model_dump') else parsed)
+        except ValueError:raise ModelResponseError('response.schema_invalid',usage) from None
         if not with_usage:return parsed
-        usage=getattr(response.get('raw'),'usage_metadata',None) or {}
-        return parsed,{key:usage[key] for key in ('input_tokens','output_tokens') if type(usage.get(key)) is int and usage[key]>=0}
+        return parsed,usage

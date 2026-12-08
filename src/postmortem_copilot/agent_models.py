@@ -18,6 +18,9 @@ class AgentSettings(BaseModel):
     response_bytes: int=Field(default=16384,ge=512,le=65536)
     deadline_seconds: float=Field(default=45,gt=0,le=300)
     retries: int=Field(default=0,ge=0,le=2)
+    prioritize_errors: bool=False
+    planning_output_tokens: int=Field(default=4096,ge=128,le=4096)
+    finalization_corrections: int=Field(default=1,ge=0,le=1)
     initial_records: int=Field(default=2,ge=1,le=20)
     max_records: int=Field(default=40,ge=1,le=200)
     trace_bytes: int=Field(default=65536,ge=4096,le=131072)
@@ -59,3 +62,30 @@ class AgentDecision(StrictModel):
 class AgentDraft(StrictModel):
     title: StrictStr=Field(min_length=1,max_length=120)
     markdown_body: StrictStr=Field(min_length=1,max_length=8000)
+
+
+class AgentSections(StrictModel):
+    """Native structured report content; headings are rendered, never model-guessed."""
+    title: StrictStr=Field(min_length=1,max_length=120)
+    established_observations: StrictStr=Field(min_length=1,max_length=600)
+    supported_findings: StrictStr=Field(min_length=1,max_length=600)
+    timeline: StrictStr=Field(min_length=1,max_length=600)
+    impact: StrictStr=Field(min_length=1,max_length=600)
+    probable_explanations: StrictStr=Field(min_length=1,max_length=600)
+    unresolved_hypotheses: StrictStr=Field(min_length=1,max_length=600)
+    contributing_factors: StrictStr=Field(min_length=1,max_length=600)
+    contradictory_evidence: StrictStr=Field(min_length=1,max_length=600)
+    evidence_limitations: StrictStr=Field(min_length=1,max_length=600)
+    next_diagnostic_steps: StrictStr=Field(min_length=1,max_length=600)
+
+    def as_draft(self):
+        body=('## Summary\n### Established observations\n'+self.established_observations+
+            '\n### Supported findings\n'+self.supported_findings+
+            '\n## Timeline\n'+self.timeline+'\n## Impact\n'+self.impact+
+            '\n## Root Cause\n### Probable explanations\n'+self.probable_explanations+
+            '\n### Unresolved hypotheses\n'+self.unresolved_hypotheses+
+            '\n## Contributing Factors\n'+self.contributing_factors+
+            '\n### Contradictory evidence\n'+self.contradictory_evidence+
+            '\n### Evidence limitations\n'+self.evidence_limitations+
+            '\n## Remediation Suggestions\n### Next diagnostic steps\n'+self.next_diagnostic_steps+'\n')
+        return AgentDraft(title=self.title,markdown_body=body)

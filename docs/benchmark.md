@@ -189,3 +189,38 @@ remove only its own original storage and verify offline without credentials.
 Generated archives, databases, raw/parsed experimental outputs, checkpoints,
 account proof and worksheets belong in ignored experiment directories. Proposed
 Git files contain only source, synthetic tests and deliberately reviewed reports.
+
+
+## Phase 8B reliability profile
+
+The Phase 8 report above remains a historical result, including its 40% agentic
+completion rate. Current experiments cap planning at 1,024 output tokens and
+retain the 2,048 per-call final limit and six actual attempts. Agentic collection
+can additionally retrieve two ERROR/CRITICAL records per service, charged against
+the existing tool/evidence budget; the frozen corpus is unchanged. Matched-initial
+mode disables that initial priority query, so both strategies begin with the same
+two-log slice before any agent follow-up. Direct's ordinary eight-log context is
+still an explicit confound. The native typed final report protocol was added only
+after the quota-stopped Phase 8B pilot; its real completion targets are unverified.
+
+`--cases case-003 case-005` selects explicit cases without changing the corpus.
+The read-only failure inventory is available as:
+
+```bash
+python -B -m eval.benchmark.failures --experiment /tmp/copilot-live --report /tmp/copilot-failures.json
+```
+
+Daily exhaustion remains latched during ordinary resume. An explicitly reviewed
+one-request quota recheck is available through `Ledger.authorize_quota_recheck`,
+requiring confirmed Free-plan status, non-inference model availability, elapsed
+provider retry information and no unacknowledged uncertain outcomes. It consumes
+one authorization at reservation, retains all historical accounting, and clears
+the latch only after an accepted provider response. A rejection, timeout or crash
+keeps it blocked. It is never called automatically by the CLI or on a timer.
+Phase 8B used one such explicit planned-case recheck, then stopped at the next
+daily 429. No further model work is scheduled. Never delete a ledger to renew quota.
+
+Review worksheets use stable randomized ordering (seed 8043), separate operator
+truth, explicit scoring instructions and preserved human labels. Style can still
+reveal strategy. Assistant review and citation/retrieval inventories are not
+independent human scores. [Current results and release blockers](phase8b.md).

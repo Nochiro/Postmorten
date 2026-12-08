@@ -51,13 +51,14 @@ class AccountingTransport(httpx.AsyncBaseTransport):
 
 
 class BudgetGroq:
+    structured_agent_draft=True
     simulated=False
-    def __init__(self,ledger,run,*,output_tokens=2048,timeout=90):self.ledger=ledger;self.run=run;self.output_tokens=output_tokens;self.timeout=timeout;self.settings=LLMSettings(mode='groq',model=MODEL,timeout_seconds=min(120,timeout))
+    def __init__(self,ledger,run,*,output_tokens=2048,timeout=90,transport_factory=None):self.ledger=ledger;self.run=run;self.output_tokens=output_tokens;self.timeout=timeout;self.transport_factory=transport_factory or AccountingTransport;self.settings=LLMSettings(mode='groq',model=MODEL,timeout_seconds=min(120,timeout))
     async def execute_limited(self,schema,prompt,state,output_tokens):
         prompt=outbound(prompt);last=None
         # Every actual retry passes through the durable HTTP reservation gate.
         for retry in range(3):
-            transport=AccountingTransport(self.ledger,self.run,deadline=self.timeout)
+            transport=self.transport_factory(self.ledger,self.run,deadline=self.timeout)
             async with httpx.AsyncClient(transport=transport,timeout=self.timeout,trust_env=False,follow_redirects=False) as client:
                 model=GroqModel(LLMSettings(mode='groq',model=MODEL,timeout_seconds=min(120,self.timeout)),http_async_client=client)
                 try:
