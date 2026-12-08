@@ -9,7 +9,7 @@ import re
 import time
 from pydantic import ValidationError
 from .agent_models import AgentDecision,AgentDraft,EvidenceAction
-from .agent_tools import ToolCatalog,Rejected,encoded,scrub
+from .agent_tools import ToolCatalog,Rejected,encoded,scrub,scrub_document
 from .collection import bound_result
 from ._pipeline.evidence import catalog,evidence_id,check_draft
 from ._pipeline.claim_verifier import verify_postmortem
@@ -63,7 +63,7 @@ class AgentController:
     def trace(self):
         return dict(strategy='agentic',iterations=self.iterations,queries=self.queries,budget=dict(self.usage),termination_reason=self.stop_reason,
             model=dict(provider=self.config.llm.mode,identifier=scrub(self.config.llm.model or 'deterministic')[:128],adapter=type(self.engine.model).__name__,simulated=self.state['model_metadata']['simulated']),
-            token_accounting='UTF-8 byte upper bounds for visible prompt+schema/parsed output; provider usage separate when available; SDK framing/tokenizer overhead may differ',
+            token_accounting='UTF-8 byte upper input estimates and unknown-output reserves; actual reported completion tokens when available, with separate response-byte cap; SDK framing/tokenizer overhead may differ',
             finalization=self.finalization,pending_action=self.pending_action,evidence_references=self.ledger,hypotheses=list(self.history.values()),elapsed_seconds=round(self.clock()-self.started,6))
     def guard_trace(self):
         try:encoded(self.trace(),self.settings.trace_bytes-768)
@@ -221,7 +221,7 @@ class AgentController:
             if allowance<128:raise Stop('output_budget')
             self.usage['model_calls']+=1;self.usage['input_tokens_upper_bound']+=estimate
             await self.checkpoint()
-            provider_output=0
+            provider_output=0;known_output=False
             try:
                 timeout=min(self.remaining(),self.config.llm.timeout_seconds)
                 limited=getattr(self.engine.model,'execute_limited',None)
@@ -229,22 +229,22 @@ class AgentController:
                 value=await asyncio.wait_for(call,timeout)
                 if isinstance(value,tuple):
                     value,usage=value
-                    provider_input=max(0,int(usage.get('input_tokens',0)));provider_output=max(0,int(usage.get('output_tokens',0)))
+                    provider_input=max(0,int(usage.get('input_tokens',0)));provider_output=max(0,int(usage.get('output_tokens',0)));known_output=type(usage.get('output_tokens')) is int and provider_output>0
                     self.usage['provider_input_tokens']+=provider_input;self.usage['provider_output_tokens']+=provider_output
                     self.usage['input_tokens_upper_bound']+=max(0,provider_input-estimate)
                     if self.usage['input_tokens_upper_bound']>self.settings.max_input_tokens:raise Stop('provider_input_budget')
                     if provider_output>allowance:
                         self.usage['output_tokens_upper_bound']+=allowance;raise Stop('provider_output_budget')
                 if isinstance(value,str):
-                    if len(value.encode())>min(self.settings.response_bytes,allowance):
+                    if len(value.encode())>(self.settings.response_bytes if known_output else min(self.settings.response_bytes,allowance)):
                         self.usage['output_tokens_upper_bound']+=allowance;raise Stop('output_budget')
-                    self.usage['output_tokens_upper_bound']+=max(provider_output,len(value.encode()));parsed=json.loads(value)
+                    self.usage['output_tokens_upper_bound']+=provider_output if known_output else len(value.encode());parsed=json.loads(value)
                 else:
                     parsed=value.model_dump() if hasattr(value,'model_dump') else value
-                    try:raw=encoded(parsed,min(self.settings.response_bytes,allowance))
+                    try:raw=encoded(parsed,self.settings.response_bytes if known_output else min(self.settings.response_bytes,allowance))
                     except ValueError:
                         self.usage['output_tokens_upper_bound']+=allowance;raise Stop('output_budget')
-                    self.usage['output_tokens_upper_bound']+=max(provider_output,len(raw.encode()))
+                    self.usage['output_tokens_upper_bound']+=provider_output if known_output else len(raw.encode())
                 return schema.model_validate(parsed)
             except Stop:raise
             except Exception as error:last=type(error).__name__
@@ -310,7 +310,7 @@ class AgentController:
             if self.stop_reason.startswith('checkpoint'):raise Stop(self.stop_reason)
             context=self.context();context['termination_reason']=self.stop_reason
             drafted=await self.model(AgentDraft,context)
-            body=scrub(drafted.markdown_body);check_draft(body,self.state,known_catalog=self.records)
+            body=scrub_document(drafted.markdown_body,max_bytes=self.settings.response_bytes);check_draft(body,self.state,known_catalog=self.records)
             for section in ('Established observations','Supported findings','Probable explanations','Unresolved hypotheses','Contradictory evidence','Evidence limitations','Next diagnostic steps'):
                 if not re.search(r'^#{1,6}\s+'+re.escape(section)+r'\s*$',body,re.M|re.I):raise ValueError('Missing agent report distinction')
             self.state['draft']='# '+scrub(drafted.title)+'\n\n'+body;self.finalization='model_draft'

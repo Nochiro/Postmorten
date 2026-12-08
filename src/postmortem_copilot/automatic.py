@@ -36,13 +36,17 @@ def check_config(config,storage):
 def sanitized_result(result,privacy,limit):
     if len(json.dumps(result,default=str).encode())>limit:raise ValueError('result byte cap')
     policy=replace(privacy,max_text=4096);changed=False;nodes=0
-    def scrub(value,depth=0):
+    def scrub(value,depth=0,key=None):
         nonlocal nodes,changed
         nodes+=1
         if nodes>20000 or depth>24:raise ValueError('result structure cap')
         if isinstance(value,str):
-            safe=policy.text(value);changed|=safe!=value;return safe
-        if isinstance(value,dict):return {policy.text(str(k)):scrub(v,depth+1) for k,v in value.items()}
+            if key=='draft':
+                from .agent_tools import scrub_document
+                safe=scrub_document(value,policy,max_bytes=min(limit,32768))
+            else:safe=policy.text(value)
+            changed|=safe!=value;return safe
+        if isinstance(value,dict):return {policy.text(str(k)):scrub(v,depth+1,k) for k,v in value.items()}
         if isinstance(value,(list,tuple)):return [scrub(v,depth+1) for v in value]
         if value is None or isinstance(value,(bool,int,float)):return value
         raise ValueError('unsupported result value')

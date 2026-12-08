@@ -1,0 +1,4512 @@
+{
+  "schema_version": "1.0",
+  "generated_at_ist": "2026-12-08T20:24:55.364921+05:30",
+  "package": "0.8.0",
+  "model": "openai/gpt-oss-120b",
+  "provider": "Groq",
+  "canonical_protocol_id": "929ad1f188d907fe89b80c39abe0f36eab872852ab766432870b5b5ab4625303",
+  "dataset_sha256": "7505379a39f8a0ed3e07c100ce4d5439f3fee0428605fc4f9ec87249485aa7df",
+  "corpus": [
+    {
+      "case_id": "case-001",
+      "scenario": "B01",
+      "title": "Unhandled application exception",
+      "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+      "bundle_sha256": "d5bb1c8b14ed6cb3d9780964d5c21ec988365c411c16e4d9891ed78b6be9d9a7",
+      "records": 15,
+      "strategies": {
+        "direct": {
+          "run_id": "dbd1363d176d-case-001-direct-0",
+          "case_id": "case-001",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 3,
+            "NOT_CHECKABLE": 35,
+            "SUPPORTED": 7
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 2696,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 1573,
+          "completion_tokens": 1123,
+          "duration_seconds": 3.2426277740014484,
+          "model_seconds": 2.67240309715271,
+          "rate_wait_seconds": 0,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 15,
+          "records_retrieved": 9,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 12,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "fixed": {
+          "run_id": "dbd1363d176d-case-001-fixed-0",
+          "case_id": "case-001",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 3,
+            "NOT_CHECKABLE": 45,
+            "SUPPORTED": 3
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 8431,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 6368,
+          "completion_tokens": 2063,
+          "duration_seconds": 69.16067444899818,
+          "model_seconds": 6.033660888671875,
+          "rate_wait_seconds": 62.766154289245605,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 15,
+          "records_retrieved": 3,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 9,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "agentic": {
+          "run_id": "dbd1363d176d-case-001-agentic-0",
+          "case_id": "case-001",
+          "strategy": "agentic",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+          "verdict_counts": {
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 51,
+            "SUPPORTED": 2
+          },
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 5026,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 3308,
+          "completion_tokens": 1718,
+          "duration_seconds": 37.50260249100393,
+          "model_seconds": 4.216684579849243,
+          "rate_wait_seconds": 33.07251596450806,
+          "tool_calls": 2,
+          "iterations": 1,
+          "records_available": 15,
+          "records_retrieved": 3,
+          "termination_reason": "no_new_evidence",
+          "finalization": "model_draft",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "tool_unavailable": 3
+          },
+          "new_information_queries": 2,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 8,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      },
+      "three_strategy_complete": true
+    },
+    {
+      "case_id": "case-002",
+      "scenario": "B02",
+      "title": "Service crash and restart",
+      "corpus_id": "ff86ae75d78efc48437d945fb2bcf9ccbfa8b7df2e40e2a10fc9dd6d3bc436a2",
+      "bundle_sha256": "143ae0908d72ca4f29408c6ccf69447130d0836f9bd571cfb4758bf0a8eb71fd",
+      "records": 23,
+      "strategies": {
+        "direct": {
+          "run_id": "2a564130f26c-case-002-direct-0",
+          "case_id": "case-002",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "evaluation",
+          "config_id": "2a564130f26c8502f431523d37772a6162a14bd09aee8b27235a7220a44fe697",
+          "corpus_id": "ff86ae75d78efc48437d945fb2bcf9ccbfa8b7df2e40e2a10fc9dd6d3bc436a2",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 3,
+            "NOT_CHECKABLE": 46,
+            "SUPPORTED": 7
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 3517,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 2031,
+          "completion_tokens": 1486,
+          "duration_seconds": 4.1574557250060025,
+          "model_seconds": 4.030486345291138,
+          "rate_wait_seconds": 0,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 23,
+          "records_retrieved": 12,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 16,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "fixed": {
+          "run_id": "2a564130f26c-case-002-fixed-0",
+          "case_id": "case-002",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "evaluation",
+          "config_id": "2a564130f26c8502f431523d37772a6162a14bd09aee8b27235a7220a44fe697",
+          "corpus_id": "ff86ae75d78efc48437d945fb2bcf9ccbfa8b7df2e40e2a10fc9dd6d3bc436a2",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 3,
+            "NOT_CHECKABLE": 48,
+            "SUPPORTED": 6
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 9872,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 7486,
+          "completion_tokens": 2386,
+          "duration_seconds": 100.66822571100056,
+          "model_seconds": 10.225003957748413,
+          "rate_wait_seconds": 89.80730056762695,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 23,
+          "records_retrieved": 5,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 12,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "agentic": {
+          "run_id": "2a564130f26c-case-002-agentic-0",
+          "case_id": "case-002",
+          "strategy": "agentic",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "evaluation",
+          "config_id": "2a564130f26c8502f431523d37772a6162a14bd09aee8b27235a7220a44fe697",
+          "corpus_id": "ff86ae75d78efc48437d945fb2bcf9ccbfa8b7df2e40e2a10fc9dd6d3bc436a2",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 8,
+            "NOT_CHECKABLE": 62,
+            "SUPPORTED": 5
+          },
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 6323,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 4400,
+          "completion_tokens": 1923,
+          "duration_seconds": 54.309865194998565,
+          "model_seconds": 7.628840446472168,
+          "rate_wait_seconds": 45.849666357040405,
+          "tool_calls": 3,
+          "iterations": 1,
+          "records_available": 23,
+          "records_retrieved": 5,
+          "termination_reason": "no_new_evidence",
+          "finalization": "model_draft",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "time_scope": 1,
+            "tool_unavailable": 2
+          },
+          "new_information_queries": 3,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 10,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      },
+      "three_strategy_complete": true
+    },
+    {
+      "case_id": "case-003",
+      "scenario": "B03",
+      "title": "Database connection failure",
+      "corpus_id": "0607dd5671deb710602a0a90ee7d67acb86402dcf90d3bb835966ac40741feb8",
+      "bundle_sha256": "e4877b88bfdc548950ffdf1c9b034dc27b21bc2258a39363f337a31d59bc1f47",
+      "records": 15,
+      "strategies": {
+        "direct": {
+          "run_id": "dbd1363d176d-case-003-direct-0",
+          "case_id": "case-003",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "evaluation",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "0607dd5671deb710602a0a90ee7d67acb86402dcf90d3bb835966ac40741feb8",
+          "verdict_counts": {
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 50,
+            "SUPPORTED": 8
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 2872,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 1558,
+          "completion_tokens": 1314,
+          "duration_seconds": 4.040554449005867,
+          "model_seconds": 3.357750654220581,
+          "rate_wait_seconds": 0,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 15,
+          "records_retrieved": 9,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 13,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "fixed": {
+          "run_id": "2a564130f26c-case-003-fixed-0",
+          "case_id": "case-003",
+          "strategy": "fixed",
+          "status": "failed",
+          "report_origin": "no_final_report",
+          "repeat": 0,
+          "phase": "evaluation",
+          "config_id": "2a564130f26c8502f431523d37772a6162a14bd09aee8b27235a7220a44fe697",
+          "corpus_id": "0607dd5671deb710602a0a90ee7d67acb86402dcf90d3bb835966ac40741feb8",
+          "verdict_counts": null,
+          "attempts": 3,
+          "successful_http_calls": 2,
+          "known_tokens": 4797,
+          "unknown_usage_reserved_tokens": 12230,
+          "input_tokens": 3661,
+          "completion_tokens": 1136,
+          "duration_seconds": 127.92674748200079,
+          "model_seconds": 46.49479699134827,
+          "rate_wait_seconds": 81.01168513298035,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 15,
+          "records_retrieved": 3,
+          "termination_reason": "execution_failed",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 0,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": false,
+            "required_section_mentions": {
+              "Contributing Factors": false,
+              "Impact": false,
+              "Remediation": false,
+              "Root Cause": false,
+              "Summary": false,
+              "Timeline": false
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": false,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "agentic": {
+          "run_id": "dbd1363d176d-case-003-agentic-0",
+          "case_id": "case-003",
+          "strategy": "agentic",
+          "status": "incomplete",
+          "report_origin": "deterministic_safety_fallback_after_model_attempts",
+          "repeat": 0,
+          "phase": "evaluation",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "0607dd5671deb710602a0a90ee7d67acb86402dcf90d3bb835966ac40741feb8",
+          "verdict_counts": null,
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 4912,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 3202,
+          "completion_tokens": 1710,
+          "duration_seconds": 40.255273096001474,
+          "model_seconds": 6.497089385986328,
+          "rate_wait_seconds": 33.5820574760437,
+          "tool_calls": 2,
+          "iterations": 1,
+          "records_available": 15,
+          "records_retrieved": 3,
+          "termination_reason": "no_new_evidence",
+          "finalization": "partial_draft_invalid:ValueError",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "time_scope": 2,
+            "service_scope": 1
+          },
+          "new_information_queries": 2,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 1,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      },
+      "three_strategy_complete": false
+    },
+    {
+      "case_id": "case-004",
+      "scenario": "B04",
+      "title": "Dependency timeout",
+      "corpus_id": "0eb134e366604518ce362113a92780502a17bdd5ec9600a5065bb92ee8df37f7",
+      "bundle_sha256": "5349e85f52ce62f0b91953fe8e6ff594cb350a5e7e90a6829502c18189de5c9e",
+      "records": 29,
+      "strategies": {
+        "direct": {
+          "run_id": "dbd1363d176d-case-004-direct-0",
+          "case_id": "case-004",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "evaluation",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "0eb134e366604518ce362113a92780502a17bdd5ec9600a5065bb92ee8df37f7",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 3,
+            "NOT_CHECKABLE": 44,
+            "SUPPORTED": 7
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 3629,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 2409,
+          "completion_tokens": 1220,
+          "duration_seconds": 36.04913369499991,
+          "model_seconds": 5.229760408401489,
+          "rate_wait_seconds": 30.676984310150146,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 29,
+          "records_retrieved": 17,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 20,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "fixed": {
+          "run_id": "dbd1363d176d-case-004-fixed-0",
+          "case_id": "case-004",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "evaluation",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "0eb134e366604518ce362113a92780502a17bdd5ec9600a5065bb92ee8df37f7",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 4,
+            "NOT_CHECKABLE": 51,
+            "SUPPORTED": 4
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 9863,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 7473,
+          "completion_tokens": 2390,
+          "duration_seconds": 99.91427635100263,
+          "model_seconds": 21.017317295074463,
+          "rate_wait_seconds": 78.3586072921753,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 29,
+          "records_retrieved": 5,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 14,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "agentic": {
+          "run_id": "dbd1363d176d-case-004-agentic-0",
+          "case_id": "case-004",
+          "strategy": "agentic",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "evaluation",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "0eb134e366604518ce362113a92780502a17bdd5ec9600a5065bb92ee8df37f7",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 8,
+            "NOT_CHECKABLE": 47,
+            "SUPPORTED": 4
+          },
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 6375,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 4428,
+          "completion_tokens": 1947,
+          "duration_seconds": 47.30653403299948,
+          "model_seconds": 17.49047827720642,
+          "rate_wait_seconds": 29.580207347869873,
+          "tool_calls": 3,
+          "iterations": 1,
+          "records_available": 29,
+          "records_retrieved": 5,
+          "termination_reason": "no_new_evidence",
+          "finalization": "model_draft",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "time_scope": 2,
+            "tool_unavailable": 1
+          },
+          "new_information_queries": 3,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 11,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      },
+      "three_strategy_complete": true
+    },
+    {
+      "case_id": "case-005",
+      "scenario": "B05",
+      "title": "Sustained latency degradation",
+      "corpus_id": "88272b769adbc7639a14a1edf1c85d6cd37a3746361a1e9b7f1b605515fbb3c6",
+      "bundle_sha256": "abb38d6de1d08dc2db81b5cc30a1d0cc0d5315511a86324b1d58680408504ca3",
+      "records": 15,
+      "strategies": {
+        "direct": {
+          "run_id": "dbd1363d176d-case-005-direct-0",
+          "case_id": "case-005",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "evaluation",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "88272b769adbc7639a14a1edf1c85d6cd37a3746361a1e9b7f1b605515fbb3c6",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 38,
+            "SUPPORTED": 6
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 2804,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 1561,
+          "completion_tokens": 1243,
+          "duration_seconds": 33.23670964500343,
+          "model_seconds": 5.44854211807251,
+          "rate_wait_seconds": 27.629701375961304,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 15,
+          "records_retrieved": 9,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 12,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "200": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "fixed": {
+          "run_id": "dbd1363d176d-case-005-fixed-0",
+          "case_id": "case-005",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "evaluation",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "88272b769adbc7639a14a1edf1c85d6cd37a3746361a1e9b7f1b605515fbb3c6",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 3,
+            "NOT_CHECKABLE": 48,
+            "SUPPORTED": 3
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 8549,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 6427,
+          "completion_tokens": 2122,
+          "duration_seconds": 76.1467373609994,
+          "model_seconds": 18.363836765289307,
+          "rate_wait_seconds": 57.38755702972412,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 15,
+          "records_retrieved": 3,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 9,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "200": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "agentic": {
+          "run_id": "dbd1363d176d-case-005-agentic-0",
+          "case_id": "case-005",
+          "strategy": "agentic",
+          "status": "incomplete",
+          "report_origin": "deterministic_safety_fallback_after_model_attempts",
+          "repeat": 0,
+          "phase": "evaluation",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "88272b769adbc7639a14a1edf1c85d6cd37a3746361a1e9b7f1b605515fbb3c6",
+          "verdict_counts": null,
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 4833,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 3268,
+          "completion_tokens": 1565,
+          "duration_seconds": 39.79633336700499,
+          "model_seconds": 8.932921171188354,
+          "rate_wait_seconds": 30.685248136520386,
+          "tool_calls": 2,
+          "iterations": 1,
+          "records_available": 15,
+          "records_retrieved": 3,
+          "termination_reason": "no_new_evidence",
+          "finalization": "partial_draft_invalid:ValueError",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "time_scope": 2,
+            "service_scope": 1
+          },
+          "new_information_queries": 2,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 1,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "200": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      },
+      "three_strategy_complete": false
+    },
+    {
+      "case_id": "case-006",
+      "scenario": "B06",
+      "title": "Cascading service failures",
+      "corpus_id": "6a6004628df386e3d83412a311623c850aa9c7c808b06194c17e72c4ea4ec67e",
+      "bundle_sha256": "45520f5c5b5fef4f619388f5e066105535e7ea076055c813dfad9a989d2c2f47",
+      "records": 30,
+      "strategies": {
+        "direct": {
+          "run_id": "dbd1363d176d-case-006-direct-0",
+          "case_id": "case-006",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "6a6004628df386e3d83412a311623c850aa9c7c808b06194c17e72c4ea4ec67e",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 5,
+            "NOT_CHECKABLE": 42,
+            "SUPPORTED": 12
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 3902,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 2385,
+          "completion_tokens": 1517,
+          "duration_seconds": 32.870344156996,
+          "model_seconds": 3.703688144683838,
+          "rate_wait_seconds": 29.02391290664673,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 30,
+          "records_retrieved": 17,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 21,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "fixed": {
+          "run_id": "dbd1363d176d-case-006-fixed-0",
+          "case_id": "case-006",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "6a6004628df386e3d83412a311623c850aa9c7c808b06194c17e72c4ea4ec67e",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 51,
+            "SUPPORTED": 6
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 9666,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 7409,
+          "completion_tokens": 2257,
+          "duration_seconds": 78.60277330799727,
+          "model_seconds": 6.303396701812744,
+          "rate_wait_seconds": 71.89915895462036,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 30,
+          "records_retrieved": 5,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 9,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": false,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "agentic": {
+          "run_id": "dbd1363d176d-case-006-agentic-0",
+          "case_id": "case-006",
+          "strategy": "agentic",
+          "status": "incomplete",
+          "report_origin": "deterministic_safety_fallback_after_model_attempts",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "6a6004628df386e3d83412a311623c850aa9c7c808b06194c17e72c4ea4ec67e",
+          "verdict_counts": null,
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 6221,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 4441,
+          "completion_tokens": 1780,
+          "duration_seconds": 57.05198159900465,
+          "model_seconds": 4.877335548400879,
+          "rate_wait_seconds": 51.908172607421875,
+          "tool_calls": 3,
+          "iterations": 1,
+          "records_available": 30,
+          "records_retrieved": 5,
+          "termination_reason": "no_new_evidence",
+          "finalization": "partial_draft_invalid:ValueError",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "time_scope": 2,
+            "service_scope": 1
+          },
+          "new_information_queries": 3,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 1,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      },
+      "three_strategy_complete": false
+    },
+    {
+      "case_id": "case-007",
+      "scenario": "B07",
+      "title": "Multiple simultaneous faults",
+      "corpus_id": "ef9dd6f9fb5f3c0f44966d4ed2bb78688200f05d472a9fc861567b804d4c637c",
+      "bundle_sha256": "96bae51afbc30a0f787263637cf8486086098cd7ebb2b946ca44edc35ba549f2",
+      "records": 34,
+      "strategies": {
+        "direct": {
+          "run_id": "dbd1363d176d-case-007-direct-0",
+          "case_id": "case-007",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "ef9dd6f9fb5f3c0f44966d4ed2bb78688200f05d472a9fc861567b804d4c637c",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 48,
+            "SUPPORTED": 13
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 3911,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 2440,
+          "completion_tokens": 1471,
+          "duration_seconds": 30.542992574999516,
+          "model_seconds": 3.655550956726074,
+          "rate_wait_seconds": 26.744439840316772,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 34,
+          "records_retrieved": 17,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 19,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": true,
+              "502": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "fixed": {
+          "run_id": "dbd1363d176d-case-007-fixed-0",
+          "case_id": "case-007",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "ef9dd6f9fb5f3c0f44966d4ed2bb78688200f05d472a9fc861567b804d4c637c",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 7,
+            "NOT_CHECKABLE": 51,
+            "SUPPORTED": 5
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 10870,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 7956,
+          "completion_tokens": 2914,
+          "duration_seconds": 90.27820058799989,
+          "model_seconds": 7.945154905319214,
+          "rate_wait_seconds": 81.95731925964355,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 34,
+          "records_retrieved": 5,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 12,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false,
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "agentic": {
+          "run_id": "dbd1363d176d-case-007-agentic-0",
+          "case_id": "case-007",
+          "strategy": "agentic",
+          "status": "incomplete",
+          "report_origin": "deterministic_safety_fallback_after_model_attempts",
+          "repeat": 0,
+          "phase": "evaluation",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "ef9dd6f9fb5f3c0f44966d4ed2bb78688200f05d472a9fc861567b804d4c637c",
+          "verdict_counts": null,
+          "attempts": 2,
+          "successful_http_calls": 1,
+          "known_tokens": 2935,
+          "unknown_usage_reserved_tokens": 10291,
+          "input_tokens": 2272,
+          "completion_tokens": 663,
+          "duration_seconds": 120.4813934929989,
+          "model_seconds": 69.85095357894897,
+          "rate_wait_seconds": 50.358083724975586,
+          "tool_calls": 3,
+          "iterations": 1,
+          "records_available": 34,
+          "records_retrieved": 5,
+          "termination_reason": "invalid_model_response:TimeoutError",
+          "finalization": "partial:invalid_model_response:TimeoutError",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "time_scope": 2,
+            "tool_unavailable": 1
+          },
+          "new_information_queries": 3,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 1,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false,
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      },
+      "three_strategy_complete": false
+    },
+    {
+      "case_id": "case-008",
+      "scenario": "B08",
+      "title": "Misleading error messages",
+      "corpus_id": "8706856b3c8e9d2b3128ee541f84d4f98a9940466b7459bae6ad033e40376f93",
+      "bundle_sha256": "770134066fe37922adfb9d18497692b40d94066a435cd59723a279eb611297ad",
+      "records": 19,
+      "strategies": {
+        "direct": {
+          "run_id": "dbd1363d176d-case-008-direct-0",
+          "case_id": "case-008",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "8706856b3c8e9d2b3128ee541f84d4f98a9940466b7459bae6ad033e40376f93",
+          "verdict_counts": {
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 0,
+            "NOT_CHECKABLE": 57,
+            "SUPPORTED": 7
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 2941,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 1520,
+          "completion_tokens": 1421,
+          "duration_seconds": 35.296805179998046,
+          "model_seconds": 3.499563217163086,
+          "rate_wait_seconds": 31.653427600860596,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 19,
+          "records_retrieved": 9,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 11,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "fixed": {
+          "run_id": "dbd1363d176d-case-008-fixed-0",
+          "case_id": "case-008",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "8706856b3c8e9d2b3128ee541f84d4f98a9940466b7459bae6ad033e40376f93",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 4,
+            "NOT_CHECKABLE": 39,
+            "SUPPORTED": 4
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 8346,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 6183,
+          "completion_tokens": 2163,
+          "duration_seconds": 91.0387587840014,
+          "model_seconds": 8.169038772583008,
+          "rate_wait_seconds": 82.47978782653809,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 19,
+          "records_retrieved": 3,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 10,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "agentic": {
+          "run_id": "dbd1363d176d-case-008-agentic-0",
+          "case_id": "case-008",
+          "strategy": "agentic",
+          "status": "incomplete",
+          "report_origin": "deterministic_safety_fallback_after_model_attempts",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "8706856b3c8e9d2b3128ee541f84d4f98a9940466b7459bae6ad033e40376f93",
+          "verdict_counts": null,
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 4740,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 3203,
+          "completion_tokens": 1537,
+          "duration_seconds": 33.08032396800263,
+          "model_seconds": 4.34008526802063,
+          "rate_wait_seconds": 28.603724241256714,
+          "tool_calls": 2,
+          "iterations": 1,
+          "records_available": 19,
+          "records_retrieved": 3,
+          "termination_reason": "no_new_evidence",
+          "finalization": "partial_draft_invalid:ValueError",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "time_scope": 1,
+            "tool_unavailable": 1,
+            "service_scope": 1
+          },
+          "new_information_queries": 2,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 1,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      },
+      "three_strategy_complete": false
+    },
+    {
+      "case_id": "case-009",
+      "scenario": "B09",
+      "title": "Incomplete telemetry",
+      "corpus_id": "83f00c3113c12030af9582d338b0f3ebfd1b44006b317fd62110cae022f4901c",
+      "bundle_sha256": "883edd31223f5d3eb9322754cb8fbb7f38d24ce575493dc15936ef19e3a8c994",
+      "records": 7,
+      "strategies": {
+        "direct": {
+          "run_id": "dbd1363d176d-case-009-direct-0",
+          "case_id": "case-009",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "83f00c3113c12030af9582d338b0f3ebfd1b44006b317fd62110cae022f4901c",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 1,
+            "NOT_CHECKABLE": 34,
+            "SUPPORTED": 4
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 2089,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 1049,
+          "completion_tokens": 1040,
+          "duration_seconds": 2.6808624129989767,
+          "model_seconds": 2.633415937423706,
+          "rate_wait_seconds": 0,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 7,
+          "records_retrieved": 3,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 8,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "fixed": {
+          "run_id": "dbd1363d176d-case-009-fixed-0",
+          "case_id": "case-009",
+          "strategy": "fixed",
+          "status": "failed",
+          "report_origin": "no_final_report",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "83f00c3113c12030af9582d338b0f3ebfd1b44006b317fd62110cae022f4901c",
+          "verdict_counts": null,
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 8676,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 6329,
+          "completion_tokens": 2347,
+          "duration_seconds": 94.39848126099969,
+          "model_seconds": 6.325115442276001,
+          "rate_wait_seconds": 87.71065282821655,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 7,
+          "records_retrieved": 3,
+          "termination_reason": "execution_failed",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 0,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": false,
+            "required_section_mentions": {
+              "Contributing Factors": false,
+              "Impact": false,
+              "Remediation": false,
+              "Root Cause": false,
+              "Summary": false,
+              "Timeline": false
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": false,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "agentic": {
+          "run_id": "dbd1363d176d-case-009-agentic-0",
+          "case_id": "case-009",
+          "strategy": "agentic",
+          "status": "incomplete",
+          "report_origin": "deterministic_safety_fallback_after_model_attempts",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "83f00c3113c12030af9582d338b0f3ebfd1b44006b317fd62110cae022f4901c",
+          "verdict_counts": null,
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 5057,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 3249,
+          "completion_tokens": 1808,
+          "duration_seconds": 42.429231336995144,
+          "model_seconds": 4.5891478061676025,
+          "rate_wait_seconds": 37.65113043785095,
+          "tool_calls": 2,
+          "iterations": 1,
+          "records_available": 7,
+          "records_retrieved": 3,
+          "termination_reason": "no_new_evidence",
+          "finalization": "partial_draft_invalid:ValueError",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "time_scope": 2,
+            "service_scope": 1
+          },
+          "new_information_queries": 2,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 1,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      },
+      "three_strategy_complete": false
+    },
+    {
+      "case_id": "case-010",
+      "scenario": "B10",
+      "title": "Unobservable initiating cause",
+      "corpus_id": "f0c6f4dc02c1b50caac88043b683a862d18534c42344f681a288280b3796b497",
+      "bundle_sha256": "5436220cd74b53531664f790e42a321f4c80919660e52ddcbc14f45c16bdc71b",
+      "records": 19,
+      "strategies": {
+        "direct": {
+          "run_id": "dbd1363d176d-case-010-direct-0",
+          "case_id": "case-010",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "f0c6f4dc02c1b50caac88043b683a862d18534c42344f681a288280b3796b497",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 57,
+            "SUPPORTED": 7
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 2905,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 1483,
+          "completion_tokens": 1422,
+          "duration_seconds": 32.74667834000138,
+          "model_seconds": 3.716292142868042,
+          "rate_wait_seconds": 28.90215826034546,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 19,
+          "records_retrieved": 9,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 13,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "fixed": {
+          "run_id": "dbd1363d176d-case-010-fixed-0",
+          "case_id": "case-010",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "f0c6f4dc02c1b50caac88043b683a862d18534c42344f681a288280b3796b497",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 6,
+            "NOT_CHECKABLE": 45,
+            "SUPPORTED": 4
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 8424,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 6295,
+          "completion_tokens": 2129,
+          "duration_seconds": 87.16929335400346,
+          "model_seconds": 8.921326160430908,
+          "rate_wait_seconds": 77.7598192691803,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 19,
+          "records_retrieved": 3,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 9,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        "agentic": {
+          "run_id": "dbd1363d176d-case-010-agentic-0",
+          "case_id": "case-010",
+          "strategy": "agentic",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "f0c6f4dc02c1b50caac88043b683a862d18534c42344f681a288280b3796b497",
+          "verdict_counts": {
+            "CONTRADICTED": 2,
+            "INSUFFICIENT_EVIDENCE": 1,
+            "NOT_CHECKABLE": 59,
+            "SUPPORTED": 4
+          },
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 6237,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 4384,
+          "completion_tokens": 1853,
+          "duration_seconds": 59.10956508699746,
+          "model_seconds": 5.407443284988403,
+          "rate_wait_seconds": 53.42488098144531,
+          "tool_calls": 3,
+          "iterations": 1,
+          "records_available": 19,
+          "records_retrieved": 11,
+          "termination_reason": "model_stop",
+          "finalization": "model_draft",
+          "accepted_queries": 1,
+          "new_information_followup_queries": 1,
+          "rejected_query_reasons": {},
+          "new_information_queries": 3,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 13,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      },
+      "three_strategy_complete": true
+    }
+  ],
+  "base_strategy_summary": {
+    "direct": {
+      "attempted_investigations": 10,
+      "statuses": {
+        "completed": 10
+      },
+      "report_origins": {
+        "real_model_generated": 10
+      },
+      "known_tokens": 31266,
+      "model_attempts": 10,
+      "duration_seconds": {
+        "n": 10,
+        "median": 31.64483545750045,
+        "range": [
+          2.6808624129989767,
+          36.04913369499991
+        ]
+      },
+      "model_seconds": {
+        "n": 10,
+        "median": 3.679619550704956,
+        "range": [
+          2.633415937423706,
+          5.44854211807251
+        ]
+      },
+      "rate_wait_seconds": 174.630624294281,
+      "tool_calls": {
+        "n": 10,
+        "median": 4.0,
+        "range": [
+          4,
+          6
+        ]
+      },
+      "records_retrieved": {
+        "n": 10,
+        "median": 9.0,
+        "range": [
+          3,
+          17
+        ]
+      }
+    },
+    "fixed": {
+      "attempted_investigations": 10,
+      "statuses": {
+        "completed": 8,
+        "failed": 2
+      },
+      "report_origins": {
+        "real_model_generated": 8,
+        "no_final_report": 2
+      },
+      "known_tokens": 87494,
+      "model_attempts": 30,
+      "duration_seconds": {
+        "n": 10,
+        "median": 90.65847968600065,
+        "range": [
+          69.16067444899818,
+          127.92674748200079
+        ]
+      },
+      "model_seconds": {
+        "n": 10,
+        "median": 8.545182466506958,
+        "range": [
+          6.033660888671875,
+          46.49479699134827
+        ]
+      },
+      "rate_wait_seconds": 771.1380424499512,
+      "tool_calls": {
+        "n": 10,
+        "median": 4.0,
+        "range": [
+          4,
+          6
+        ]
+      },
+      "records_retrieved": {
+        "n": 10,
+        "median": 3.0,
+        "range": [
+          3,
+          5
+        ]
+      }
+    },
+    "agentic": {
+      "attempted_investigations": 10,
+      "statuses": {
+        "completed": 4,
+        "incomplete": 6
+      },
+      "report_origins": {
+        "real_model_generated": 4,
+        "deterministic_safety_fallback_after_model_attempts": 6
+      },
+      "known_tokens": 52659,
+      "model_attempts": 20,
+      "duration_seconds": {
+        "n": 10,
+        "median": 44.86788268499731,
+        "range": [
+          33.08032396800263,
+          120.4813934929989
+        ]
+      },
+      "model_seconds": {
+        "n": 10,
+        "median": 5.952266335487366,
+        "range": [
+          4.216684579849243,
+          69.85095357894897
+        ]
+      },
+      "rate_wait_seconds": 394.71568727493286,
+      "tool_calls": {
+        "n": 10,
+        "median": 2.5,
+        "range": [
+          2,
+          3
+        ]
+      },
+      "records_retrieved": {
+        "n": 10,
+        "median": 4.0,
+        "range": [
+          3,
+          11
+        ]
+      }
+    }
+  },
+  "paired_comparison": {
+    "paired_cases": [
+      "case-001",
+      "case-002",
+      "case-004",
+      "case-010"
+    ],
+    "paired_count": 4,
+    "excluded_runs": [
+      {
+        "run_id": "2a564130f26c-case-003-fixed-0",
+        "status": "failed",
+        "reason": "execution_failed"
+      },
+      {
+        "run_id": "dbd1363d176d-case-003-direct-0",
+        "status": "completed",
+        "reason": "single_generation"
+      },
+      {
+        "run_id": "dbd1363d176d-case-003-agentic-0",
+        "status": "incomplete",
+        "reason": "no_new_evidence"
+      },
+      {
+        "run_id": "dbd1363d176d-case-005-direct-0",
+        "status": "completed",
+        "reason": "single_generation"
+      },
+      {
+        "run_id": "dbd1363d176d-case-005-agentic-0",
+        "status": "incomplete",
+        "reason": "no_new_evidence"
+      },
+      {
+        "run_id": "dbd1363d176d-case-005-fixed-0",
+        "status": "completed",
+        "reason": "fixed_pipeline"
+      },
+      {
+        "run_id": "dbd1363d176d-case-007-agentic-0",
+        "status": "incomplete",
+        "reason": "invalid_model_response:TimeoutError"
+      },
+      {
+        "run_id": "dbd1363d176d-case-006-agentic-0",
+        "status": "incomplete",
+        "reason": "no_new_evidence"
+      },
+      {
+        "run_id": "dbd1363d176d-case-006-fixed-0",
+        "status": "completed",
+        "reason": "fixed_pipeline"
+      },
+      {
+        "run_id": "dbd1363d176d-case-006-direct-0",
+        "status": "completed",
+        "reason": "single_generation"
+      },
+      {
+        "run_id": "dbd1363d176d-case-007-direct-0",
+        "status": "completed",
+        "reason": "single_generation"
+      },
+      {
+        "run_id": "dbd1363d176d-case-007-fixed-0",
+        "status": "completed",
+        "reason": "fixed_pipeline"
+      },
+      {
+        "run_id": "dbd1363d176d-case-008-fixed-0",
+        "status": "completed",
+        "reason": "fixed_pipeline"
+      },
+      {
+        "run_id": "dbd1363d176d-case-008-agentic-0",
+        "status": "incomplete",
+        "reason": "no_new_evidence"
+      },
+      {
+        "run_id": "dbd1363d176d-case-008-direct-0",
+        "status": "completed",
+        "reason": "single_generation"
+      },
+      {
+        "run_id": "dbd1363d176d-case-009-direct-0",
+        "status": "completed",
+        "reason": "single_generation"
+      },
+      {
+        "run_id": "dbd1363d176d-case-009-agentic-0",
+        "status": "incomplete",
+        "reason": "no_new_evidence"
+      },
+      {
+        "run_id": "dbd1363d176d-case-009-fixed-0",
+        "status": "failed",
+        "reason": "execution_failed"
+      }
+    ],
+    "strategies": {
+      "direct": {
+        "paired_runs": 4,
+        "attempts": 4,
+        "known_tokens": 12747,
+        "unknown_usage_reserved_tokens": 0,
+        "median_seconds": 18.45206703250369,
+        "range_seconds": [
+          3.2426277740014484,
+          36.04913369499991
+        ],
+        "verifier_counts": {
+          "SUPPORTED": 28,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT_EVIDENCE": 11,
+          "NOT_CHECKABLE": 182
+        },
+        "independent_diagnostic_quality": "pending blinded human review"
+      },
+      "fixed": {
+        "paired_runs": 4,
+        "attempts": 12,
+        "known_tokens": 36590,
+        "unknown_usage_reserved_tokens": 0,
+        "median_seconds": 93.54178485250304,
+        "range_seconds": [
+          69.16067444899818,
+          100.66822571100056
+        ],
+        "verifier_counts": {
+          "SUPPORTED": 17,
+          "CONTRADICTED": 0,
+          "INSUFFICIENT_EVIDENCE": 16,
+          "NOT_CHECKABLE": 189
+        },
+        "independent_diagnostic_quality": "pending blinded human review"
+      },
+      "agentic": {
+        "paired_runs": 4,
+        "attempts": 8,
+        "known_tokens": 23961,
+        "unknown_usage_reserved_tokens": 0,
+        "median_seconds": 50.80819961399902,
+        "range_seconds": [
+          37.50260249100393,
+          59.10956508699746
+        ],
+        "verifier_counts": {
+          "SUPPORTED": 15,
+          "CONTRADICTED": 3,
+          "INSUFFICIENT_EVIDENCE": 19,
+          "NOT_CHECKABLE": 219
+        },
+        "independent_diagnostic_quality": "pending blinded human review"
+      }
+    },
+    "verifier_independent_metrics": {
+      "independently_labelled": 0,
+      "confusion_matrix": null,
+      "supported_precision": null,
+      "supported_recall": null,
+      "false_supports": null,
+      "false_contradictions": null,
+      "human_validation_complete": false,
+      "scope": "Independently labelled verifier-extracted subset only; overall material extraction recall remains unknown.",
+      "material_extraction_coverage": null
+    },
+    "claims": "No superiority, significance, diagnostic accuracy or zero-hallucination claim follows from verifier counts."
+  },
+  "variability": [
+    {
+      "case_id": "case-001",
+      "strategy": "direct",
+      "runs": [
+        {
+          "run_id": "dbd1363d176d-case-001-direct-0",
+          "case_id": "case-001",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 3,
+            "NOT_CHECKABLE": 35,
+            "SUPPORTED": 7
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 2696,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 1573,
+          "completion_tokens": 1123,
+          "duration_seconds": 3.2426277740014484,
+          "model_seconds": 2.67240309715271,
+          "rate_wait_seconds": 0,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 15,
+          "records_retrieved": 9,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 12,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-001-direct-1",
+          "case_id": "case-001",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 1,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+          "verdict_counts": {
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 48,
+            "SUPPORTED": 6
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 2758,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 1573,
+          "completion_tokens": 1185,
+          "duration_seconds": 3.3463021060015308,
+          "model_seconds": 3.2815358638763428,
+          "rate_wait_seconds": 0,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 15,
+          "records_retrieved": 9,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 12,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-001-direct-2",
+          "case_id": "case-001",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 2,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 44,
+            "SUPPORTED": 6
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 2746,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 1573,
+          "completion_tokens": 1173,
+          "duration_seconds": 32.98194941099791,
+          "model_seconds": 3.199148178100586,
+          "rate_wait_seconds": 29.659103393554688,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 15,
+          "records_retrieved": 9,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 11,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      ],
+      "distinct_model_drafts": 3
+    },
+    {
+      "case_id": "case-001",
+      "strategy": "fixed",
+      "runs": [
+        {
+          "run_id": "dbd1363d176d-case-001-fixed-0",
+          "case_id": "case-001",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 3,
+            "NOT_CHECKABLE": 45,
+            "SUPPORTED": 3
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 8431,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 6368,
+          "completion_tokens": 2063,
+          "duration_seconds": 69.16067444899818,
+          "model_seconds": 6.033660888671875,
+          "rate_wait_seconds": 62.766154289245605,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 15,
+          "records_retrieved": 3,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 9,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-001-fixed-1",
+          "case_id": "case-001",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 1,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 41,
+            "SUPPORTED": 5
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 8400,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 6237,
+          "completion_tokens": 2163,
+          "duration_seconds": 97.58661261100497,
+          "model_seconds": 6.99310564994812,
+          "rate_wait_seconds": 90.1230788230896,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 15,
+          "records_retrieved": 3,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 9,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-001-fixed-2",
+          "case_id": "case-001",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 2,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 7,
+            "NOT_CHECKABLE": 38,
+            "SUPPORTED": 3
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 8656,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 6282,
+          "completion_tokens": 2374,
+          "duration_seconds": 84.58165165300306,
+          "model_seconds": 6.581247091293335,
+          "rate_wait_seconds": 76.98007345199585,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 15,
+          "records_retrieved": 3,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 9,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      ],
+      "distinct_model_drafts": 3
+    },
+    {
+      "case_id": "case-001",
+      "strategy": "agentic",
+      "runs": [
+        {
+          "run_id": "dbd1363d176d-case-001-agentic-0",
+          "case_id": "case-001",
+          "strategy": "agentic",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+          "verdict_counts": {
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 51,
+            "SUPPORTED": 2
+          },
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 5026,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 3308,
+          "completion_tokens": 1718,
+          "duration_seconds": 37.50260249100393,
+          "model_seconds": 4.216684579849243,
+          "rate_wait_seconds": 33.07251596450806,
+          "tool_calls": 2,
+          "iterations": 1,
+          "records_available": 15,
+          "records_retrieved": 3,
+          "termination_reason": "no_new_evidence",
+          "finalization": "model_draft",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "tool_unavailable": 3
+          },
+          "new_information_queries": 2,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 8,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-001-agentic-1",
+          "case_id": "case-001",
+          "strategy": "agentic",
+          "status": "incomplete",
+          "report_origin": "deterministic_safety_fallback_after_model_attempts",
+          "repeat": 1,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+          "verdict_counts": null,
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 4917,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 3308,
+          "completion_tokens": 1609,
+          "duration_seconds": 45.01013926399901,
+          "model_seconds": 4.272581100463867,
+          "rate_wait_seconds": 40.04901742935181,
+          "tool_calls": 2,
+          "iterations": 1,
+          "records_available": 15,
+          "records_retrieved": 3,
+          "termination_reason": "no_new_evidence",
+          "finalization": "partial_draft_invalid:ValueError",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "tool_unavailable": 3
+          },
+          "new_information_queries": 2,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 1,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-001-agentic-2",
+          "case_id": "case-001",
+          "strategy": "agentic",
+          "status": "incomplete",
+          "report_origin": "deterministic_safety_fallback_after_model_attempts",
+          "repeat": 2,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+          "verdict_counts": null,
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 4889,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 3303,
+          "completion_tokens": 1586,
+          "duration_seconds": 45.42454942599579,
+          "model_seconds": 4.5583813190460205,
+          "rate_wait_seconds": 40.69927716255188,
+          "tool_calls": 2,
+          "iterations": 1,
+          "records_available": 15,
+          "records_retrieved": 3,
+          "termination_reason": "no_new_evidence",
+          "finalization": "partial_draft_invalid:ValueError",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "tool_unavailable": 3
+          },
+          "new_information_queries": 2,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 1,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "500": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      ],
+      "distinct_model_drafts": 1
+    },
+    {
+      "case_id": "case-006",
+      "strategy": "direct",
+      "runs": [
+        {
+          "run_id": "dbd1363d176d-case-006-direct-0",
+          "case_id": "case-006",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "6a6004628df386e3d83412a311623c850aa9c7c808b06194c17e72c4ea4ec67e",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 5,
+            "NOT_CHECKABLE": 42,
+            "SUPPORTED": 12
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 3902,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 2385,
+          "completion_tokens": 1517,
+          "duration_seconds": 32.870344156996,
+          "model_seconds": 3.703688144683838,
+          "rate_wait_seconds": 29.02391290664673,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 30,
+          "records_retrieved": 17,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 21,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-006-direct-1",
+          "case_id": "case-006",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 1,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "6a6004628df386e3d83412a311623c850aa9c7c808b06194c17e72c4ea4ec67e",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 43,
+            "SUPPORTED": 12
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 3850,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 2385,
+          "completion_tokens": 1465,
+          "duration_seconds": 30.502816833002726,
+          "model_seconds": 3.4174857139587402,
+          "rate_wait_seconds": 26.931329011917114,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 30,
+          "records_retrieved": 17,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 17,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": false,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-006-direct-2",
+          "case_id": "case-006",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 2,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "6a6004628df386e3d83412a311623c850aa9c7c808b06194c17e72c4ea4ec67e",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 1,
+            "NOT_CHECKABLE": 48,
+            "SUPPORTED": 12
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 3949,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 2385,
+          "completion_tokens": 1564,
+          "duration_seconds": 30.942453902003763,
+          "model_seconds": 3.7899343967437744,
+          "rate_wait_seconds": 27.00878095626831,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 30,
+          "records_retrieved": 17,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 19,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      ],
+      "distinct_model_drafts": 3
+    },
+    {
+      "case_id": "case-006",
+      "strategy": "fixed",
+      "runs": [
+        {
+          "run_id": "dbd1363d176d-case-006-fixed-0",
+          "case_id": "case-006",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "6a6004628df386e3d83412a311623c850aa9c7c808b06194c17e72c4ea4ec67e",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 51,
+            "SUPPORTED": 6
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 9666,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 7409,
+          "completion_tokens": 2257,
+          "duration_seconds": 78.60277330799727,
+          "model_seconds": 6.303396701812744,
+          "rate_wait_seconds": 71.89915895462036,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 30,
+          "records_retrieved": 5,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 9,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": false,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-006-fixed-1",
+          "case_id": "case-006",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 1,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "6a6004628df386e3d83412a311623c850aa9c7c808b06194c17e72c4ea4ec67e",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 6,
+            "NOT_CHECKABLE": 41,
+            "SUPPORTED": 3
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 10347,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 7687,
+          "completion_tokens": 2660,
+          "duration_seconds": 92.08865743999922,
+          "model_seconds": 7.13832688331604,
+          "rate_wait_seconds": 84.53327322006226,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 30,
+          "records_retrieved": 5,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 10,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-006-fixed-2",
+          "case_id": "case-006",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 2,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "6a6004628df386e3d83412a311623c850aa9c7c808b06194c17e72c4ea4ec67e",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 4,
+            "NOT_CHECKABLE": 48,
+            "SUPPORTED": 5
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 10183,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 7562,
+          "completion_tokens": 2621,
+          "duration_seconds": 88.96039537800243,
+          "model_seconds": 8.891431331634521,
+          "rate_wait_seconds": 79.67792892456055,
+          "tool_calls": 6,
+          "iterations": 0,
+          "records_available": 30,
+          "records_retrieved": 5,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 13,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      ],
+      "distinct_model_drafts": 3
+    },
+    {
+      "case_id": "case-006",
+      "strategy": "agentic",
+      "runs": [
+        {
+          "run_id": "dbd1363d176d-case-006-agentic-0",
+          "case_id": "case-006",
+          "strategy": "agentic",
+          "status": "incomplete",
+          "report_origin": "deterministic_safety_fallback_after_model_attempts",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "6a6004628df386e3d83412a311623c850aa9c7c808b06194c17e72c4ea4ec67e",
+          "verdict_counts": null,
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 6221,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 4441,
+          "completion_tokens": 1780,
+          "duration_seconds": 57.05198159900465,
+          "model_seconds": 4.877335548400879,
+          "rate_wait_seconds": 51.908172607421875,
+          "tool_calls": 3,
+          "iterations": 1,
+          "records_available": 30,
+          "records_retrieved": 5,
+          "termination_reason": "no_new_evidence",
+          "finalization": "partial_draft_invalid:ValueError",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "time_scope": 2,
+            "service_scope": 1
+          },
+          "new_information_queries": 3,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 1,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-006-agentic-1",
+          "case_id": "case-006",
+          "strategy": "agentic",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 1,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "6a6004628df386e3d83412a311623c850aa9c7c808b06194c17e72c4ea4ec67e",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 4,
+            "NOT_CHECKABLE": 55,
+            "SUPPORTED": 4
+          },
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 6275,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 4438,
+          "completion_tokens": 1837,
+          "duration_seconds": 62.40652198600583,
+          "model_seconds": 4.653483629226685,
+          "rate_wait_seconds": 57.41064453125,
+          "tool_calls": 3,
+          "iterations": 1,
+          "records_available": 30,
+          "records_retrieved": 5,
+          "termination_reason": "no_new_evidence",
+          "finalization": "model_draft",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "time_scope": 1,
+            "tool_unavailable": 2
+          },
+          "new_information_queries": 3,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 11,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-006-agentic-2",
+          "case_id": "case-006",
+          "strategy": "agentic",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 2,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "6a6004628df386e3d83412a311623c850aa9c7c808b06194c17e72c4ea4ec67e",
+          "verdict_counts": {
+            "CONTRADICTED": 2,
+            "INSUFFICIENT_EVIDENCE": 3,
+            "NOT_CHECKABLE": 56,
+            "SUPPORTED": 4
+          },
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 6330,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 4426,
+          "completion_tokens": 1904,
+          "duration_seconds": 66.92125056499935,
+          "model_seconds": 6.104833364486694,
+          "rate_wait_seconds": 60.548389196395874,
+          "tool_calls": 3,
+          "iterations": 1,
+          "records_available": 30,
+          "records_retrieved": 5,
+          "termination_reason": "no_new_evidence",
+          "finalization": "model_draft",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "time_scope": 3
+          },
+          "new_information_queries": 3,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 12,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      ],
+      "distinct_model_drafts": 2
+    },
+    {
+      "case_id": "case-010",
+      "strategy": "direct",
+      "runs": [
+        {
+          "run_id": "dbd1363d176d-case-010-direct-0",
+          "case_id": "case-010",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "f0c6f4dc02c1b50caac88043b683a862d18534c42344f681a288280b3796b497",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 57,
+            "SUPPORTED": 7
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 2905,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 1483,
+          "completion_tokens": 1422,
+          "duration_seconds": 32.74667834000138,
+          "model_seconds": 3.716292142868042,
+          "rate_wait_seconds": 28.90215826034546,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 19,
+          "records_retrieved": 9,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 13,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-010-direct-1",
+          "case_id": "case-010",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 1,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "f0c6f4dc02c1b50caac88043b683a862d18534c42344f681a288280b3796b497",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 7,
+            "NOT_CHECKABLE": 37,
+            "SUPPORTED": 6
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 2760,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 1483,
+          "completion_tokens": 1277,
+          "duration_seconds": 37.22341374800453,
+          "model_seconds": 2.98650860786438,
+          "rate_wait_seconds": 34.120959758758545,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 19,
+          "records_retrieved": 9,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 12,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-010-direct-2",
+          "case_id": "case-010",
+          "strategy": "direct",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 2,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "f0c6f4dc02c1b50caac88043b683a862d18534c42344f681a288280b3796b497",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 2,
+            "NOT_CHECKABLE": 44,
+            "SUPPORTED": 9
+          },
+          "attempts": 1,
+          "successful_http_calls": 1,
+          "known_tokens": 2838,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 1483,
+          "completion_tokens": 1355,
+          "duration_seconds": 42.646992586000124,
+          "model_seconds": 3.2085628509521484,
+          "rate_wait_seconds": 39.28762602806091,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 19,
+          "records_retrieved": 9,
+          "termination_reason": "single_generation",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 12,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      ],
+      "distinct_model_drafts": 3
+    },
+    {
+      "case_id": "case-010",
+      "strategy": "fixed",
+      "runs": [
+        {
+          "run_id": "dbd1363d176d-case-010-fixed-0",
+          "case_id": "case-010",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "f0c6f4dc02c1b50caac88043b683a862d18534c42344f681a288280b3796b497",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 6,
+            "NOT_CHECKABLE": 45,
+            "SUPPORTED": 4
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 8424,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 6295,
+          "completion_tokens": 2129,
+          "duration_seconds": 87.16929335400346,
+          "model_seconds": 8.921326160430908,
+          "rate_wait_seconds": 77.7598192691803,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 19,
+          "records_retrieved": 3,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 9,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-010-fixed-1",
+          "case_id": "case-010",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 1,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "f0c6f4dc02c1b50caac88043b683a862d18534c42344f681a288280b3796b497",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 8,
+            "NOT_CHECKABLE": 40,
+            "SUPPORTED": 4
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 8981,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 6603,
+          "completion_tokens": 2378,
+          "duration_seconds": 76.53735563699593,
+          "model_seconds": 6.491561651229858,
+          "rate_wait_seconds": 69.68610668182373,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 19,
+          "records_retrieved": 3,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 10,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-010-fixed-2",
+          "case_id": "case-010",
+          "strategy": "fixed",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 2,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "f0c6f4dc02c1b50caac88043b683a862d18534c42344f681a288280b3796b497",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 6,
+            "NOT_CHECKABLE": 47,
+            "SUPPORTED": 6
+          },
+          "attempts": 3,
+          "successful_http_calls": 3,
+          "known_tokens": 9029,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 6623,
+          "completion_tokens": 2406,
+          "duration_seconds": 77.07446172500204,
+          "model_seconds": 6.587567090988159,
+          "rate_wait_seconds": 70.10411334037781,
+          "tool_calls": 4,
+          "iterations": 0,
+          "records_available": 19,
+          "records_retrieved": 3,
+          "termination_reason": "fixed_pipeline",
+          "finalization": null,
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {},
+          "new_information_queries": 0,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 10,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      ],
+      "distinct_model_drafts": 3
+    },
+    {
+      "case_id": "case-010",
+      "strategy": "agentic",
+      "runs": [
+        {
+          "run_id": "dbd1363d176d-case-010-agentic-0",
+          "case_id": "case-010",
+          "strategy": "agentic",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 0,
+          "phase": "all",
+          "config_id": "dbd1363d176d248ec02a303f44389c426e12a1cb9e6a1e3d2341582193b59503",
+          "corpus_id": "f0c6f4dc02c1b50caac88043b683a862d18534c42344f681a288280b3796b497",
+          "verdict_counts": {
+            "CONTRADICTED": 2,
+            "INSUFFICIENT_EVIDENCE": 1,
+            "NOT_CHECKABLE": 59,
+            "SUPPORTED": 4
+          },
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 6237,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 4384,
+          "completion_tokens": 1853,
+          "duration_seconds": 59.10956508699746,
+          "model_seconds": 5.407443284988403,
+          "rate_wait_seconds": 53.42488098144531,
+          "tool_calls": 3,
+          "iterations": 1,
+          "records_available": 19,
+          "records_retrieved": 11,
+          "termination_reason": "model_stop",
+          "finalization": "model_draft",
+          "accepted_queries": 1,
+          "new_information_followup_queries": 1,
+          "rejected_query_reasons": {},
+          "new_information_queries": 3,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 13,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": true
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-010-agentic-1",
+          "case_id": "case-010",
+          "strategy": "agentic",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 1,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "f0c6f4dc02c1b50caac88043b683a862d18534c42344f681a288280b3796b497",
+          "verdict_counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 3,
+            "NOT_CHECKABLE": 52,
+            "SUPPORTED": 8
+          },
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 5785,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 3910,
+          "completion_tokens": 1875,
+          "duration_seconds": 59.619832686003065,
+          "model_seconds": 4.992272138595581,
+          "rate_wait_seconds": 54.339176177978516,
+          "tool_calls": 3,
+          "iterations": 1,
+          "records_available": 19,
+          "records_retrieved": 7,
+          "termination_reason": "model_stop",
+          "finalization": "model_draft",
+          "accepted_queries": 1,
+          "new_information_followup_queries": 1,
+          "rejected_query_reasons": {},
+          "new_information_queries": 3,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 13,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        },
+        {
+          "run_id": "e84c6fed6b8f-case-010-agentic-2",
+          "case_id": "case-010",
+          "strategy": "agentic",
+          "status": "completed",
+          "report_origin": "real_model_generated",
+          "repeat": 2,
+          "phase": "repeat",
+          "config_id": "e84c6fed6b8f5541154f8229a1e4fe3e9a216183469b08e9400cc7fc58440bc3",
+          "corpus_id": "f0c6f4dc02c1b50caac88043b683a862d18534c42344f681a288280b3796b497",
+          "verdict_counts": {
+            "CONTRADICTED": 2,
+            "INSUFFICIENT_EVIDENCE": 5,
+            "NOT_CHECKABLE": 50,
+            "SUPPORTED": 4
+          },
+          "attempts": 2,
+          "successful_http_calls": 2,
+          "known_tokens": 5047,
+          "unknown_usage_reserved_tokens": 0,
+          "input_tokens": 3270,
+          "completion_tokens": 1777,
+          "duration_seconds": 33.78017643399653,
+          "model_seconds": 4.56708025932312,
+          "rate_wait_seconds": 28.99061107635498,
+          "tool_calls": 2,
+          "iterations": 1,
+          "records_available": 19,
+          "records_retrieved": 3,
+          "termination_reason": "no_new_evidence",
+          "finalization": "model_draft",
+          "accepted_queries": 0,
+          "new_information_followup_queries": 0,
+          "rejected_query_reasons": {
+            "time_scope": 2,
+            "tool_unavailable": 1
+          },
+          "new_information_queries": 2,
+          "hypothesis_revisions": 0,
+          "lexical_indicators": {
+            "actionability_score": null,
+            "assessment": "lexical screening only; independent semantic human review pending",
+            "diagnostic_coverage_score": null,
+            "essential_findings": [
+              "Distinguish observed symptoms from inferred mechanism.",
+              "Distinguish successful recovery requests from resolution of the initiating fault."
+            ],
+            "evidence_references": 8,
+            "factual_correctness": null,
+            "independent_truth_available": true,
+            "observed_failure_status_mentions": {
+              "502": false
+            },
+            "recovery_language": true,
+            "required_section_mentions": {
+              "Contributing Factors": true,
+              "Impact": true,
+              "Remediation": true,
+              "Root Cause": true,
+              "Summary": true,
+              "Timeline": true
+            },
+            "root_cause_correctness": null,
+            "uncertainty_language": true,
+            "unsupported_claim_rate": null
+          },
+          "human_validation_complete": false
+        }
+      ],
+      "distinct_model_drafts": 3
+    }
+  ],
+  "matched_initial_runs": [
+    {
+      "run_id": "c6d3f7679ecc-case-001-direct-0",
+      "case_id": "case-001",
+      "strategy": "direct",
+      "status": "failed",
+      "report_origin": "no_final_report",
+      "repeat": 0,
+      "phase": "pilot",
+      "config_id": "c6d3f7679eccfbcb666b31eb5a09166396d60549f9d5bd0d0526db5548ef7d88",
+      "corpus_id": "beb2a5d6616fdc18026d7aff5634993bb24be7014c01b5f37069c3c187e74352",
+      "verdict_counts": null,
+      "attempts": 1,
+      "successful_http_calls": 0,
+      "known_tokens": 0,
+      "unknown_usage_reserved_tokens": 6426,
+      "input_tokens": 0,
+      "completion_tokens": 0,
+      "duration_seconds": 0.8901168039956247,
+      "model_seconds": 0.0879209041595459,
+      "rate_wait_seconds": 0,
+      "tool_calls": null,
+      "iterations": null,
+      "records_available": null,
+      "records_retrieved": null,
+      "termination_reason": "BudgetStop:provider.daily_quota_exhausted",
+      "finalization": null,
+      "accepted_queries": 0,
+      "new_information_followup_queries": 0,
+      "rejected_query_reasons": {},
+      "new_information_queries": 0,
+      "hypothesis_revisions": 0,
+      "lexical_indicators": {
+        "actionability_score": null,
+        "assessment": "lexical screening only; independent semantic human review pending",
+        "diagnostic_coverage_score": null,
+        "essential_findings": [
+          "Distinguish observed symptoms from inferred mechanism.",
+          "Distinguish successful recovery requests from resolution of the initiating fault."
+        ],
+        "evidence_references": 0,
+        "factual_correctness": null,
+        "independent_truth_available": true,
+        "observed_failure_status_mentions": {
+          "500": false
+        },
+        "recovery_language": false,
+        "required_section_mentions": {
+          "Contributing Factors": false,
+          "Impact": false,
+          "Remediation": false,
+          "Root Cause": false,
+          "Summary": false,
+          "Timeline": false
+        },
+        "root_cause_correctness": null,
+        "uncertainty_language": false,
+        "unsupported_claim_rate": null
+      },
+      "human_validation_complete": false
+    }
+  ],
+  "global_accounting": {
+    "attempts": 136,
+    "successful_http_calls": 130,
+    "http_failures": {
+      "400": 3,
+      "429": 1
+    },
+    "unknown_outcomes": 2,
+    "unacknowledged_outcomes": 0,
+    "pending": 0,
+    "unknown_usage_reserved_tokens": 55173,
+    "input_tokens": 269355,
+    "completion_tokens": 118262,
+    "known_total_tokens": 387617,
+    "reasoning_detail_responses": 130,
+    "reasoning_tokens": 7635,
+    "model_seconds": 593.3547596931458,
+    "rate_wait_seconds": 3016.9932568073273,
+    "paid_expenditure": 0,
+    "billing_basis": "Account-owner-confirmed Free plan; no paid fallback or billing changes; not an invoice audit.",
+    "provider_quota": {
+      "daily_exhausted": true,
+      "remaining_requests": 930,
+      "remaining_tokens": 4824,
+      "request_limit": 1000,
+      "token_limit": 8000
+    },
+    "by_session_date_ist": {
+      "2026-12-06": {
+        "attempts": 65,
+        "known_tokens": 179739,
+        "unknown_usage_reserved_tokens": 48747
+      },
+      "2026-12-08": {
+        "attempts": 71,
+        "known_tokens": 207878,
+        "unknown_usage_reserved_tokens": 6426
+      }
+    },
+    "global_cap": "Updated authorization: provider allowance only; no arbitrary global request/token ceiling."
+  },
+  "original_pilot_and_other_history_count": 18,
+  "posthoc_offline_verification": {
+    "timing": {
+      "n": 22,
+      "median": 0.030238064497098094,
+      "range": [
+        0.02287402899673907,
+        0.05610486200021114
+      ]
+    },
+    "results": [
+      {
+        "run_id": "2a564130f26c-case-002-agentic-0",
+        "seconds": 0.05610486200021114,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "2a564130f26c-case-002-direct-0",
+        "seconds": 0.03144836899446091,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "2a564130f26c-case-002-fixed-0",
+        "seconds": 0.02880562700011069,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-003-direct-0",
+        "seconds": 0.027348392002750188,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-004-agentic-0",
+        "seconds": 0.02826407600514358,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-004-fixed-0",
+        "seconds": 0.043792856005893555,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-004-direct-0",
+        "seconds": 0.038804552001238335,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-005-direct-0",
+        "seconds": 0.02733064000494778,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-005-fixed-0",
+        "seconds": 0.025508168000669684,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-001-direct-0",
+        "seconds": 0.034881302002759185,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-001-agentic-0",
+        "seconds": 0.02796759700140683,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-001-fixed-0",
+        "seconds": 0.027342114997736644,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-006-fixed-0",
+        "seconds": 0.036391851004736964,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-006-direct-0",
+        "seconds": 0.05301734699605731,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-007-direct-0",
+        "seconds": 0.03782841400243342,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-007-fixed-0",
+        "seconds": 0.037181608997343574,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-008-fixed-0",
+        "seconds": 0.023645375003980007,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-008-direct-0",
+        "seconds": 0.02976758199656615,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-009-direct-0",
+        "seconds": 0.02287402899673907,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-010-fixed-0",
+        "seconds": 0.030708546997630037,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-010-agentic-0",
+        "seconds": 0.028356581002299208,
+        "counts_match_stored": true
+      },
+      {
+        "run_id": "dbd1363d176d-case-010-direct-0",
+        "seconds": 0.031678384002589155,
+        "counts_match_stored": true
+      }
+    ],
+    "interpretation": "Separate measured re-verification, not original pipeline-stage timing; original reports were not modified."
+  },
+  "independent_claim_sample": {
+    "independently_labelled": 18,
+    "confusion_matrix": {
+      "supported": {
+        "SUPPORTED": 1,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "NOT_CHECKABLE": 7
+      },
+      "contradicted": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "NOT_CHECKABLE": 0
+      },
+      "unsupported": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "NOT_CHECKABLE": 1
+      },
+      "not_assessable": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "NOT_CHECKABLE": 3
+      },
+      "non_factual": {
+        "SUPPORTED": 0,
+        "CONTRADICTED": 0,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "NOT_CHECKABLE": 6
+      }
+    },
+    "supported_precision": 1.0,
+    "supported_recall": 0.125,
+    "false_supports": 0,
+    "false_contradictions": 0,
+    "human_validation_complete": false,
+    "scope": "Independently labelled verifier-extracted subset only; overall material extraction recall remains unknown.",
+    "material_extraction_coverage": null,
+    "annotation_method": "Assistant evidence/controller review with verifier statuses withheld until labels were saved. Exploratory 18-claim subset, not blinded independent human validation or population accuracy.",
+    "label_counts": {
+      "non_factual": 6,
+      "not_assessable": 3,
+      "supported": 8,
+      "unsupported": 1
+    },
+    "not_checkable_categories": {
+      "recommendation_or_non_factual": 4,
+      "extraction_limitation": 4,
+      "ambiguous_language": 1,
+      "missing_evidence": 4,
+      "unsupported_speculation": 1,
+      "unsupported_claim_type": 3
+    },
+    "sample_size": 18,
+    "sampling_seed": 8042,
+    "supported_precision_denominator": 1,
+    "supported_recall_denominator": 8,
+    "not_checkable_count": 17,
+    "population_accuracy_claim": false
+  },
+  "human_review_complete": false,
+  "limitations": [
+    "Operator truth is separate from model inputs.",
+    "Flask propagated exceptions have SDK-classified 500, not an observed client response.",
+    "Deterministic safety fallbacks are not real-model final reports.",
+    "Assistant sample labels are exploratory, not independent human validation.",
+    "Timing and model provider revisions across sessions can vary; no significance or superiority claim.",
+    "Daily quota exhaustion is durably latched; ordinary resume does not renew it, and no future inference is scheduled."
+  ],
+  "provider_daily_quota_stop": {
+    "http_status": 429,
+    "dimension": "tokens_per_day",
+    "limit": 200000,
+    "used": 197945,
+    "requested": 2497
+  },
+  "agent_workflow_base": {
+    "investigations": 10,
+    "maximum_iterations_observed": 1,
+    "accepted_followups": 1,
+    "new_information_followups": 1,
+    "hypothesis_revisions": 0,
+    "rejected_query_reasons": {
+      "tool_unavailable": 8,
+      "time_scope": 14,
+      "service_scope": 5
+    }
+  },
+  "stop_reason": "provider_daily_token_quota_exhausted",
+  "matched_initial_planned_slots": 9,
+  "matched_initial_missing_slots": 8,
+  "interpretation": "Exploratory real-model experiment. Verifier counts and lexical indicators are not diagnostic accuracy. Human review remains pending."
+}

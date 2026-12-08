@@ -84,6 +84,7 @@ open application databases or contact a provider. Real evidence/LLM use requires
 explicit sources and an investigation invocation. No command starts a stack or
 runs chaos. Generated drafts always require human review.
 
+- [Disposable real-model benchmarking and independent evaluation](docs/benchmark.md)
 - [Portable bundles, offline verification, replay and datasets](docs/bundles.md)
 - [Atomic verification, numerical/temporal rules and offline CLI](docs/verification.md)
 - [Verification-driven agent, budgets and trace CLI](docs/agent.md)

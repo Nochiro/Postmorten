@@ -34,7 +34,7 @@ class BoundedModel:
         data=response.model_dump() if hasattr(response,'model_dump') else response
         try:shape(data,BundleLimits())
         except BundleError:raise ReplayBudgetError('replay.response_structure_limit') from None
-        size=len(canonical(data));out=max(size,max(0,int(usage.get('output_tokens',0))))
+        size=len(canonical(data));reported=usage.get('output_tokens');out=reported if type(reported) is int and reported>0 else size
         self.provider_input+=max(0,int(usage.get('input_tokens',0)));self.provider_output+=max(0,int(usage.get('output_tokens',0)))
         self.input_charge+=max(0,max(0,int(usage.get('input_tokens',0)))-charge)
         self.output_charge+=min(cap,out)
@@ -67,7 +67,8 @@ async def arun_bundle(bundle,*,strategy='fixed',model=None,model_settings=None,a
     bundle=bundle if isinstance(bundle,Bundle) else load_bundle(bundle);cfg,request=replay_configuration(bundle,strategy,budgets)
     injected=model is not None
     if model is not None and model_settings is not None:raise BundleError('replay.ambiguous_model')
-    settings=LLMSettings.model_validate(model_settings) if model_settings is not None else LLMSettings()
+    injected_settings=getattr(model,'settings',None)
+    settings=LLMSettings.model_validate(model_settings) if model_settings is not None else injected_settings if isinstance(injected_settings,LLMSettings) else LLMSettings()
     if model is None:
         if settings.mode!='deterministic' and not allow_external_model:raise BundleError('replay.external_model_requires_explicit_opt_in')
         model=DeterministicModel() if settings.mode=='deterministic' else GroqModel(settings)

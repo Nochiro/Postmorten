@@ -1,7 +1,7 @@
 # Package configuration and integration
 
 The public namespace is `postmortem_copilot`; the local distribution name is
-`postmortem-copilot`. Version 0.7.0 is a local development artifact, not a PyPI release.
+`postmortem-copilot`. Version 0.8.0 is a local development artifact, not a PyPI release.
 Core imports/configuration require only Pydantic; install optional extras only for
 interfaces used. Build dependencies belong in a disposable build environment.
 
@@ -136,3 +136,7 @@ in [verification](verification.md). The fixed strategy remains the default.
 [Portable incident bundles](bundles.md) add explicit read-only export and frozen
 providers, offline verification and differentiated replay modes. Importing these
 APIs never opens storage, starts workers or contacts a model.
+
+The optional Groq adapter accepts an explicit asynchronous HTTP client for bounded
+experiment transport. Native strict schemas, token/byte separation and bounded
+document redaction are validated by [Phase 8 experiments](benchmark.md).

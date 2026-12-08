@@ -33,6 +33,13 @@ def scrub(value,privacy=None,depth=0):
     raise ValueError('unsupported evidence value')
 
 
+def scrub_document(value,privacy=None,*,max_bytes=32768):
+    """Redact an explicitly bounded document without clipping its required sections."""
+    if not isinstance(value,str) or len(value.encode())>max_bytes:raise ValueError('document byte limit')
+    from .bundles import ExportPolicy,Sanitizer
+    return Sanitizer(ExportPolicy(include_messages=True,privacy=privacy or Privacy(max_text=4096)),{}).text(value)
+
+
 class ToolCatalog:
     def __init__(self,config,providers,request):
         self.config=config;self.providers=providers;self.request=request;self.registry=ServiceRegistry(config)

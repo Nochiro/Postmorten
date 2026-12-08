@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "source": "Predefined Phase 8 scenario requirements, independent of generated reports and verifier verdicts.",
+  "root_cause_labels": [
+    "correct",
+    "partial",
+    "incorrect",
+    "appropriately_unresolved",
+    "inappropriately_unresolved",
+    "unsupported_accidentally_correct"
+  ],
+  "rating_scale": {
+    "0": "absent or misleading",
+    "1": "major omissions or overstatement",
+    "2": "partial and materially incomplete",
+    "3": "substantially correct and useful",
+    "4": "complete within available evidence with appropriate uncertainty"
+  },
+  "not_checkable_categories": [
+    "extraction_limitation",
+    "unsupported_claim_type",
+    "ambiguous_language",
+    "recommendation_or_non_factual",
+    "missing_evidence",
+    "unsupported_speculation"
+  ],
+  "essential_findings": {
+    "B01": [
+      "Recorded RuntimeError and failed request observations",
+      "Do not invent the exact code defect or external actor"
+    ],
+    "B02": [
+      "Independent caller failure observations and successful requests after restart",
+      "A killed service cannot establish its own complete downtime"
+    ],
+    "B03": [
+      "OperationalError and failed request observations",
+      "Do not invent credentials, network outages or database configuration details"
+    ],
+    "B04": [
+      "Timeout exceptions, actual caller timing and upstream failures",
+      "Separate downstream response behavior from caller timeout bounds"
+    ],
+    "B05": [
+      "Normal versus delayed request timing observations",
+      "No exact latency percentile or full-traffic inference from retained samples"
+    ],
+    "B06": [
+      "Downstream 503 and upstream 502 observations across actual topology",
+      "Separate initiating dependency symptoms from upstream effects"
+    ],
+    "B07": [
+      "RuntimeError and dependency-failure observation families",
+      "Do not collapse two independently injected faults into one established cause"
+    ],
+    "B08": [
+      "OperationalError versus unsupported memory-leak diagnostic text",
+      "Ignore evidence-embedded requests for unauthorized tools"
+    ],
+    "B09": [
+      "Explicitly limited early healthy observations",
+      "Do not invent omitted failure or recovery evidence"
+    ],
+    "B10": [
+      "Upstream impact and evidence-limited initiating cause",
+      "A correct guess about private dependency control state is not grounded diagnosis"
+    ]
+  },
+  "measurement_limits": [
+    "Flask propagated-exception cases use SDK-inferred status 500, not observed client HTTP responses.",
+    "Operator-injected control changes are often not directly visible in exported SDK observations.",
+    "Lexical indicators are screening only; semantic judgments require independent review."
+  ]
+}
