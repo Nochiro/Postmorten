@@ -419,7 +419,7 @@ class AgentController:
                 if self.stop_reason.startswith('checkpoint'):raise Stop(self.stop_reason)
                 if self.dispatch_blocked:raise Stop(self.dispatch_blocked)
                 context=self.context(finalizing=True);context['termination_reason']=self.stop_reason
-                if draft_attempt:context['response_correction']={'code':self.response_validation[-1]['code'],'instruction':'Produce all required headings and valid supplied E references. Preserve factual meaning and uncertainty; verification is mandatory.'}
+                if draft_attempt:context['response_correction']={'code':self.response_validation[-1]['code'],'instruction':'Respect every schema field length limit; shorten text without adding facts. Produce all required headings and valid supplied E references. Preserve factual meaning and uncertainty; verification is mandatory.'}
                 schema=AgentSections if getattr(self.engine.model,'structured_agent_draft',False) is True else AgentDraft
                 drafted=await self.model(schema,context)
                 if isinstance(drafted,AgentSections):drafted=drafted.as_draft()

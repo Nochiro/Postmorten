@@ -134,7 +134,11 @@ def verify(state,implementation=None,include_analysis=True,*,extraction_version=
     if coverage['omitted_from_model_inventory']:errors.append('Material report assertions were omitted from the model claim inventory; independently evaluated.')
     counts=Counter(c['status'] for c in results);coverage.update(evaluated=len(results),unrecognized=sum(any(k['rule']=='grammar.unrecognized' for k in c['checks']) for c in results),verdict_counts={s:counts[s] for s in STATUSES})
     digest_state={k:state.get(k) for k in ('draft','logs','metrics','runtime_evidence','evidence_catalog','correlated_findings','hypotheses','agent_hypotheses','structured_claims','start_time','end_time','affected_services','evidence_policy','collection_status','error')}
-    digest=hashlib.sha256(json.dumps({'state':digest_state,'implementation':implementation,'rules':VERSION if extraction_version=='2.0' else VERSION+'/extraction-'+extraction_version},sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    rules_identity=VERSION if extraction_version=='2.0' else VERSION+'/extraction-'+extraction_version
+    if extraction_version=='2.2':
+        from .temporal_semantics import SEMANTICS_REVISION
+        rules_identity+='/temporal-'+SEMANTICS_REVISION
+    digest=hashlib.sha256(json.dumps({'state':digest_state,'implementation':implementation,'rules':rules_identity},sort_keys=True,separators=(',',':')).encode()).hexdigest()
     report=dict(verifier_version=VERSION,rule_set_version=VERSION,claim_schema_version='2.0',method='bounded atomic extraction and deterministic typed-evidence checks',basis_digest=digest,include_analysis=include_analysis,
         counts={s:counts[s] for s in STATUSES},total_claims=len(results),claims=results,approval_blocked=bool(errors or any(c['blocks_approval'] for c in results)),
         blocking_claim_numbers=[i+1 for i,c in enumerate(results) if c['blocks_approval']],gate_errors=list(dict.fromkeys(errors)),
@@ -147,6 +151,7 @@ def verify(state,implementation=None,include_analysis=True,*,extraction_version=
             'Provider content and provenance declarations are untrusted; hashes establish content consistency, not authenticity.',
             'Every result requires human review; supported fractions are not report-accuracy scores.'])
     if extraction_version=='2.2':
+        report['temporal_semantics_revision']=SEMANTICS_REVISION
         from .diagnostics import coverage as diagnostic_coverage
         try:report['diagnostic_coverage']=diagnostic_coverage(state,items=legacy.index.items)
         except (ValueError,KeyError,TypeError,OverflowError):

@@ -22,6 +22,13 @@ def failure_code(error):
         status=getattr(current,'status_code',None)
         if status==429:return 'provider_quota'
         if status in (401,403):return 'provider_auth'
+        if status==400:
+            body=getattr(current,'body',None)
+            detail=body.get('error',body) if isinstance(body,dict) else None
+            if isinstance(detail,dict) and detail.get('code') in (None,'json_validate_failed'):
+                message=detail.get('message')
+                if isinstance(message,str) and message.startswith(('Generated JSON does not match the expected schema.','Failed to generate JSON.')):
+                    return 'response.schema_invalid'
         if isinstance(status,int):return 'provider_http_'+str(status)
         if type(current).__name__=='BudgetStop':
             reason=str(current)
