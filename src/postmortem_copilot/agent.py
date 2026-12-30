@@ -10,7 +10,7 @@ import time
 from pydantic import ValidationError
 from .agent_models import AgentDecision,AgentDraft,AgentSections,EvidenceAction
 from .facts import build_incident_facts,compact_facts,represented_request_ids
-from .reporting import GroundedNarrative,construct_report
+from .reporting import GroundedNarrative,ReportContribution,construct_report
 from .agent_tools import ToolCatalog,Rejected,encoded,scrub,scrub_document
 from .collection import bound_result
 from ._pipeline.evidence import catalog,evidence_id,check_draft
@@ -284,6 +284,7 @@ class AgentController:
         task=('Propose or revise hypotheses; reuse existing IDs. Follow tools.action_rules. Never repeat previous_queries at any limit. With no useful query: stop=true, actions=[].' if schema is AgentDecision else 'Write the six required sections: Summary, Timeline, Impact, Root Cause, Contributing Factors, Remediation Suggestions. Include subheadings Established observations, Supported findings, Probable explanations, Unresolved hypotheses, Contradictory evidence, Evidence limitations, Next diagnostic steps. Cite trusted E identifiers for factual claims. Qualify uncertain causes and require human review. Keep the report concise; do not reproduce raw evidence tables.')
         if schema is AgentSections:task='Fill each report field concisely; headings are supplied. Cite original E IDs. Address material errors, dependency direction, timing spread, post-failure successes and missing evidence. Distinguish observed bounds from actual incident bounds; qualify impact and causes. Log messages and proposed contradictions are unverified; state uncertainty and next diagnostic steps.'
         if schema is GroundedNarrative:task='Propose at most three unproven explanatory hypotheses referencing incident_facts D identifiers. Factual sections are rendered deterministically. Identify missing evidence and next steps as short imperative evidence requests. Do not assert impact, health, propagation or cause as established.'
+        if schema is ReportContribution:task='Return one unproven hypothesis under 240 characters using literal incident_facts D IDs, or null with fact_ids=[] to abstain. Return at most three follow_up requests under 120 characters, beginning Collect, Review, Measure or Compare. No factual sections are requested. Do not assert impact, health, propagation or cause as established.'
         wire=pack_context(context) if getattr(self.engine.model,'structured_agent_draft',False) is True else context
         try:content=encoded(wire,self.settings.context_bytes)
         except ValueError:raise Stop('context_budget') from None
@@ -294,6 +295,7 @@ class AgentController:
         return method(schema,prompt,{'_agent_context':context},allowance) if method else None
 
     def final_schema(self):
+        if getattr(self.engine.model,'report_contribution',False) is True:return ReportContribution
         if getattr(self.engine.model,'grounded_report',False) is True:return GroundedNarrative
         return AgentSections if getattr(self.engine.model,'structured_agent_draft',False) is True else AgentDraft
 
@@ -461,7 +463,7 @@ class AgentController:
                 if draft_attempt:context['response_correction']={'code':self.response_validation[-1]['code'],'instruction':'Respect every schema field length limit; shorten text without adding facts. Produce all required headings and valid supplied E references. Preserve factual meaning and uncertainty; verification is mandatory.'}
                 schema=self.final_schema()
                 drafted=await self.model(schema,context)
-                if isinstance(drafted,GroundedNarrative):
+                if isinstance(drafted,(GroundedNarrative,ReportContribution)):
                     self.state.update(construct_report(dict(self.state,evidence_catalog=self.records),drafted,max_bytes=self.settings.response_bytes))
                     self.finalization='model_draft' if self.state['report_construction']['genuine_model_completion'] else 'grounded_incomplete'
                     break

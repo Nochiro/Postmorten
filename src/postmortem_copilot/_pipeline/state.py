@@ -32,4 +32,5 @@ class IncidentState(TypedDict, total=False):
 	incident_facts: dict
 	model_candidate: str | dict
 	report_construction: dict
+	report_status: dict
 	failure: dict

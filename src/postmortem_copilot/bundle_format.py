@@ -273,7 +273,7 @@ class Bundle:
     def state(self):
         docs=self.documents;request=docs['request.json'];inv=docs['investigation.json']
         state=dict(docs['evidence.json']['state'],**(request or {}),evidence_catalog=docs['evidence.json']['catalog'])
-        state.update({k:inv[k] for k in ('draft','correlated_findings','hypotheses','agent_hypotheses','report_construction','model_candidate') if k in inv})
+        state.update({k:inv[k] for k in ('draft','correlated_findings','hypotheses','agent_hypotheses','report_construction','model_candidate','investigation_outcome','failure') if k in inv})
         return state
 
 

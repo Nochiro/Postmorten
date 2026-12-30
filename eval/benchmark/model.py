@@ -53,6 +53,7 @@ class AccountingTransport(httpx.AsyncBaseTransport):
 class BudgetGroq:
     structured_agent_draft=True
     grounded_report=True
+    report_contribution=True
     simulated=False
     def __init__(self,ledger,run,*,output_tokens=2048,timeout=90,transport_factory=None):self.ledger=ledger;self.run=run;self.output_tokens=output_tokens;self.timeout=timeout;self.transport_factory=transport_factory or AccountingTransport;self.settings=LLMSettings(mode='groq',model=MODEL,timeout_seconds=min(120,timeout))
     def request_profile(self,schema,prompt,state,output_tokens):

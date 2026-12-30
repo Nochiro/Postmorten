@@ -17,8 +17,8 @@ from .runner import BUDGETS,atomic,experiment
 from .safety import MODEL,free_tier,outbound
 
 SCHEDULE=[('case-003','agentic'),('case-003','fixed'),('case-009','fixed'),('case-005','agentic'),('case-006','agentic'),('case-007','agentic'),('case-008','agentic'),('case-009','agentic'),('case-001','agentic'),('case-002','agentic'),('case-004','agentic'),('case-010','agentic')]
-from postmortem_copilot.reporting import GroundedNarrative
-SCHEMAS={c.__name__:c for c in (agent_models.AgentDecision,agent_models.AgentSections,agent_models.AgentDraft,GroundedNarrative,prompts.CorrelationOutput,prompts.HypothesisOutput,prompts.PostmortemDraft)}
+from postmortem_copilot.reporting import GroundedNarrative,ReportContribution
+SCHEMAS={c.__name__:c for c in (agent_models.AgentDecision,agent_models.AgentSections,agent_models.AgentDraft,GroundedNarrative,ReportContribution,prompts.CorrelationOutput,prompts.HypothesisOutput,prompts.PostmortemDraft)}
 
 
 def diagnose(payload,response):

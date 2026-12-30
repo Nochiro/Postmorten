@@ -51,7 +51,7 @@ def strict_json_schema(schema,*,state=None):
         elif isinstance(node,list):
             for child in node:visit(child)
     visit(value)
-    if schema.__name__ in ('AgentDecision','AgentSections','AgentDraft','GroundedNarrative','CorrelationOutput','HypothesisOutput'):
+    if schema.__name__ in ('AgentDecision','AgentSections','AgentDraft','GroundedNarrative','ReportContribution','CorrelationOutput','HypothesisOutput'):
         def strip_titles(node,root=False):
             if isinstance(node,dict):
                 if not root and isinstance(node.get('title'),str):node.pop('title')
@@ -60,10 +60,12 @@ def strict_json_schema(schema,*,state=None):
                 for child in node:strip_titles(child)
         strip_titles(value,True)
     if state is not None:
-        if schema.__name__=='GroundedNarrative':
+        if schema.__name__ in ('GroundedNarrative','ReportContribution'):
             facts=state.get('_agent_context',{}).get('incident_facts',state.get('incident_facts',{})).get('facts',[])
             known=sorted({f['fact_id'] for f in facts})
-            if known:value['$defs']['Explanation']['properties']['fact_ids']['items']['enum']=known
+            if known:
+                fields=value['properties'] if schema.__name__=='ReportContribution' else value['$defs']['Explanation']['properties']
+                fields['fact_ids']['items']['enum']=known
         from ._pipeline.prompts import CorrelationOutput,HypothesisOutput
         if schema in (CorrelationOutput,HypothesisOutput):
             known=sorted(set(catalog(state))|set(state.get('evidence_catalog',{})))
@@ -81,6 +83,7 @@ def strict_json_schema(schema,*,state=None):
 class GroqModel:
     structured_agent_draft=True
     grounded_report=True
+    report_contribution=True
     def __init__(self, settings, *, http_async_client=None):
         self.settings=settings;self.http_async_client=http_async_client
     async def execute_limited(self,schema,prompt,state,output_tokens):

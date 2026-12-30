@@ -56,6 +56,8 @@ def sanitized_result(result,privacy,limit):
     safe['review_status']='blocked' if gate.get('approval_blocked') or changed else 'needs_review'
     if changed:
         gate['approval_blocked']=True;gate.setdefault('gate_errors',[]).append('Result privacy transformation; verification requires human review.')
+    from .reporting import with_delivery_status
+    with_delivery_status(safe)
     return safe
 
 
@@ -117,7 +119,7 @@ class AutomaticWorker:
                     return self.store.checkpoint(ident,self.owner,safe)
                 self.engine.trace_sink=checkpoint
             result=await asyncio.wait_for(self.engine.ainvestigate(request),self.settings.investigation_timeout)
-            if result.get('error') or not result.get('draft'):raise ValueError('investigation failed')
+            if not result.get('draft'):raise ValueError('investigation failed')
             from ._pipeline.steps import verify_claims
             old_errors=result.get('claim_verification',{}).get('gate_errors',[])
             result.update(verify_claims(result))
@@ -144,7 +146,8 @@ class AutomaticWorker:
             result['automatic_context']=dict(capture_id=record['capture_id'],signals=record['signals'],observation=record['observation'],
                 recovery_status=current['recovery_status'],attempt=record['attempts'],duplicate_call_risk=record.get('duplicate_call_risk',False),coverage_gaps=gaps)
             result=sanitized_result(result,self.privacy,self.settings.max_result_bytes)
-            self.store.finish(ident,self.owner,self.clock(),result=result)
+            self.store.finish(ident,self.owner,self.clock(),result=result,
+                error='Investigation incomplete; retained report requires review.' if result.get('error') else None)
         except asyncio.CancelledError:
             self.store.finish(ident,self.owner,self.clock(),error='interrupted; external call outcome unknown')
             raise

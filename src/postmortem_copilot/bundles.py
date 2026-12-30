@@ -154,7 +154,7 @@ def export_record(record,target,*,configuration=None,policy=None,limits=None,all
             item={'kind':'request_aggregate','service':service,'summary':summary,'meaning':'coarse retained window; never individual requests'}
             if not any(v.get('kind')=='request_aggregate' and v.get('service')==service and v.get('summary')==summary for v in items.values()):items[evidence_id(item)]=item
     if invalid:missing.append('invalid_source_records_omitted')
-    investigation={k:result[k] for k in ('draft','correlated_findings','hypotheses','agent_hypotheses','model_metadata','investigation_strategy','root_cause_assessment','review_status','automatic_context','report_construction','model_candidate') if k in result}
+    investigation={k:result[k] for k in ('draft','correlated_findings','hypotheses','agent_hypotheses','model_metadata','investigation_strategy','root_cause_assessment','review_status','automatic_context','report_construction','model_candidate','report_status','investigation_outcome','failure') if k in result}
     investigation.setdefault('draft','');investigation.setdefault('correlated_findings',[])
     investigation['trace']=result.get('agent_trace') or record.get('partial_trace')
     if investigation['trace'] is None:missing.append('investigation_trace')
@@ -274,7 +274,9 @@ def verify_bundle(bundle,*,version='2.3'):
         before=a.get(key,{}).get('status');after=b.get(key,{}).get('status')
         if before!=after:changes.append(dict(source=list(key[:2]),claim_text=key[2],original=before,current=after))
     old_version=original.get('verifier_version')
+    from .reporting import delivery_status
     return dict(mode='verification',integrity='validated_unsigned_content',authenticity='not established',original_verifier_version=old_version,current_verifier_version=current['verifier_version'],
+        report_status=delivery_status(dict(state,claim_verification=current)),original_report_status_historical_only=True,
         original_verdicts=prior.get('counts'),new_verdicts=current['counts'],changed_verdicts=changes,verification=current,
         original_verification_historical_only=True,historical_verifier_available=old_version in ('1.1','2.0','2.1','2.2','2.3'),exact_historical_verification=False,
         historical_limitations=docs['manifest.json']['replay']['limitations']+(['Historical verifier version unavailable.'] if old_version not in ('1.1','2.0','2.1','2.2','2.3') else []),

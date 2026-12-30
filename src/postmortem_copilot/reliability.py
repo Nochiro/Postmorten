@@ -55,7 +55,7 @@ class StageExecutor:
         self.events=[];self.stages={};self.blocked=None;self.deadline=time.monotonic()+config.investigation.deadline_seconds
     async def execute(self,schema,prompt,state):
         settings=self.config.investigation
-        stage={'CorrelationOutput':'correlation','HypothesisOutput':'hypothesis','PostmortemDraft':'finalization','GroundedNarrative':'finalization'}.get(schema.__name__,'other')
+        stage={'CorrelationOutput':'correlation','HypothesisOutput':'hypothesis','PostmortemDraft':'finalization','GroundedNarrative':'finalization','ReportContribution':'finalization'}.get(schema.__name__,'other')
         if self.blocked:raise ModelResponseError(self.blocked)
         if time.monotonic()>=self.deadline:raise ModelResponseError('budget.deadline')
         reserve={'correlation':2,'hypothesis':1}.get(stage,0)

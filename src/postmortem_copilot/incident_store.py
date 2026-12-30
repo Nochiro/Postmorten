@@ -185,7 +185,7 @@ class LifecycleStore:
             job=db.execute('SELECT owner,state FROM jobs WHERE id=?',(ident,)).fetchone()
             if not job or job!=(owner,'running'):return False
             record=self._get(db,ident)
-            state='completed' if result else 'failed';self._transition(record,state,now,'generation '+state)
+            state='completed' if result and not error else 'failed';self._transition(record,state,now,'generation '+state)
             record.update(result=result,error=error,investigation_status=state,human_review_status='required')
             if result:record.pop('partial_trace',None)
             if error:record['duplicate_call_risk']=True

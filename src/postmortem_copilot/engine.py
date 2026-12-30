@@ -7,6 +7,7 @@ from .collection import collect
 from .models import DeterministicModel, GroqModel
 from ._pipeline import steps
 from .reliability import StageExecutor,failure_code
+from .reporting import with_delivery_status
 
 
 def build_graph(validate, gather, correlate, hypothesize, draft, verify, review, route):
@@ -43,7 +44,7 @@ class InvestigationEngine:
         validated = self.validate(request).model_dump()
         if self.config.investigation.strategy=='agentic':
             from .agent import AgentController
-            return await AgentController(self,validated).run()
+            return with_delivery_status(await AgentController(self,validated).run())
         state = {**validated, 'review_status': 'pending', 'review_notes': '', 'draft': '', 'correlated_findings': [], 'hypotheses': [], 'verification_context': self.config.implementation,
                  'evidence_policy': {}, 'model_metadata': {'simulated': getattr(self.model,'simulated',False) is True}}
         last = dict(state)
@@ -68,7 +69,7 @@ class InvestigationEngine:
             stage='hypothesis';value=await steps.hypothesize(data,execution.execute);last.update(value);return value
         async def draft(data):
             nonlocal stage
-            stage='finalization';value=await steps.draft(data,execution.execute,grounded=getattr(self.model,'grounded_report',False) is True,max_bytes=self.config.investigation.response_bytes);last.update(value);return value
+            stage='finalization';value=await steps.draft(data,execution.execute,grounded=getattr(self.model,'grounded_report',False) is True,contribution=getattr(self.model,'report_contribution',False) is True,max_bytes=self.config.investigation.response_bytes);last.update(value);return value
         def verify(data):
             checked = steps.verify_claims(data)
             gaps = [key for key, value in data.get('collection_status', {}).items() if value['status'] not in {'ok', 'empty'}]
@@ -86,10 +87,10 @@ class InvestigationEngine:
             result['execution_trace']=execution.trace()
             construction=result.get('report_construction',{})
             result['investigation_outcome']='quota_blocked' if construction.get('failure_code')=='provider_quota' else 'partial' if construction.get('incomplete') else 'fixed_completed'
-            return result
+            return with_delivery_status(result)
         except Exception as exc:
             # Keep the evidence/explicit failure without exposing provider credentials.
-            if last.get('incident_facts'):
+            if last.get('start_time') and last.get('end_time'):
                 try:
                     from .reporting import construct_report
                     from ._pipeline.claim_verifier import verify_postmortem
@@ -98,10 +99,10 @@ class InvestigationEngine:
                         execution_trace=execution.trace(),investigation_strategy='fixed',
                         investigation_outcome='quota_blocked' if failure_code(exc)=='provider_quota' else 'partial',review_status='blocked')
                     partial['claim_verification']=verify_postmortem(partial,self.config.implementation)
-                    return partial
+                    return with_delivery_status(partial)
                 except (ValueError,KeyError,TypeError,OverflowError):pass
-            return {**last, 'draft': '', 'error': 'Investigation execution failed: ' + type(exc).__name__, 'failure':dict(stage=stage,code=failure_code(exc)), 'execution_trace':execution.trace(), 'investigation_outcome':'quota_blocked' if failure_code(exc)=='provider_quota' else 'terminal_failure', 'review_status': 'blocked',
-                    'claim_verification': {'approval_blocked': True, 'human_review_required': True, 'gate_errors': ['Pipeline execution failed; no verified postmortem.']}}
+            return with_delivery_status({**last, 'draft': '', 'error': 'Investigation execution failed: ' + type(exc).__name__, 'failure':dict(stage=stage,code=failure_code(exc)), 'execution_trace':execution.trace(), 'investigation_outcome':'quota_blocked' if failure_code(exc)=='provider_quota' else 'terminal_failure', 'review_status': 'blocked',
+                    'claim_verification': {'approval_blocked': True, 'human_review_required': True, 'gate_errors': ['Pipeline execution failed; no verified postmortem.']}})
 
     def investigate(self, request):
         return asyncio.run(self.ainvestigate(request))

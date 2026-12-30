@@ -47,19 +47,20 @@ async def hypothesize(state: IncidentState, execute) -> dict:
 	return {"hypotheses": [hypothesis.model_dump() for hypothesis in result.hypotheses]}
 
 
-async def draft(state: IncidentState, execute, *, grounded=False,max_bytes=24000) -> dict:
+async def draft(state: IncidentState, execute, *, grounded=False,contribution=False,max_bytes=24000) -> dict:
 	"""Use an LLM to turn evidence and hypotheses into a markdown postmortem draft."""
 
-	from ..reporting import GroundedNarrative,construct_report,narrative_prompt
+	from ..reporting import GroundedNarrative,ReportContribution,construct_report,narrative_prompt
 	from ..facts import build_incident_facts
 	facts=build_incident_facts(state)
-	prompt = narrative_prompt(facts) if grounded else build_draft_prompt(state)
+	prompt = narrative_prompt(facts,contribution=contribution) if grounded else build_draft_prompt(state)
 	try:
 		if grounded:
 			def validate(value):
 				known={f.fact_id for f in facts.facts}
-				if any(set(s.fact_ids)-known for s in value.explanations):raise ValueError('invalid fact reference')
-			result=await validated_stage(GroundedNarrative,prompt,state,execute,validate,'finalization')
+				refs=[value.fact_ids] if isinstance(value,ReportContribution) else [s.fact_ids for s in value.explanations]
+				if any(set(ids)-known for ids in refs):raise ValueError('invalid fact reference')
+			result=await validated_stage(ReportContribution if contribution else GroundedNarrative,prompt,state,execute,validate,'finalization')
 		else:result=await validated_stage(PostmortemDraft,prompt,state,execute,lambda value:check_draft(value.markdown_body,state),'finalization')
 	except Exception as exc:
 		# Preserve the acquired facts if bounded finalization fails. No additional
