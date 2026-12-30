@@ -133,7 +133,8 @@ class ClaimGateTests(unittest.TestCase):
         self.check(f'The frontend-svc cumulative duration_seconds_sum does not prove a latency spike [{total}].', 'SUPPORTED')
 
     def test_investigation_span_is_not_outage_duration(self):
-        self.check(f'The outage lasted 94.315872 seconds [{self.window}].', 'CONTRADICTED')
+        # A window alone cannot establish or refute the physical duration.
+        self.check(f'The outage lasted 94.315872 seconds [{self.window}].', 'INSUFFICIENT_EVIDENCE')
         self.check(f'The investigation window duration was 94.315872 seconds [{self.window}].', 'SUPPORTED')
 
     def test_elapsed_duration_needs_both_cited_boundaries(self):

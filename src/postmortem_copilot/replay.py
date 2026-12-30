@@ -47,6 +47,10 @@ class BoundedModel:
         return (response,usage) if with_usage else response
     async def execute(self,schema,prompt,state):return await self._run(schema,prompt,state)
     async def execute_limited(self,schema,prompt,state,output_tokens):return await self._run(schema,prompt,state,output_tokens,True)
+    def request_profile(self,schema,prompt,state,output_tokens):
+        method=getattr(self.inner,'request_profile',None)
+        cap=min(output_tokens,self.budget.per_call_output_tokens,self.budget.max_output_tokens-self.output_charge)
+        return method(schema,prompt,state,cap) if method else None
     def usage(self):return dict(model_calls=self.calls,attempts=self.attempts,input_charge=self.input_charge,output_charge=self.output_charge,provider_input_tokens=self.provider_input,provider_output_tokens=self.provider_output)
 
 

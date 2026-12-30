@@ -27,6 +27,7 @@ def failure_code(error):
             reason=str(current)
             if reason=='provider.daily_quota_exhausted':return 'provider_quota'
             if reason=='ledger.unknown_external_outcome_requires_review':return 'provider_outcome_unknown'
+            if reason=='request.exceeds_observed_account_tpm':return 'provider_request_too_large'
             return 'provider_admission_blocked'
         cause=getattr(current,'__cause__',None)
         if cause is None:break

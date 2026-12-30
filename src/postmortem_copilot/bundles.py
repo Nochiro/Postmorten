@@ -257,7 +257,7 @@ def inspect_bundle(bundle):
     return dict(manifest=docs['manifest.json'],incident=docs['incident.json'],privacy=docs['privacy.json'],configuration=docs['configuration.json'])
 
 
-def verify_bundle(bundle,*,version='2.0'):
+def verify_bundle(bundle,*,version='2.2'):
     bundle=bundle if isinstance(bundle,Bundle) else load_bundle(bundle);docs=bundle.documents
     state=bundle.state()
     from .verification_v2 import bounded,MAX_REPORT_BYTES
@@ -276,6 +276,6 @@ def verify_bundle(bundle,*,version='2.0'):
     old_version=original.get('verifier_version')
     return dict(mode='verification',integrity='validated_unsigned_content',authenticity='not established',original_verifier_version=old_version,current_verifier_version=current['verifier_version'],
         original_verdicts=prior.get('counts'),new_verdicts=current['counts'],changed_verdicts=changes,verification=current,
-        original_verification_historical_only=True,historical_verifier_available=old_version in ('1.1','2.0','2.1'),exact_historical_verification=False,
-        historical_limitations=docs['manifest.json']['replay']['limitations']+(['Historical verifier version unavailable.'] if old_version not in ('1.1','2.0','2.1') else []),
+        original_verification_historical_only=True,historical_verifier_available=old_version in ('1.1','2.0','2.1','2.2'),exact_historical_verification=False,
+        historical_limitations=docs['manifest.json']['replay']['limitations']+(['Historical verifier version unavailable.'] if old_version not in ('1.1','2.0','2.1','2.2') else []),
         evidence_availability=docs['manifest.json']['completeness'],coverage_differences=dict(original=prior.get('coverage'),current=current.get('coverage')),model_calls=0)

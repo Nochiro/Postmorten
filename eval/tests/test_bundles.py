@@ -119,7 +119,7 @@ class BundleTests(unittest.TestCase):
         out=self.root/'custom.zip';export_record(record,out,policy=ExportPolicy(privacy=Privacy(redact_values=('SYNTHETIC_UNLABELLED_PRIVATE_VALUE',))))
         loaded=load_bundle(out);self.assertNotIn('SYNTHETIC_UNLABELLED_PRIVATE_VALUE',canonical(loaded.documents).decode())
         for key,item in loaded.documents['evidence.json']['catalog'].items():self.assertEqual(key,evidence_id(item))
-        self.assertEqual(verify_bundle(loaded)['verification']['verifier_version'],'2.0')
+        self.assertEqual(verify_bundle(loaded)['verification']['verifier_version'],'2.2')
     def test_original_and_current_verdicts_are_separate(self):
         result=verify_bundle(self.bundle);self.assertEqual(result['model_calls'],0);self.assertTrue(result['original_verification_historical_only']);self.assertFalse(result['exact_historical_verification'])
         self.assertIn('original_verdicts',result);self.assertIn('new_verdicts',result);self.assertIn('coverage_differences',result)

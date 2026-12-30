@@ -87,10 +87,15 @@ def verify(state,implementation=None,include_analysis=True,*,extraction_version=
         if any(v in integrity for v in ('evidence_record_limit','metric_sample_limit')):return limited_report('evidence/sample limit')
         baseline=verify_postmortem_v1(state,implementation,include_analysis)
     except (ValueError,KeyError,TypeError,OverflowError,RecursionError):return limited_report('malformed evidence envelope')
-    claims,coverage=extract(state,include_analysis,skip_markup=extraction_version=='2.1');rules=Rules(state,legacy.index);results=[]
+    claims,coverage=extract(state,include_analysis,skip_markup=extraction_version in ('2.1','2.2'));rules=Rules(state,legacy.index);results=[]
     for claim in claims:
         refs,unknown=legacy.index.refs(claim)
-        try:checked=rules.evaluate(claim)
+        try:
+            checked=None
+            if extraction_version=='2.2':
+                from .temporal_semantics import evaluate
+                checked=evaluate(claim,state,legacy.index)
+            if checked is None:checked=rules.evaluate(claim)
         except (ValueError,KeyError,TypeError,OverflowError,ZeroDivisionError):checked=verdict('source.malformed',INSUFFICIENT,'Required typed evidence, finite values or scoped observation windows are missing.',suggested_evidence=['valid scoped source records'])
         if checked is None:
             row=legacy.verify_claim(claim);checks=row['checks']
@@ -141,6 +146,14 @@ def verify(state,implementation=None,include_analysis=True,*,extraction_version=
             'No causal promotion is implemented. Corroboration does not establish causation.',
             'Provider content and provenance declarations are untrusted; hashes establish content consistency, not authenticity.',
             'Every result requires human review; supported fractions are not report-accuracy scores.'])
+    if extraction_version=='2.2':
+        from .diagnostics import coverage as diagnostic_coverage
+        try:report['diagnostic_coverage']=diagnostic_coverage(state,items=legacy.index.items)
+        except (ValueError,KeyError,TypeError,OverflowError):
+            report['diagnostic_coverage']=dict(schema_version='1.0',issues=['malformed_diagnostic_evidence'],approval_blocked=True,human_review_required=True,causal_correctness_established=False)
+        if report['diagnostic_coverage']['approval_blocked']:
+            report['approval_blocked']=True
+            report['gate_errors'].extend('Diagnostic attention required: '+issue for issue in report['diagnostic_coverage']['issues'])
     while len(json.dumps(report,separators=(',',':')).encode())>MAX_REPORT_BYTES and results:
         results.pop();coverage['omitted']+=1;coverage['truncated']=True;coverage['extraction_complete']=False
         if 'report_byte_limit' not in coverage['limitations']:coverage['limitations'].append('report_byte_limit');report['gate_errors'].append('Verification report byte cap reached; coverage incomplete.')

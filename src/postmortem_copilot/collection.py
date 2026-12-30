@@ -5,6 +5,7 @@ import json
 import math
 from .config import ServiceRegistry
 from .providers import EvidenceResult
+from .diagnostics import representative_logs,query_candidates
 
 
 def encoded_size(value): return len(json.dumps(value, separators=(',', ':'), default=str).encode())
@@ -19,7 +20,7 @@ def bound_result(result, kind, limits):
         if not isinstance(rows, list) or any(not isinstance(row,dict) for row in rows): raise ValueError('malformed log rows')
         cut = len(rows) > limits.log_records
         kept, used = [], 0
-        for row in rows[:limits.log_records]:
+        for row in representative_logs(rows,limits.log_records):
             size = encoded_size(row)
             if used + size > limits.log_bytes: cut = True; break
             used += size; kept.append(row)
@@ -52,10 +53,14 @@ class BudgetExceeded(Exception):
 async def collect(config, providers, request):
     registry = ServiceRegistry(config); limits = config.limits
     result = {'alerts': {}, 'topology': {}, 'logs': {}, 'metrics': {}, 'runtime_evidence': {}, 'collection_status': {}}
+    calls=0;retrieved_bytes=0
     async def call(key, kind, function, *args):
+        nonlocal calls,retrieved_bytes
+        calls+=1;received_size=0
         try:
             value = await asyncio.wait_for(function(*args), limits.tool_timeout_seconds)
             if not isinstance(value, EvidenceResult): raise TypeError('provider must return EvidenceResult')
+            received_size=encoded_size(value.data)
             value = bound_result(value, kind, limits)
         except asyncio.TimeoutError:
             value = EvidenceResult('failed', {}, 'provider', 'tool deadline exceeded')
@@ -63,7 +68,8 @@ async def collect(config, providers, request):
             value = EvidenceResult('failed', {}, 'provider', 'source retrieval failed: ' + type(exc).__name__)
         result['collection_status'][key] = {'status': value.status, 'source': value.source[:120], 'detail': value.detail[:200]}
         data = value.data
-        if encoded_size(result) + encoded_size(data) + 256 > limits.total_bytes:
+        retrieved_bytes+=max(received_size,encoded_size(data))
+        if retrieved_bytes>limits.total_bytes or encoded_size(result) + encoded_size(data) + 256 > limits.total_bytes:
             result['collection_status'][key] = {'status':'truncated', 'source':'collector', 'detail':'source omitted: total evidence byte limit reached'}
             raise BudgetExceeded()
         if value.status in {'failed','unavailable'} or (value.status == 'truncated' and not data):
@@ -82,6 +88,29 @@ async def collect(config, providers, request):
             if encoded_size(result) > limits.total_bytes:
                 result['collection_status']['budget'] = {'status': 'truncated', 'source': 'collector', 'detail': 'remaining sources omitted: total payload budget reached'}
                 return
+        # Enrich a truncated chronological sample through the same authorized
+        # provider interface. Existing source calls are counted; no added query
+        # may exceed the configured investigation tool budget or deadlines.
+        if getattr(providers.logs,'query',None) is not None:
+            from .agent_tools import ToolCatalog,scrub
+            tools=ToolCatalog(config,providers,request)
+            limit=min(config.investigation.max_records,limits.log_records)
+            candidates=query_candidates(dict(request,**result),tools.available,limit)
+            for index,proposal in enumerate(candidates):
+                if calls>=config.investigation.max_tool_calls:break
+                action=tools.authorize(proposal)
+                key='acquisition:'+str(index)+':'+action.service
+                data=await call(key,'logs',tools.execute,action)
+                result['collection_status'][key]['query']=action.model_dump(exclude_none=True)
+                current=result['logs'].get(action.service,{})
+                merged=dict(current,logs=representative_logs(current.get('logs',[])+scrub(data.get('logs',[])),limits.log_records))
+                if data.get('request_aggregates'):
+                    from ._pipeline.evidence import evidence_id
+                    aggregates=current.get('request_aggregates',[])+scrub(data['request_aggregates'])
+                    merged['request_aggregates']=list({evidence_id(row):row for row in aggregates}.values())[:200]
+                bounded=bound_result(EvidenceResult('truncated',merged,'collector','representative acquired sample; full traffic and unreturned records remain unknown'),'logs',limits)
+                if encoded_size(result)-encoded_size(current)+encoded_size(bounded.data)>limits.total_bytes:raise BudgetExceeded()
+                result['logs'][action.service]=bounded.data
     try: await asyncio.wait_for(run(), limits.collection_timeout_seconds)
     except BudgetExceeded:
         result['collection_status']['budget'] = {'status':'truncated', 'source':'collector', 'detail':'remaining sources omitted: total evidence byte limit reached'}

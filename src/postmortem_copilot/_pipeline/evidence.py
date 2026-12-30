@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import unicodedata
 from datetime import datetime, timezone
 
 EVIDENCE_ID = re.compile(r"\bE[0-9a-f]{12}\b")
@@ -210,6 +211,18 @@ def check_ids(ids, state):
 
 
 def check_draft(text,state,*,known_catalog=None):
+    # Validate citation-shaped tokens before the strict extractor can ignore
+    # malformed ones. Strip format controls only for this scan, never to repair
+    # the saved report or substitute a reference on the model's behalf.
+    scan=[];positions=[]
+    for position,char in enumerate(text):
+        if unicodedata.category(char)!='Cf':
+            scan.append(char);positions.append(position)
+    scan=''.join(scan)
+    for match in re.finditer(r'\bE[0-9a-fA-F]{6,}\b',scan):
+        original=text[positions[match.start()]:positions[match.end()-1]+1]
+        if original!=match.group() or not EVIDENCE_ID.fullmatch(original):
+            raise ValueError('Malformed evidence citation')
     ids = EVIDENCE_ID.findall(text)
     if known_catalog is None:check_ids(ids,state)
     else:

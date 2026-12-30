@@ -1,8 +1,27 @@
-# Deterministic atomic verification (local 0.6.0)
+# Deterministic atomic verification (2.2)
 
-The installed SDK, both engine strategies and automatic worker use verifier **2.0**.
+The installed SDK, both engine strategies and automatic worker use verifier **2.2**.
 The fixed investigation strategy remains the default. Verdicts retain SUPPORTED,
 CONTRADICTED, INSUFFICIENT_EVIDENCE and NOT_CHECKABLE. None means human approval.
+
+Version 2.2 distinguishes investigation bounds, explicitly supplied observation
+coverage, detection/notification receipt, retained first/last failures and first
+post-failure successes. These observations do not establish actual incident
+onset, resolution or exact duration. Actual-boundary claims abstain rather than
+matching an arbitrary clock value. An explicit unknown-boundary statement is
+checked as an evidence limitation, not a physical event. Supported temporal
+forms are deliberately narrow; paraphrases outside them can require review.
+Explicit `version="2.0"` and `version="2.1"` preserve historical semantics,
+including their known boundary false-support defect; stored verdicts are never
+rewritten automatically.
+
+The separate `diagnostic_coverage` field inventories bounded acquired observation
+families, timing spread, post-peak timings, dependencies, recovery, source gaps
+and proposed contradictions. It lists omitted acquired observations and blocks
+approval when diagnostic attention is required. Citation-plus-proposition
+matches are attention candidates, not semantic entailment or causal correctness.
+The inventory cannot assess evidence that was never acquired. A report with no
+gate issues still requires independent human review. See [Phase 8C](phase8c.md).
 
 ## SDK and CLI
 

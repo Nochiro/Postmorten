@@ -158,9 +158,11 @@ fallback is enabled. A valid final draft is not an approval or diagnostic score.
 In-flight agent output reservations are checkpointed before dispatch; uncertain
 remote outcomes, local process crashes and human review remain limitations.
 
-Verifier 2.0 remains the default and historical 1.1/2.0 remain available. Opt-in
-2.1 removes standalone Markdown separators/list numerals from extraction; factual
-rules remain 2.0. Use `postmortem verify --state state.json --version 2.1` or
-`postmortem bundle verify --bundle incident.zip --verifier-version 2.1`. This
-formatting change does not establish diagnostic accuracy or improve causal entailment.
-See [Phase 8B results and remaining blockers](phase8b.md).
+Verifier 2.2 is the default; historical 1.1/2.0/2.1 remain explicit comparators.
+It separates observed and actual incident boundaries and adds a bounded
+diagnostic attention inventory. Historical 2.1 skips standalone Markdown
+formatting while retaining 2.0 factual rules. Use `postmortem verify --state
+state.json --version 2.0` or `postmortem bundle verify --bundle incident.zip
+--verifier-version 2.1` for those original semantics. The known historical
+boundary defect remains in those comparators. Coverage is not causal proof.
+See [Phase 8C changes and remaining blockers](phase8c.md).

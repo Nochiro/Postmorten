@@ -16,7 +16,7 @@ from .model import AccountingTransport,BudgetGroq
 from .runner import BUDGETS,atomic,experiment
 from .safety import MODEL,free_tier,outbound
 
-SCHEDULE=[('case-003','agentic'),('case-005','agentic'),('case-006','agentic'),('case-007','agentic'),('case-008','agentic'),('case-009','agentic'),('case-001','agentic'),('case-002','agentic'),('case-004','agentic'),('case-010','agentic'),('case-003','fixed'),('case-009','fixed')]
+SCHEDULE=[('case-003','agentic'),('case-003','fixed'),('case-009','fixed'),('case-005','agentic'),('case-006','agentic'),('case-007','agentic'),('case-008','agentic'),('case-009','agentic'),('case-001','agentic'),('case-002','agentic'),('case-004','agentic'),('case-010','agentic')]
 SCHEMAS={c.__name__:c for c in (agent_models.AgentDecision,agent_models.AgentSections,agent_models.AgentDraft,prompts.CorrelationOutput,prompts.HypothesisOutput,prompts.PostmortemDraft)}
 
 
@@ -101,6 +101,13 @@ def checkpoint_class(row):
     return kind
 
 
+def local_admission_failure(row):
+    """Known pre-dispatch size blocks may leave other scenarios runnable."""
+    return (checkpoint_class(row)=='partial'
+            and row.get('termination_reason') in ('provider_request_too_large','context_budget')
+            and not row.get('accounting',{}).get('unacknowledged_outcomes'))
+
+
 def run_validation(args):
     if os.environ.get('POSTMORTEM_OFFLINE_GUARD'):raise ValueError('live.forbidden_in_offline_tests')
     if not args.live:raise ValueError('explicit --live required')
@@ -140,6 +147,8 @@ def run_validation(args):
         key=case+':'+strategy;slot=state['slots'].get(key,{'attempts':[]})
         if slot.get('classification') in ('agentic_completed','agentic_early_finalized','fixed_completed'):continue
         if slot.get('classification') not in (None,'quota_blocked'):
+            prior=directory/(slot.get('last_run','')+'.json')
+            if getattr(args,'continue_after_local_failure',False) and prior.is_file() and local_admission_failure(json.loads(prior.read_text())):continue
             state['stopped']='recorded_failure_requires_diagnosis';break
         episode=len(slot['attempts'])+1
         def factory(base,run):return BudgetGroq(ScopedLedger(base,run,protocol+':'+case+':'+strategy),run,transport_factory=DiagnosticTransport)
@@ -151,7 +160,9 @@ def run_validation(args):
         if getattr(args,'pilot_only',False) and not report['stopped_reason'] and kind in ('agentic_completed','agentic_early_finalized'):
             state['stopped']='pilot_complete';break
         if report['stopped_reason'] or kind not in ('agentic_completed','agentic_early_finalized','fixed_completed'):
+            if not report['stopped_reason'] and getattr(args,'continue_after_local_failure',False) and local_admission_failure(row):continue
             state['stopped']=report['stopped_reason'] or 'pilot_or_scenario_failure_requires_diagnosis';break
+    if state['stopped'] is None and any(v.get('classification') not in ('agentic_completed','agentic_early_finalized','fixed_completed') for v in state['slots'].values()):state['stopped']='recorded_local_failures'
     state['accounting']=ledger.summary();atomic(statefile,state)
     return state
 
@@ -159,7 +170,7 @@ def run_validation(args):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('dataset','experiment','source-ledger','account'):parser.add_argument('--'+name,type=Path,required=True)
-    parser.add_argument('--credentials',type=Path);parser.add_argument('--live',action='store_true');parser.add_argument('--resume',action='store_true');parser.add_argument('--recheck-quota',action='store_true');parser.add_argument('--pilot-only',action='store_true')
+    parser.add_argument('--credentials',type=Path);parser.add_argument('--live',action='store_true');parser.add_argument('--resume',action='store_true');parser.add_argument('--recheck-quota',action='store_true');parser.add_argument('--pilot-only',action='store_true');parser.add_argument('--continue-after-local-failure',action='store_true',help='Preserve local request-size/context failures and proceed to other scenarios; quota and uncertain outcomes still stop execution.')
     args=parser.parse_args()
     try:
         state=run_validation(args)

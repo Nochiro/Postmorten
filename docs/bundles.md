@@ -59,7 +59,8 @@ Exit 3 means incomplete recorded reconstruction or resource/failed fresh executi
 its JSON still describes the result. A human-review-blocked report alone does not
 make a structurally valid archive invalid. No command launches a production worker.
 
-Verification defaults to 2.0; `--verifier-version 1.1` is an explicit comparator.
+Verification defaults to 2.2; `--verifier-version 1.1`, `2.0` and `2.1` are
+explicit historical comparators. Historical verdicts are preserved separately.
 `--budgets settings.json` supplies validated AgentSettings for fresh runs. Real
 models require explicit `--model-config` plus `--allow-external-model`, or the
 corresponding SDK arguments; bundle contents never select a real model. No real
@@ -178,7 +179,7 @@ paths, duplicates, symlinks/special entries, nested archives, encryption, unsupp
 compression, ZIP64/split archives, comments and trailing data are refused. Loading
 is in memory and never extracts files or deserializes executable objects.
 
-Verifier 2.0 input/report caps still apply, including when a legacy comparator is
+Verifier 2.2 input/report caps still apply, including when a legacy comparator is
 requested. Existing per-investigation iteration/model/tool/byte/context/token/retry/
 cooperative-deadline budgets apply; the fixed replay path receives an additional
 bounded model wrapper. Remote-provider reported usage may be unavailable or arrive

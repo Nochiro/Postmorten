@@ -2,7 +2,7 @@
 import asyncio
 import unittest
 from postmortem_copilot import InvestigationEngine
-from postmortem_copilot.agent_models import AgentSettings,AgentDraft
+from postmortem_copilot.agent_models import AgentSettings,AgentDraft,EvidenceAction
 from postmortem_copilot.models import DeterministicModel
 from postmortem_copilot.replay import BoundedModel
 from eval.agent_scenarios import scenario
@@ -37,6 +37,114 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(model.calls,1)
         self.assertIn('provider_timeout',result['agent_trace']['finalization'])
         self.assertTrue(result['claim_verification']['approval_blocked'])
+
+    def test_oversized_local_planning_request_can_finalize_early(self):
+        from eval.benchmark.budget import BudgetStop
+        class Oversized(DeterministicModel):
+            calls=[]
+            async def execute(self,schema,prompt,state):
+                self.calls.append(schema.__name__)
+                if schema.__name__=='AgentDecision':raise BudgetStop('request.exceeds_observed_account_tpm')
+                return await super().execute(schema,prompt,state)
+        model=Oversized();result=self.investigate(model,retries=2)
+        self.assertEqual(model.calls,['AgentDecision','AgentDraft'])
+        self.assertEqual(result['investigation_outcome'],'agentic_early_finalized')
+        self.assertEqual(result['agent_trace']['termination_reason'],'provider_request_too_large')
+        self.assertTrue(result['claim_verification']['human_review_required'])
+        self.assertTrue(result['claim_verification']['approval_blocked'])
+
+    def test_other_local_admission_blocks_do_not_dispatch_finalization(self):
+        from eval.benchmark.budget import BudgetStop
+        for reason in ('ledger.unknown_external_outcome_requires_review','investigation.six_attempt_limit','provider.daily_quota_exhausted'):
+            class Blocked(DeterministicModel):
+                calls=0
+                async def execute(self,*args):self.calls+=1;raise BudgetStop(reason)
+            model=Blocked();result=self.investigate(model)
+            self.assertEqual(model.calls,1)
+            self.assertNotEqual(result['agent_trace']['finalization'],'model_draft')
+
+    def test_report_context_keeps_evidence_and_cumulative_contradictions(self):
+        import copy
+        from postmortem_copilot.agent import AgentController
+        cfg,scope=scenario('gap');controller=AgentController(InvestigationEngine(cfg),scope)
+        controller.remember()
+        ref=next(iter(controller.records))
+        controller.history['H1']={'id':'H1','explanation':'Unknown cause','supporting':[ref],'contradictory':[ref],'revisions':[{'contradictory':[ref]}],'verification':{'NOT_CHECKABLE':1},'confidence_semantics':'No calibrated probability'}
+        before=copy.deepcopy(controller.history)
+        planning=controller.context();report=controller.context(finalizing=True)
+        self.assertIn('tools',planning);self.assertNotIn('tools',report)
+        self.assertEqual(planning['evidence'],report['evidence'])
+        self.assertEqual(report['hypotheses'][0]['contradictory'],[ref])
+        self.assertNotIn('revisions',report['hypotheses'][0])
+        self.assertEqual(controller.history,before)
+
+    def test_planner_can_avoid_already_executed_queries(self):
+        class QueryAware(DeterministicModel):
+            async def execute(self,schema,prompt,state):
+                value=await super().execute(schema,prompt,state)
+                if schema.__name__!='AgentDecision':return value
+                previous=state['_agent_context']['tools'].get('previous_queries',[])
+                if not any(q['tool']=='topology' for q in previous):
+                    value.actions=[EvidenceAction(tool='topology',limit=1)]
+                    value.stop=False
+                elif any(q.get('levels')==['ERROR'] for q in previous):
+                    value.actions=[];value.stop=True
+                return value
+        result=self.investigate(QueryAware())
+        self.assertEqual(result['investigation_outcome'],'agentic_completed')
+        self.assertFalse(any(row['rejected'] for row in result['agent_trace']['iterations']))
+        self.assertTrue(result['claim_verification']['human_review_required'])
+
+    def test_context_retains_cited_coverage_and_recorder_loss(self):
+        import copy
+        from postmortem_copilot.agent import AgentController
+        from postmortem_copilot._pipeline.evidence import evidence_id
+        cfg,scope=scenario('gap');controller=AgentController(InvestigationEngine(cfg),scope)
+        controller.remember()
+        views=[{'kind':'log_coverage','service':'store-api','selected':n,'limitation':'Retained samples cannot establish complete traffic.'} for n in (1,2)]
+        loss={'kind':'agent_recorder_coverage:store-api','loss':{'dropped':None},'meaning':'Unmeasured loss remains unknown.'}
+        ids=[evidence_id(item) for item in views]
+        for item in views+[loss]:controller.records[evidence_id(item)]=item
+        controller.history['H1']={'id':'H1','supporting':[ids[0]],'contradictory':[]}
+        before=copy.deepcopy(controller.records)
+        for finalizing in (False,True):
+            context=controller.context(finalizing=finalizing)
+            self.assertIn(ids[0],context['evidence'])
+            self.assertIn(evidence_id(loss),context['evidence'])
+            self.assertIn(ids[1],context['omitted_evidence_ids'])
+            self.assertNotIn(ids[1],context['evidence'])
+        self.assertEqual(controller.records,before)
+
+    def test_native_fixed_schemas_constrain_exact_evidence_and_finding_ids(self):
+        from postmortem_copilot.models import strict_json_schema
+        from postmortem_copilot._pipeline.prompts import CorrelationOutput,HypothesisOutput
+        from postmortem_copilot._pipeline.evidence import catalog,check_ids
+        from eval.verification_corpus import fixture
+        state,_=fixture();state['correlated_findings']=[{'finding_id':'F123456789abc'}]
+        correlation=strict_json_schema(CorrelationOutput,state=state)
+        hypothesis=strict_json_schema(HypothesisOutput,state=state)
+        for schema,name in ((correlation,'CorrelatedFinding'),(hypothesis,'Hypothesis')):
+            self.assertEqual(schema['$defs'][name]['properties']['evidence_ids']['items']['enum'],sorted(catalog(state)))
+        self.assertEqual(hypothesis['$defs']['Hypothesis']['properties']['supporting_findings']['items']['enum'],['F123456789abc'])
+        self.assertNotIn('enum',CorrelationOutput.model_json_schema()['$defs']['CorrelatedFinding']['properties']['evidence_ids']['items'])
+        with self.assertRaises(ValueError):check_ids(['E000000000000'],state)
+
+    def test_groq_request_uses_scoped_fixed_reference_schema(self):
+        from unittest.mock import AsyncMock,patch
+        from types import SimpleNamespace
+        from postmortem_copilot.models import GroqModel
+        from postmortem_copilot.config import LLMSettings
+        from postmortem_copilot._pipeline.prompts import CorrelationOutput
+        from postmortem_copilot._pipeline.evidence import catalog
+        from eval.verification_corpus import fixture
+        state,_=fixture();ident=next(iter(catalog(state)))
+        value=CorrelationOutput.model_validate({'findings':[{'description':'Observation remains uncertain.','services_involved':[],'evidence_ids':[ident],'significance':'low'}]})
+        raw=SimpleNamespace(usage_metadata={'input_tokens':10,'output_tokens':20},response_metadata={'finish_reason':'stop'})
+        with patch.dict('os.environ',{'GROQ_API_KEY':'synthetic-placeholder'}),patch('langchain_groq.ChatGroq') as adapter:
+            adapter.return_value.with_structured_output.return_value.ainvoke=AsyncMock(return_value={'raw':raw,'parsed':value})
+            asyncio.run(GroqModel(LLMSettings(mode='groq',model='openai/gpt-oss-120b')).execute(CorrelationOutput,'Bounded observation',state))
+            declared=adapter.return_value.with_structured_output.call_args.args[0]
+        self.assertEqual(declared['$defs']['CorrelatedFinding']['properties']['evidence_ids']['items']['enum'],sorted(catalog(state)))
 
     def test_failed_replay_call_retains_full_unknown_output_allowance(self):
         class Timeout(DeterministicModel):
@@ -175,7 +283,8 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(newer['total_claims'],1);self.assertLess(newer['total_claims'],legacy['total_claims'])
         self.assertEqual(newer['claims'][0]['status'],'SUPPORTED')
         self.assertNotEqual(legacy['basis_digest'],newer['basis_digest'])
-        self.assertEqual(verify_postmortem(state,include_analysis=False),legacy)
+        self.assertEqual(verify_postmortem(state,include_analysis=False,version='2.0'),legacy)
+        self.assertEqual(verify_postmortem(state,include_analysis=False)['verifier_version'],'2.2')
 
     def test_verifier_21_does_not_remove_facts_in_recommendations(self):
         from postmortem_copilot.verification import verify_postmortem

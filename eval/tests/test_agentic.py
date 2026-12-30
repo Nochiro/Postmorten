@@ -72,7 +72,13 @@ class AgentTests(unittest.TestCase):
     def test_input_output_context_and_trace_limits(self):
         for settings,reason in (({'max_input_tokens':512},'input_budget'),({'max_output_tokens':256},'output_budget'),({'context_bytes':2048},'context_budget'),({'trace_bytes':4096},'trace_budget')):
             with self.subTest(settings=settings):
-                e,request=self.engine(**settings);r=e.investigate(request)
+                e,request=self.engine(**settings)
+                if 'context_bytes' in settings:
+                    # A mandatory error observation must exceed the limit even
+                    # when redundant hypothesis history is compacted.
+                    e.config.evidence.fixture['logs']['store-api']['logs'][1]['message']='Required error detail. '*150
+                    e.providers=configured_providers(e.config)
+                r=e.investigate(request)
                 self.assertIn(reason,r['agent_trace']['termination_reason']+' '+r['agent_trace']['finalization'])
                 self.assertTrue(r['draft']);self.assertLessEqual(len(encoded(r['agent_trace'],1000000).encode()),e.config.investigation.trace_bytes)
     def test_result_and_total_evidence_caps(self):

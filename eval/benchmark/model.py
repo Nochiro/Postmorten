@@ -54,6 +54,10 @@ class BudgetGroq:
     structured_agent_draft=True
     simulated=False
     def __init__(self,ledger,run,*,output_tokens=2048,timeout=90,transport_factory=None):self.ledger=ledger;self.run=run;self.output_tokens=output_tokens;self.timeout=timeout;self.transport_factory=transport_factory or AccountingTransport;self.settings=LLMSettings(mode='groq',model=MODEL,timeout_seconds=min(120,timeout))
+    def request_profile(self,schema,prompt,state,output_tokens):
+        profile=GroqModel(self.settings).request_profile(schema,outbound(prompt),state,min(output_tokens,self.output_tokens))
+        profile.update(admission_estimate=(profile['request_bytes']*2+4)//5+256+profile['output_cap'],admission_limit=self.ledger.quota().get('token_limit'))
+        return profile
     async def execute_limited(self,schema,prompt,state,output_tokens):
         prompt=outbound(prompt);last=None
         # Every actual retry passes through the durable HTTP reservation gate.

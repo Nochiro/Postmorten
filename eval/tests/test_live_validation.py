@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import httpx
-from eval.benchmark.validate_live import diagnose,ScopedLedger,checkpoint_class,DiagnosticTransport
+from eval.benchmark.validate_live import diagnose,ScopedLedger,checkpoint_class,DiagnosticTransport,local_admission_failure
 from eval.benchmark.budget import Ledger,BudgetStop
 from postmortem_copilot.agent_models import AgentSections
 from postmortem_copilot.models import strict_json_schema
@@ -47,6 +47,33 @@ class LiveValidationTests(unittest.TestCase):
     def test_missing_verification_blocks_completed_classification(self):
         row={'strategy':'fixed','result':{'investigation_outcome':'fixed_completed'}}
         self.assertEqual(checkpoint_class(row),'terminal_failure')
+
+    def test_only_known_local_size_failures_allow_other_scenarios(self):
+        row={'strategy':'agentic','result':{'investigation_outcome':'partial'},'termination_reason':'provider_request_too_large','accounting':{'unacknowledged_outcomes':0}}
+        self.assertTrue(local_admission_failure(row))
+        row['accounting']['unacknowledged_outcomes']=1
+        self.assertFalse(local_admission_failure(row))
+        row['accounting']['unacknowledged_outcomes']=0
+        for reason in ('provider_quota','provider_auth','provider_connection_unknown','investigation.six_attempt_limit'):
+            row['termination_reason']=reason;self.assertFalse(local_admission_failure(row))
+
+    def test_local_failure_is_preserved_when_later_scenario_completes(self):
+        from types import SimpleNamespace
+        from eval.benchmark.validate_live import run_validation
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);source=root/'source.sqlite';Ledger(source,identity='synthetic');target=root/'validation'
+            proof=root/'proof.json';proof.write_text(json.dumps({'provider':'groq','model':'openai/gpt-oss-120b','plan':'Free','paid_billing_enabled':False,'verification':'operator_console_confirmation'}))
+            dataset=root/'dataset.json';dataset.write_text('{}')
+            args=SimpleNamespace(live=True,credentials=None,account=proof,dataset=dataset,experiment=target,source_ledger=source,resume=True,recheck_quota=False,pilot_only=False,continue_after_local_failure=True)
+            partial={'run_id':'size-blocked','strategy':'agentic','result':{'investigation_outcome':'partial'},'termination_reason':'provider_request_too_large','accounting':{'attempts':1,'known_total_tokens':100,'unacknowledged_outcomes':0}}
+            complete={'run_id':'completed','strategy':'fixed','result':{'investigation_outcome':'fixed_completed','claim_verification':{'human_review_required':True}},'accounting':{'attempts':3,'known_total_tokens':300}}
+            replies=[{'runs':[partial],'stopped_reason':None},{'runs':[complete],'stopped_reason':None}]
+            with patch.dict('os.environ',{'POSTMORTEM_OFFLINE_GUARD':'','GROQ_API_KEY':'synthetic-placeholder'}),patch('eval.benchmark.validate_live.protocol_identity',return_value='synthetic-protocol'),patch('eval.benchmark.validate_live.SCHEDULE',[('case-007','agentic'),('case-003','fixed')]),patch('eval.benchmark.validate_live.experiment',side_effect=replies) as experiment:
+                result=run_validation(args)
+            self.assertEqual(experiment.call_count,2)
+            self.assertEqual(result['counts'],{'partial':1,'fixed_completed':1})
+            self.assertEqual(result['slots']['case-007:agentic']['attempts'],['size-blocked'])
+            self.assertEqual(result['stopped'],'recorded_local_failures')
 
     def test_active_daily_block_resume_does_not_call_provider(self):
         from types import SimpleNamespace

@@ -74,6 +74,13 @@ Queue loss remains unobservable.
 ## Remediation Suggestions
 Capture Docker lifecycle audit logs.
 '''
+    # This approval-workflow fixture intentionally supplies only the observations
+    # discussed in its report. The full saved capture now correctly requires
+    # additional diagnostic coverage under verifier 2.2.
+    import re
+    mentioned=set(re.findall(r'\bE[0-9a-f]{12}\b',state['draft']))
+    state['evidence_catalog']={eid:item for eid,item in state['evidence_catalog'].items() if eid in mentioned}
+    state.update(logs={},metrics={},runtime_evidence={})
     return state
 
 

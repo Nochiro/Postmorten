@@ -1,5 +1,11 @@
 # Phase 8B — Investigation reliability and diagnostic quality
 
+2026-12-29 follow-up: the final typed protocol was exercised live. Latest agentic
+results are **6/10 genuine** and **3/10 early**; fixed retests
+completed **2/2**. See [the live validation resume](phase8b-live-validation.md#2026-12-29-resume)
+for partial/quota/failure counts, fixes and release blockers. The original Phase 8
+results and earlier Phase 8B delivery record below are preserved as history.
+
 ## Outcome and boundaries
 
 Work is isolated on `dev/phase8b`, parent
