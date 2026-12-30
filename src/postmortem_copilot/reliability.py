@@ -55,7 +55,7 @@ class StageExecutor:
         self.events=[];self.stages={};self.blocked=None;self.deadline=time.monotonic()+config.investigation.deadline_seconds
     async def execute(self,schema,prompt,state):
         settings=self.config.investigation
-        stage={'CorrelationOutput':'correlation','HypothesisOutput':'hypothesis','PostmortemDraft':'finalization'}.get(schema.__name__,'other')
+        stage={'CorrelationOutput':'correlation','HypothesisOutput':'hypothesis','PostmortemDraft':'finalization','GroundedNarrative':'finalization'}.get(schema.__name__,'other')
         if self.blocked:raise ModelResponseError(self.blocked)
         if time.monotonic()>=self.deadline:raise ModelResponseError('budget.deadline')
         reserve={'correlation':2,'hypothesis':1}.get(stage,0)
@@ -63,8 +63,17 @@ class StageExecutor:
         if self.calls>=settings.max_model_calls-reserve or self.input_charge+charge>settings.max_input_tokens:raise ModelResponseError('budget.fixed_finalization_reserve')
         remaining=settings.max_output_tokens-self.output_charge
         allowance=min(settings.per_call_output_tokens,remaining)
+        # Native fact-backed stages propose concise findings/hypotheses; factual
+        # tables are system-owned. Historical early-stage completions used
+        # 535–678 tokens. Keep headroom without spending finalization capacity.
+        if getattr(self.model,'grounded_report',False) is True and stage in ('correlation','hypothesis'):allowance=min(allowance,1280)
         if stage!='finalization':allowance=min(allowance,max(0,remaining-min(settings.per_call_output_tokens,settings.max_output_tokens//2)))
         if allowance<128:raise ModelResponseError('budget.output')
+        profile=getattr(self.model,'request_profile',None)
+        if profile and getattr(self.model,'grounded_report',False) is True:
+            preview=profile(schema,prompt,state,allowance)
+            if preview and preview.get('admission_limit') and preview.get('admission_estimate',0)>preview['admission_limit']:
+                raise ModelResponseError('budget.fixed_request_admission')
         self.calls+=1;self.input_charge+=charge
         counts=self.stages.setdefault(stage,dict(calls=0,output_charge=0));counts['calls']+=1
         charged=allowance

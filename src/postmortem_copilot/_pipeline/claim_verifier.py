@@ -744,10 +744,10 @@ def verify_postmortem_v1(state, implementation=None, include_analysis=True):
                            'No model correction is attempted; revise the saved draft explicitly and re-run the gate.']}
 
 
-def verify_postmortem(state, implementation=None, include_analysis=True, *, version='2.2'):
+def verify_postmortem(state, implementation=None, include_analysis=True, *, version='2.3'):
     """Current pure verifier; legacy rules remain explicit for comparisons/history."""
     if version=='1.1':return verify_postmortem_v1(state,implementation,include_analysis)
-    if version not in ('2.0','2.1','2.2'):raise ValueError('unsupported verifier version')
+    if version not in ('2.0','2.1','2.2','2.3'):raise ValueError('unsupported verifier version')
     from ..verification_v2 import verify
     report=verify(state,implementation,include_analysis,extraction_version=version)
     if version=='2.1':
@@ -757,4 +757,8 @@ def verify_postmortem(state, implementation=None, include_analysis=True, *, vers
         report['verifier_version']='2.2';report['rule_set_version']='2.2'
         report['coverage']['extraction_version']='2.2'
         report['limitations'].append('2.2 distinguishes investigation/coverage, detection and retained failure/recovery observations; actual physical incident boundaries remain unestablished. Legacy 2.0/2.1 remain explicit.')
+    if version=='2.3':
+        report['verifier_version']='2.3';report['rule_set_version']='2.3'
+        report['coverage']['extraction_version']='2.3'
+        report['limitations'].append('2.3 adds recomputed typed facts, exact scoped rendering and conservative factual-binding checks. Semantic completeness and real-model diagnostic quality require independent review.')
     return report

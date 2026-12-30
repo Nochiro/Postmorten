@@ -35,7 +35,7 @@ class BoundarySemanticsTests(unittest.TestCase):
         text=f'The incident began at {iso(0)} and ended by {iso(12)}, as defined by the investigation window [{eid}].'
         for version in ('2.0','2.1'):self.assertTrue(any(c['status']=='SUPPORTED' for c in statuses(state,text,version)))
         self.assertFalse(any(c['status']=='SUPPORTED' for c in statuses(state,text)))
-        self.assertEqual(verify_postmortem(dict(state,draft=text))['rule_set_version'],'2.2')
+        self.assertEqual(verify_postmortem(dict(state,draft=text))['rule_set_version'],'2.3')
 
     def test_actual_boundaries_and_exact_duration_abstain_across_paraphrases(self):
         for service in ('payments-violet','edge-api-17'):

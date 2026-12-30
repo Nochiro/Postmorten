@@ -203,6 +203,7 @@ def render_evidence(state):
 
 def check_ids(ids, state):
     known = catalog(state)
+    known.update({key:item for key,item in state.get('evidence_catalog',{}).items() if evidence_id(item)==key})
     if not ids:
         raise ValueError('Missing evidence citations')
     unknown = set(ids)-known.keys()

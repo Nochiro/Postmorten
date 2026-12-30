@@ -27,7 +27,7 @@ class AdvancedVerificationTests(unittest.TestCase):
         state,refs=fixture();state['draft']='orders-api recorded HTTP 200 at 2026-12-01T10:00:02Z ['+refs['r2']+'].'
         self.assertEqual(verify_postmortem(state,version='1.1')['verifier_version'],'1.1')
         self.assertEqual(verify_postmortem(state,version='2.0')['verifier_version'],'2.0')
-        self.assertEqual(verify_postmortem(state)['verifier_version'],'2.2')
+        self.assertEqual(verify_postmortem(state)['verifier_version'],'2.3')
         with self.assertRaises(ValueError):verify_postmortem(state,version='unknown')
     def test_compound_atoms_have_stable_source_spans(self):
         state,refs=fixture();state['draft']='## Findings\norders-api recorded HTTP 500 [{r2}] and recorded exception ValueError [{r2}].'.format(**refs)
@@ -138,7 +138,7 @@ class AdvancedVerificationTests(unittest.TestCase):
             path=Path(directory);state,refs=fixture();state['draft']='orders-api recorded HTTP 500 ['+refs['r2']+'].'
             source=path/'state.json';source.write_text(json.dumps(state));before=source.read_bytes();out=path/'verification.json'
             self.assertEqual(main(['verify','--state',str(source),'--output',str(out)]),0)
-            self.assertEqual(json.loads(out.read_text())['verifier_version'],'2.2');self.assertEqual(source.read_bytes(),before)
+            self.assertEqual(json.loads(out.read_text())['verifier_version'],'2.3');self.assertEqual(source.read_bytes(),before)
             with self.assertRaises(SystemExit):main(['verify','--state',str(source),'--output',str(out)])
     def test_out_of_window_source_is_not_trusted(self):
         state,refs=fixture();item=copy.deepcopy(state['evidence_catalog'][refs['r2']]);item['entry']['timestamp']=T+120;item['entry'].pop('timestamp_utc',None);key=evidence_id(item);state['evidence_catalog'][key]=item

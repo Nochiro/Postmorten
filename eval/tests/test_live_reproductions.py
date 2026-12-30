@@ -46,7 +46,7 @@ class TemporalOrderTests(unittest.TestCase):
     def test_patch_revision_is_explicit_without_changing_legacy_outputs(self):
         state=fixture();state['draft']=f'First error logged: {iso(3)} [{ref(state,"log",3)}].'
         report=verify_postmortem(state,include_analysis=False)
-        self.assertEqual(report['verifier_version'],'2.2')
+        self.assertEqual(report['verifier_version'],'2.3')
         self.assertEqual(report['temporal_semantics_revision'],'2.2.2')
         self.assertEqual(report['claims'][0]['checks'][0]['rule_version'],'2.2.2')
         for version in ('2.0','2.1'):self.assertNotIn('temporal_semantics_revision',verify_postmortem(state,version=version))
@@ -78,7 +78,7 @@ class SchemaGenerationTests(unittest.TestCase):
                 return await super().execute_limited(schema,prompt,state,allowance)
         cfg,scope=scenario('gap');cfg.investigation.strategy='agentic';model=BadFirst()
         result=InvestigationEngine(cfg,model=model).investigate(scope)
-        self.assertEqual(model.drafts,2);self.assertEqual(result['agent_trace']['finalization'],'model_draft')
+        self.assertEqual(model.drafts,2);self.assertEqual(result['agent_trace']['finalization'],'grounded_incomplete')
         self.assertIn('field length limit',model.correction['instruction'])
         self.assertTrue(result['claim_verification']['human_review_required'])
         self.assertNotIn('PRIVATE_SYNTHETIC_PROVIDER_DEBUG',json.dumps(result['agent_trace']))

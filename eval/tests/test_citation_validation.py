@@ -43,7 +43,7 @@ class CitationValidationTests(unittest.TestCase):
         cfg,request=scenario('gap');cfg.investigation.strategy='agentic';model=MalformedFirst()
         result=InvestigationEngine(cfg,model=model).investigate(request)
         self.assertEqual(model.drafts,2)
-        self.assertEqual(result['agent_trace']['finalization'],'model_draft')
+        self.assertEqual(result['agent_trace']['finalization'],'grounded_incomplete')
         self.assertTrue(result['claim_verification']['human_review_required'])
         self.assertTrue(any(event['code']=='draft.invalid_reference' for event in result['agent_trace']['response_validation']))
         self.assertNotIn('\u200b',result['draft'])

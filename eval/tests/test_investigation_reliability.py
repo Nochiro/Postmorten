@@ -25,7 +25,7 @@ class ReliabilityTests(unittest.TestCase):
                 return value
         model=MissingSection();result=self.investigate(model)
         self.assertEqual(model.drafts,2)
-        self.assertEqual(result['agent_trace']['finalization'],'model_draft')
+        self.assertEqual(result['agent_trace']['finalization'],'grounded_incomplete')
         self.assertTrue(result['claim_verification']['human_review_required'])
         self.assertTrue(any(v['code']=='draft.section_missing' for v in result['agent_trace']['response_validation']))
 
@@ -48,7 +48,7 @@ class ReliabilityTests(unittest.TestCase):
                 return await super().execute(schema,prompt,state)
         model=Oversized();result=self.investigate(model,retries=2)
         self.assertEqual(model.calls,['AgentDecision','AgentDraft'])
-        self.assertEqual(result['investigation_outcome'],'agentic_early_finalized')
+        self.assertEqual(result['investigation_outcome'],'partial')
         self.assertEqual(result['agent_trace']['termination_reason'],'provider_request_too_large')
         self.assertTrue(result['claim_verification']['human_review_required'])
         self.assertTrue(result['claim_verification']['approval_blocked'])
@@ -91,7 +91,7 @@ class ReliabilityTests(unittest.TestCase):
                     value.actions=[];value.stop=True
                 return value
         result=self.investigate(QueryAware())
-        self.assertEqual(result['investigation_outcome'],'agentic_completed')
+        self.assertEqual(result['investigation_outcome'],'partial')
         self.assertFalse(any(row['rejected'] for row in result['agent_trace']['iterations']))
         self.assertTrue(result['claim_verification']['human_review_required'])
 
@@ -205,7 +205,7 @@ class ReliabilityTests(unittest.TestCase):
     def test_finalization_reserve_does_not_increase_call_budget(self):
         r=self.investigate(DeterministicModel(),max_model_calls=1)
         self.assertEqual(r['agent_trace']['budget']['model_calls'],1)
-        self.assertEqual(r['investigation_outcome'],'agentic_early_finalized')
+        self.assertEqual(r['investigation_outcome'],'partial')
 
     def test_planning_output_leaves_room_for_finalization(self):
         class Usage(DeterministicModel):
@@ -215,7 +215,7 @@ class ReliabilityTests(unittest.TestCase):
                 return await super().execute(schema,prompt,state),{'input_tokens':50,'output_tokens':min(100,cap)}
         model=Usage();r=self.investigate(model,max_output_tokens=1024,per_call_output_tokens=1024,planning_output_tokens=512)
         self.assertEqual(model.caps[0],('AgentDecision',512))
-        self.assertEqual(r['agent_trace']['finalization'],'model_draft')
+        self.assertEqual(r['agent_trace']['finalization'],'grounded_incomplete')
         self.assertLessEqual(r['agent_trace']['budget']['output_tokens_upper_bound'],1024)
 
     def test_scope_guidance_preserves_strict_authorization(self):
@@ -236,7 +236,7 @@ class ReliabilityTests(unittest.TestCase):
                     if self.drafts==1:v.markdown_body=v.markdown_body.replace('## Impact','## Invalid')
                 return v
         cfg,scope=scenario('gap');model=Missing();r=InvestigationEngine(cfg,model=model).investigate(scope)
-        self.assertEqual(model.drafts,2);self.assertEqual(r['investigation_outcome'],'fixed_completed')
+        self.assertEqual(model.drafts,2);self.assertEqual(r['investigation_outcome'],'partial')
         self.assertEqual(r['execution_trace']['model_calls'],4)
         self.assertTrue(r['claim_verification']['human_review_required'])
 
@@ -284,7 +284,7 @@ class ReliabilityTests(unittest.TestCase):
         self.assertEqual(newer['claims'][0]['status'],'SUPPORTED')
         self.assertNotEqual(legacy['basis_digest'],newer['basis_digest'])
         self.assertEqual(verify_postmortem(state,include_analysis=False,version='2.0'),legacy)
-        self.assertEqual(verify_postmortem(state,include_analysis=False)['verifier_version'],'2.2')
+        self.assertEqual(verify_postmortem(state,include_analysis=False)['verifier_version'],'2.3')
 
     def test_verifier_21_does_not_remove_facts_in_recommendations(self):
         from postmortem_copilot.verification import verify_postmortem
@@ -336,7 +336,7 @@ class ReliabilityTests(unittest.TestCase):
                 if self.drafts==1:data.pop('impact')
                 return data
         model=Typed();r=self.investigate(model)
-        self.assertEqual(model.drafts,2);self.assertEqual(r['agent_trace']['finalization'],'model_draft')
+        self.assertEqual(model.drafts,2);self.assertEqual(r['agent_trace']['finalization'],'grounded_incomplete')
         self.assertTrue(any(e['code']=='response.schema_invalid' for e in r['agent_trace']['response_validation']))
         self.assertTrue(r['claim_verification']['human_review_required'])
         for heading in ('Established observations','Evidence limitations','Contradictory evidence','Next diagnostic steps'):self.assertIn('### '+heading,r['draft'])
@@ -351,9 +351,9 @@ class ReliabilityTests(unittest.TestCase):
                 data={name:'Unknown; human review required.' for name in AgentSections.model_fields};data['title']='Simulated false assertion'
                 data['supported_findings']='store-api recorded HTTP 599 ['+ref+'].'
                 return data
-        r=self.investigate(Typed());self.assertIn('HTTP 599',r['draft'])
+        r=self.investigate(Typed());self.assertNotIn('HTTP 599',r['draft']);self.assertIn('HTTP 599',r['model_candidate'])
         self.assertTrue(r['claim_verification']['approval_blocked'])
-        self.assertTrue(any('599' in c['claim_text'] and c['status']!='SUPPORTED' for c in r['claim_verification']['claims']))
+        self.assertTrue(any('599' in c['text'] for c in r['report_construction']['rejected_sections']));self.assertEqual(r['investigation_outcome'],'partial')
 
     def test_early_finalization_is_not_full_agentic_completion(self):
         class NoProgress(DeterministicModel):
@@ -361,14 +361,14 @@ class ReliabilityTests(unittest.TestCase):
                 v=await super().execute(schema,prompt,state)
                 if schema.__name__=='AgentDecision':v.stop=False;v.actions=[]
                 return v
-        r=self.investigate(NoProgress());self.assertEqual(r['agent_trace']['finalization'],'model_draft')
-        self.assertEqual(r['investigation_outcome'],'agentic_early_finalized')
+        r=self.investigate(NoProgress());self.assertEqual(r['agent_trace']['finalization'],'grounded_incomplete')
+        self.assertEqual(r['investigation_outcome'],'partial')
 
     def test_partial_summary_retains_actual_observations_with_citations(self):
         class Quota(DeterministicModel):
             async def execute(self,*args):raise ConnectionError()
         r=self.investigate(Quota())
-        self.assertIn('Retained observations (deterministic, non-LLM summary)',r['draft'])
+        self.assertIn('Established observations',r['draft']);self.assertTrue(r['report_construction']['incomplete'])
         self.assertTrue(any('recorded HTTP' in c['claim_text'] for c in r['claim_verification']['claims']))
 
     def test_replay_preserves_structured_draft_capability(self):

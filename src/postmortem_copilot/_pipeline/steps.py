@@ -18,11 +18,16 @@ async def correlate(state: IncidentState, execute) -> dict:
 
 	findings = [finding.model_dump() for finding in result.findings]
 	canonical = {line[1:14]: line for line in render_evidence(state).splitlines()}
+	import json
+	for eid,item in state.get('evidence_catalog',{}).items():
+		if evidence_id(item)==eid:canonical.setdefault(eid,'['+eid+'] '+json.dumps(item,separators=(',',':')))
 	for finding in findings:
 		# Evidence quotations come from source data, not model-generated strings.
 		finding["supporting_evidence"] = [canonical[key] for key in finding["evidence_ids"]]
 		finding["finding_id"] = "F" + evidence_id(finding)[1:]
-	return {"correlated_findings": findings, "evidence_catalog": catalog(state)}
+		probe=verify_postmortem(dict(state,draft=finding['description']+' '+' '.join('['+eid+']' for eid in finding['evidence_ids'])),include_analysis=False)
+		finding['grounding_assessment']={'statuses':probe['counts'],'established_cause':False,'human_review_required':True}
+	return {"correlated_findings": findings, "evidence_catalog": dict(catalog(state),**state.get('evidence_catalog',{}))}
 
 
 async def hypothesize(state: IncidentState, execute) -> dict:
@@ -42,16 +47,30 @@ async def hypothesize(state: IncidentState, execute) -> dict:
 	return {"hypotheses": [hypothesis.model_dump() for hypothesis in result.hypotheses]}
 
 
-async def draft(state: IncidentState, execute) -> dict:
+async def draft(state: IncidentState, execute, *, grounded=False,max_bytes=24000) -> dict:
 	"""Use an LLM to turn evidence and hypotheses into a markdown postmortem draft."""
 
-	prompt = build_draft_prompt(state)
+	from ..reporting import GroundedNarrative,construct_report,narrative_prompt
+	from ..facts import build_incident_facts
+	facts=build_incident_facts(state)
+	prompt = narrative_prompt(facts) if grounded else build_draft_prompt(state)
 	try:
-		result=await validated_stage(PostmortemDraft,prompt,state,execute,lambda value:check_draft(value.markdown_body,state),'finalization')
+		if grounded:
+			def validate(value):
+				known={f.fact_id for f in facts.facts}
+				if any(set(s.fact_ids)-known for s in value.explanations):raise ValueError('invalid fact reference')
+			result=await validated_stage(GroundedNarrative,prompt,state,execute,validate,'finalization')
+		else:result=await validated_stage(PostmortemDraft,prompt,state,execute,lambda value:check_draft(value.markdown_body,state),'finalization')
 	except Exception as exc:
-		raise RuntimeError(f"Draft generation failed: {exc}") from exc
+		# Preserve the acquired facts if bounded finalization fails. No additional
+		# retry path, and no genuine-completion classification for this fallback.
+		from ..reliability import failure_code
+		value=construct_report(state,max_bytes=max_bytes)
+		value['report_construction']['failure_code']=failure_code(exc)
+		value['failure']=dict(stage='finalization',code=failure_code(exc))
+		return value
 
-	return {"draft": f"# {result.title}\n\n{result.markdown_body}"}
+	return construct_report(state,result if grounded else f"# {result.title}\n\n{result.markdown_body}",max_bytes=max_bytes)
 
 
 def verify_claims(state: IncidentState) -> dict:

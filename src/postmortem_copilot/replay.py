@@ -17,6 +17,7 @@ class ReplayBudgetError(ValueError):pass
 
 class BoundedModel:
     def __init__(self,model,budget):
+        self.grounded_report=getattr(model,'grounded_report',False) is True
         self.inner=model;self.budget=budget;self.simulated=bool(getattr(model,'simulated',False));self.structured_agent_draft=getattr(model,'structured_agent_draft',False) is True;self.calls=0;self.attempts=0;self.input_charge=0;self.output_charge=0;self.provider_input=0;self.provider_output=0;self.started=time.monotonic()
     async def _run(self,schema,prompt,state,allowance=None,with_usage=False):
         self.attempts+=1

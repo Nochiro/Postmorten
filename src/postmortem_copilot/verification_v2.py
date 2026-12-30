@@ -87,12 +87,21 @@ def verify(state,implementation=None,include_analysis=True,*,extraction_version=
         if any(v in integrity for v in ('evidence_record_limit','metric_sample_limit')):return limited_report('evidence/sample limit')
         baseline=verify_postmortem_v1(state,implementation,include_analysis)
     except (ValueError,KeyError,TypeError,OverflowError,RecursionError):return limited_report('malformed evidence envelope')
-    claims,coverage=extract(state,include_analysis,skip_markup=extraction_version in ('2.1','2.2'));rules=Rules(state,legacy.index);results=[]
+    claims,coverage=extract(state,include_analysis,skip_markup=extraction_version in ('2.1','2.2','2.3'));rules=Rules(state,legacy.index);results=[]
+    grounding=None
+    if extraction_version=='2.3':
+        from .grounding import Grounding
+        for eid,item in list(legacy.index.items.items()):
+            if item.get('kind')=='log' and item.get('entry',{}).get('service') not in (None,item.get('service')):
+                legacy.index.items.pop(eid);invalid.append(eid);integrity.append('Conflicting service attribution: '+eid)
+        try:grounding=Grounding(state,legacy.index)
+        except (ValueError,KeyError,TypeError,OverflowError):return limited_report('malformed typed fact inputs')
     for claim in claims:
         refs,unknown=legacy.index.refs(claim)
         try:
             checked=None
-            if extraction_version=='2.2':
+            if grounding:checked=grounding.canonical(claim,refs)
+            if checked is None and extraction_version in ('2.2','2.3'):
                 from .temporal_semantics import evaluate
                 checked=evaluate(claim,state,legacy.index)
             if checked is None:checked=rules.evaluate(claim)
@@ -102,6 +111,8 @@ def verify(state,implementation=None,include_analysis=True,*,extraction_version=
         else:
             checks=[wrap_check(checked,legacy.index,refs)]
             row=dict(claim_text=claim.text,claim_type=claim.claim_type,section=claim.section,origin=claim.origin,line=claim.line,referenced_evidence_ids=claim.referenced_ids,valid_resolved_ids=refs,unknown_ids=unknown,critical=True)
+        if grounding and not (checked and checked['rule']=='v2.grounding.canonical_fact'):
+            checks.extend(grounding.checks(claim,refs))
         text=clean(claim.text);explicit_services=[s for s in state.get('affected_services',[]) if re.search(r'(?<![\w.-])'+re.escape(s)+r'(?![\w.-])',text,re.I)]
         causal=bool(re.search(r'\bcaus(?:ed|es|ing|al)|led to|resulted in|due to|because|root cause (?:was|is)|contributing factor|\bproves?\b|\bproving\b|\bconfirming\b',text,re.I))
         qualified=bool(re.search(r'unknown|unresolved|may |might |not (?:prove|establish|evidence|proof)|does not prove|cannot establish',text,re.I))
@@ -135,7 +146,7 @@ def verify(state,implementation=None,include_analysis=True,*,extraction_version=
     counts=Counter(c['status'] for c in results);coverage.update(evaluated=len(results),unrecognized=sum(any(k['rule']=='grammar.unrecognized' for k in c['checks']) for c in results),verdict_counts={s:counts[s] for s in STATUSES})
     digest_state={k:state.get(k) for k in ('draft','logs','metrics','runtime_evidence','evidence_catalog','correlated_findings','hypotheses','agent_hypotheses','structured_claims','start_time','end_time','affected_services','evidence_policy','collection_status','error')}
     rules_identity=VERSION if extraction_version=='2.0' else VERSION+'/extraction-'+extraction_version
-    if extraction_version=='2.2':
+    if extraction_version in ('2.2','2.3'):
         from .temporal_semantics import SEMANTICS_REVISION
         rules_identity+='/temporal-'+SEMANTICS_REVISION
     digest=hashlib.sha256(json.dumps({'state':digest_state,'implementation':implementation,'rules':rules_identity},sort_keys=True,separators=(',',':')).encode()).hexdigest()
@@ -150,7 +161,7 @@ def verify(state,implementation=None,include_analysis=True,*,extraction_version=
             'No causal promotion is implemented. Corroboration does not establish causation.',
             'Provider content and provenance declarations are untrusted; hashes establish content consistency, not authenticity.',
             'Every result requires human review; supported fractions are not report-accuracy scores.'])
-    if extraction_version=='2.2':
+    if extraction_version in ('2.2','2.3'):
         report['temporal_semantics_revision']=SEMANTICS_REVISION
         from .diagnostics import coverage as diagnostic_coverage
         try:report['diagnostic_coverage']=diagnostic_coverage(state,items=legacy.index.items)
@@ -159,6 +170,22 @@ def verify(state,implementation=None,include_analysis=True,*,extraction_version=
         if report['diagnostic_coverage']['approval_blocked']:
             report['approval_blocked']=True
             report['gate_errors'].extend('Diagnostic attention required: '+issue for issue in report['diagnostic_coverage']['issues'])
+    if grounding:
+        # Preserve complete checks before discarding any claims: a paragraph's
+        # original text need only be stored once. Atomic source spans stay local.
+        parents={}
+        for row in results:
+            parent=row.get('parent_id');original=row.get('original_text')
+            if parent in parents and parents[parent]==original:
+                row['original_text']='';row['original_text_reference']=parent
+            else:parents[parent]=original
+        report['fact_schema_version']='1.0'
+        report['fact_coverage']=dict(incomplete=grounding.snapshot.incomplete,omitted=grounding.snapshot.omitted_facts,facts=len(grounding.snapshot.facts))
+        if grounding.snapshot.incomplete:
+            report['approval_blocked']=True;report['gate_errors'].append('Fact extraction incomplete; inspect canonical records and limitations.')
+        construction=state.get('report_construction',{})
+        if construction.get('incomplete'):
+            report['approval_blocked']=True;report['gate_errors'].append('Report construction incomplete or model sections rejected; human review required.')
     while len(json.dumps(report,separators=(',',':')).encode())>MAX_REPORT_BYTES and results:
         results.pop();coverage['omitted']+=1;coverage['truncated']=True;coverage['extraction_complete']=False
         if 'report_byte_limit' not in coverage['limitations']:coverage['limitations'].append('report_byte_limit');report['gate_errors'].append('Verification report byte cap reached; coverage incomplete.')

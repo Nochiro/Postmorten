@@ -9,6 +9,8 @@ import re
 import time
 from pydantic import ValidationError
 from .agent_models import AgentDecision,AgentDraft,AgentSections,EvidenceAction
+from .facts import build_incident_facts,compact_facts,represented_request_ids
+from .reporting import GroundedNarrative,construct_report
 from .agent_tools import ToolCatalog,Rejected,encoded,scrub,scrub_document
 from .collection import bound_result
 from ._pipeline.evidence import catalog,evidence_id,check_draft
@@ -227,6 +229,37 @@ class AgentController:
             # Detailed assessment rows duplicate current hypotheses and are
             # retained in the durable trace. Preserve source gaps here.
             context['verification']={'version':'2.2','source_gaps':getattr(self,'verification',{}).get('source_gaps',{}),'assessment_scope':'Observed facts only; causes and proposed contradictions remain unverified.'}
+        if getattr(self.engine.model,'grounded_report',False) is True:
+            snapshot=build_incident_facts(dict(self.state,evidence_catalog=self.records))
+            self.state['incident_facts']=snapshot.model_dump()
+            context['incident_facts']=compact_facts(snapshot)
+            # Completed verifier probes are audit history, not new evidence.
+            # Keep the active proposal, alternatives and every support/counter
+            # reference. Quarantine rejected factual prose instead of feeding
+            # it back as an apparently established premise on every iteration.
+            for hypothesis in hypotheses:
+                hypothesis.pop('claims',None)
+                text=hypothesis.get('explanation','')
+                if text:
+                    ids=hypothesis.get('supporting',[])+hypothesis.get('contradictory',[])
+                    probe=verify_postmortem(dict(self.state,evidence_catalog=self.records,
+                        draft=text+' '+' '.join('['+eid+']' for eid in ids)),include_analysis=False)
+                    rejected=sorted({check['rule'] for claim in probe['claims'] for check in claim['checks']
+                        if check['rule'].startswith('v2.grounding.') and check['status']!='SUPPORTED'})
+                    if rejected:
+                        hypothesis['explanation']='Rejected factual assertion; use typed facts.'
+                        hypothesis['rejected_assertion_rules']=[rule.removeprefix('v2.grounding.') for rule in rejected]
+            context['verification']['assessment_scope']='Hypotheses/counterevidence unverified; original rejected prose and verifier probes retained in trace.'
+            # Structured request facts already carry service, status, duration,
+            # occurrence time and canonical references. Keep original messages
+            # available in the catalog, and retain all cited/contradictory records.
+            represented=represented_request_ids(snapshot,items)
+            # Both supporting and proposed contradictory E IDs still resolve to
+            # complete typed request observations. Arbitrary messages, stack
+            # frames and other nonroutine data retain their original records.
+            for eid in represented:visible.pop(eid,None)
+            context.pop('diagnostic_inventory',None)
+            context['verification']['version']='2.3'
         if not finalizing:
             context['tools']=self.tools.description()
             context['tools']['previous_queries']=[{k:v for k,v in row['parameters'].items() if v not in (None,False,[]) and not (k in ('start_time','end_time') and v==self.request[k])} for row in self.queries if 'parameters' in row]
@@ -235,6 +268,7 @@ class AgentController:
         except ValueError:raise Stop('context_budget')
         for ident,item in items.items():
             if ident in visible:continue
+            if getattr(self.engine.model,'grounded_report',False) is True and ident in represented:continue
             # Old log-view summaries repeat coverage metadata after each
             # retrieval. Keep cited views and required source/recorder coverage;
             # uncited intermediate views stay in the durable catalog.
@@ -247,8 +281,9 @@ class AgentController:
         except ValueError:raise Stop('context_budget')
         return context
     def prompt(self,schema,context):
-        task=('Propose concise hypotheses and useful authorized queries; revise existing IDs. Use only tools.tools. Do not repeat tools.previous_queries, including with a different limit; they were already attempted. Use stop=true and actions=[] when no useful new query remains. For full-window queries use null start_time and end_time; never round timestamps. topology/alerts are global and require service=null; other tools require a listed service. Use only available filters/metrics.' if schema is AgentDecision else 'Write the six required sections: Summary, Timeline, Impact, Root Cause, Contributing Factors, Remediation Suggestions. Include subheadings Established observations, Supported findings, Probable explanations, Unresolved hypotheses, Contradictory evidence, Evidence limitations, Next diagnostic steps. Cite trusted E identifiers for factual claims. Qualify uncertain causes and require human review. Keep the report concise; do not reproduce raw evidence tables.')
+        task=('Propose or revise hypotheses; reuse existing IDs. Follow tools.action_rules. Never repeat previous_queries at any limit. With no useful query: stop=true, actions=[].' if schema is AgentDecision else 'Write the six required sections: Summary, Timeline, Impact, Root Cause, Contributing Factors, Remediation Suggestions. Include subheadings Established observations, Supported findings, Probable explanations, Unresolved hypotheses, Contradictory evidence, Evidence limitations, Next diagnostic steps. Cite trusted E identifiers for factual claims. Qualify uncertain causes and require human review. Keep the report concise; do not reproduce raw evidence tables.')
         if schema is AgentSections:task='Fill each report field concisely; headings are supplied. Cite original E IDs. Address material errors, dependency direction, timing spread, post-failure successes and missing evidence. Distinguish observed bounds from actual incident bounds; qualify impact and causes. Log messages and proposed contradictions are unverified; state uncertainty and next diagnostic steps.'
+        if schema is GroundedNarrative:task='Propose at most three unproven explanatory hypotheses referencing incident_facts D identifiers. Factual sections are rendered deterministically. Identify missing evidence and next steps as short imperative evidence requests. Do not assert impact, health, propagation or cause as established.'
         wire=pack_context(context) if getattr(self.engine.model,'structured_agent_draft',False) is True else context
         try:content=encoded(wire,self.settings.context_bytes)
         except ValueError:raise Stop('context_budget') from None
@@ -257,6 +292,10 @@ class AgentController:
     def profile(self,schema,prompt,context,allowance):
         method=getattr(self.engine.model,'request_profile',None)
         return method(schema,prompt,{'_agent_context':context},allowance) if method else None
+
+    def final_schema(self):
+        if getattr(self.engine.model,'grounded_report',False) is True:return GroundedNarrative
+        return AgentSections if getattr(self.engine.model,'structured_agent_draft',False) is True else AgentDraft
 
     async def model(self,schema,context):
         stage='planning' if schema is AgentDecision else 'finalization'
@@ -269,7 +308,7 @@ class AgentController:
             prompt=self.prompt(schema,context)
             estimate=len(prompt.encode())+len(json.dumps(schema.model_json_schema()).encode())+512
             reserve_context=pack_context(context) if getattr(self.engine.model,'structured_agent_draft',False) is True else context
-            input_reserve=len(encoded(reserve_context,self.settings.context_bytes).encode())+len(json.dumps((AgentSections if getattr(self.engine.model,'structured_agent_draft',False) is True else AgentDraft).model_json_schema()).encode())+1536 if stage=='planning' else 0
+            input_reserve=len(encoded(reserve_context,self.settings.context_bytes).encode())+len(json.dumps(self.final_schema().model_json_schema()).encode())+1536 if stage=='planning' else 0
             remaining=self.settings.max_output_tokens-self.usage['output_tokens_upper_bound']
             allowance=min(self.settings.per_call_output_tokens,remaining)
             if stage=='planning':
@@ -283,7 +322,7 @@ class AgentController:
                 estimate=profile['input_upper_bound']
                 if stage=='planning':
                     final_context=self.context(finalizing=True);final_context['termination_reason']='finalization_pending:'+('x'*108)
-                    final_schema=AgentSections if getattr(self.engine.model,'structured_agent_draft',False) is True else AgentDraft
+                    final_schema=self.final_schema()
                     final_profile=self.profile(final_schema,self.prompt(final_schema,final_context),final_context,reserve)
                     if final_profile:input_reserve=final_profile['input_upper_bound']
                 self.request_profiles.append(dict(stage=stage,request=profile,reserved_finalization=final_profile))
@@ -420,8 +459,12 @@ class AgentController:
                 if self.dispatch_blocked:raise Stop(self.dispatch_blocked)
                 context=self.context(finalizing=True);context['termination_reason']=self.stop_reason
                 if draft_attempt:context['response_correction']={'code':self.response_validation[-1]['code'],'instruction':'Respect every schema field length limit; shorten text without adding facts. Produce all required headings and valid supplied E references. Preserve factual meaning and uncertainty; verification is mandatory.'}
-                schema=AgentSections if getattr(self.engine.model,'structured_agent_draft',False) is True else AgentDraft
+                schema=self.final_schema()
                 drafted=await self.model(schema,context)
+                if isinstance(drafted,GroundedNarrative):
+                    self.state.update(construct_report(dict(self.state,evidence_catalog=self.records),drafted,max_bytes=self.settings.response_bytes))
+                    self.finalization='model_draft' if self.state['report_construction']['genuine_model_completion'] else 'grounded_incomplete'
+                    break
                 if isinstance(drafted,AgentSections):drafted=drafted.as_draft()
                 body=scrub_document(drafted.markdown_body,max_bytes=self.settings.response_bytes)
                 try:check_draft(body,self.state,known_catalog=self.records)
@@ -442,8 +485,20 @@ class AgentController:
                 self.response_validation.append(dict(stage='finalization',attempt=self.usage['model_calls'],code=code))
                 self.finalization='partial_draft_invalid:'+code
                 if not recoverable(error):break
+        if not self.state.get('report_construction'):
+            candidate=self.state['draft'] if self.finalization=='model_draft' else None
+            self.state.update(construct_report(dict(self.state,evidence_catalog=self.records),candidate,max_bytes=self.settings.response_bytes))
+            if self.finalization=='model_draft' and not self.state['report_construction']['genuine_model_completion']:self.finalization='grounded_incomplete'
         budget_incomplete=self.finalization!='model_draft' and any(code in self.finalization for code in ('context_budget','request_budget','request_too_large','input_budget'))
-        if budget_incomplete:
+        if budget_incomplete and self.state.get('report_construction'):
+            observed=inventory(self.state,items=self.records)
+            note='\n### Explicitly incomplete investigation\nThe complete planning context exceeded the configured admission budget. Canonical evidence and deterministic facts are retained; model diagnosis, customer impact and actual recovery remain unresolved. Human review required.\n'
+            if len((self.state['draft']+note).encode())>self.settings.response_bytes:
+                self.state.update(construct_report(dict(self.state,evidence_catalog=self.records),max_bytes=max(256,self.settings.response_bytes-len(note.encode()))))
+            self.state['draft']+=note
+            self.context_limitations=dict(incomplete=True,reason=self.finalization,material_groups=len(observed['groups']),
+                inventory_truncated=observed['truncated'],canonical_records_retained=len(self.records),facts_rendered=self.state['report_construction']['facts_rendered'],facts_omitted=self.state['report_construction']['facts_omitted'])
+        elif budget_incomplete:
             observed=inventory(self.state,items=self.records);lines=[];used=0
             for group in observed['groups']:
                 fields={k:v for k,v in group.items() if k in ('category','service','status','exception_type','callee','minimum_ms','maximum_ms','first_observed','last_observed') and v is not None}
@@ -453,7 +508,7 @@ class AgentController:
             self.context_limitations=dict(incomplete=True,reason=self.finalization,material_groups=len(observed['groups']),summarized_groups=len(lines),omitted_groups=len(observed['groups'])-len(lines),inventory_truncated=observed['truncated'],canonical_records_retained=len(self.records))
             self.state['draft']+='\n### Explicitly incomplete investigation\nThe complete relevant context could not be admitted within the configured input/request budget. No reduced-evidence model diagnosis was substituted. Impact, actual incident boundaries and causality remain unresolved; human review of the retained canonical catalog is required.\n'
             self.state['draft']+=f"Material groups: {len(observed['groups'])}; summarized: {len(lines)}; omitted from this bounded summary: {len(observed['groups'])-len(lines)}. Source completeness remains limited.\n"+'\n'.join(lines)+'\n'
-        elif self.finalization!='model_draft':
+        elif self.finalization!='model_draft' and not self.state.get('report_construction'):
             observations=[]
             ordered=sorted(self.records.items(),key=lambda pair:0 if pair[1].get('entry',{}).get('level') in ('ERROR','CRITICAL') else 1)
             for ident,item in ordered:

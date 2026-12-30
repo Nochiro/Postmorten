@@ -56,16 +56,53 @@ def context(state):
 def compact_findings(state):
     # Canonical quotations already appear in the evidence catalog. Repeating them
     # here exhausted the configured provider's 8,000-token request allowance.
-    return json.dumps([{k:v for k,v in finding.items() if k != 'supporting_evidence'}
-                       for finding in state.get('correlated_findings',[])],separators=(',',':'))
+    from ..agent_context import pack
+    records=[{k:v for k,v in finding.items() if k != 'supporting_evidence'} for finding in state.get('correlated_findings',[])]
+    return json.dumps(pack({'correlated_findings':records}),separators=(',',':'))
+
+
+def investigation_material(state, *, joined=False,findings=False):
+    from ..facts import build_incident_facts,compact_facts,represented_request_ids
+    from ..agent_context import pack
+    from .claim_verifier import Verifier
+    from ..verification_v2 import validate_index
+    raw=render_evidence(state);source_data=None
+    try:
+        verifier=Verifier(state);validate_index(verifier)
+        snapshot=build_incident_facts(state,index=verifier.index)
+        value={'incident_facts':compact_facts(snapshot)}
+        represented=represented_request_ids(snapshot,verifier.index.items)
+        # Rendered values keep the existing metric/coverage summaries; use the
+        # same lossless table codec instead of repeating source labels/prose.
+        sources={}
+        for line in raw.splitlines():
+            eid=line[1:14]
+            if eid in represented:continue
+            item=verifier.index.items.get(eid)
+            if item is None:continue
+            record={'kind':item['kind'],'value':json.loads(line[line.index('{'):])}
+            if item.get('service'):record['service']=item['service']
+            sources[eid]=record
+        source_data={'evidence':sources}
+    except (KeyError,ValueError,TypeError,OverflowError):
+        value={'incomplete':True,'limitations':['Scoped fact extraction unavailable; missing or invalid evidence window. No facts established.']}
+    if joined:
+        if source_data is None:
+            # Legacy callers can render unscoped evidence for inspection. Keep
+            # its existing readable form, and establish no scoped facts.
+            return json.dumps(value,separators=(',',':'))+'\n'+raw
+        value.update(source_data or {'unstructured_sources':raw})
+        value['incident']=json.loads(context(state))
+        if findings:value['correlated_findings']=[{k:v for k,v in f.items() if k!='supporting_evidence'} for f in state.get('correlated_findings',[])]
+        return json.dumps(pack(value),separators=(',',':'))
+    if source_data is not None:raw=json.dumps(pack(source_data),separators=(',',':'))
+    return ('Deterministically extracted facts (observations and derivations; not causal conclusions):\n'+json.dumps(pack(value),separators=(',',':')),raw)
 
 
 def build_correlate_prompt(state):
     return '\n'.join([
         'You are an SRE correlating actual incident evidence. Report 3-5 concise supported findings and relevant uncertainty.',
-        RULES, 'Investigation context:',context(state),
-        'Evidence catalog (selected logs preserve error/recovery boundaries; all metric series are retained):',
-        render_evidence(state),
+        RULES,'Investigation facts and nonredundant evidence:',investigation_material(state,joined=True),
     ])
 
 
@@ -73,9 +110,7 @@ def build_hypothesize_prompt(state):
     return '\n'.join([
         'Propose 1-2 ranked hypotheses. supporting_findings must contain exact F-prefixed finding_id values, not descriptions. evidence_ids must contain actual E-prefixed IDs.',
         'State the supported failure mechanism and explicitly say when the underlying cause cannot be determined.',
-        RULES,'Investigation context:',context(state),
-        'Correlated findings:',compact_findings(state),
-        'Original evidence catalog for verification:',render_evidence(state),
+        RULES,'Facts, nonredundant evidence and proposed findings:',investigation_material(state,joined=True,findings=True),
     ])
 
 

@@ -191,7 +191,7 @@ class ClaimGateTests(unittest.TestCase):
         data['draft'] = f'## Root Cause\nThe cart-svc container was stopped and the moon caused the outage [{self.stop}].'
         results = verify_postmortem(data, self.profile, include_analysis=False)
         self.assertTrue(results['approval_blocked'])
-        self.assertEqual(results['claims'][-1]['status'], 'NOT_CHECKABLE')
+        self.assertEqual(results['claims'][-1]['status'], 'INSUFFICIENT_EVIDENCE')
 
     def test_negative_lifecycle_claims_are_not_inverted(self):
         self.check(f'The cart-svc container was not stopped [{self.stop}].', 'CONTRADICTED')

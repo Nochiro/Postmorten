@@ -51,7 +51,7 @@ def strict_json_schema(schema,*,state=None):
         elif isinstance(node,list):
             for child in node:visit(child)
     visit(value)
-    if schema.__name__ in ('AgentDecision','AgentSections','AgentDraft'):
+    if schema.__name__ in ('AgentDecision','AgentSections','AgentDraft','GroundedNarrative','CorrelationOutput','HypothesisOutput'):
         def strip_titles(node,root=False):
             if isinstance(node,dict):
                 if not root and isinstance(node.get('title'),str):node.pop('title')
@@ -60,9 +60,13 @@ def strict_json_schema(schema,*,state=None):
                 for child in node:strip_titles(child)
         strip_titles(value,True)
     if state is not None:
+        if schema.__name__=='GroundedNarrative':
+            facts=state.get('_agent_context',{}).get('incident_facts',state.get('incident_facts',{})).get('facts',[])
+            known=sorted({f['fact_id'] for f in facts})
+            if known:value['$defs']['Explanation']['properties']['fact_ids']['items']['enum']=known
         from ._pipeline.prompts import CorrelationOutput,HypothesisOutput
         if schema in (CorrelationOutput,HypothesisOutput):
-            known=sorted(catalog(state))
+            known=sorted(set(catalog(state))|set(state.get('evidence_catalog',{})))
             if not known:raise ModelResponseError('request.evidence_unavailable')
             finding='CorrelatedFinding' if schema is CorrelationOutput else 'Hypothesis'
             fields=value['$defs'][finding]['properties']
@@ -76,6 +80,7 @@ def strict_json_schema(schema,*,state=None):
 
 class GroqModel:
     structured_agent_draft=True
+    grounded_report=True
     def __init__(self, settings, *, http_async_client=None):
         self.settings=settings;self.http_async_client=http_async_client
     async def execute_limited(self,schema,prompt,state,output_tokens):

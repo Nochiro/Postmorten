@@ -52,6 +52,12 @@ class InvestigationEngine:
         def validate(data): return self.validate({key: data[key] for key in InvestigationRequest.model_fields}).model_dump()
         async def gather(data):
             evidence = await collect(self.config, self.providers, data)
+            from .facts import build_incident_facts
+            from ._pipeline.claim_verifier import Verifier
+            from .verification_v2 import validate_index
+            fact_verifier=Verifier(dict(data,**evidence));validate_index(fact_verifier)
+            evidence['evidence_catalog']=fact_verifier.index.items
+            evidence['incident_facts']=build_incident_facts(dict(data,**evidence)).model_dump()
             last.update(evidence)
             return evidence
         async def correlate(data):
@@ -62,7 +68,7 @@ class InvestigationEngine:
             stage='hypothesis';value=await steps.hypothesize(data,execution.execute);last.update(value);return value
         async def draft(data):
             nonlocal stage
-            stage='finalization';value=await steps.draft(data,execution.execute);last.update(value);return value
+            stage='finalization';value=await steps.draft(data,execution.execute,grounded=getattr(self.model,'grounded_report',False) is True,max_bytes=self.config.investigation.response_bytes);last.update(value);return value
         def verify(data):
             checked = steps.verify_claims(data)
             gaps = [key for key, value in data.get('collection_status', {}).items() if value['status'] not in {'ok', 'empty'}]
@@ -78,10 +84,22 @@ class InvestigationEngine:
             result=await graph.ainvoke(state, config={'recursion_limit': 12})
             result['investigation_strategy']='fixed'
             result['execution_trace']=execution.trace()
-            result['investigation_outcome']='fixed_completed'
+            construction=result.get('report_construction',{})
+            result['investigation_outcome']='quota_blocked' if construction.get('failure_code')=='provider_quota' else 'partial' if construction.get('incomplete') else 'fixed_completed'
             return result
         except Exception as exc:
             # Keep the evidence/explicit failure without exposing provider credentials.
+            if last.get('incident_facts'):
+                try:
+                    from .reporting import construct_report
+                    from ._pipeline.claim_verifier import verify_postmortem
+                    partial=dict(last,**construct_report(last,max_bytes=self.config.investigation.response_bytes),
+                        error='Investigation execution failed: '+type(exc).__name__,failure=dict(stage=stage,code=failure_code(exc)),
+                        execution_trace=execution.trace(),investigation_strategy='fixed',
+                        investigation_outcome='quota_blocked' if failure_code(exc)=='provider_quota' else 'partial',review_status='blocked')
+                    partial['claim_verification']=verify_postmortem(partial,self.config.implementation)
+                    return partial
+                except (ValueError,KeyError,TypeError,OverflowError):pass
             return {**last, 'draft': '', 'error': 'Investigation execution failed: ' + type(exc).__name__, 'failure':dict(stage=stage,code=failure_code(exc)), 'execution_trace':execution.trace(), 'investigation_outcome':'quota_blocked' if failure_code(exc)=='provider_quota' else 'terminal_failure', 'review_status': 'blocked',
                     'claim_verification': {'approval_blocked': True, 'human_review_required': True, 'gate_errors': ['Pipeline execution failed; no verified postmortem.']}}
 

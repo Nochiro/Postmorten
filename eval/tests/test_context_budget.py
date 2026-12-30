@@ -128,7 +128,7 @@ class ReservationTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(result['agent_trace']['context_limitations']['incomplete'])
         self.assertIn('Explicitly incomplete investigation',result['draft'])
         self.assertTrue(result['claim_verification']['approval_blocked'])
-        self.assertEqual(result['claim_verification']['verifier_version'],'2.2')
+        self.assertEqual(result['claim_verification']['verifier_version'],'2.3')
         self.assertEqual(result['evidence_catalog'],c.records)
 
 

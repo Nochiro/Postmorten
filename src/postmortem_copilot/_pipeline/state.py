@@ -29,3 +29,7 @@ class IncidentState(TypedDict, total=False):
 	collection_status: dict
 	evidence_policy: dict
 	model_metadata: dict
+	incident_facts: dict
+	model_candidate: str | dict
+	report_construction: dict
+	failure: dict
