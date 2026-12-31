@@ -1,0 +1,4 @@
+# Full Linux regression coverage includes the historical demo logging tests.
+# These are development-only dependencies, not core SDK requirements.
+-r ../../backend/requirements.in
+prometheus-client>=0.24,<1

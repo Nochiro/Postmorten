@@ -3,7 +3,7 @@ import asyncio
 from collections import Counter,deque
 from contextlib import closing
 from dataclasses import replace
-import fcntl
+from ._locking import exclusive
 import json
 import math
 import os
@@ -33,13 +33,22 @@ def check_config(config,storage):
         raise ValueError('standalone automatic mode uses recorder evidence; other sources must be disabled')
 
 
+class ResultLimitError(ValueError):
+    """Safe, bounded diagnostics for a deliberate automatic persistence limit."""
+    def __init__(self, code, actual, limit):
+        self.code=code;self.actual=actual;self.limit=limit
+        super().__init__(code)
+
+
 def sanitized_result(result,privacy,limit):
-    if len(json.dumps(result,default=str).encode())>limit:raise ValueError('result byte cap')
+    size=len(json.dumps(result,default=str).encode())
+    if size>limit:raise ResultLimitError('result_byte_limit',size,limit)
     policy=replace(privacy,max_text=4096);changed=False;nodes=0
     def scrub(value,depth=0,key=None):
         nonlocal nodes,changed
         nodes+=1
-        if nodes>20000 or depth>24:raise ValueError('result structure cap')
+        if nodes>20000:raise ResultLimitError('result_node_limit',nodes,20000)
+        if depth>24:raise ResultLimitError('result_depth_limit',depth,24)
         if isinstance(value,str):
             if key=='draft':
                 from .agent_tools import scrub_document
@@ -72,7 +81,7 @@ class AutomaticWorker:
         if not self.settings.automatic_model:raise ValueError('automatic model execution requires explicit opt-in')
         self.lease=os.fdopen(os.open(self.store.directory/'sdk_worker.lock',os.O_CREAT|os.O_RDWR,0o600),'a')
         try:
-            fcntl.flock(self.lease,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            exclusive(self.lease)
             self.store.recover(self.clock(),self.config.llm.mode=='deterministic')
         except BaseException:self.lease.close();self.lease=None;raise
     def start(self):
@@ -151,6 +160,11 @@ class AutomaticWorker:
         except asyncio.CancelledError:
             self.store.finish(ident,self.owner,self.clock(),error='interrupted; external call outcome unknown')
             raise
+        except ResultLimitError as error:
+            # Preserve failure, attempt accounting and evidence; never truncate or replay.
+            failure=dict(stage='result_persistence',code=error.code,actual=error.actual,limit=error.limit)
+            self.store.finish(ident,self.owner,self.clock(),
+                error=f'Investigation failed: {error.code} ({error.actual} > {error.limit})',failure=failure)
         except Exception as error:
             self.store.finish(ident,self.owner,self.clock(),error='Investigation failed: '+type(error).__name__)
         return True
@@ -255,9 +269,12 @@ class AutomaticLifecycle:
         if self.thread:self.thread.join(self.settings.poll_seconds+self.copilot.recorder.settings.shutdown_seconds+1)
         monitor_stopped=not self.thread or not self.thread.is_alive()
         if monitor_stopped and not self.shutdown_drained:
-            try:self.tick()
-            except Exception:self.shutdown_ok=False
-            self.shutdown_drained=True
+            try:
+                self.tick();self.shutdown_drained=True;self.shutdown_ok=True
+            except Exception:
+                # A later explicit close may drain after transient storage contention.
+                # Do not latch failure as a successful drain or retry indefinitely here.
+                self.shutdown_ok=False
         worker_stopped=self.worker.close() if self.worker else True
         return monitor_stopped and worker_stopped and self.shutdown_ok
     def status(self):return dict(self.store.status(),monitor_alive=bool(self.thread and self.thread.is_alive()),storage_errors=self.errors,signal_drops=self.signal_drops)

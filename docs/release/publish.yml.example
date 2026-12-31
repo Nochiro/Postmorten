@@ -1,0 +1,49 @@
+# INACTIVE: outside .github/workflows. Separate approval required before activation,
+# tags, uploads, TestPyPI or PyPI publication. Configure the trusted publisher and
+# protected pypi environment manually. Never add long-lived PyPI credentials.
+name: Approved SDK publication
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade 'pip>=26.2' 'setuptools>=84.1' build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - run: python scripts/release/inspect_dist.py dist/* --report candidate-checks.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: approved-candidate-input
+          path: dist/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: candidate-review-manifest
+          path: candidate-checks.json
+          if-no-files-found: error
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    # Reviewer checks the built artifacts/hashes and CI before approving this job.
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: approved-candidate-input
+          path: dist
+      # release/v1 public ref resolved in Phase 9; re-review pin before activation.
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: dist/

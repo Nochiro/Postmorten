@@ -53,13 +53,16 @@ class LifecycleStore:
             if len(header)<100 or header[:16]!=b'SQLite format 3\x00' or int.from_bytes(header[60:64],'big')!=1 or int.from_bytes(header[68:72],'big')!=APPLICATION_ID:
                 raise ValueError('unsupported lifecycle store; no mutation attempted')
         db=sqlite3.connect(self.path.as_uri()+'?mode=ro',uri=True,timeout=.2) if readonly else sqlite3.connect(self.path,timeout=.2)
-        if readonly:db.execute('PRAGMA query_only=ON')
-        else:
-            db.execute('PRAGMA journal_mode=DELETE');db.execute('PRAGMA synchronous=FULL');db.execute('PRAGMA journal_size_limit=0')
-            if db.execute('PRAGMA page_size').fetchone()[0]!=4096:db.close();raise ValueError('unsupported page size')
-            cap=db.execute(f'PRAGMA max_page_count={self.settings.max_database_bytes//4096}').fetchone()[0]
-            if cap*4096>self.settings.max_database_bytes:db.close();raise ValueError('existing lifecycle DB exceeds cap')
-        return db
+        try:
+            if readonly:db.execute('PRAGMA query_only=ON')
+            else:
+                db.execute('PRAGMA journal_mode=DELETE');db.execute('PRAGMA synchronous=FULL');db.execute('PRAGMA journal_size_limit=0')
+                if db.execute('PRAGMA page_size').fetchone()[0]!=4096:raise ValueError('unsupported page size')
+                cap=db.execute(f'PRAGMA max_page_count={self.settings.max_database_bytes//4096}').fetchone()[0]
+                if cap*4096>self.settings.max_database_bytes:raise ValueError('existing lifecycle DB exceeds cap')
+            return db
+        except BaseException:
+            db.close();raise
 
     @contextmanager
     def transaction(self):
@@ -145,20 +148,23 @@ class LifecycleStore:
         with self.transaction() as db:
             record=self._get(db,ident)
             if not record:return
+            changed=False
             if recovered and record['recovered_at'] is None and record['state']!='cancelled':
-                record['recovered_at']=now;record['recovery_status']=recovery_status
-            if record['state']=='capturing':self._transition(record,'waiting',now,'collecting post-window')
+                record['recovered_at']=now;record['recovery_status']=recovery_status;changed=True
+            if record['state']=='capturing':
+                self._transition(record,'waiting',now,'collecting post-window');changed=True
             if record['state']=='waiting':
                 if recovered and record['recovered_at'] is None:record['recovered_at']=now;record['recovery_status']=recovery_status
                 ready=record['recovered_at'] is not None and now>=max(record['detected_at']+self.settings.post_seconds,record['recovered_at']+self.settings.settling_seconds)
                 if now>=record['capture_deadline'] or ready and not deadline_only:
+                    changed=True
                     record['end_time']=min(now,record['capture_deadline'])
                     if record['recovery_status']=='firing':record['recovery_status']='unknown_at_deadline'
                     if self.settings.automatic_model:
                         self._transition(record,'queued',now,'capture bounded');record['investigation_status']='queued'
                         db.execute("INSERT OR IGNORE INTO jobs VALUES(?,'queued',NULL,NULL,0,?)",(ident,now))
                     else:self._transition(record,'captured',now,'detection only; model execution disabled')
-            self._save(db,record)
+            if changed:self._save(db,record)
 
     def claim(self,owner,now):
         if not self.settings.automatic_model:return None
@@ -180,13 +186,15 @@ class LifecycleStore:
             record=self._get(db,ident);record['partial_trace']=trace
             self._save(db,record);return True
 
-    def finish(self,ident,owner,now,*,result=None,error=None):
+    def finish(self,ident,owner,now,*,result=None,error=None,failure=None):
         with self.transaction() as db:
             job=db.execute('SELECT owner,state FROM jobs WHERE id=?',(ident,)).fetchone()
             if not job or job!=(owner,'running'):return False
             record=self._get(db,ident)
             state='completed' if result and not error else 'failed';self._transition(record,state,now,'generation '+state)
             record.update(result=result,error=error,investigation_status=state,human_review_status='required')
+            if failure is not None:record['failure']=failure
+            else:record.pop('failure',None)
             if result:record.pop('partial_trace',None)
             if error:record['duplicate_call_risk']=True
             db.execute('UPDATE jobs SET state=?,owner=NULL,lease_until=NULL,updated=? WHERE id=?',(state,now,ident))
@@ -215,6 +223,7 @@ class LifecycleStore:
             if not self.settings.automatic_model or not record or record['state']!='failed' or record['attempts']>=self.settings.max_attempts:return False
             if record.get('duplicate_call_risk') and not acknowledge:return False
             self._transition(record,'queued',now,'explicit operator retry');record['investigation_status']='queued';record['error']=None
+            record.pop('failure',None)
             db.execute("UPDATE jobs SET state='queued',updated=? WHERE id=?",(now,ident));self._save(db,record);return True
 
     def cancel(self,ident,now):

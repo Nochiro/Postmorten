@@ -1,25 +1,53 @@
 [build-system]
-requires = ["setuptools>=79", "wheel"]
+requires = ["setuptools>=84.1", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "postmortem-copilot"
-version = "0.8.1"
-description = "Configurable evidence-backed incident investigations with a deterministic claim gate"
+dynamic = ["version"]
+description = "Evidence-backed incident investigations, conservative verification and reviewable reports"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["pydantic==2.13.4"]
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{name = "Parth Ramesh Mokashi"}]
+keywords = ["incident", "postmortem", "observability", "evidence"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Operating System :: OS Independent",
+]
+dependencies = ["pydantic>=2.13.4,<3"]
+
+[project.urls]
+Repository = "https://github.com/Nochiro/Postmorten"
+Issues = "https://github.com/Nochiro/Postmorten/issues"
+Documentation = "https://github.com/Nochiro/Postmorten/tree/main/docs/sdk"
 
 [project.optional-dependencies]
-flask = ["Flask==3.1.3"]
-evidence = ["httpx==0.28.1"]
-engine = ["langgraph==1.2.11"]
+flask = ["Flask>=3.1.3,<4"]
+fastapi = ["fastapi>=0.141.1,<1", "httpx>=0.28.1,<1"]
+evidence = ["httpx>=0.28.1,<1"]
+engine = ["langgraph>=1.2.11,<2"]
 mcp = ["mcp>=1.28,<2", "langchain-mcp-adapters==0.3.2"]
 groq = ["langchain-groq==1.1.3"]
-http = ["fastapi==0.141.1", "uvicorn[standard]==0.52.1"]
+http = ["fastapi>=0.141.1,<1", "uvicorn>=0.52.1,<1"]
 
 [project.scripts]
 postmortem = "postmortem_copilot.cli:main"
 
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "postmortem_copilot._version.__version__"}
+
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["postmortem_copilot", "postmortem_copilot.*"]
+namespaces = false

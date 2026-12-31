@@ -60,7 +60,7 @@ def main():
                    'expected_failures': len(result.expectedFailures), 'unexpected_successes': len(result.unexpectedSuccesses),
                    'duration_seconds': round(time.monotonic() - start, 6), 'groups': dict(groups),
                    'failed_test_ids': [test.id() for test, _ in result.failures + result.errors],
-                   'guard_blocked_attempts': policy.blocked, 'guarded_python_workers': policy.python_workers,
+                   'guard_blocked_attempts': policy.blocked, 'guarded_python_workers': policy.python_workers, 'guarded_posix_spawns': policy.posix_spawns,
                    'local_ipv6_capability_probes': policy.local_capability_probes,
                    'real_provider_requests': 0, 'real_docker_commands': 0}
         if report:

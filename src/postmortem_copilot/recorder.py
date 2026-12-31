@@ -2,7 +2,7 @@
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime, timezone
-import fcntl
+from ._locking import exclusive
 import json
 import math
 import os
@@ -30,13 +30,16 @@ def database(storage):
 def read(storage):
     path = database(storage)
     db = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True, timeout=.1)
-    db.execute('PRAGMA query_only=ON')
-    db.set_progress_handler(lambda: int(time.monotonic() > deadline), 1000)
-    deadline = time.monotonic() + 2
-    if db.execute('PRAGMA user_version').fetchone()[0] != SCHEMA:
-        db.close(); raise ValueError('unsupported recorder schema')
-    db.row_factory = sqlite3.Row
-    return db
+    try:
+        db.execute('PRAGMA query_only=ON')
+        db.set_progress_handler(lambda: int(time.monotonic() > deadline), 1000)
+        deadline = time.monotonic() + 2
+        if db.execute('PRAGMA user_version').fetchone()[0] != SCHEMA:
+            raise ValueError('unsupported recorder schema')
+        db.row_factory = sqlite3.Row
+        return db
+    except BaseException:
+        db.close();raise
 
 
 @dataclass(frozen=True)
@@ -129,7 +132,7 @@ class Recorder:
         self._queue = SharedQueue(self.settings.queue_size,self._evict)
         self._lease = os.fdopen(os.open(self.storage / 'writer.lock', os.O_WRONLY | os.O_CREAT, 0o600), 'a')
         try:
-            fcntl.flock(self._lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            exclusive(self._lease)
             descriptor = os.open(database(self.storage), os.O_CREAT | os.O_RDWR, 0o600)
             os.close(descriptor)
             self._initialize()
@@ -142,14 +145,17 @@ class Recorder:
 
     def _connect(self):
         db = sqlite3.connect(database(self.storage), timeout=.1)
-        db.execute('PRAGMA journal_mode=DELETE'); db.execute('PRAGMA synchronous=FULL')
-        if db.execute('PRAGMA page_size').fetchone()[0] != 4096:
-            db.close(); raise ValueError('unsupported recorder page size')
-        actual_limit = db.execute(f'PRAGMA max_page_count={self.settings.max_database_bytes // 4096}').fetchone()[0]
-        if actual_limit * 4096 > self.settings.max_database_bytes:
-            db.close(); raise ValueError('existing database exceeds configured cap')
-        db.execute('PRAGMA journal_size_limit=0')
-        return db
+        try:
+            db.execute('PRAGMA journal_mode=DELETE'); db.execute('PRAGMA synchronous=FULL')
+            if db.execute('PRAGMA page_size').fetchone()[0] != 4096:
+                raise ValueError('unsupported recorder page size')
+            actual_limit = db.execute(f'PRAGMA max_page_count={self.settings.max_database_bytes // 4096}').fetchone()[0]
+            if actual_limit * 4096 > self.settings.max_database_bytes:
+                raise ValueError('existing database exceeds configured cap')
+            db.execute('PRAGMA journal_size_limit=0')
+            return db
+        except BaseException:
+            db.close();raise
 
     def _initialize(self):
         with closing(self._connect()) as db:

@@ -15,6 +15,7 @@ class Policy:
         self.report = Path(report).resolve() if report else None
         self.blocked = []
         self.python_workers = 0
+        self.posix_spawns = 0
         self.local_capability_probes = 0
 
     def deny(self, kind):
@@ -34,6 +35,14 @@ class Policy:
         if path != self.report and not path.is_relative_to(self.workspace):
             self.deny('write outside temporary test workspace')
 
+    def reviewed_python(self, executable, argv, environment):
+        return (Path(os.fsdecode(executable)).resolve() == Path(sys.executable).resolve()
+                and isinstance(argv, (list, tuple)) and len(argv) == 3 and argv[1] == '-c'
+                and environment is not None
+                and environment.get('POSTMORTEM_OFFLINE_GUARD') == '1'
+                and environment.get('POSTMORTEM_TEST_WORKSPACE') == str(self.workspace)
+                and str(SITE) in environment.get('PYTHONPATH', '').split(os.pathsep))
+
     def check(self, event, args):
         if event == 'socket.bind' and len(args) > 1 and args[1] == ('::1', 0):
             # urllib3 checks IPv6 capability on import, then immediately closes
@@ -47,16 +56,18 @@ class Policy:
             self.deny('network access')
         if event == 'subprocess.Popen':
             executable, argv, _, environment = args
-            safe = (Path(os.fsdecode(executable)).resolve() == Path(sys.executable).resolve()
-                    and isinstance(argv, (list, tuple)) and len(argv) == 3 and argv[1] == '-c'
-                    and environment is not None
-                    and environment.get('POSTMORTEM_OFFLINE_GUARD') == '1'
-                    and environment.get('POSTMORTEM_TEST_WORKSPACE') == str(self.workspace)
-                    and str(SITE) in environment.get('PYTHONPATH', '').split(os.pathsep))
+            safe = self.reviewed_python(executable, argv, environment)
             if not safe:
                 self.deny('external command or unguarded Python subprocess')
             self.python_workers += 1
-        if event in {'os.system', 'os.posix_spawn', 'os.spawn', 'os.exec', 'os.fork', 'os.forkpty'}:
+        if event == 'os.posix_spawn':
+            # Python 3.14 may implement the same reviewed Popen through posix_spawn.
+            # Recheck the full executable/argv/environment contract at that boundary.
+            executable, argv, environment = args
+            if not self.reviewed_python(executable, argv, environment):
+                self.deny('unreviewed process launch')
+            self.posix_spawns += 1
+        if event in {'os.system', 'os.spawn', 'os.exec', 'os.fork', 'os.forkpty'}:
             self.deny('unreviewed process launch')
         if event in {'os.kill', 'os.killpg', 'signal.pidfd_send_signal', 'signal.pthread_kill'}:
             # Logging tests may clean up only their own temporary Python children.

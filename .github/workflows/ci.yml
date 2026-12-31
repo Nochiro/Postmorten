@@ -1,0 +1,119 @@
+name: SDK offline acceptance
+on:
+  pull_request:
+  push:
+    branches: [main, 'dev/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: offline-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  guarded-regression:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14']
+    env:
+      LANGSMITH_TRACING: 'false'
+      LANGCHAIN_TRACING_V2: 'false'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade 'pip>=26.2' 'setuptools>=84.1'
+      - run: python -m pip install -r scripts/release/requirements-ci.txt '.[flask,fastapi,evidence,engine,mcp,groq,http]'
+      - run: python -B -m eval.test_offline --report '${{ runner.temp }}/offline-report.json'
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: regression-${{ matrix.python }}
+          path: ${{ runner.temp }}/offline-report.json
+          if-no-files-found: warn
+  distributions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade 'pip>=26.2' 'setuptools>=84.1'
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - run: python scripts/release/inspect_dist.py dist/*
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: distributions
+          path: dist/*
+          if-no-files-found: error
+  installed-applications:
+    needs: distributions
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: distributions
+          path: dist
+      - name: Clean core and framework installations
+        shell: python
+        run: |
+          import os, pathlib, subprocess, sys, venv
+          wheel = next(pathlib.Path('dist').glob('*.whl')).resolve()
+          for mode in ('core', 'apps'):
+              folder = pathlib.Path(os.environ['RUNNER_TEMP']) / ('copilot-' + mode)
+              venv.create(folder, with_pip=True)
+              python = folder / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+              requirement = str(wheel) + ('[flask,fastapi,engine]' if mode == 'apps' else '')
+              subprocess.run([str(python), '-m', 'pip', 'install', '--upgrade', 'pip>=26.2', 'setuptools>=84.1'], check=True)
+              subprocess.run([str(python), '-m', 'pip', 'install', requirement], check=True)
+              subprocess.run([str(python), '-m', 'pip', 'check'], check=True)
+              command = [sys.executable, 'scripts/release/installed_acceptance.py', '--python', str(python), '--examples', 'examples/standalone', '--report', str(folder / 'acceptance.json')]
+              if mode == 'core': command.append('--core-only')
+              else: command.extend(['--reliability-tests', 'eval/tests/test_release_reliability.py'])
+              subprocess.run(command, check=True)
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: installed-${{ matrix.os }}-${{ matrix.python }}
+          path: ${{ runner.temp }}/copilot-*/acceptance.json
+          if-no-files-found: warn
+  dependency-audit:
+    needs: distributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: distributions
+          path: dist
+      - run: python -m pip install --upgrade 'pip>=26.2' 'setuptools>=84.1'
+      - shell: python
+        run: |
+          import pathlib, subprocess, sys
+          wheel = next(pathlib.Path('dist').glob('*.whl')).resolve()
+          subprocess.run([sys.executable, '-m', 'pip', 'install', str(wheel) + '[flask,fastapi,evidence,engine,mcp,groq,http]', 'pip-audit'], check=True)
+      - run: python -m pip check
+      - run: python -m pip_audit --format json --output dependency-audit.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: dependency-audit
+          path: dependency-audit.json
