@@ -40,6 +40,34 @@ class ResultLimitError(ValueError):
         super().__init__(code)
 
 
+def operational_failure(error,stage):
+    """Bounded operation metadata; never exception text, SQL, paths or locals."""
+    stages={'worker_heartbeat','engine_initialization','investigation_execution','claim_verification',
+            'incident_snapshot','lifecycle_status','result_sanitization','result_persistence'}
+    known=(sqlite3.Error,sqlite3.DatabaseError,sqlite3.OperationalError,sqlite3.IntegrityError,
+           sqlite3.ProgrammingError,sqlite3.InterfaceError,sqlite3.DataError,sqlite3.NotSupportedError,
+           OSError,PermissionError,FileNotFoundError,ValueError,TypeError,KeyError,RuntimeError,TimeoutError,ImportError)
+    failure=dict(stage=stage if stage in stages else 'unknown',code='operation_failed',
+                 error_type=type(error).__name__ if type(error) in known else 'Exception')
+    number=getattr(error,'sqlite_errorcode',None)
+    if isinstance(error,sqlite3.Error) and type(number) is int and 0<=number<=65535:
+        primary=number&255
+        names=('ERROR','BUSY','LOCKED','READONLY','IOERR','CORRUPT','FULL','CANTOPEN','SCHEMA',
+               'CONSTRAINT','MISUSE','NOTADB','PERM','NOMEM','INTERRUPT','ABORT','PROTOCOL','TOOBIG','AUTH')
+        name=next(('SQLITE_'+name for name in names if getattr(sqlite3,'SQLITE_'+name)==primary),'SQLITE_UNKNOWN')
+        failure.update(code='sqlite_error',sqlite_errorcode=number,sqlite_primary_code=primary,sqlite_errorname=name)
+    frames=[];tb=error.__traceback__;package=Path(__file__).resolve().parent
+    while tb:
+        path=Path(tb.tb_frame.f_code.co_filename).resolve()
+        if path.is_relative_to(package):
+            relative=path.relative_to(package).with_suffix('');function=tb.tb_frame.f_code.co_name
+            if re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]{0,63}',function):
+                frames.append(dict(module='postmortem_copilot.'+'.'.join(relative.parts),function=function,line=tb.tb_lineno))
+        tb=tb.tb_next
+    failure['sdk_frames']=frames[-8:]
+    return failure
+
+
 def sanitized_result(result,privacy,limit):
     size=len(json.dumps(result,default=str).encode())
     if size>limit:raise ResultLimitError('result_byte_limit',size,limit)
@@ -118,8 +146,10 @@ class AutomaticWorker:
         self.heartbeat('idle')
         record=self.store.claim(self.owner,now)
         if not record:return False
-        ident=record['id'];self.heartbeat('investigating')
+        ident=record['id'];stage='worker_heartbeat'
         try:
+            self.heartbeat('investigating')
+            stage='engine_initialization'
             if self.engine is None:
                 from .engine import InvestigationEngine
                 self.engine=InvestigationEngine(self.config)
@@ -132,8 +162,10 @@ class AutomaticWorker:
                     encoded(safe,min(self.config.investigation.trace_bytes,self.settings.max_result_bytes//2))
                     return self.store.checkpoint(ident,self.owner,safe)
                 self.engine.trace_sink=checkpoint
+            stage='investigation_execution'
             result=await asyncio.wait_for(self.engine.ainvestigate(request),self.settings.investigation_timeout)
             if not result.get('draft'):raise ValueError('investigation failed')
+            stage='claim_verification'
             from ._pipeline.steps import verify_claims
             old_errors=result.get('claim_verification',{}).get('gate_errors',[])
             result.update(verify_claims(result))
@@ -142,6 +174,7 @@ class AutomaticWorker:
                 result['claim_verification'].setdefault('gate_errors',[]).extend(e for e in old_errors if e not in result['claim_verification']['gate_errors'])
             # The canonical engine already executes the deterministic verifier. Keep actual
             # claim results, and additionally block if capture/reset/concurrent signals are uncertain.
+            stage='incident_snapshot'
             current=self.store.get(ident)
             gaps=[]
             try:
@@ -150,6 +183,7 @@ class AutomaticWorker:
                 if not capture.get('evidence_complete'):gaps.append('Capture partial, coarse, interrupted or missing pre-window evidence.')
             except (ValueError,OSError,sqlite3.Error):gaps.append('Capture unavailable; evidence absence is unknown.')
             if current['version']!=record['version']:gaps.append('New signals arrived during investigation; snapshot may be stale.')
+            stage='lifecycle_status'
             detector_metadata=self.store.status()['metadata'].get('detector',{})
             if detector_metadata.get('signal_drops'):gaps.append('Detector signal loss reported; coverage incomplete.')
             if detector_metadata.get('epoch')!=record['observation'].get('epoch'):gaps.append('Counter epoch changed or detector observation unavailable.')
@@ -159,7 +193,9 @@ class AutomaticWorker:
                 result['claim_verification'].setdefault('gate_errors',[]).extend(gaps)
             result['automatic_context']=dict(capture_id=record['capture_id'],signals=record['signals'],observation=record['observation'],
                 recovery_status=current['recovery_status'],attempt=record['attempts'],duplicate_call_risk=record.get('duplicate_call_risk',False),coverage_gaps=gaps)
+            stage='result_sanitization'
             result=sanitized_result(result,self.privacy,self.settings.max_result_bytes)
+            stage='result_persistence'
             self.store.finish(ident,self.owner,self.clock(),result=result,
                 error='Investigation incomplete; retained report requires review.' if result.get('error') else None)
         except asyncio.CancelledError:
@@ -171,7 +207,8 @@ class AutomaticWorker:
             self.store.finish(ident,self.owner,self.clock(),
                 error=f'Investigation failed: {error.code} ({error.actual} > {error.limit})',failure=failure)
         except Exception as error:
-            self.store.finish(ident,self.owner,self.clock(),error='Investigation failed: '+type(error).__name__)
+            self.store.finish(ident,self.owner,self.clock(),error='Investigation failed: '+type(error).__name__,
+                              failure=operational_failure(error,stage))
         return True
     async def run(self):
         while not self.closed.is_set():
@@ -243,8 +280,7 @@ class AutomaticLifecycle:
         finally:self.inflight_signals=0
 
     def _tick(self):
-        now=self.clock();counters=self.copilot.stats()['request_counters']
-        fired,recovered,observation=self.detectors.evaluate(counters,now)
+        counters=self.copilot.stats()['request_counters']
         pending=Counter();observed={}
         for _ in range(self.settings.signal_capacity):
             try:
@@ -252,6 +288,11 @@ class AutomaticLifecycle:
                 pending[key]+=1;observed[key]=min(at,observed.get(key,at))
             except queue.Empty:break
         self.inflight_signals=sum(pending.values())
+        # Sampling time before stats/queue collection can become stale while this
+        # thread is descheduled. Signals admitted during that pause must not be
+        # clamped into a capture whose deadline already precedes their event.
+        now=self.clock()
+        fired,recovered,observation=self.detectors.evaluate(counters,now)
         exceptions=sum(count for (kind,_),count in pending.items() if kind=='exception')
         self.exceptions.append((now,exceptions))
         while self.exceptions and self.exceptions[0][0]<now-self.settings.window_seconds:self.exceptions.popleft()

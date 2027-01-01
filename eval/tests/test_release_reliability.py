@@ -3,7 +3,7 @@ This file also runs unchanged against a wheel in an independent application dire
 """
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
+from contextlib import closing,ExitStack
 from dataclasses import replace
 import json
 from pathlib import Path
@@ -16,12 +16,13 @@ import sys
 import tempfile
 import threading
 import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
 from flask import Flask
 from postmortem_copilot import Copilot, AutomaticSettings
-from postmortem_copilot.automatic import AutomaticLifecycle, AutomaticWorker, ResultLimitError, sanitized_result
+from postmortem_copilot.automatic import AutomaticLifecycle, AutomaticWorker, ResultLimitError, sanitized_result, operational_failure
 from postmortem_copilot.incident_store import LifecycleStore
 from postmortem_copilot.privacy import Privacy
 from postmortem_copilot.recorder import Recorder, RecorderSettings, database, inspect_storage, read, utc
@@ -132,6 +133,104 @@ class ReleaseReliabilityTests(unittest.TestCase):
             try:self.assertTrue(entered.wait(1));self.assertEqual(auto.signals.qsize(),0)
             finally:release.set();producer.join(2)
         self.assertEqual(result,[True]);self.assertEqual(auto.signals.qsize(),1);self.assertTrue(cp.flush())
+
+    def delayed_snapshot(self, quantum=None):
+        cp=self.copilot();now=[time.time()]
+        if quantum:now[0]=int(now[0]/quantum)*quantum
+        auto=AutomaticLifecycle(cp,settings(pre_seconds=.3,deadline_seconds=1.5,max_result_bytes=524288),clock=lambda:now[0],embedded_worker=False)
+        cp.automatic=auto
+        app=Flask('snapshot-delay');app.testing=True;cp.instrument(app)
+        @app.get('/failure')
+        def failure():raise RuntimeError('disposable message must remain omitted')
+        original=cp.stats
+        def snapshot():
+            # Model a descheduled coordinator while instrumentation admits a new
+            # exception. Advance a controlled clock, not a longer test timeout.
+            now[0]+=2
+            with patch('postmortem_copilot.sdk.time',SimpleNamespace(time=lambda:now[0],monotonic=time.monotonic)):
+                with self.assertRaises(RuntimeError):app.test_client().get('/failure')
+            self.assertTrue(cp.flush())
+            return original()
+        with patch.object(cp,'stats',side_effect=snapshot):auto.tick()
+        row=cp.incidents()[0];raw=inspect_storage(self.path,'events',end=now[0]+1)['events']
+        self.assertEqual(len(raw),1);self.assertEqual(raw[0]['exception']['type'],'RuntimeError')
+        self.assertEqual(raw[0]['collection_priority'],'critical');self.assertEqual(cp.stats()['dropped'],0)
+        self.assertEqual(row['detected_at'],raw[0]['timestamp']);self.assertEqual(row['processed_at'],now[0])
+        self.assertAlmostEqual(row['capture_deadline']-row['detected_at'],1.5)
+        self.assertAlmostEqual(row['capture_deadline']-row['start_time'],1.8,places=5)
+        now[0]=row['capture_deadline']+1;auto.store.advance(row['id'],now[0])
+        worker=AutomaticWorker(auto.store,auto.config,auto.settings,clock=lambda:now[0]);worker.acquire();self.addCleanup(worker.close)
+        self.assertTrue(asyncio.run(worker.tick()));completed=auto.store.get(row['id'])
+        self.assertEqual(completed['state'],'completed',completed.get('error'))
+        acquired=completed['result']['logs']['continuous-api']['logs']
+        self.assertEqual(len(acquired),1);self.assertEqual(acquired[0]['extra']['exception']['type'],'RuntimeError')
+        self.assertEqual(acquired[0]['extra']['recorder_id'],raw[0]['recorder_id'])
+        self.assertEqual(completed['attempts'],1);self.assertFalse(asyncio.run(worker.tick()))
+        self.assertTrue(completed['result']['claim_verification']['human_review_required'])
+
+    def test_signal_during_delayed_snapshot_retains_exception_through_report(self):
+        self.delayed_snapshot()
+
+    def test_coarse_timestamp_delayed_snapshot_retains_exception_through_report(self):
+        self.delayed_snapshot(1/64)
+
+    def test_operational_diagnostics_exclude_message_sql_paths_and_locals(self):
+        store=LifecycleStore(self.path,settings())
+        def query(db):
+            private_local='do-not-publish-private-local'
+            return db.execute('SELECT * FROM private_customer_secret_table').fetchall()
+        try:store._read(query)
+        except sqlite3.OperationalError as error:detail=operational_failure(error,'incident_snapshot')
+        self.assertEqual(detail['sqlite_errorcode'],sqlite3.SQLITE_ERROR)
+        self.assertEqual(detail['sqlite_errorname'],'SQLITE_ERROR')
+        self.assertTrue(any(frame['function']=='_read' for frame in detail['sdk_frames']))
+        encoded=json.dumps(detail)
+        for secret in ('private_customer_secret_table','do-not-publish-private-local',str(self.path),'SELECT','no such table'):
+            self.assertNotIn(secret,encoded)
+        self.assertEqual(operational_failure(FileNotFoundError('/private/missing-secret'),'result_persistence')['error_type'],'FileNotFoundError')
+
+    def test_worker_operational_failures_identify_stage_without_model_replay(self):
+        from postmortem_copilot import InvestigationEngine
+        try:
+            with closing(sqlite3.connect(':memory:')) as db:db.execute('SELECT * FROM private_customer_secret_table')
+        except sqlite3.OperationalError as error:fault=error
+        for stage in ('worker_heartbeat','investigation_execution','incident_snapshot','lifecycle_status','result_persistence'):
+            with self.subTest(stage=stage),tempfile.TemporaryDirectory() as directory,Copilot('diagnostic-api',directory) as cp:
+                now=time.time();auto=AutomaticLifecycle(cp,settings(max_result_bytes=524288),clock=lambda:now,embedded_worker=False)
+                self.assertTrue(cp.record_event('ordinary'));self.assertTrue(cp.flush())
+                auto.offer('explicit');auto.tick();row=auto.store.list()[0]
+                now+=1;auto.store.advance(row['id'],now);calls=[];engine=InvestigationEngine(auto.config)
+                class Engine:
+                    async def ainvestigate(self,request):
+                        calls.append(request['incident_id'])
+                        if stage=='investigation_execution':raise fault
+                        return await engine.ainvestigate(request)
+                worker=AutomaticWorker(auto.store,auto.config,auto.settings,clock=lambda:now,engine=Engine());worker.acquire()
+                try:
+                    with ExitStack() as stack:
+                        if stage=='worker_heartbeat':
+                            original=worker.heartbeat
+                            def heartbeat(state):
+                                if state=='investigating':raise fault
+                                return original(state)
+                            stack.enter_context(patch.object(worker,'heartbeat',side_effect=heartbeat))
+                        elif stage in ('incident_snapshot','lifecycle_status'):
+                            stack.enter_context(patch.object(auto.store,'get' if stage=='incident_snapshot' else 'status',side_effect=fault))
+                        elif stage=='result_persistence':
+                            original=auto.store.finish;attempts=[]
+                            def finish(*args,**kwargs):
+                                attempts.append(1)
+                                if len(attempts)==1:raise fault
+                                return original(*args,**kwargs)
+                            stack.enter_context(patch.object(auto.store,'finish',side_effect=finish))
+                        self.assertTrue(asyncio.run(worker.tick()))
+                    failed=auto.store.get(row['id']);self.assertEqual(failed['state'],'failed')
+                    self.assertEqual(failed['failure']['stage'],stage)
+                    self.assertEqual(failed['failure']['sqlite_errorname'],'SQLITE_ERROR')
+                    self.assertNotIn('private_customer_secret_table',json.dumps(failed))
+                    self.assertEqual(failed['attempts'],1);self.assertFalse(asyncio.run(worker.tick()))
+                    self.assertEqual(len(calls),0 if stage=='worker_heartbeat' else 1)
+                finally:self.assertTrue(worker.close())
 
     def test_explicit_retry_clears_previous_attempt_failure(self):
         store=LifecycleStore(self.path,settings(max_attempts=2));now=time.time()
@@ -290,6 +389,13 @@ class ReleaseReliabilityTests(unittest.TestCase):
 
     def test_continuous_http_traffic_during_background_investigation(self):
         cp=self.copilot();self.addCleanup(cp.close)
+        admissions=[];original_submit=cp.recorder.submit
+        def submit(event,**kwargs):
+            accepted=original_submit(event,**kwargs)
+            if event.get('exception'):
+                admissions.append(dict(timestamp=event['timestamp'],accepted=accepted,type=event['exception']['type']))
+            return accepted
+        recorder_probe=patch.object(cp.recorder,'submit',side_effect=submit);recorder_probe.start();self.addCleanup(recorder_probe.stop)
         auto=cp.enable_automatic_investigation(settings(window_seconds=.2,pre_seconds=.3,
             deadline_seconds=1.5,settling_seconds=.05,max_result_bytes=524288))
         app=Flask('continuous-background');app.testing=True;cp.instrument(app)
@@ -324,13 +430,34 @@ class ReleaseReliabilityTests(unittest.TestCase):
                 time.sleep(.02)
         finally:
             stop.set();producer.join(2)
+        MEASUREMENTS['continuous_investigation']=None if row is None else {
+            'state':row['state'],'error':row.get('error'),'failure':row.get('failure'),
+            'attempts':row['attempts'],'signals':row['signals'],'capture_start':row['start_time'],
+            'capture_end':row['end_time'],'capture_deadline':row['capture_deadline']}
         self.assertFalse(producer.is_alive());self.assertFalse(failures)
-        self.assertIsNotNone(row);self.assertEqual(row['state'],'completed',row.get('error'))
+        self.assertIsNotNone(row);self.assertEqual(row['state'],'completed',(row.get('error'),row.get('failure')))
         self.assertTrue(responses);self.assertEqual(set(responses),{200})
         self.assertTrue(cp.flush());self.assertEqual(cp.stats()['request_counters']['requests'],17+len(responses))
         result=row['result'];self.assertTrue(result['claim_verification']['human_review_required'])
         self.assertTrue(result['model_metadata']['simulated']);self.assertEqual(row['attempts'],1)
         recorded=result['logs']['continuous-api']['logs']
+        from postmortem_copilot.validation import parse_timestamp
+        start=parse_timestamp(result['start_time']).timestamp();end=parse_timestamp(result['end_time']).timestamp()
+        diagnostic=dict(exception_admissions=admissions,detected_at=row['detected_at'],processed_at=row.get('processed_at'),
+                        capture_start=row['start_time'],capture_deadline=row['capture_deadline'],capture_end=row['end_time'],
+                        investigation_start=start,investigation_end=end,signals=row['signals'],
+                        returned_exception_ids=[r['extra']['recorder_id'] for r in recorded if r.get('extra',{}).get('exception')],
+                        returned_records=len(recorded),collection_status=result.get('collection_status'),
+                        recorder_counters={key:cp.stats()[key] for key in ('dropped','storage_errors','committed','aggregated','evicted','pruned')})
+        try:
+            view=inspect_storage(self.path,'events',limit=1000)
+            exceptions=[dict(id=e['recorder_id'],timestamp=e['timestamp'],priority=e['collection_priority'],
+                             in_investigation_window=start<=e['timestamp']<=end) for e in view['events'] if e.get('exception')]
+            diagnostic.update(persisted_exceptions=exceptions,raw_snapshot_truncated=view['truncated'])
+        except sqlite3.Error as error:
+            diagnostic.update(raw_snapshot_unavailable=True,sqlite_errorcode=getattr(error,'sqlite_errorcode',None))
+        # Persist stage counts even when the following original assertion fails.
+        MEASUREMENTS['exception_lifecycle']=diagnostic
         self.assertTrue(any(r.get('extra',{}).get('exception',{}).get('type')=='RuntimeError' for r in recorded))
         self.assertEqual(result['incident_facts']['omitted_facts'],0)
         MEASUREMENTS['continuous_background']={'total_requests':17+len(responses),'concurrent_requests':len(responses),

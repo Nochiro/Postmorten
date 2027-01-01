@@ -70,7 +70,7 @@ def main():
             if any(r['state'] in ('completed','failed') for r in rows):break
             time.sleep(.025)
         completed = [row for row in rows if row['state'] == 'completed']
-        assert completed, [(r['state'], r.get('error')) for r in rows]
+        assert completed, [(r['state'], r.get('error'), r.get('failure')) for r in rows]
         record = completed[0]
         result = record['result']
         assert result['draft'] and result['claim_verification']['human_review_required']

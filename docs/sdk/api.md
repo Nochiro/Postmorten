@@ -32,6 +32,11 @@ from report-rendering and model-call budgets. Explicit resource-limit failures
 appear in the incident's optional `failure` object (`stage`, `code`, `actual`,
 `limit`); an absent result is not report delivery. The consumed attempt remains
 accounted and is never automatically replayed. See the concurrency limits guide.
+Operational failures additionally retain a bounded `failure` diagnostic identifying
+the worker stage, standard exception type, SQLite numeric/primary code when
+available, and SDK-only module/function/line locations. Exception messages, SQL,
+absolute paths and frame locals are excluded. These diagnostics identify failed
+operations; they do not authorize an automatic retry or establish model-call safety.
 
 For exception and explicit signals, `detected_at` records the source signal time;
 `processed_at` records when the coordinator created the incident. Capture start
@@ -39,6 +44,9 @@ and deadline remain bounded relative to detection, even if the coordinator runs
 late. Exception signals are queued after recorder admission so a capture barrier
 cannot overtake the triggering event. Queue/storage losses remain visible in the
 recorder counters; an accepted signal does not guarantee complete evidence.
+The coordinator samples processing time after collecting counters and pending
+signals, so a scheduling pause cannot move newly admitted signals into a stale
+capture window that ended before their observation.
 
 ## Explicit investigation
 
