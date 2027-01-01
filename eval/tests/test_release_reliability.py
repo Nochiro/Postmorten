@@ -4,6 +4,7 @@ This file also runs unchanged against a wheel in an independent application dire
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from dataclasses import replace
 import json
 from pathlib import Path
 import re
@@ -45,20 +46,30 @@ class ReleaseReliabilityTests(unittest.TestCase):
 
     def copilot(self, **options):
         cp=Copilot('continuous-api', self.path, **options)
-        self.addCleanup(cp.recorder.close)
+        def stop_writer():
+            cp.close()
+            # Test assertions must not leave the disposable database open on Windows.
+            # Bounded join observes teardown; it does not rerun or forgive a test.
+            cp.recorder._thread.join(3)
+            self.assertTrue(cp.close());self.assertFalse(cp.stats()['writer_alive'])
+        self.addCleanup(stop_writer)
         return cp
 
-    def episode(self, budget):
+    def episode(self, budget, *, producer_gate=None):
         cp=self.copilot()
-        now=time.time()+.1
-        auto=AutomaticLifecycle(cp,settings(max_result_bytes=budget),clock=lambda:now,embedded_worker=False)
-        cp.automatic=auto;self.addCleanup(cp.close)
-        # Actual SDK recording, with a deterministic scheduler instead of timing races.
+        # Capacity is about a known evidence population, not elapsed wall time.
         for _ in range(12):cp.record_event('http.request',status=200,duration_ms=1,route='/orders')
         for _ in range(5):cp.record_event('http.request',status=500,duration_ms=1,route='/failure',exception=RuntimeError('synthetic, omitted'))
-        self.assertTrue(cp.flush());auto.tick();record=cp.incidents()[0]
+        if producer_gate:producer_gate()
         for _ in range(80):cp.record_event('http.request',status=200,duration_ms=1,route='/orders')
         self.assertTrue(cp.flush())
+        population=inspect_storage(self.path,'events',limit=1000)['events']
+        self.assertEqual(len(population),97);self.assertEqual(cp.stats()['dropped'],0)
+        now=time.time()
+        pre=now-min(event['timestamp'] for event in population)+.01
+        auto=AutomaticLifecycle(cp,settings(max_result_bytes=budget,pre_seconds=pre),clock=lambda:now,embedded_worker=False)
+        cp.automatic=auto;self.addCleanup(cp.close)
+        auto.offer('explicit','capacity');auto.tick();record=cp.incidents()[0]
         now+=1;auto.store.advance(record['id'],now)
         worker=AutomaticWorker(auto.store,auto.config,auto.settings,clock=lambda:now)
         worker.acquire();self.addCleanup(worker.close)
@@ -94,6 +105,33 @@ class ReleaseReliabilityTests(unittest.TestCase):
         self.assertEqual(row['attempts'],1)
         self.assertFalse(asyncio.run(worker.tick()))
         MEASUREMENTS['explicit_capacity']={'state':row['state'],'limit':524288,'persisted_bytes':len(json.dumps(result).encode()),'requests_retained':97,'facts_rendered':result['report_status']['assembly']['facts_rendered'],'facts_omitted':assembly['facts_omitted'],'assembly':assembly['status'],'canonical_facts_omitted':result['incident_facts']['omitted_facts'],'investigation':result['investigation_outcome']}
+
+    def test_delayed_signal_keeps_trigger_in_bounded_capture(self):
+        cp=self.copilot();now=time.time()
+        auto=AutomaticLifecycle(cp,settings(pre_seconds=.1),clock=lambda:now,embedded_worker=False);cp.automatic=auto
+        self.assertTrue(cp.record_event('http.request',status=500,duration_ms=1,exception=RuntimeError('synthetic')))
+        self.assertTrue(cp.flush())
+        event=inspect_storage(self.path,'events')['events'][0]
+        now=event['timestamp']+1  # Delayed coordinator, beyond the pre-window and hard deadline.
+        auto.tick();row=cp.incidents()[0]
+        self.assertEqual(row['detected_at'],event['timestamp']);self.assertEqual(row['processed_at'],now)
+        self.assertAlmostEqual(row['capture_deadline']-row['start_time'],.6,places=5)
+        observed=inspect_storage(self.path,'events',start=row['start_time'],end=row['end_time'])['events']
+        self.assertEqual(len(observed),1);self.assertEqual(observed[0]['exception']['type'],'RuntimeError')
+
+    def test_exception_signal_follows_recorder_admission(self):
+        cp=self.copilot();auto=AutomaticLifecycle(cp,settings(),embedded_worker=False);cp.automatic=auto
+        entered=threading.Event();release=threading.Event();result=[];original=cp.recorder.submit
+        def submit(*args,**kwargs):
+            entered.set()
+            if not release.wait(2):raise AssertionError('producer scheduling gate timed out')
+            return original(*args,**kwargs)
+        with patch.object(cp.recorder,'submit',side_effect=submit):
+            producer=threading.Thread(target=lambda:result.append(cp.record_event('http.request',status=500,duration_ms=1,exception=RuntimeError('synthetic'))))
+            producer.start()
+            try:self.assertTrue(entered.wait(1));self.assertEqual(auto.signals.qsize(),0)
+            finally:release.set();producer.join(2)
+        self.assertEqual(result,[True]);self.assertEqual(auto.signals.qsize(),1);self.assertTrue(cp.flush())
 
     def test_explicit_retry_clears_previous_attempt_failure(self):
         store=LifecycleStore(self.path,settings(max_attempts=2));now=time.time()
@@ -227,19 +265,24 @@ class ReleaseReliabilityTests(unittest.TestCase):
         MEASUREMENTS['concurrent_contention']={'requests':120,'maximum_request_seconds':max(durations),'dropped':stats['dropped'],'committed':stats['committed'],'pruned':stats['pruned'],'storage_errors':stats['storage_errors'],'signal_drops':auto.signal_drops,'automatic_after_unlock':row['state'],'attempts':1,'shutdown':True}
 
     def test_recorder_shutdown_is_bounded_and_releases_after_busy_writer(self):
-        cp=self.copilot(settings=RecorderSettings(shutdown_seconds=.02,flush_interval=.01,aggregate_routine=False))
+        cp=self.copilot(settings=RecorderSettings(flush_interval=.01,aggregate_routine=False))
         self.assertTrue(cp.flush())
-        entered=threading.Event();original=cp.recorder._prune
+        entered=threading.Event();release=threading.Event();original=cp.recorder._prune
         def prune(*args,**kwargs):
-            entered.set();return original(*args,**kwargs)
+            entered.set()
+            if not release.wait(2):raise AssertionError('writer scheduling gate timed out')
+            return original(*args,**kwargs)
         db=sqlite3.connect(database(self.path));db.execute('BEGIN EXCLUSIVE')
         try:
             with patch.object(cp.recorder,'_prune',side_effect=prune):
                 self.assertTrue(cp.record_event('busy.writer'))
                 self.assertTrue(entered.wait(1))
+                # Only the deliberately gated close has a 20 ms budget.
+                cp.recorder.settings=replace(cp.recorder.settings,shutdown_seconds=.02)
                 started=time.monotonic();self.assertFalse(cp.close())
                 self.assertLess(time.monotonic()-started,.5)
-        finally:db.rollback();db.close()
+        finally:
+            db.rollback();db.close();release.set()
         cp.recorder._thread.join(3)
         self.assertTrue(cp.close());self.assertFalse(cp.stats()['writer_alive'])
         with Copilot('continuous-api',self.path) as reopened:
@@ -453,5 +496,5 @@ if __name__=='__main__':
     runpy.run_path(str(Path(__file__).with_name('offline_network.py')))['install']()
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(ReleaseReliabilityTests))
     with args.report.open('x') as out:
-        json.dump({'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),'python':sys.version.split()[0],'installed':True,'real_provider_requests':0,'measurements':MEASUREMENTS},out,indent=2);out.write('\n')
+        json.dump({'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),'python':sys.version.split()[0],'installed':True,'real_provider_requests':0,'failed_test_ids':[test.id() for test,_ in result.failures+result.errors],'failure_details':[{'test_id':test.id(),'traceback':trace} for test,trace in result.failures+result.errors],'measurements':MEASUREMENTS},out,indent=2);out.write('\n')
     raise SystemExit(not result.wasSuccessful())

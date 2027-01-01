@@ -46,7 +46,6 @@ class Copilot:
             if 'status' in internal: event['status'] = int(internal['status'])
             if 'duration_ms' in internal: event['duration_ms'] = max(0, round(float(internal['duration_ms']), 4))
             if exception is not None:
-                if self.automatic:self.automatic.offer('exception')
                 frames = []; tb = exception.__traceback__
                 while tb and len(frames) < 16:
                     frames.append(dict(file=self.privacy.text(Path(tb.tb_frame.f_code.co_filename).name),
@@ -55,6 +54,10 @@ class Copilot:
                 event['exception'] = dict(type=self.privacy.text(type(exception).__name__), frames=frames)
                 if self.privacy.capture_messages: event['exception']['message'] = self.privacy.text(str(exception))
             result = self.recorder.submit(event,counter_observed=counter_observed)
+            # Publish the signal only after telemetry admission. A capture barrier
+            # must never overtake its triggering record in the recorder FIFO.
+            if exception is not None and self.automatic:
+                self.automatic.offer('exception',observed_at=event['timestamp'])
             if self.trigger_errors and (exception is not None or event['level'] in ('ERROR','CRITICAL')):
                 now = time.monotonic()
                 if now-self._last_trigger >= 30:

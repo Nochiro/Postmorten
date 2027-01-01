@@ -11,26 +11,54 @@ import subprocess
 import tempfile
 
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--python',type=Path,required=True)
-    parser.add_argument('--examples',type=Path,required=True)
-    parser.add_argument('--report',type=Path,required=True)
-    parser.add_argument('--core-only',action='store_true')
-    parser.add_argument('--reliability-tests',type=Path,help='standalone disposable concurrency acceptance script')
-    args=parser.parse_args()
+def sanitize_output(value):
+    if isinstance(value,bytes):value=value.decode('utf-8',errors='replace')
+    value=value or ''
+    value=re.sub(r'(?i)\b(?:gsk_[A-Za-z0-9_-]{16,}|sk-proj-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})','[REDACTED]',value)
+    value=re.sub(r'(?i)bearer\s+[^\s"<>]+','[REDACTED]',value)
+    value=re.sub(r'''(?i)(["']?(?:api[_-]?key|password|access_token|authorization)["']?\s*[=:]\s*["']?)[^\s,;"'<>}]+''',lambda m:m.group(1)+'[REDACTED]',value)
+    home=str(Path.home())
+    if len(home)>3:value=value.replace(home,'<home>')
+    return value
+
+
+def sanitize_tree(value):
+    if isinstance(value,str):return sanitize_output(value)
+    if isinstance(value,list):return [sanitize_tree(item) for item in value]
+    if isinstance(value,dict):return {key:sanitize_tree(item) for key,item in value.items()}
+    return value
+
+
+def run_child(argv,cwd,env,prefix):
+    timed_out=False
+    try:
+        process=subprocess.run([str(a) for a in argv],cwd=cwd,env=env,text=True,capture_output=True,timeout=90)
+        stdout,stderr,code=process.stdout,process.stderr,process.returncode
+    except subprocess.TimeoutExpired as error:
+        stdout,stderr,code=error.stdout,error.stderr,None;timed_out=True
+    stdout,stderr=sanitize_output(stdout),sanitize_output(stderr)
+    prefix.with_suffix('.stdout.txt').write_text(stdout,encoding='utf-8')
+    prefix.with_suffix('.stderr.txt').write_text(stderr,encoding='utf-8')
+    prefix.with_suffix('.json').write_text(json.dumps({'argv':[sanitize_output(str(a)) for a in argv],
+        'returncode':code,'timed_out':timed_out},indent=2)+'\n',encoding='utf-8')
+    if timed_out or code:
+        raise RuntimeError(f'{Path(str(argv[0])).name} failed ({code}); complete diagnostics: {prefix.name}\n'+stderr)
+    return stdout
+
+
+def exercise(args,results,diagnostics):
     python=args.python.absolute()
     cli=python.parent/('postmortem.exe' if os.name=='nt' else 'postmortem')
     # Start with no provider keys, tracing, PYTHONPATH or inherited app configuration.
     env={k:v for k,v in os.environ.items() if k in {'SYSTEMROOT','WINDIR','TEMP','TMP','HOME','USERPROFILE'}}
     env.update(PATH=str(python.parent)+os.pathsep+os.defpath,LANGSMITH_TRACING='false',LANGCHAIN_TRACING_V2='false',PYTHONDONTWRITEBYTECODE='1')
-    results={}
     with tempfile.TemporaryDirectory(prefix='copilot-independent-') as directory:
         base=Path(directory)
+        step=0
         def run(argv,cwd=base):
-            process=subprocess.run([str(a) for a in argv],cwd=cwd,env=env,text=True,capture_output=True,timeout=90)
-            if process.returncode:raise RuntimeError(f'{Path(str(argv[0])).name} failed ({process.returncode}): '+process.stderr[-4000:])
-            return process.stdout
+            nonlocal step
+            step+=1
+            return run_child(argv,cwd,env,diagnostics/('%03d'%step))
         probe='''import importlib.metadata as m,json,sys,postmortem_copilot as p
 from pathlib import Path
 assert Path(p.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
@@ -95,11 +123,36 @@ print(json.dumps({'blocked_events':blocked,'private_socketpair':True,'asyncio_re
         if args.reliability_tests and not args.core_only:
             shutil.copyfile(args.reliability_tests,base/'reliability.py')
             shutil.copyfile(args.examples/'offline_network.py',base/'offline_network.py')
-            run([python,'-I','-B','reliability.py','--report',base/'reliability.json'])
-            results['reliability']=json.loads((base/'reliability.json').read_text())
+            try:run([python,'-I','-B','reliability.py','--report',base/'reliability.json'])
+            finally:
+                if (base/'reliability.json').is_file():
+                    report=sanitize_tree(json.loads((base/'reliability.json').read_text()))
+                    (diagnostics/'reliability-results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+                    results['reliability']=report
             assert results['reliability']['failures']==results['reliability']['errors']==0
         results.update(editable_install=False,repository_sdk_imports=False,copied_sdk_source=False,real_provider_requests=0)
-    with args.report.open('x') as out:json.dump(results,out,indent=2);out.write('\n')
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--python',type=Path,required=True)
+    parser.add_argument('--examples',type=Path,required=True)
+    parser.add_argument('--report',type=Path,required=True)
+    parser.add_argument('--core-only',action='store_true')
+    parser.add_argument('--reliability-tests',type=Path)
+    args=parser.parse_args()
+    if args.report.exists():parser.error('report must be new')
+    diagnostics=args.report.with_name(args.report.stem+'-diagnostics')
+    diagnostics.mkdir(exist_ok=False)
+    results={'status':'running','real_provider_requests':0}
+    try:
+        exercise(args,results,diagnostics);results['status']='passed'
+    except BaseException as error:
+        results.update(status='failed',error_type=type(error).__name__,error=sanitize_output(str(error)))
+        raise
+    finally:
+        with args.report.open('x',encoding='utf-8') as output:
+            output.write(json.dumps(sanitize_tree(results),indent=2)+'\n')
     print(json.dumps(results,indent=2))
 
 

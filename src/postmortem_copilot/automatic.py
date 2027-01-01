@@ -216,14 +216,16 @@ class AutomaticLifecycle:
         self.store=LifecycleStore(storage,self.settings);self.detectors=Detectors(self.settings)
         self.signals=queue.Queue(self.settings.signal_capacity);self.signal_drops=0;self.signal_lock=threading.Lock();self.exceptions=deque(maxlen=math.ceil(self.settings.window_seconds/self.settings.poll_seconds)+3);self.errors=0;self.inflight_signals=0;self.last_signal={};self.closed=threading.Event();self.thread=None;self.shutdown_drained=False;self.shutdown_ok=True
         self.worker=AutomaticWorker(self.store,self.config,self.settings,privacy=copilot.privacy,clock=clock) if embedded_worker and self.settings.automatic_model else None
-    def offer(self,kind,group=None):
+    def offer(self,kind,group=None,*,observed_at=None):
         if os.getpid()!=self.pid or self.closed.is_set():return False
         if kind not in ('exception','explicit'):raise ValueError('unsupported application signal')
         if group is not None and not re.fullmatch(r'[A-Za-z][A-Za-z0-9_.-]{0,63}',group):raise ValueError('invalid signal group')
         if group is not None and self.copilot.privacy.text(group)!=group:
             with self.signal_lock:self.signal_drops+=1
             return False
-        try:self.signals.put_nowait((kind,group));return True
+        observed_at=self.clock() if observed_at is None else observed_at
+        if not isinstance(observed_at,(int,float)) or not math.isfinite(observed_at):raise ValueError('finite signal timestamp required')
+        try:self.signals.put_nowait((kind,group,observed_at));return True
         except queue.Full:
             with self.signal_lock:self.signal_drops+=1
             return False
@@ -243,9 +245,11 @@ class AutomaticLifecycle:
     def _tick(self):
         now=self.clock();counters=self.copilot.stats()['request_counters']
         fired,recovered,observation=self.detectors.evaluate(counters,now)
-        pending=Counter()
+        pending=Counter();observed={}
         for _ in range(self.settings.signal_capacity):
-            try:pending[self.signals.get_nowait()]+=1
+            try:
+                kind,group,at=self.signals.get_nowait();key=(kind,group)
+                pending[key]+=1;observed[key]=min(at,observed.get(key,at))
             except queue.Empty:break
         self.inflight_signals=sum(pending.values())
         exceptions=sum(count for (kind,_),count in pending.items() if kind=='exception')
@@ -257,7 +261,7 @@ class AutomaticLifecycle:
             family=group or self.settings.signal_groups.get(kind,'application')
             if len(self.last_signal)<self.settings.max_active or family in self.last_signal:self.last_signal[family]=now
             for _ in range(count):
-                self.store.signal(self.copilot.service_name,family,kind,now,dict(observation,signal_count=count));self.inflight_signals-=1
+                self.store.signal(self.copilot.service_name,family,kind,now,dict(observation,signal_count=count),observed_at=observed[(kind,group)]);self.inflight_signals-=1
         for kind in fired:
             family=self.settings.signal_groups[kind]
             if len(self.last_signal)<self.settings.max_active or family in self.last_signal:self.last_signal[family]=now

@@ -90,7 +90,9 @@ jobs:
         if: always()
         with:
           name: installed-${{ matrix.os }}-${{ matrix.python }}
-          path: ${{ runner.temp }}/copilot-*/acceptance.json
+          path: |
+            ${{ runner.temp }}/copilot-*/acceptance.json
+            ${{ runner.temp }}/copilot-*/acceptance-diagnostics/**
           if-no-files-found: warn
   dependency-audit:
     needs: distributions

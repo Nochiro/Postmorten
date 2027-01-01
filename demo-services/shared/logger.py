@@ -4,6 +4,7 @@ import atexit
 import json
 import os
 import queue
+import random
 import sqlite3
 import sys
 import threading
@@ -16,11 +17,33 @@ DB_PATH = Path(os.environ.get(
     "LOG_DB_PATH", Path(__file__).resolve().parent.parent / "log-data" / "shared_logs.db"
 ))
 LEGACY_DB_PATH = Path(__file__).resolve().parent.parent / "shared_logs.db"
-BUSY_TIMEOUT_SECONDS = 0.1
+LOCK_DEADLINE_SECONDS = 0.4
+MAX_LOCK_ATTEMPTS = 32
 QUEUE_CAPACITY = 256
 
 _pending = queue.Queue(maxsize=QUEUE_CAPACITY)
 _stderr_pending = queue.Queue(maxsize=QUEUE_CAPACITY)
+
+
+def _acquire_or_commit(operation, deadline, *, transaction=None):
+    """Retry only known BUSY boundaries, never schema/INSERT or uncertain I/O."""
+    for attempt in range(MAX_LOCK_ATTEMPTS):
+        try:
+            return operation()
+        except sqlite3.OperationalError as error:
+            code = getattr(error, 'sqlite_errorcode', 0) & 255
+            remaining = deadline - time.monotonic()
+            # A BUSY COMMIT leaves the transaction active. Other commit failures
+            # are not evidence that retrying is safe (sqlite.org/lang_transaction).
+            retryable = (code == sqlite3.SQLITE_BUSY and transaction.in_transaction
+                         if transaction is not None
+                         else code in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED))
+            if not retryable or attempt == MAX_LOCK_ATTEMPTS - 1 or remaining <= 0:
+                raise
+            # Independent processes must not wake in lockstep and repeatedly
+            # miss a short writer-release interval. Keep the same total budget.
+            delay = min(.01 * (2 ** min(attempt, 3)), .025) * random.uniform(.5, 1)
+            time.sleep(min(delay, remaining))
 
 
 def _write_record(record):
@@ -33,11 +56,14 @@ def _write_record(record):
 
     extra = json.dumps(record["extra"]) if record["extra"] else None
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with closing(sqlite3.connect(DB_PATH, timeout=BUSY_TIMEOUT_SECONDS)) as conn:
+    with closing(sqlite3.connect(DB_PATH, timeout=0)) as conn:
         try:
-            # Serialize schema creation and inserts across processes. No retries.
-            # Fresh SQLite databases use DELETE journals alongside the DB file.
-            conn.execute("BEGIN IMMEDIATE")
+            # Lock acquisition and a still-active BUSY commit share one deadline.
+            # Persistent failures reach stderr; statements are never replayed.
+            deadline = time.monotonic() + LOCK_DEADLINE_SECONDS
+            _acquire_or_commit(lambda: conn.execute("BEGIN IMMEDIATE"), deadline)
+            # Fresh SQLite databases retain their default DELETE journal.
+
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS logs (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -55,7 +81,7 @@ def _write_record(record):
                 (record["timestamp"], record["service"], record["level"],
                  record["message"], record["trace_id"], extra),
             )
-            conn.commit()
+            _acquire_or_commit(conn.commit, deadline, transaction=conn)
         except Exception:
             conn.rollback()
             raise

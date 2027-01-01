@@ -123,7 +123,7 @@ class LifecycleStore:
         count,jobs,metadata=self._read(query)
         return dict(records=count,jobs=dict(jobs),metadata={name:json.loads(body) for name,body in metadata})
 
-    def signal(self,service,family,kind,now,observation):
+    def signal(self,service,family,kind,now,observation,*,observed_at=None):
         with self.transaction() as db:
             # Cleanup only terminal records outside both retention and rate audit windows.
             cutoff=now-self.settings.retention_seconds
@@ -150,10 +150,11 @@ class LifecycleStore:
                 suppressed=json.loads(prior[0])['count'] if prior else 0
                 self._status(db,'suppression',dict(count=suppressed+1,last_at=now));return None,False
             ident='sdk-'+uuid.uuid4().hex
-            record=dict(id=ident,service=service,group=family,state='detected',detected_at=now,updated_at=now,last_signal_at=now,version=1,
+            detected=now if observed_at is None else min(now,observed_at)
+            record=dict(id=ident,service=service,group=family,state='detected',detected_at=detected,processed_at=now,updated_at=now,last_signal_at=now,version=1,
                         signals={kind:1},repeated_triggers=0,observation=observation,recovery_status='firing',recovered_at=None,
-                        capture_id=ident,capture_status='pending',capture_deadline=now+self.settings.deadline_seconds,
-                        start_time=now-self.settings.pre_seconds,end_time=None,investigation_status='disabled' if not self.settings.automatic_model else 'waiting',
+                        capture_id=ident,capture_status='pending',capture_deadline=detected+self.settings.deadline_seconds,
+                        start_time=detected-self.settings.pre_seconds,end_time=None,investigation_status='disabled' if not self.settings.automatic_model else 'waiting',
                         human_review_status='required',attempts=0,result=None,error=None,timeline=[dict(state='detected',at=now,reason='detector')])
             self._save(db,record);return record,True
 

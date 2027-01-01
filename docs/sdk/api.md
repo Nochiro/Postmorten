@@ -33,6 +33,13 @@ appear in the incident's optional `failure` object (`stage`, `code`, `actual`,
 `limit`); an absent result is not report delivery. The consumed attempt remains
 accounted and is never automatically replayed. See the concurrency limits guide.
 
+For exception and explicit signals, `detected_at` records the source signal time;
+`processed_at` records when the coordinator created the incident. Capture start
+and deadline remain bounded relative to detection, even if the coordinator runs
+late. Exception signals are queued after recorder admission so a capture barrier
+cannot overtake the triggering event. Queue/storage losses remain visible in the
+recorder counters; an accepted signal does not guarantee complete evidence.
+
 ## Explicit investigation
 
 Install `[engine]` for the fixed default. This runnable example uses local recorder
