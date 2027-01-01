@@ -76,6 +76,7 @@ class AutomaticWorker:
         check_config(config,store.directory)
         self.store=store;self.config=config;self.settings=settings;self.clock=clock;self.privacy=privacy or Privacy()
         self.engine=engine;self.owner=uuid.uuid4().hex;self.lease=None;self.closed=threading.Event();self.thread=None;self.errors=0;self.tick_lock=threading.Lock()
+        self._startup_done=threading.Event();self.startup_error=None;self.last_error=None;self.status_persistence_failed=False
     def acquire(self):
         if self.lease and not self.lease.closed:return
         if not self.settings.automatic_model:raise ValueError('automatic model execution requires explicit opt-in')
@@ -88,6 +89,10 @@ class AutomaticWorker:
         if self.closed.is_set():raise ValueError('create a new worker after close')
         if self.thread and self.thread.is_alive():return
         self.acquire();self.thread=threading.Thread(target=self._run,name='copilot-investigator',daemon=True);self.thread.start()
+        if not self._startup_done.wait(min(5,self.settings.investigation_timeout)):
+            self.closed.set();raise RuntimeError('automatic worker startup timed out')
+        if self.startup_error:
+            raise RuntimeError('automatic worker startup failed: '+self.startup_error) from None
     def heartbeat(self,state):
         with self.store.transaction() as db:self.store._status(db,'worker',dict(owner=self.owner,recorded_state=state,at=self.clock(),lease_until=self.clock()+self.settings.investigation_timeout+5))
     async def tick(self):
@@ -174,9 +179,23 @@ class AutomaticWorker:
             except Exception:self.errors+=1
             await asyncio.sleep(self.settings.poll_seconds)
     def _run(self):
-        try:asyncio.run(self.run())
+        try:
+            # Initialize the event loop before constructing a coroutine: failed
+            # platform setup must not leak an unawaited run() or silently queue jobs.
+            with asyncio.Runner() as runner:
+                runner.get_loop();self._startup_done.set()
+                runner.run(self.run())
+        except Exception as error:
+            self.errors+=1;self.last_error=type(error).__name__;self.closed.set()
+            if not self._startup_done.is_set():self.startup_error=self.last_error
+            try:
+                with self.store.transaction() as db:
+                    self.store._status(db,'worker',dict(recorded_state='startup_failed' if self.startup_error else 'failed',
+                        error_type=self.last_error,at=self.clock()))
+            except (OSError,sqlite3.Error,ValueError):self.status_persistence_failed=True
         finally:
             if self.lease:self.lease.close();self.lease=None
+            self._startup_done.set()
     def close(self):
         self.closed.set()
         if self.thread:self.thread.join(min(30,self.settings.investigation_timeout+self.settings.poll_seconds+1))
@@ -277,4 +296,9 @@ class AutomaticLifecycle:
                 self.shutdown_ok=False
         worker_stopped=self.worker.close() if self.worker else True
         return monitor_stopped and worker_stopped and self.shutdown_ok
-    def status(self):return dict(self.store.status(),monitor_alive=bool(self.thread and self.thread.is_alive()),storage_errors=self.errors,signal_drops=self.signal_drops)
+    def status(self):
+        worker=self.worker
+        return dict(self.store.status(),monitor_alive=bool(self.thread and self.thread.is_alive()),storage_errors=self.errors,signal_drops=self.signal_drops,
+                    worker_alive=bool(worker and worker.thread and worker.thread.is_alive()),
+                    worker_error_type=worker.last_error if worker else None,
+                    worker_status_persistence_failed=bool(worker and worker.status_persistence_failed))

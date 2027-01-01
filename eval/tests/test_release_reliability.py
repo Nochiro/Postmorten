@@ -7,6 +7,9 @@ from contextlib import closing
 import json
 from pathlib import Path
 import re
+import runpy
+import socket
+import warnings
 import sqlite3
 import sys
 import tempfile
@@ -320,6 +323,116 @@ class ReleaseReliabilityTests(unittest.TestCase):
         self.assertTrue(row['duplicate_call_risk']);self.assertIn('no automatic replay',row['error'])
         MEASUREMENTS['persistence_contention']={'state':'failed','model_executions':1,'attempts':1,'automatic_replay':False}
 
+    def offline_policy(self):
+        helper=Path(__file__).with_name('offline_network.py')
+        if not helper.exists():helper=Path(__file__).resolve().parents[2]/'examples/standalone/offline_network.py'
+        return runpy.run_path(str(helper))['OfflineNetwork']()
+
+    def test_internal_stdlib_socketpair_is_allowed(self):
+        policy=self.offline_policy()
+        # Real fallback forces the Windows implementation path even on Linux.
+        pair=getattr(socket,'_fallback_socketpair',socket.socketpair)
+        left,right=pair()
+        try:
+            left.sendall(b'private');self.assertEqual(right.recv(7),b'private')
+        finally:left.close();right.close()
+        # Exercise this exact policy at stdlib audit boundaries without installing
+        # a permanent additional audit hook into the guarded test process.
+        events=[]
+        original=socket.socket.bind
+        def bind(sock,address):
+            policy('socket.bind',(sock,address));events.append('bind');return original(sock,address)
+        original_connect=socket.socket.connect
+        def connect(sock,address):
+            policy('socket.connect',(sock,address));events.append('connect');return original_connect(sock,address)
+        with patch.object(socket.socket,'bind',bind),patch.object(socket.socket,'connect',connect):
+            left,right=pair()
+            try:left.sendall(b'ok');self.assertEqual(right.recv(2),b'ok')
+            finally:left.close();right.close()
+        self.assertEqual(events,['bind','connect'])
+
+    def test_external_loopback_dns_and_datagrams_remain_blocked(self):
+        policy=self.offline_policy()
+        with socket.socket() as sock:
+            for event,args in (('socket.bind',(sock,('127.0.0.1',0))),
+                               ('socket.connect',(sock,('127.0.0.1',443))),
+                               ('socket.connect',(sock,('203.0.113.1',443))),
+                               ('socket.connect_ex',(sock,('203.0.113.1',443))),
+                               ('socket.sendto',(sock,b'x',('203.0.113.1',443))),
+                               ('socket.sendmsg',(sock,)),
+                               ('socket.getaddrinfo',('api.groq.com',443,0,0,0)),
+                               ('socket.gethostbyname',('api.groq.com',)),
+                               ('socket.gethostbyaddr',('127.0.0.1',)),
+                               ('socket.getnameinfo',(('127.0.0.1',443),0))):
+                with self.subTest(event=event,args=args[1:]),self.assertRaises(PermissionError):policy(event,args)
+
+    def test_worker_startup_failure_is_visible_without_unawaited_coroutine(self):
+        cp=self.copilot();auto=AutomaticLifecycle(cp,settings(),embedded_worker=False)
+        now=time.time();row=auto.store.signal('continuous-api','startup','explicit',now,{})[0]
+        auto.store.capture(row['id'],'acknowledged',now);auto.store.advance(row['id'],now+1)
+        worker=AutomaticWorker(auto.store,auto.config,auto.settings)
+        self.addCleanup(worker.close)
+        with warnings.catch_warnings(record=True) as caught,patch('postmortem_copilot.automatic.asyncio.Runner') as runner:
+            runner.return_value.__enter__.return_value.get_loop.side_effect=RuntimeError('private startup detail')
+            with self.assertRaisesRegex(RuntimeError,'automatic worker startup failed: RuntimeError'):
+                worker.start()
+        self.assertFalse(any('never awaited' in str(w.message) for w in caught))
+        self.assertEqual(worker.startup_error,'RuntimeError');self.assertEqual(worker.errors,1)
+        self.assertIsNone(worker.lease);self.assertTrue(worker.closed.is_set())
+        self.assertEqual(auto.store.status()['metadata']['worker']['recorded_state'],'startup_failed')
+        row=auto.store.get(row['id']);self.assertEqual(row['state'],'queued');self.assertEqual(row['attempts'],0)
+        self.assertNotIn('private startup detail',json.dumps(auto.store.status()))
+
+    def held_store(self,store,seconds):
+        entered=threading.Event();release=threading.Event();failures=[]
+        def hold():
+            try:
+                with closing(sqlite3.connect(store.path)) as db:
+                    db.execute('BEGIN EXCLUSIVE');entered.set();release.wait(seconds);db.rollback()
+            except BaseException as exc:failures.append(exc);entered.set()
+        thread=threading.Thread(target=hold);thread.start();self.assertTrue(entered.wait(2))
+        self.assertFalse(failures)
+        self.addCleanup(lambda:(release.set(),thread.join(2)))
+        return thread,release,failures
+
+    def test_transient_read_contention_retries_without_changing_incident(self):
+        store=LifecycleStore(self.path,settings());now=time.time()
+        row=store.signal('continuous-api','held','explicit',now,{})[0]
+        thread,release,failures=self.held_store(store,.3)
+        with patch.object(store,'connect',wraps=store.connect) as connect:
+            rows=store.list();self.assertGreaterEqual(connect.call_count,2)
+        thread.join(2);self.assertFalse(failures)
+        self.assertEqual([r['id'] for r in rows],[row['id']]);self.assertEqual(rows[0]['attempts'],0)
+        self.assertEqual(store.status()['jobs'],{})
+
+    def test_persistent_read_contention_raises_after_three_attempts(self):
+        store=LifecycleStore(self.path,settings());row=store.signal('continuous-api','held','explicit',time.time(),{})[0]
+        thread,release,failures=self.held_store(store,5)
+        try:
+            started=time.monotonic()
+            with patch.object(store,'connect',wraps=store.connect) as connect:
+                with self.assertRaises(sqlite3.OperationalError):store.list()
+                self.assertEqual(connect.call_count,3)
+            self.assertLess(time.monotonic()-started,1.5)
+        finally:release.set();thread.join(2)
+        self.assertFalse(failures);self.assertEqual(store.get(row['id'])['attempts'],0)
+
+    def test_non_busy_read_errors_are_not_retried(self):
+        store=LifecycleStore(self.path,settings())
+        with patch.object(store,'connect',side_effect=sqlite3.OperationalError('synthetic non-busy failure')) as connect:
+            with self.assertRaises(sqlite3.OperationalError):store.list()
+            self.assertEqual(connect.call_count,1)
+
+    def test_read_connection_closes_before_json_decoding(self):
+        store=LifecycleStore(self.path,settings());now=time.time()
+        for family in ('one','two'):store.signal('continuous-api',family,'explicit',now,{})
+        original=json.loads;writes=[]
+        def decode(body):
+            with store.transaction() as db:store._status(db,'decode',{'ok':True})
+            writes.append(True);return original(body)
+        with patch('postmortem_copilot.incident_store.json.loads',side_effect=decode):rows=store.list()
+        self.assertEqual(len(rows),2);self.assertEqual(len(writes),2)
+
     def test_failed_connection_setup_closes_handle(self):
         store=LifecycleStore(self.path,settings())
         recorder=Recorder.__new__(Recorder);recorder.storage=self.path;recorder.settings=RecorderSettings()
@@ -336,10 +449,8 @@ if __name__=='__main__':
     args=parser.parse_args()
     import postmortem_copilot
     assert Path(postmortem_copilot.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
-    def network_guard(event,args):
-        if event in ('socket.connect','socket.connect_ex','socket.getaddrinfo','socket.sendto'):
-            raise PermissionError('installed reliability acceptance forbids network')
-    sys.addaudithook(network_guard)
+    import runpy
+    runpy.run_path(str(Path(__file__).with_name('offline_network.py')))['install']()
     result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(ReleaseReliabilityTests))
     with args.report.open('x') as out:
         json.dump({'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),'python':sys.version.split()[0],'installed':True,'real_provider_requests':0,'measurements':MEASUREMENTS},out,indent=2);out.write('\n')

@@ -41,8 +41,9 @@ coordination. Management reads may raise SQLite BUSY/LOCKED; evidence-provider
 reads return `failed`, never an empty/healthy interpretation. A management retry
 must have an explicit deadline and must not turn busy reads into absent incidents.
 
-Recorder connections use a 0.1-second SQLite busy timeout; lifecycle connections
-use 0.2 seconds. These are per SQLite wait, not an end-to-end latency SLO. Evidence
+Recorder connections use a nominal 0.1-second SQLite busy timeout; lifecycle
+writes use 0.2 seconds. Native busy waits may overshoot on Windows. These are
+not end-to-end latency SLOs; management reads use the bounded policy below. Evidence
 reads also have a progress bound and investigation/tool timeouts. Request hooks
 perform no SQLite queries. Under pressure, flush may return false and loss counters
 remain cumulative after recovery. A successful `close()` means threads stopped,
@@ -67,3 +68,12 @@ omitted-fact count. Inspect both, along with incomplete source coverage and huma
 review requirements. Do not infer that more traffic or a configured larger cap
 makes an investigation diagnostically complete. Native Windows and unexecuted
 Python versions remain subject to platform CI.
+
+Incident-store management reads retry only SQLite BUSY/LOCKED, using at most three
+fresh read-only connections with native timeout zero and two 0.2-second
+Python backoffs, avoiding Windows native busy-sleep overshoot. JSON decoding happens after connection close. Persistent
+contention still raises the original error; no empty/cache fallback is returned.
+Other errors, writes, model requests and uncertain persistence are not replayed.
+Worker startup now reports loop initialization failures synchronously, records a
+safe error type where storage permits and releases its lease; it does not leave
+startup failure indistinguishable from an idle queue.

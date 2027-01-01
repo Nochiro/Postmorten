@@ -52,7 +52,7 @@ class LifecycleStore:
             with self.path.open('rb') as source:header=source.read(100)
             if len(header)<100 or header[:16]!=b'SQLite format 3\x00' or int.from_bytes(header[60:64],'big')!=1 or int.from_bytes(header[68:72],'big')!=APPLICATION_ID:
                 raise ValueError('unsupported lifecycle store; no mutation attempted')
-        db=sqlite3.connect(self.path.as_uri()+'?mode=ro',uri=True,timeout=.2) if readonly else sqlite3.connect(self.path,timeout=.2)
+        db=sqlite3.connect(self.path.as_uri()+'?mode=ro',uri=True,timeout=0) if readonly else sqlite3.connect(self.path,timeout=.2)
         try:
             if readonly:db.execute('PRAGMA query_only=ON')
             else:
@@ -85,23 +85,43 @@ class LifecycleStore:
         record['state']=state;record['updated_at']=now
         record['timeline']=(record['timeline']+[dict(state=state,at=now,reason=reason)])[-64:]
 
+    def _read(self,query):
+        # Retry only pure reads, each on a fresh connection. Never replay a write,
+        # claim, model request or uncertain result persistence operation.
+        for attempt in range(3):
+            try:
+                with closing(self.connect(True)) as db:return query(db)
+            except sqlite3.OperationalError as error:
+                if (getattr(error,'sqlite_errorcode',0)&255) not in (sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED) or attempt==2:
+                    raise
+                # Native Windows SQLite busy sleeps can overshoot their nominal
+                # budget. Reads use timeout=0 and exactly two bounded backoffs.
+                time.sleep(.2)
+
     def list(self,limit=50,*,active=False):
         if not 1<=limit<=1000:raise ValueError('limit must be 1..1000')
-        with closing(self.connect(True)) as db:
-            sql="SELECT body FROM incidents"+(" WHERE state NOT IN ('completed','failed','cancelled','captured')" if active else '')+' ORDER BY created,id LIMIT ?'
-            return [json.loads(row[0]) for row in db.execute(sql,(limit,))]
+        sql="SELECT body FROM incidents"+(" WHERE state NOT IN ('completed','failed','cancelled','captured')" if active else '')+' ORDER BY created,id LIMIT ?'
+        rows=self._read(lambda db:db.execute(sql,(limit,)).fetchall())
+        # Decode after closing the cursor/connection, so large JSON bodies do not
+        # unnecessarily retain a SQLite read lock and delay writer commits.
+        return [json.loads(row[0]) for row in rows]
 
     def monitoring(self):
-        with closing(self.connect(True)) as db:
-            return [json.loads(row[0]) for row in db.execute("SELECT body FROM incidents WHERE state!='cancelled' AND (state NOT IN ('completed','failed','captured') OR json_extract(body,'$.recovery_status') IN ('firing','unknown_at_deadline')) ORDER BY created LIMIT ?",(self.settings.max_incidents,))]
+        rows=self._read(lambda db:db.execute("SELECT body FROM incidents WHERE state!='cancelled' AND (state NOT IN ('completed','failed','captured') OR json_extract(body,'$.recovery_status') IN ('firing','unknown_at_deadline')) ORDER BY created LIMIT ?",(self.settings.max_incidents,)).fetchall())
+        return [json.loads(row[0]) for row in rows]
 
     def get(self,ident):
-        with closing(self.connect(True)) as db:return self._get(db,ident)
+        row=self._read(lambda db:db.execute('SELECT body FROM incidents WHERE id=?',(ident,)).fetchone())
+        return json.loads(row[0]) if row else None
 
     def _status(self,db,key,body):db.execute('INSERT OR REPLACE INTO status VALUES(?,?)',(key,json.dumps(body)))
     def status(self):
-        with closing(self.connect(True)) as db:
-            return dict(records=db.execute('SELECT count(*) FROM incidents').fetchone()[0],jobs={row[0]:row[1] for row in db.execute('SELECT state,count(*) FROM jobs GROUP BY state')},metadata={row[0]:json.loads(row[1]) for row in db.execute('SELECT name,body FROM status')})
+        def query(db):
+            return (db.execute('SELECT count(*) FROM incidents').fetchone()[0],
+                    db.execute('SELECT state,count(*) FROM jobs GROUP BY state').fetchall(),
+                    db.execute('SELECT name,body FROM status').fetchall())
+        count,jobs,metadata=self._read(query)
+        return dict(records=count,jobs=dict(jobs),metadata={name:json.loads(body) for name,body in metadata})
 
     def signal(self,service,family,kind,now,observation):
         with self.transaction() as db:

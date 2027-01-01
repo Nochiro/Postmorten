@@ -478,3 +478,5 @@ References: [PyPA metadata guidance](https://packaging.python.org/en/latest/guid
 [PyPI trusted publishing](https://docs.pypi.org/trusted-publishers/using-a-publisher/),
 [pip-audit](https://github.com/pypa/pip-audit),
 [Python Windows locking API](https://docs.python.org/3/library/msvcrt.html#msvcrt.locking).
+
+Subsequent first-CI corrections and native Windows validation: [phase9-ci.md](phase9-ci.md).

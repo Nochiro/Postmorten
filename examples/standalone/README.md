@@ -15,3 +15,9 @@ results and verification, export an explicitly partial-capable bundle and verify
 its integrity and claims. Production users must choose their own detector windows,
 privacy policies, retention and resource limits; the sub-second settings here are
 for a bounded local demonstration only.
+
+The standalone app also needs `offline_network.py` beside it. The installed
+acceptance controller copies this helper explicitly. It permits only the standard
+library socketpair's private loopback endpoints needed by asyncio on Windows;
+ordinary loopback/external connections, DNS and datagrams remain blocked. This
+is a safeguard for trusted examples, not a sandbox for untrusted Python code.

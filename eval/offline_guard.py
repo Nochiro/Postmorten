@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import traceback
 from urllib.parse import unquote, urlsplit
+from examples.standalone.offline_network import OfflineNetwork
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'eval/offline_site'
@@ -17,6 +18,7 @@ class Policy:
         self.python_workers = 0
         self.posix_spawns = 0
         self.local_capability_probes = 0
+        self.local_pair_policy = OfflineNetwork()
 
     def deny(self, kind):
         self.blocked.append({'kind': kind, 'call_sites': [
@@ -52,7 +54,9 @@ class Policy:
                 self.local_capability_probes += 1
                 return
         if event in {'socket.connect', 'socket.connect_ex', 'socket.getaddrinfo',
-                     'socket.bind', 'socket.sendto'}:
+                     'socket.bind', 'socket.sendto', 'socket.sendmsg', 'socket.gethostbyname',
+                     'socket.gethostbyaddr', 'socket.getnameinfo'}:
+            if self.local_pair_policy.private_pair(event,args):return
             self.deny('network access')
         if event == 'subprocess.Popen':
             executable, argv, _, environment = args

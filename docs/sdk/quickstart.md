@@ -53,3 +53,9 @@ before serving requests. Keep the FastAPI wrapper returned by `cp.instrument(app
 Register `cp.close()` in the application's shutdown hook and check its boolean
 result. Do not share a directory across application workers. Stop the worker before
 removing its data. Read the limitations before enabling remote inference.
+
+The standalone app also needs `offline_network.py` beside it. The installed
+acceptance controller copies this helper explicitly. It permits only the standard
+library socketpair's private loopback endpoints needed by asyncio on Windows;
+ordinary loopback/external connections, DNS and datagrams remain blocked. This
+is a safeguard for trusted examples, not a sandbox for untrusted Python code.

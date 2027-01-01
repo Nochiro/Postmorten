@@ -40,6 +40,27 @@ assert not any(n in sys.modules for n in ('flask','fastapi','langgraph','mcp','l
 print(json.dumps({'version':p.__version__,'python':sys.version.split()[0],'platform':sys.platform,'installed_under_venv':True,'lazy_optional_imports':True}))'''
         results['package']=json.loads(run([python,'-I','-B','-c',probe]))
         results['version_command']=run([cli,'--version']).strip()
+        if not args.core_only:
+            shutil.copyfile(args.examples/'offline_network.py',base/'offline_network.py')
+            network_probe="""import asyncio,json,runpy,socket,sys
+runpy.run_path('offline_network.py')['install']()
+with socket.socket() as sock:
+    blocked=0
+    for event,args in [('socket.bind',(sock,('127.0.0.1',0))),('socket.connect',(sock,('127.0.0.1',443))),
+                       ('socket.connect',(sock,('203.0.113.1',443))),('socket.getaddrinfo',('api.groq.com',443,0,0,0)),
+                       ('socket.gethostbyname',('api.groq.com',)),('socket.gethostbyaddr',('127.0.0.1',)),
+                       ('socket.sendto',(sock,b'x',('203.0.113.1',443))),('socket.sendmsg',(sock,))]:
+        try:sys.audit(event,*args)
+        except PermissionError:blocked+=1
+        else:raise AssertionError('external network audit event was allowed')
+left,right=socket.socketpair()
+try:left.sendall(b'private');assert right.recv(7)==b'private'
+finally:left.close();right.close()
+with asyncio.Runner() as runner:
+    runner.get_loop();runner.run(asyncio.sleep(0))
+print(json.dumps({'blocked_events':blocked,'private_socketpair':True,'asyncio_ready':True,'actual_external_connections':0}))"""
+            results['offline_network']=json.loads(run([python,'-I','-B','-c',network_probe]))
+
         if args.core_only:
             run([python,'-I','-B','-c',"import importlib.util;assert all(importlib.util.find_spec(n) is None for n in ('flask','fastapi','langgraph','mcp','langchain_groq'));from postmortem_copilot import Copilot;cp=Copilot('basic','core-data');assert cp.record_event('example.ready');assert cp.flush();assert cp.close()"])
             results['core_only']=True
@@ -47,6 +68,7 @@ print(json.dumps({'version':p.__version__,'python':sys.version.split()[0],'platf
             for framework in ('flask','fastapi'):
                 app=base/framework;app.mkdir()
                 shutil.copyfile(args.examples/(framework+'_app.py'),app/'application.py')
+                shutil.copyfile(args.examples/'offline_network.py',app/'offline_network.py')
                 result=json.loads(run([python,'-I','-B','application.py'],cwd=app))
                 ident=result['id'];storage=app/'flight-data'
                 for operation in ('inspect','result','verification'):
@@ -72,6 +94,7 @@ print(json.dumps({'version':p.__version__,'python':sys.version.split()[0],'platf
                 results[framework]=result
         if args.reliability_tests and not args.core_only:
             shutil.copyfile(args.reliability_tests,base/'reliability.py')
+            shutil.copyfile(args.examples/'offline_network.py',base/'offline_network.py')
             run([python,'-I','-B','reliability.py','--report',base/'reliability.json'])
             results['reliability']=json.loads((base/'reliability.json').read_text())
             assert results['reliability']['failures']==results['reliability']['errors']==0

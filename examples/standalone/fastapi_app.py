@@ -2,16 +2,16 @@
 Run from an empty directory with the installed wheel and framework/engine extras.
 """
 import json
+import sqlite3
 from pathlib import Path
 import sys
 import time
 from postmortem_copilot import AutomaticSettings, Copilot
 
 
-def no_network(event, args):
-    if event in {'socket.connect', 'socket.connect_ex', 'socket.bind', 'socket.sendto', 'socket.getaddrinfo'}:
-        raise RuntimeError('network is forbidden in this simulated example')
-sys.addaudithook(no_network)
+# Explicit example helper; -I deliberately excludes the application directory from imports.
+import runpy
+runpy.run_path(str(Path(__file__).with_name('offline_network.py')))['install']()
 
 
 def main():
@@ -57,12 +57,17 @@ def main():
                     assert (await client.get('/ok')).status_code == 200
                     await asyncio.sleep(.025)
                 deadline = time.monotonic() + 20
+                rows=[];busy_reads=0
                 while time.monotonic() < deadline:
-                    if any(r['state'] == 'completed' for r in cp.incidents()):
-                        break
+                    try:rows=cp.incidents()
+                    except sqlite3.OperationalError as error:
+                        if ((getattr(error,'sqlite_errorcode',0)&255) not in (sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED)
+                                or time.monotonic()>=deadline):raise
+                        busy_reads+=1;await asyncio.sleep(.025);continue
+                    if any(r['state'] in ('completed','failed') for r in rows):break
                     await asyncio.sleep(.025)
-        asyncio.run(exercise())
-        rows = cp.incidents()
+                return rows,busy_reads
+        rows,busy_reads=asyncio.run(exercise())
         completed = [row for row in rows if row['state'] == 'completed']
         assert completed, [(r['state'], r.get('error')) for r in rows]
         record = completed[0]
@@ -80,7 +85,7 @@ def main():
         assert reopened.incident(incident_id)['result']['draft'] == draft
     print(json.dumps({'id':incident_id, 'simulated':True, 'automatic':True,
                       'persisted_report':True, 'restart_match':True, 'shutdown':True,
-                      'human_review_required':True,
+                      'human_review_required':True, 'management_busy_reads':busy_reads,
                       'report_assembly':result.get('report_status'),
                       'investigation':result.get('investigation_outcome')}))
 
