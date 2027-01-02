@@ -1,0 +1,1345 @@
+{
+  "date": "2027-01-02",
+  "branch": "fix/main-storage-lifecycle",
+  "integration": {
+    "main": "6b536303443b61fdb98cd81cddfbfa63dad1320c",
+    "development": "ac54cf754547212bca0893359fdb28a8414cef79",
+    "entire_tree_identical": true,
+    "source_changes": [],
+    "dependency_declaration_changes": [],
+    "test_changes": [],
+    "workflow_changes": []
+  },
+  "hosted": {
+    "run": 53301436967,
+    "workflow_number": 10,
+    "url": "https://github.com/Nochiro/Postmorten/actions/runs/53301436967",
+    "passing_jobs": 12,
+    "total_jobs": 14,
+    "failing_jobs": [
+      "installed-applications windows-latest 3.11",
+      "installed-applications windows-latest 3.14"
+    ],
+    "historical_result_unchanged": true,
+    "corrected_revision_hosted_runs": 0
+  },
+  "downloads": [
+    {
+      "name": "logs_144195857203.zip",
+      "sha256": "d6c9879093706982a6d46db1b1e7248000f527528815e6c286db1c8cd96fb8a9"
+    },
+    {
+      "name": "run-53301436967-windows-3.11.zip",
+      "artifact_id": 18466224431,
+      "sha256": "baaef6cc0da7dac6b53c5c3943ef01ea9ad5678dc0a8c3f98fbf34e2b3523799"
+    },
+    {
+      "name": "run-53301436967-windows-3.14.zip",
+      "artifact_id": 18466983693,
+      "sha256": "0d5dd71be53a11747386028f20f19052294396e5f59205f3fabd98b42a6205c3"
+    }
+  ],
+  "windows311": {
+    "historical_origin": "sdk_mutex_admission_not_sqlite_statement",
+    "historical_exact_owner": null,
+    "historical_shutdown_phase": null,
+    "matching_baseline_transient_failures": [
+      {
+        "waiter": "copilot-investigator",
+        "owner": "copilot-detector",
+        "wait_seconds": 0.422,
+        "owner_hold_seconds": 0.422,
+        "owner_frames": [
+          {
+            "module": "incident_store.py",
+            "function": "transaction",
+            "line": 114
+          },
+          {
+            "module": "automatic.py",
+            "function": "_tick",
+            "line": 328
+          },
+          {
+            "module": "automatic.py",
+            "function": "tick",
+            "line": 276
+          },
+          {
+            "module": "automatic.py",
+            "function": "_run",
+            "line": 331
+          }
+        ]
+      },
+      {
+        "waiter": "caller",
+        "owner": "copilot-detector",
+        "wait_seconds": 0.406,
+        "owner_hold_seconds": 0.422,
+        "owner_frames": [
+          {
+            "module": "incident_store.py",
+            "function": "transaction",
+            "line": 114
+          },
+          {
+            "module": "automatic.py",
+            "function": "_tick",
+            "line": 328
+          },
+          {
+            "module": "automatic.py",
+            "function": "tick",
+            "line": 276
+          },
+          {
+            "module": "automatic.py",
+            "function": "_run",
+            "line": 331
+          }
+        ]
+      },
+      {
+        "waiter": "caller",
+        "owner": "copilot-detector",
+        "wait_seconds": 0.406,
+        "owner_hold_seconds": 0.844,
+        "owner_frames": [
+          {
+            "module": "incident_store.py",
+            "function": "transaction",
+            "line": 114
+          },
+          {
+            "module": "automatic.py",
+            "function": "_tick",
+            "line": 328
+          },
+          {
+            "module": "automatic.py",
+            "function": "tick",
+            "line": 276
+          },
+          {
+            "module": "automatic.py",
+            "function": "_run",
+            "line": 331
+          }
+        ]
+      },
+      {
+        "waiter": "copilot-investigator",
+        "owner": "copilot-detector",
+        "wait_seconds": 0.422,
+        "owner_hold_seconds": 0.875,
+        "owner_frames": [
+          {
+            "module": "incident_store.py",
+            "function": "transaction",
+            "line": 114
+          },
+          {
+            "module": "automatic.py",
+            "function": "_tick",
+            "line": 328
+          },
+          {
+            "module": "automatic.py",
+            "function": "tick",
+            "line": 276
+          },
+          {
+            "module": "automatic.py",
+            "function": "_run",
+            "line": 331
+          }
+        ]
+      },
+      {
+        "waiter": "caller",
+        "owner": "copilot-investigator",
+        "wait_seconds": 0.39,
+        "owner_hold_seconds": 0.421,
+        "owner_frames": [
+          {
+            "module": "incident_store.py",
+            "function": "transaction",
+            "line": 114
+          },
+          {
+            "module": "automatic.py",
+            "function": "heartbeat",
+            "line": 98
+          },
+          {
+            "module": "automatic.py",
+            "function": "_tick",
+            "line": 128
+          },
+          {
+            "module": "automatic.py",
+            "function": "tick",
+            "line": 102
+          },
+          {
+            "module": "automatic.py",
+            "function": "run",
+            "line": 216
+          },
+          {
+            "module": "automatic.py",
+            "function": "_run",
+            "line": 225
+          }
+        ]
+      },
+      {
+        "waiter": "copilot-detector",
+        "owner": "copilot-investigator",
+        "wait_seconds": 0.406,
+        "owner_hold_seconds": 0.437,
+        "owner_frames": [
+          {
+            "module": "incident_store.py",
+            "function": "transaction",
+            "line": 114
+          },
+          {
+            "module": "automatic.py",
+            "function": "heartbeat",
+            "line": 98
+          },
+          {
+            "module": "automatic.py",
+            "function": "_tick",
+            "line": 128
+          },
+          {
+            "module": "automatic.py",
+            "function": "tick",
+            "line": 102
+          },
+          {
+            "module": "automatic.py",
+            "function": "run",
+            "line": 216
+          },
+          {
+            "module": "automatic.py",
+            "function": "_run",
+            "line": 225
+          }
+        ]
+      }
+    ],
+    "observed_owner_operations": [
+      "detector status synchronous FULL commit",
+      "worker idle heartbeat synchronous FULL commit"
+    ],
+    "terminal_20_second_poll_failure_reproduced": false,
+    "correction": "coalesce identical statuses; immediately publish correctness changes; safe owner and shutdown diagnostics",
+    "deadlock_or_starvation_established": false
+  },
+  "windows314": {
+    "child_failure": "90_second_subprocess_timeout",
+    "diagnostic_prefix": "020",
+    "earlier_error_test": "test_signal_during_delayed_snapshot_retains_exception_through_report",
+    "last_printed_test": "test_worker_operational_failures_identify_stage_without_model_replay",
+    "historical_test_exception": null,
+    "historical_traceback_present": false,
+    "historical_reliability_json_present": false,
+    "correction": "immediate traceback and append-only progress journal, preserved and sanitized after timeout",
+    "original_test_exception_resolved": false
+  },
+  "unchanged_limits": {
+    "store_wait_seconds": 0.4,
+    "application_poll_seconds": 20,
+    "child_timeout_seconds": 90,
+    "ci_jobs": 14,
+    "whole_test_retries": false,
+    "model_replay": false,
+    "windows_support_retained": true
+  },
+  "changed_status_refresh": {
+    "detector_identical_seconds": 1,
+    "worker_identical_seconds": "min(1, investigation_timeout / 3)",
+    "immediate_changes": [
+      "epoch",
+      "observation status",
+      "reset count",
+      "error count",
+      "signal loss",
+      "worker state",
+      "post-claim idle transition"
+    ],
+    "failed_writes_cached": false
+  },
+  "baseline_wheel": {
+    "artifact": ".runtime/phase10-ci-correction/dist/postmortem_copilot-0.9.0b1-py3-none-any.whl",
+    "sha256": "082709368f10fba46d88ae27240bac0371461e15d50202ac35e9a1867a484eaa",
+    "sdk_matches_origin_main": true
+  },
+  "baseline_probes": [
+    {
+      "artifact": ".runtime/main-ci-correction/linux-baseline-probe.json",
+      "sha256": "d34df0a7df2834554915953267560a40887418840d80bb1d12d79d781f2a787d",
+      "python": "3.11.15 (main, May  6 2026, 18:19:12) [GCC 15.2.0]",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "complete": null,
+      "recovered_mutex_failures": 0
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native-baseline-probe.json",
+      "sha256": "1a17b594bd3d57677eb6eb074766a528684eb0e0df4bb5f43ad39144df050282",
+      "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "complete": null,
+      "recovered_mutex_failures": 0
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/exact311-baseline.json",
+      "sha256": "71a5769eeb5fa2c5136a82d10cdd4c80bf7000367c55ab4732a3e523b8e562eb",
+      "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "complete": null,
+      "recovered_mutex_failures": 6
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/exact314-baseline.json",
+      "sha256": "28be4d9dff6401019da90d7fbd70bdd28a1a7e410bad4595b94216cb3ffb3839",
+      "python": "3.14.11 (tags/v3.14.11:28de0e3, Dec  8 2026, 12:52:58) [MSC v.1944 64 bit (AMD64)]",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "complete": null,
+      "recovered_mutex_failures": 0
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native311-baseline-journal.json",
+      "sha256": "2f31b88a6cef3694a511e64de75b3fb4d0f8ca0c719e3003261411b8d4d6685e",
+      "python": "3.11.9",
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "complete": true,
+      "recovered_mutex_failures": 0
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native314-baseline-full.json",
+      "sha256": "23cf9c6d9a010694010936d4fed1a561993bc79f5cc532e5ca7e060bd05e1689",
+      "python": "3.14.11",
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "complete": true,
+      "recovered_mutex_failures": 0
+    }
+  ],
+  "statement_count_comparisons": [
+    {
+      "artifact": ".runtime/main-ci-correction/linux311-status-before.json",
+      "sha256": "ec5668068d7a6c1366a7de17edc44326e88e4bfaf5d13cd423ec7b609226332d",
+      "python": "3.11.15",
+      "platform": "linux",
+      "polls": 21,
+      "logical_poll_interval_seconds": 0.02,
+      "detector_commits": 21,
+      "idle_heartbeat_commits": 21,
+      "seconds": 0.031619676999980584
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native311-status-before.json",
+      "sha256": "7c5a6337193b6d65ee393fe308db1ff7f5ff63e00b04079a1969caef9ef4579a",
+      "python": "3.11.9",
+      "platform": "win32",
+      "polls": 21,
+      "logical_poll_interval_seconds": 0.02,
+      "detector_commits": 21,
+      "idle_heartbeat_commits": 21,
+      "seconds": 0.39000000013038516
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native314-status-before.json",
+      "sha256": "504db15de9cbbc865390b71f11a4e1bcc28cf49c6a88ac6dd75a76482cf715ed",
+      "python": "3.14.11",
+      "platform": "win32",
+      "polls": 21,
+      "logical_poll_interval_seconds": 0.02,
+      "detector_commits": 21,
+      "idle_heartbeat_commits": 21,
+      "seconds": 0.7723840000107884
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/linux311-status-after.json",
+      "sha256": "3c8ad4bc625e45a370d4a406baa763519f53b6547c280a4ae9505406fa73093e",
+      "python": "3.11.15",
+      "platform": "linux",
+      "polls": 21,
+      "logical_poll_interval_seconds": 0.02,
+      "detector_commits": 1,
+      "idle_heartbeat_commits": 1,
+      "seconds": 0.013863649000995792
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native311-status-after.json",
+      "sha256": "bc6c6632874c14f1d9d1f1ce41e5480818f3de693949f9197259b470ecf405fe",
+      "python": "3.11.9",
+      "platform": "win32",
+      "polls": 21,
+      "logical_poll_interval_seconds": 0.02,
+      "detector_commits": 1,
+      "idle_heartbeat_commits": 1,
+      "seconds": 0.0470000000204891
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native314-status-after.json",
+      "sha256": "3fbd25a7aeac14694d7c09a3731c6cf494236bcfb01bd9eee8e71ce47dcf9414",
+      "python": "3.14.11",
+      "platform": "win32",
+      "polls": 21,
+      "logical_poll_interval_seconds": 0.02,
+      "detector_commits": 1,
+      "idle_heartbeat_commits": 1,
+      "seconds": 0.261742299888283
+    }
+  ],
+  "regressions": [
+    {
+      "artifact": ".runtime/main-ci-correction/guarded311-accepted.json",
+      "sha256": "2ff9ba0a7280501392bd534af4d97af1649ef9aad6b50a2cbf911fe2420acb00",
+      "python": "3.11.15",
+      "discovered": 723,
+      "executed": 723,
+      "passed": 723,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 95.320349,
+      "groups": {
+        "eval": 692,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 29,
+      "guarded_posix_spawns": 0,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/guarded314-accepted.json",
+      "sha256": "03b995597aa172334426ae5b885d53ee951882611139baee104c40a7484304ee",
+      "python": "3.14.4",
+      "discovered": 723,
+      "executed": 723,
+      "passed": 723,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 95.509855,
+      "groups": {
+        "eval": 692,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 29,
+      "guarded_posix_spawns": 7,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    }
+  ],
+  "test_inventory": {
+    "existing_test_methods": 718,
+    "current_test_methods": 723,
+    "removed": [],
+    "added": [
+      [
+        "eval/tests/test_acceptance_diagnostics.py",
+        "AcceptanceDiagnosticsTests",
+        "test_complete_reliability_report_requires_every_case_to_stop"
+      ],
+      [
+        "eval/tests/test_acceptance_diagnostics.py",
+        "AcceptanceDiagnosticsTests",
+        "test_prior_error_is_checkpointed_before_later_case_times_out"
+      ],
+      [
+        "eval/tests/test_release_reliability.py",
+        "ReleaseReliabilityTests",
+        "test_detector_status_coalesces_only_unchanged_polls"
+      ],
+      [
+        "eval/tests/test_release_reliability.py",
+        "ReleaseReliabilityTests",
+        "test_idle_heartbeat_refresh_and_post_claim_transition_remain_durable"
+      ],
+      [
+        "eval/tests/test_release_reliability.py",
+        "ReleaseReliabilityTests",
+        "test_mutex_owner_and_failed_shutdown_are_visible_then_recover"
+      ]
+    ]
+  },
+  "final_harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+  "final_acceptances": [
+    {
+      "artifact": ".runtime/main-ci-correction/linux311-final-acceptance0.json",
+      "sha256": "5e4f162ba66b476fe62a28a5802d51144ba3ea5e2350cb86549121644ab870a4",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+      "final_harness": true,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 133,
+        "concurrent_requests": 116,
+        "maximum_request_seconds": 0.003288946987595409,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 62,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 44,
+        "budget": 524288,
+        "persisted_bytes": 316556
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/linux311-final-acceptance1.json",
+      "sha256": "377f81d408199f215178a2988320f3dea83b3504ea6af8c9a4cfe9575872aeb8",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+      "final_harness": true,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 107,
+        "concurrent_requests": 90,
+        "maximum_request_seconds": 0.0026296200085198507,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 61,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 43,
+        "budget": 524288,
+        "persisted_bytes": 312668
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/linux314-acceptance0.json",
+      "sha256": "8af72d96bcf438877806e0dd5a1a9a3d2d96497e17a851c553e5aaecf53e68e7",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.4",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+      "final_harness": true,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 75,
+        "concurrent_requests": 58,
+        "maximum_request_seconds": 0.0016905479860724881,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 61,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 43,
+        "budget": 524288,
+        "persisted_bytes": 312713
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/linux314-acceptance1.json",
+      "sha256": "9445b234f7881b285b443043e1486a18c44d19eab1636b48a97c8673378d89e8",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.4",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+      "final_harness": true,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 77,
+        "concurrent_requests": 60,
+        "maximum_request_seconds": 0.0017880060040624812,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 61,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 43,
+        "budget": 524288,
+        "persisted_bytes": 312693
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/linux314-acceptance2.json",
+      "sha256": "4fba976321da1d551f35bcd970469ce5605acc886d73389db5099f610080f56c",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.4",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+      "final_harness": true,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 84,
+        "concurrent_requests": 67,
+        "maximum_request_seconds": 0.01013689699175302,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 62,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 44,
+        "budget": 524288,
+        "persisted_bytes": 316553
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native311-final-acceptance0.json",
+      "sha256": "c3684f24cfb5d5f1804e47ffd1a25b2101a72a227d989c6184416fd619fe549c",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.9",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+      "final_harness": true,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 84,
+        "concurrent_requests": 67,
+        "maximum_request_seconds": 0.01500000013038516,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 58,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 40,
+        "budget": 524288,
+        "persisted_bytes": 299801
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native311-final-acceptance1.json",
+      "sha256": "910b8cad787fae73d7ca41f1ef4908db11e9fc5a4f22ca6a0b8c7cfcfc69d0b8",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.9",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+      "final_harness": true,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 75,
+        "concurrent_requests": 58,
+        "maximum_request_seconds": 0.015999999828636646,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 55,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 37,
+        "budget": 524288,
+        "persisted_bytes": 288271
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native314-final-acceptance0.json",
+      "sha256": "f76e6e090d4fb27c721d1b71e3ec6482c43aab4460cb869a0eab0de473513e7a",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.11",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+      "final_harness": true,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 100,
+        "concurrent_requests": 83,
+        "maximum_request_seconds": 0.0045288000255823135,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 56,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 38,
+        "budget": 524288,
+        "persisted_bytes": 293243
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native314-final-acceptance1.json",
+      "sha256": "fa155e19669b7ff4c22d1e44924bfe1767bfcdbf6fdd9468dbc8f72106b40105",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.11",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+      "final_harness": true,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 78,
+        "concurrent_requests": 61,
+        "maximum_request_seconds": 0.007331999950110912,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 54,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 36,
+        "budget": 524288,
+        "persisted_bytes": 285464
+      }
+    }
+  ],
+  "earlier_acceptances": [
+    {
+      "artifact": ".runtime/main-ci-correction/linux311-acceptance0.json",
+      "sha256": "38a21859ffe6283bd07728ee097ef4e2ec128b6215d3b2d740fa242d9309a1a3",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "6534d86ef681ba331e72fa3fcf98eaf05e8b1a1a1d6bb05f085d07a6a18cfc85",
+      "final_harness": false,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 131,
+        "concurrent_requests": 114,
+        "maximum_request_seconds": 0.0023313929996220395,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 61,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 43,
+        "budget": 524288,
+        "persisted_bytes": 312700
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/linux311-acceptance1.json",
+      "sha256": "ba1753471d032c5aef25c2edaf3d2766aae35f61a1938a9b34a1c6e87d9913a9",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "6534d86ef681ba331e72fa3fcf98eaf05e8b1a1a1d6bb05f085d07a6a18cfc85",
+      "final_harness": false,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 153,
+        "concurrent_requests": 136,
+        "maximum_request_seconds": 0.011730740996426903,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 61,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 43,
+        "budget": 524288,
+        "persisted_bytes": 312673
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/linux311-acceptance2.json",
+      "sha256": "84a1dda05a66be84738febde5c0b40dc372e16e8c0d008c7f8a458c215360493",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "6534d86ef681ba331e72fa3fcf98eaf05e8b1a1a1d6bb05f085d07a6a18cfc85",
+      "final_harness": false,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 103,
+        "concurrent_requests": 86,
+        "maximum_request_seconds": 0.002168113991501741,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 61,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 43,
+        "budget": 524288,
+        "persisted_bytes": 312718
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native311-acceptance0.json",
+      "sha256": "3603a2f548ff55ab3490e93a620f9fe62076fc14b813c3270a4ad15ddd1c5903",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.9",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": null,
+      "final_harness": false,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 76,
+        "concurrent_requests": 59,
+        "maximum_request_seconds": 0.01600000006146729,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 56,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 38,
+        "budget": 524288,
+        "persisted_bytes": 292116
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native311-acceptance1.json",
+      "sha256": "61c9a5d20c793c7ee26eaef696c67c62c5eec16fc3168ee195178a07a64d7dcf",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.9",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": null,
+      "final_harness": false,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 80,
+        "concurrent_requests": 63,
+        "maximum_request_seconds": 0.01600000006146729,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 61,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 43,
+        "budget": 524288,
+        "persisted_bytes": 312179
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native311-acceptance2.json",
+      "sha256": "b327a236d91daca07c098f8a68387ae70e8e0a60430f5835edfeec075a870b0d",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.9",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "6534d86ef681ba331e72fa3fcf98eaf05e8b1a1a1d6bb05f085d07a6a18cfc85",
+      "final_harness": false,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 101,
+        "concurrent_requests": 84,
+        "maximum_request_seconds": 0.01600000006146729,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 56,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 38,
+        "budget": 524288,
+        "persisted_bytes": 292129
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native314-acceptance0.json",
+      "sha256": "08fb6e99831f8886a7278fe1af6d2f364c0d1db55b86c47e634ebec2e90ab2b0",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.11",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": null,
+      "final_harness": false,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 75,
+        "concurrent_requests": 58,
+        "maximum_request_seconds": 0.0017438000068068504,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 61,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 43,
+        "budget": 524288,
+        "persisted_bytes": 312690
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native314-acceptance1.json",
+      "sha256": "e13b3bd55835f060693b873d01062f8775f98796fdf76255eea2ca6a058c577b",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.11",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "6534d86ef681ba331e72fa3fcf98eaf05e8b1a1a1d6bb05f085d07a6a18cfc85",
+      "final_harness": false,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 95,
+        "concurrent_requests": 78,
+        "maximum_request_seconds": 0.004003799986094236,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 55,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 37,
+        "budget": 524288,
+        "persisted_bytes": 289409
+      }
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native314-acceptance2.json",
+      "sha256": "edf1d5b35ac40cdc465c196c786da694d9078de90f2955fe8d4164d7c5def15e",
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.11",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "tests": 51,
+      "complete": true,
+      "failures": 0,
+      "errors": 0,
+      "harness_sha256": "6534d86ef681ba331e72fa3fcf98eaf05e8b1a1a1d6bb05f085d07a6a18cfc85",
+      "final_harness": false,
+      "real_provider_requests": 0,
+      "flask_management_busy_reads": 0,
+      "fastapi_management_busy_reads": 0,
+      "measurements": {
+        "total_requests": 90,
+        "concurrent_requests": 73,
+        "maximum_request_seconds": 0.0023307001683861017,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 55,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 37,
+        "budget": 524288,
+        "persisted_bytes": 289396
+      }
+    }
+  ],
+  "final_focused_stress": [
+    {
+      "artifact": ".runtime/main-ci-correction/linux311-final-focused20.json",
+      "sha256": "5fa86b31ed1e2190a51d60a5e826e0138d32b88cf889a134d09f5535fb664b78",
+      "tests": 120,
+      "expected_tests": 120,
+      "complete": true,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.11.15",
+      "harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+      "final_harness": true
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/linux314-focused20.json",
+      "sha256": "67f46a966912baad4c75c359830fe4b76b7d9fd606ed1e5592bccbd997835af4",
+      "tests": 120,
+      "expected_tests": 120,
+      "complete": true,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.14.4",
+      "harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+      "final_harness": true
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native311-final-focused20.json",
+      "sha256": "8506b2bc96715d801930cad3768fd84bca1face78341d6337327e42faf18f11d",
+      "tests": 120,
+      "expected_tests": 120,
+      "complete": true,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.11.9",
+      "harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+      "final_harness": true
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native314-final-focused20.json",
+      "sha256": "4c330ec709c6f30dab0780d20df20cd5bde1e35c8cf137d52fd36b3504b762c8",
+      "tests": 120,
+      "expected_tests": 120,
+      "complete": true,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.14.11",
+      "harness_sha256": "8878947bdfaf15bf939e5572d419fb045fd62e43c7a97988b2c931d2221f1609",
+      "final_harness": true
+    }
+  ],
+  "earlier_focused_stress": [
+    {
+      "artifact": ".runtime/main-ci-correction/linux311-focused20.json",
+      "sha256": "08ca7663cc0b048ff7189d83873f70e27ed6d3b2a2529ecee4b39007e9b393d5",
+      "tests": 120,
+      "expected_tests": 120,
+      "complete": true,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.11.15",
+      "harness_sha256": "f676e22f1ba37de9e2043e59986e7d269f48aa6407544d9b139da5e04a0b77fb",
+      "final_harness": false
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native311-focused20.json",
+      "sha256": "2d5225804af84769c0700d1f56810c226304f36657d5413c517bfb3dd9538a6a",
+      "tests": 120,
+      "expected_tests": 120,
+      "complete": true,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.11.9",
+      "harness_sha256": "6534d86ef681ba331e72fa3fcf98eaf05e8b1a1a1d6bb05f085d07a6a18cfc85",
+      "final_harness": false
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native314-focused20.json",
+      "sha256": "610c2cd71722e62b039a3b86e7f7a8e402ba6f800d7280692fd2043f9f3d9bcf",
+      "tests": 120,
+      "expected_tests": 120,
+      "complete": true,
+      "errors": 0,
+      "failures": 0,
+      "python": "3.14.11",
+      "harness_sha256": "6534d86ef681ba331e72fa3fcf98eaf05e8b1a1a1d6bb05f085d07a6a18cfc85",
+      "final_harness": false
+    }
+  ],
+  "retained_unsuccessful_local_executions": [
+    {
+      "artifact": ".runtime/main-ci-correction/native311-baseline-full.json",
+      "classification": "new diagnostic harness failure",
+      "tests_started": 10,
+      "completed": 9,
+      "sdk_test_errors": 0,
+      "cause": "atomic checkpoint replace raised WinError 5 on UNC share",
+      "subsequent_correction": "append-only progress journal"
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/apps314",
+      "classification": "environment setup failure",
+      "cause": "local Python 3.14 lacks ensurepip"
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/linux314-bootstrap-install.log",
+      "classification": "environment setup failure",
+      "cause": "existing 3.14 environment lacks pip; corrected by supported pip --python bootstrap"
+    }
+  ],
+  "distribution": [
+    {
+      "file": "postmortem_copilot-0.9.0b1-py3-none-any.whl",
+      "bytes": 183660,
+      "sha256": "c15f2abacfa6a12e3032bfca3700397f4434480fba1b31fbf7b8421585448d7d",
+      "members": 59,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    },
+    {
+      "file": "postmortem_copilot-0.9.0b1.tar.gz",
+      "bytes": 177637,
+      "sha256": "2aef3a2af41d20bcf0d4b0e061c10a131c6001cbd0496887aa722a10dc401b9e",
+      "members": 80,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    }
+  ],
+  "wheel_source_match": {
+    "sdk_python_files": 52,
+    "wheel_matches_worktree": true,
+    "mismatches": []
+  },
+  "preservation": {
+    "checked_historical_files": 10864,
+    "changed_or_missing_files": [],
+    "original_worktree_status_unchanged": true
+  },
+  "recommendation": {
+    "status": "release_on_hold",
+    "scope": "continue full cross-platform qualification",
+    "linux_first_beta": "technically feasible as a separate approved scope; not recommended as an unproven platform-specific workaround",
+    "remaining_blockers": [
+      "Windows 3.14 historical test exception cannot be reconstructed from lost diagnostics",
+      "at least two complete successful 14-job hosted acceptance runs on the same corrected revision, with every further failure investigated"
+    ],
+    "published": false,
+    "pushed": false,
+    "merged": false,
+    "real_provider_requests": 0
+  },
+  "reviewed_files": [
+    "src/postmortem_copilot/_storage_lock.py",
+    "src/postmortem_copilot/_operation_error.py",
+    "src/postmortem_copilot/automatic.py",
+    "examples/standalone/flask_app.py",
+    "examples/standalone/fastapi_app.py",
+    "scripts/release/installed_acceptance.py",
+    "eval/tests/test_release_reliability.py",
+    "eval/tests/test_acceptance_diagnostics.py",
+    "docs/main-ci-reliability.md",
+    "docs/main-ci-reliability-results.json"
+  ],
+  "native_error_path_regressions": [
+    {
+      "artifact": ".runtime/main-ci-correction/native311-diagnostics-final.json",
+      "python": "311",
+      "tests": 4,
+      "returncode": 0
+    },
+    {
+      "artifact": ".runtime/main-ci-correction/native314-diagnostics-final.json",
+      "python": "314",
+      "tests": 4,
+      "returncode": 0
+    }
+  ],
+  "distribution_metadata_twine_check": "passed"
+}

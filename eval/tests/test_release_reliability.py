@@ -5,8 +5,10 @@ import asyncio
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing,ExitStack
 from dataclasses import replace
+import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import runpy
@@ -30,6 +32,56 @@ from postmortem_copilot.recorder import Recorder, RecorderSettings, database, in
 from postmortem_copilot.recorder_provider import RecorderProvider
 
 MEASUREMENTS = {}
+
+
+class CheckpointResult(unittest.TextTestResult):
+    """Preserve completed errors even if a later case exceeds the child deadline."""
+    def __init__(self,*args,report,expected,**kwargs):
+        super().__init__(*args,**kwargs)
+        self.report=Path(report);self.partial=self.report.with_suffix('.progress.jsonl')
+        if self.report.exists() or self.partial.exists():raise FileExistsError('reliability reports must be new')
+        with self.partial.open('x',encoding='utf-8'):pass
+        self.expected=expected;self.active=None;self.completed=[]
+        self.harness_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+
+    def snapshot(self,complete=False,measurements=False):
+        data=dict(tests=self.testsRun,expected_tests=self.expected,complete=complete,active_test=self.active,
+            completed_test_ids=list(self.completed),failures=len(self.failures),errors=len(self.errors),skipped=len(self.skipped),
+            python=sys.version.split()[0],installed=True,real_provider_requests=0,
+            harness_sha256=self.harness_sha256,
+            failed_test_ids=[t.id() for t,_ in self.failures+self.errors],
+            failure_details=[dict(test_id=t.id(),traceback=text) for t,text in self.failures+self.errors])
+        if measurements:data['measurements']=MEASUREMENTS
+        return data
+
+    def checkpoint(self,measurements=False):
+        # No replacement of an open/scanned destination on Windows or UNC paths.
+        # A killed writer can leave one incomplete line; prior records survive.
+        with self.partial.open('a',encoding='utf-8') as out:json.dump(self.snapshot(measurements=measurements or bool(self.errors or self.failures)),out);out.write('\n')
+
+    def startTest(self,test):
+        super().startTest(test);self.active=test.id();self.checkpoint()
+
+    def stopTest(self,test):
+        self.completed.append(test.id());self.active=None;super().stopTest(test);self.checkpoint()
+
+    def addError(self,test,error):
+        super().addError(test,error)
+        self.stream.writeln(self.errors[-1][1]);self.stream.flush();self.checkpoint(measurements=True)
+
+    def addFailure(self,test,error):
+        super().addFailure(test,error)
+        self.stream.writeln(self.failures[-1][1]);self.stream.flush();self.checkpoint(measurements=True)
+
+    def addSubTest(self,test,subtest,error):
+        super().addSubTest(test,subtest,error)
+        if error is not None:
+            self.stream.writeln(self._exc_info_to_string(error,subtest));self.stream.flush();self.checkpoint(measurements=True)
+
+    def stopTestRun(self):
+        complete=sys.exc_info()[0] is None and self.active is None and len(self.completed)==self.expected
+        with self.report.open('x',encoding='utf-8') as out:json.dump(self.snapshot(complete,True),out,indent=2);out.write('\n')
+        super().stopTestRun()
 
 
 def exception_journey(cp,row,admissions,queued,barriers,provider_calls,expected):
@@ -860,6 +912,79 @@ class ReleaseReliabilityTests(unittest.TestCase):
                 finally:cursor.close()
         finally:release.set();thread.join(2);self.assertFalse(thread.is_alive())
 
+    def test_detector_status_coalesces_only_unchanged_polls(self):
+        cp=self.copilot();now=time.time();monotonic=[100.0]
+        auto=AutomaticLifecycle(cp,settings(),clock=lambda:now,embedded_worker=False);cp.automatic=auto
+        original=auto.store._status;writes=[]
+        def status(db,key,body):
+            writes.append((key,dict(body)));return original(db,key,body)
+        with patch('postmortem_copilot.automatic.time',SimpleNamespace(monotonic=lambda:monotonic[0])),patch.object(auto.store,'_status',side_effect=status):
+            auto.tick()
+            for _ in range(20):monotonic[0]+=.02;auto.tick()
+            self.assertEqual(len(writes),1)
+            auto.signal_drops+=1;auto.tick()
+            self.assertEqual(writes[-1][1]['signal_drops'],1);self.assertEqual(len(writes),2)
+            auto.errors+=1;auto.tick()
+            self.assertEqual(writes[-1][1]['errors'],1);self.assertEqual(len(writes),3)
+            monotonic[0]+=1.01;auto.tick();self.assertEqual(len(writes),4)
+            counters=dict(cp.stats()['request_counters'],epoch='changed-epoch')
+            with patch.object(cp,'stats',return_value={'request_counters':counters}):auto.tick()
+            self.assertEqual(len(writes),5);self.assertEqual(writes[-1][1]['epoch'],'changed-epoch')
+        self.assertEqual(auto.store.status()['metadata']['detector']['epoch'],'changed-epoch')
+        MEASUREMENTS['status_coalescing']={'unchanged_polls':21,'unchanged_status_commits':1,'immediate_loss_error_epoch_updates':True,'periodic_refresh':True}
+
+    def test_idle_heartbeat_refresh_and_post_claim_transition_remain_durable(self):
+        cp=self.copilot();now=time.time();monotonic=[100.0]
+        auto=AutomaticLifecycle(cp,settings(max_result_bytes=524288),clock=lambda:now,embedded_worker=False)
+        auto.offer('explicit');auto.tick();row=auto.store.list()[0];now+=1;auto.store.advance(row['id'],now)
+        worker=AutomaticWorker(auto.store,auto.config,auto.settings,clock=lambda:now);worker.acquire();self.addCleanup(worker.close)
+        original=auto.store._status;writes=[]
+        def status(db,key,body):
+            writes.append(body['recorded_state']);return original(db,key,body)
+        with patch('postmortem_copilot.automatic.time',SimpleNamespace(monotonic=lambda:monotonic[0])),patch.object(auto.store,'_status',side_effect=status):
+            for _ in range(20):worker.heartbeat('idle');monotonic[0]+=.02
+            self.assertEqual(writes,['idle'])
+            monotonic[0]+=1.01
+            with patch.object(auto.store,'transaction',side_effect=OSError('private storage detail')):
+                with self.assertRaises(OSError):worker.heartbeat('idle')
+            worker.heartbeat('idle');self.assertEqual(writes,['idle','idle'])
+            self.assertTrue(asyncio.run(worker.tick()))
+            self.assertEqual(writes,['idle','idle','investigating'])
+            self.assertEqual(auto.store.status()['metadata']['worker']['recorded_state'],'investigating')
+            self.assertFalse(asyncio.run(worker.tick()))
+            self.assertEqual(writes,['idle','idle','investigating','idle'])
+            self.assertEqual(auto.store.status()['metadata']['worker']['recorded_state'],'idle')
+        self.assertEqual(auto.store.get(row['id'])['attempts'],1)
+
+    def test_mutex_owner_and_failed_shutdown_are_visible_then_recover(self):
+        from postmortem_copilot._storage_lock import serialized
+        cp=self.copilot();auto=AutomaticLifecycle(cp,settings(),embedded_worker=False);cp.automatic=auto
+        entered=threading.Event();release=threading.Event();errors=[]
+        def holder():
+            try:
+                with auto.store.transaction() as db:
+                    auto.store._status(db,'test',{'safe':True});entered.set()
+                    if not release.wait(3):raise AssertionError('controlled storage gate expired')
+            except BaseException as error:errors.append(type(error).__name__)
+        thread=threading.Thread(target=holder,name='copilot-detector');thread.start();self.assertTrue(entered.wait(1))
+        try:
+            with self.assertRaises(sqlite3.OperationalError) as raised:cp.incidents()
+            failure=operational_failure(raised.exception,'management_read')
+            self.assertEqual(failure['storage_origin'],'sdk_mutex')
+            self.assertEqual(failure['lock_owner']['role'],'copilot-detector')
+            self.assertGreaterEqual(failure['lock_owner']['held_seconds'],.35)
+            self.assertTrue(any(f['function']=='transaction' for f in failure['lock_owner']['acquisition_frames']))
+            self.assertFalse(cp.close());self.assertTrue(cp.recorder._thread.is_alive())
+            self.assertEqual(auto.shutdown_failures[0]['phase'],'drain')
+            self.assertEqual(auto.shutdown_failures[0]['failure']['storage_origin'],'sdk_mutex')
+            self.assertNotIn(str(self.path),json.dumps(failure))
+        finally:release.set();thread.join(2);self.assertFalse(thread.is_alive())
+        self.assertEqual(errors,[]);self.assertTrue(cp.close());self.assertEqual(auto.shutdown_failures,[])
+        self.assertFalse(cp.recorder._thread.is_alive())
+        with serialized(auto.store._mutex,time.monotonic()+.1):
+            with serialized(auto.store._mutex,time.monotonic()+.1):self.assertEqual(auto.store.list(),[])
+        with Copilot('continuous-api',self.path) as reopened:self.assertTrue(reopened.flush())
+
     def test_capture_job_is_not_visible_before_recorder_barrier_acknowledgement(self):
         self.capture_barrier_case()
 
@@ -1226,7 +1351,7 @@ if __name__=='__main__':
     assert Path(postmortem_copilot.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
     import runpy
     runpy.run_path(str(Path(__file__).with_name('offline_network.py')))['install']()
-    result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(ReleaseReliabilityTests))
-    with args.report.open('x') as out:
-        json.dump({'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skipped':len(result.skipped),'python':sys.version.split()[0],'installed':True,'real_provider_requests':0,'failed_test_ids':[test.id() for test,_ in result.failures+result.errors],'failure_details':[{'test_id':test.id(),'traceback':trace} for test,trace in result.failures+result.errors],'measurements':MEASUREMENTS},out,indent=2);out.write('\n')
+    suite=unittest.defaultTestLoader.loadTestsFromTestCase(ReleaseReliabilityTests)
+    factory=lambda *a,**kw:CheckpointResult(*a,report=args.report,expected=suite.countTestCases(),**kw)
+    result=unittest.TextTestRunner(verbosity=2,resultclass=factory).run(suite)
     raise SystemExit(not result.wasSuccessful())

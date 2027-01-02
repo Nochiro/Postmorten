@@ -78,8 +78,19 @@ def main():
         assert cp.flush()
         draft = result['draft']
         incident_id = record['id']
+    except Exception as error:
+        from postmortem_copilot.automatic import operational_failure
+        print(json.dumps({'application_failure':operational_failure(error,'standalone_application')}),file=sys.stderr)
+        raise
     finally:
-        assert cp.close(), 'graceful shutdown did not complete'
+        closed=cp.close()
+        if not closed:
+            auto=cp.automatic
+            print(json.dumps({'shutdown_failures':auto.shutdown_failures if auto else [],
+                'monitor_alive':bool(auto and auto.thread and auto.thread.is_alive()),
+                'worker_alive':bool(auto and auto.worker and auto.worker.thread and auto.worker.thread.is_alive()),
+                'recorder_alive':cp.stats()['writer_alive']}),file=sys.stderr)
+        assert closed, 'graceful shutdown did not complete'
     with Copilot('standalone-api', storage) as reopened:
         reopened.enable_automatic_investigation(settings, embedded_worker=False)
         assert reopened.incident(incident_id)['result']['draft'] == draft
