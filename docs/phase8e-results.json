@@ -1,0 +1,1275 @@
+{
+  "phase": "8E",
+  "date": "2026-12-30",
+  "branch": "dev/phase8e",
+  "phase8d_checkpoint": "d24d86cda52f72e19a83b9c0f3886a9f66ca69fa",
+  "phase8d_checkpoint_files": 43,
+  "phase8e_committed": false,
+  "pushed": false,
+  "default_strategy": "fixed",
+  "verifier": "2.3",
+  "real_provider_requests": 0,
+  "new_model_requests": 0,
+  "paid_expenditure": 0,
+  "failure_mechanisms": [
+    {
+      "kind": "native_schema_rejection",
+      "evidence": "B07 fixed: evidence-ID enum rejection and two finalization rejections; B04 fixed: evidence-ID enum rejection. B07 final text exceeded the 300-character constraint (316).",
+      "disposition": "Strict references and one correction retained. Native final contribution now has one optional hypothesis and up to three follow-ups; upstream correlation/hypothesis schemas remain strict and unchanged."
+    },
+    {
+      "kind": "uncertain_provider_response",
+      "evidence": "B05 fixed attempt 238 and B09 fixed attempt 241 have no HTTP outcome.",
+      "disposition": "No retry or acknowledgement in Phase 8E. Deterministic delivery is independent; native availability is not claimed fixed."
+    },
+    {
+      "kind": "invalid_model_content",
+      "evidence": "B05/B09 agentic fabricated planning references. Six narrative explanations quarantined; nine retained as unproven proposals.",
+      "disposition": "Existing rejection, authorization and completion logic preserved."
+    },
+    {
+      "kind": "finite_action_grammar",
+      "evidence": "25/31 Phase 8D follow-up/missing-evidence proposals rejected, including unsupported imperative forms.",
+      "disposition": "Grammar not relaxed to change labels. New native prompt requests the existing accepted imperative forms; live effectiveness unvalidated."
+    },
+    {
+      "kind": "assembly_status_coupling",
+      "evidence": "report_construction.incomplete combines fact omissions, rejected text and absent explanations; eight factual reports already existed despite eight partial outcomes.",
+      "disposition": "Additive report_status axes separate assembly, evidence, contribution, investigation, verification and human approval."
+    },
+    {
+      "kind": "automatic_report_loss",
+      "evidence": "AutomaticWorker previously raised on any result.error and discarded a usable verified partial report.",
+      "disposition": "Persist partial report with failed job and duplicate-call risk; no automatic replay."
+    }
+  ],
+  "status_contract": {
+    "schema_version": "1.0",
+    "field": "report_status",
+    "axes": [
+      "assembly",
+      "evidence_collection",
+      "model_contribution",
+      "investigation",
+      "verification",
+      "human_approval"
+    ],
+    "completion_promotion": false,
+    "assembly_success_requires": "All required headings and retained facts fit the response bound; missing/rejected model content does not prevent assembly.",
+    "collection_complete_scope": "Configured acquired sources only, never complete traffic.",
+    "verification_results": "Current counts/version/outcome in report_status.verification and claim_verification; report text points to them to avoid self-referential count claims.",
+    "approval_authority": "Always requires human review; this metadata never grants approval."
+  },
+  "native_contract": {
+    "schema": "ReportContribution",
+    "fields": [
+      "hypothesis",
+      "fact_ids",
+      "follow_up"
+    ],
+    "hypothesis_max_characters": 400,
+    "prompt_hypothesis_target_characters": 240,
+    "max_hypotheses": 1,
+    "follow_up_max_items": 3,
+    "follow_up_max_characters": 160,
+    "prompt_follow_up_target_characters": 120,
+    "abstention": "hypothesis=null, fact_ids=[]",
+    "old_max_prose_characters": 2180,
+    "new_max_prose_characters": 880,
+    "literal_fact_reference_enum_preserved": true,
+    "output_budget_increased": false,
+    "legacy_grounded_narrative_and_custom_executors_retained": true,
+    "live_reliability_improvement_established": false
+  },
+  "offline_replay": {
+    "mode": "offline_report_reassembly",
+    "real_model_requests": 0,
+    "tool_calls": 0,
+    "paid_expenditure": 0,
+    "historical_classifications_changed": false,
+    "independent_human_scores": null,
+    "cases": [
+      {
+        "case": "case-007",
+        "strategy": "agentic",
+        "source": ".runtime/phase8d-live-20261230/39895bf345ab-case-007-agentic-0-validation-attempt-1.json",
+        "source_sha256": "6a49e947d8f5e6c74766855b630a907ca04912f0146fc461674485e58a5cb84e",
+        "historical_outcome": "partial",
+        "reassembled_outcome": "partial",
+        "before_report_present": true,
+        "before_delivery_status": null,
+        "after_delivery_status": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 50,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "agent:Q15ef7bf12d9f",
+              "agent:Q19e78c08b77f",
+              "agent:Q3591b5caf1db",
+              "agent:Q394c85e15143",
+              "agent:Q400e965aa8a2",
+              "agent:Q446015ba9f54",
+              "agent:Q56352346d52b",
+              "agent:Q60bf3b18efcf",
+              "agent:Q9f7ba1eff345",
+              "agent:Qb25c8507b4b6",
+              "agent:Qb8702d2b3db7",
+              "logs:service-8a3829c7b6f7",
+              "logs:service-cb4738f92915",
+              "topology"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "partially_validated",
+            "failure_code": null,
+            "accepted_hypotheses": 0,
+            "accepted_follow_up": 1,
+            "rejected": 8
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": "model_stop",
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 71,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 7,
+              "NOT_CHECKABLE": 29
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "facts_identical": true,
+        "facts_rendered": 50,
+        "facts_omitted": 0,
+        "before_attention": {
+          "available": 13,
+          "addressed": 13
+        },
+        "after_attention": {
+          "available": 13,
+          "addressed": 13
+        },
+        "original_accounting": {
+          "attempts": 2,
+          "charged_tokens": 8123,
+          "completion_tokens": 804,
+          "failed_attempts": 0,
+          "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+          "financial_expenditure": 0,
+          "input_tokens": 7319,
+          "known_total_tokens": 8123,
+          "model_seconds": 2.1998913288116455,
+          "quota": {
+            "daily_exhausted": false,
+            "observed_at": 1798642796.7482336,
+            "probe_once": false,
+            "remaining_requests": 98,
+            "remaining_tokens": 4213,
+            "request_limit": 100,
+            "requests_reset_at": 1798644524.7482336,
+            "retry_until": 0,
+            "token_limit": 8000,
+            "tokens_reset_at": 1798642825.1502335
+          },
+          "rate_wait_seconds": 30.63600754737854,
+          "reasoning_details_available": 2,
+          "reasoning_tokens_reported": 201,
+          "successful_http_calls": 2,
+          "unacknowledged_outcomes": 0,
+          "unknown_outcomes": 0,
+          "unknown_usage_reserved_tokens": 0
+        },
+        "new_model_requests": 0,
+        "new_tool_calls": 0,
+        "human_score": null
+      },
+      {
+        "case": "case-007",
+        "strategy": "fixed",
+        "source": ".runtime/phase8d-live-20261230/d7b0998edab8-case-007-fixed-0-validation-attempt-1.json",
+        "source_sha256": "b0e55d081ed7fa541293e2072b5402e85ea741b5ec0d634f49a4e66a820331f2",
+        "historical_outcome": "partial",
+        "reassembled_outcome": "partial",
+        "before_report_present": true,
+        "before_delivery_status": null,
+        "after_delivery_status": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 43,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "acquisition:0:service-cb4738f92915",
+              "acquisition:1:service-8a3829c7b6f7",
+              "acquisition:2:service-cb4738f92915",
+              "acquisition:3:service-8a3829c7b6f7",
+              "alerts",
+              "logs:service-8a3829c7b6f7",
+              "logs:service-cb4738f92915",
+              "runtime:service-8a3829c7b6f7",
+              "runtime:service-cb4738f92915",
+              "topology"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "unavailable",
+            "failure_code": "response.schema_invalid",
+            "accepted_hypotheses": 0,
+            "accepted_follow_up": 0,
+            "rejected": 0
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": "response.schema_invalid",
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 63,
+              "CONTRADICTED": 1,
+              "INSUFFICIENT_EVIDENCE": 9,
+              "NOT_CHECKABLE": 34
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "facts_identical": true,
+        "facts_rendered": 43,
+        "facts_omitted": 0,
+        "before_attention": {
+          "available": 13,
+          "addressed": 13
+        },
+        "after_attention": {
+          "available": 13,
+          "addressed": 13
+        },
+        "original_accounting": {
+          "attempts": 5,
+          "charged_tokens": 55567,
+          "completion_tokens": 1754,
+          "failed_attempts": 3,
+          "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+          "financial_expenditure": 0,
+          "input_tokens": 8671,
+          "known_total_tokens": 10425,
+          "model_seconds": 8.096827268600464,
+          "quota": {
+            "daily_exhausted": false,
+            "observed_at": 1798642971.9280574,
+            "probe_once": false,
+            "remaining_requests": 93,
+            "remaining_tokens": 4103,
+            "request_limit": 100,
+            "requests_reset_at": 1798649019.9280574,
+            "retry_until": 0,
+            "token_limit": 8000,
+            "tokens_reset_at": 1798643001.1550574
+          },
+          "rate_wait_seconds": 136.97988510131836,
+          "reasoning_details_available": 2,
+          "reasoning_tokens_reported": 635,
+          "successful_http_calls": 2,
+          "unacknowledged_outcomes": 0,
+          "unknown_outcomes": 0,
+          "unknown_usage_reserved_tokens": 45142
+        },
+        "new_model_requests": 0,
+        "new_tool_calls": 0,
+        "human_score": null
+      },
+      {
+        "case": "case-004",
+        "strategy": "agentic",
+        "source": ".runtime/phase8d-live-20261230/39895bf345ab-case-004-agentic-0-validation-attempt-1.json",
+        "source_sha256": "15f019b3bb29a550e79e6932cf0f1b89b0ff55aa63c76ee114ab9205ba13b578",
+        "historical_outcome": "partial",
+        "reassembled_outcome": "partial",
+        "before_report_present": true,
+        "before_delivery_status": null,
+        "after_delivery_status": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 41,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "agent:Q287d866a802d",
+              "agent:Q3b09e2d2d646",
+              "agent:Q54f4fce63c29",
+              "agent:Q5b2880659ba2",
+              "agent:Q6a5d291f5d3f",
+              "agent:Q6cf2099f2e84",
+              "agent:Q74419b700253",
+              "agent:Q9d371e8a62d5",
+              "agent:Qda559de4fad0",
+              "agent:Qea75c26edfce",
+              "logs:service-8a3829c7b6f7",
+              "logs:service-cb4738f92915",
+              "topology"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "partially_validated",
+            "failure_code": null,
+            "accepted_hypotheses": 2,
+            "accepted_follow_up": 1,
+            "rejected": 6
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": "model_stop",
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 60,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 7,
+              "NOT_CHECKABLE": 34
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "facts_identical": true,
+        "facts_rendered": 41,
+        "facts_omitted": 0,
+        "before_attention": {
+          "available": 14,
+          "addressed": 14
+        },
+        "after_attention": {
+          "available": 14,
+          "addressed": 14
+        },
+        "original_accounting": {
+          "attempts": 2,
+          "charged_tokens": 7658,
+          "completion_tokens": 781,
+          "failed_attempts": 0,
+          "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+          "financial_expenditure": 0,
+          "input_tokens": 6877,
+          "known_total_tokens": 7658,
+          "model_seconds": 2.116084337234497,
+          "quota": {
+            "daily_exhausted": false,
+            "observed_at": 1798643052.7919037,
+            "probe_once": false,
+            "remaining_requests": 91,
+            "remaining_tokens": 4113,
+            "request_limit": 100,
+            "requests_reset_at": 1798650828.7919037,
+            "retry_until": 0,
+            "token_limit": 8000,
+            "tokens_reset_at": 1798643081.9439037
+          },
+          "rate_wait_seconds": 29.161935806274414,
+          "reasoning_details_available": 2,
+          "reasoning_tokens_reported": 165,
+          "successful_http_calls": 2,
+          "unacknowledged_outcomes": 0,
+          "unknown_outcomes": 0,
+          "unknown_usage_reserved_tokens": 0
+        },
+        "new_model_requests": 0,
+        "new_tool_calls": 0,
+        "human_score": null
+      },
+      {
+        "case": "case-004",
+        "strategy": "fixed",
+        "source": ".runtime/phase8d-live-20261230/d7b0998edab8-case-004-fixed-0-validation-attempt-1.json",
+        "source_sha256": "e94ef6ca00c4a789b4bb17d28ead4075a70cc01f6ca5281d92128ffd25640c6f",
+        "historical_outcome": "partial",
+        "reassembled_outcome": "partial",
+        "before_report_present": true,
+        "before_delivery_status": null,
+        "after_delivery_status": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 37,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "acquisition:0:service-cb4738f92915",
+              "acquisition:1:service-8a3829c7b6f7",
+              "acquisition:2:service-cb4738f92915",
+              "acquisition:3:service-8a3829c7b6f7",
+              "alerts",
+              "logs:service-8a3829c7b6f7",
+              "logs:service-cb4738f92915",
+              "runtime:service-8a3829c7b6f7",
+              "runtime:service-cb4738f92915",
+              "topology"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "partially_validated",
+            "failure_code": null,
+            "accepted_hypotheses": 3,
+            "accepted_follow_up": 1,
+            "rejected": 6
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": null,
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 56,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 6,
+              "NOT_CHECKABLE": 41
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "facts_identical": true,
+        "facts_rendered": 37,
+        "facts_omitted": 0,
+        "before_attention": {
+          "available": 12,
+          "addressed": 12
+        },
+        "after_attention": {
+          "available": 12,
+          "addressed": 12
+        },
+        "original_accounting": {
+          "attempts": 4,
+          "charged_tokens": 29005,
+          "completion_tokens": 2369,
+          "failed_attempts": 1,
+          "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+          "financial_expenditure": 0,
+          "input_tokens": 11215,
+          "known_total_tokens": 13584,
+          "model_seconds": 6.236114025115967,
+          "quota": {
+            "daily_exhausted": false,
+            "observed_at": 1798643195.864981,
+            "probe_once": false,
+            "remaining_requests": 87,
+            "remaining_tokens": 3650,
+            "request_limit": 100,
+            "requests_reset_at": 1798654427.864981,
+            "retry_until": 0,
+            "token_limit": 8000,
+            "tokens_reset_at": 1798643228.489981
+          },
+          "rate_wait_seconds": 118.36816716194153,
+          "reasoning_details_available": 3,
+          "reasoning_tokens_reported": 696,
+          "successful_http_calls": 3,
+          "unacknowledged_outcomes": 0,
+          "unknown_outcomes": 0,
+          "unknown_usage_reserved_tokens": 15421
+        },
+        "new_model_requests": 0,
+        "new_tool_calls": 0,
+        "human_score": null
+      },
+      {
+        "case": "case-005",
+        "strategy": "agentic",
+        "source": ".runtime/phase8d-live-20261230/39895bf345ab-case-005-agentic-0-validation-attempt-1.json",
+        "source_sha256": "5d892c76f057347b5a59a106faa5601d3aa5c4f74e182ecd08b82af55e806575",
+        "historical_outcome": "partial",
+        "reassembled_outcome": "partial",
+        "before_report_present": true,
+        "before_delivery_status": null,
+        "after_delivery_status": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 17,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "agent:Q28692a2262fa",
+              "agent:Q37dfd852628d",
+              "agent:Q97422b9fd718",
+              "agent:Qc9b7c74c812c",
+              "agent:Qea33c9852fd6",
+              "logs:service-cb4738f92915",
+              "topology"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "partially_validated",
+            "failure_code": null,
+            "accepted_hypotheses": 2,
+            "accepted_follow_up": 2,
+            "rejected": 5
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": "fabricated_reference",
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 25,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 5,
+              "NOT_CHECKABLE": 32
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "facts_identical": true,
+        "facts_rendered": 17,
+        "facts_omitted": 0,
+        "before_attention": {
+          "available": 3,
+          "addressed": 3
+        },
+        "after_attention": {
+          "available": 3,
+          "addressed": 3
+        },
+        "original_accounting": {
+          "attempts": 2,
+          "charged_tokens": 4772,
+          "completion_tokens": 859,
+          "failed_attempts": 0,
+          "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+          "financial_expenditure": 0,
+          "input_tokens": 3913,
+          "known_total_tokens": 4772,
+          "model_seconds": 5.003634214401245,
+          "quota": {
+            "daily_exhausted": false,
+            "observed_at": 1798654418.6749592,
+            "probe_once": false,
+            "remaining_requests": 97,
+            "remaining_tokens": 3490,
+            "request_limit": 100,
+            "requests_reset_at": 1798657010.6749592,
+            "retry_until": 0,
+            "token_limit": 8000,
+            "tokens_reset_at": 1798654452.498959
+          },
+          "rate_wait_seconds": 0,
+          "reasoning_details_available": 2,
+          "reasoning_tokens_reported": 312,
+          "successful_http_calls": 2,
+          "unacknowledged_outcomes": 0,
+          "unknown_outcomes": 0,
+          "unknown_usage_reserved_tokens": 0
+        },
+        "new_model_requests": 0,
+        "new_tool_calls": 0,
+        "human_score": null
+      },
+      {
+        "case": "case-005",
+        "strategy": "fixed",
+        "source": ".runtime/phase8d-live-20261230/d7b0998edab8-case-005-fixed-0-validation-attempt-1.json",
+        "source_sha256": "b1eb98786b042afa1b7135ff17e0ea0e0bf3c5546ca02d637bdd4b29c20fcdc2",
+        "historical_outcome": "partial",
+        "reassembled_outcome": "partial",
+        "before_report_present": true,
+        "before_delivery_status": null,
+        "after_delivery_status": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 19,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "acquisition:0:service-cb4738f92915",
+              "acquisition:1:service-cb4738f92915",
+              "alerts",
+              "logs:service-cb4738f92915",
+              "runtime:service-cb4738f92915",
+              "topology"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "unavailable",
+            "failure_code": "provider_connection_unknown",
+            "accepted_hypotheses": 0,
+            "accepted_follow_up": 0,
+            "rejected": 0
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": "provider_connection_unknown",
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 29,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 5,
+              "NOT_CHECKABLE": 28
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "facts_identical": true,
+        "facts_rendered": 19,
+        "facts_omitted": 0,
+        "before_attention": {
+          "available": 3,
+          "addressed": 3
+        },
+        "after_attention": {
+          "available": 3,
+          "addressed": 3
+        },
+        "original_accounting": {
+          "attempts": 1,
+          "charged_tokens": 12077,
+          "completion_tokens": 0,
+          "failed_attempts": 0,
+          "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+          "financial_expenditure": 0,
+          "input_tokens": 0,
+          "known_total_tokens": 0,
+          "model_seconds": 30.427108764648438,
+          "quota": {
+            "daily_exhausted": false,
+            "observed_at": 1798654485.2196987,
+            "probe_once": false,
+            "remaining_requests": 97,
+            "remaining_tokens": 3490,
+            "request_limit": 100,
+            "requests_reset_at": 1798657010.6749592,
+            "retry_until": 0,
+            "token_limit": 8000,
+            "tokens_reset_at": 1798654452.498959
+          },
+          "rate_wait_seconds": 0,
+          "reasoning_details_available": 0,
+          "reasoning_tokens_reported": 0,
+          "successful_http_calls": 0,
+          "unacknowledged_outcomes": 1,
+          "unknown_outcomes": 1,
+          "unknown_usage_reserved_tokens": 12077
+        },
+        "new_model_requests": 0,
+        "new_tool_calls": 0,
+        "human_score": null
+      },
+      {
+        "case": "case-009",
+        "strategy": "agentic",
+        "source": ".runtime/phase8d-live-20261230/39895bf345ab-case-009-agentic-0-validation-attempt-1.json",
+        "source_sha256": "8e7d83516b570d0ae646e2444c9982a934d5693a823a3dab37c64da014ed4999",
+        "historical_outcome": "partial",
+        "reassembled_outcome": "partial",
+        "before_report_present": true,
+        "before_delivery_status": null,
+        "after_delivery_status": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 8,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "agent:Q89624fd191fc",
+              "agent:Qb43646090596",
+              "agent:Qb43feb2d7102",
+              "agent:Qb7853e2ab4e3",
+              "agent:Qc1edfb543f10",
+              "logs:service-cb4738f92915",
+              "topology"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "partially_validated",
+            "failure_code": null,
+            "accepted_hypotheses": 2,
+            "accepted_follow_up": 1,
+            "rejected": 6
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": "fabricated_reference",
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 15,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 5,
+              "NOT_CHECKABLE": 31
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "facts_identical": true,
+        "facts_rendered": 8,
+        "facts_omitted": 0,
+        "before_attention": {
+          "available": 1,
+          "addressed": 1
+        },
+        "after_attention": {
+          "available": 1,
+          "addressed": 1
+        },
+        "original_accounting": {
+          "attempts": 2,
+          "charged_tokens": 4367,
+          "completion_tokens": 737,
+          "failed_attempts": 0,
+          "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+          "financial_expenditure": 0,
+          "input_tokens": 3630,
+          "known_total_tokens": 4367,
+          "model_seconds": 5.2701263427734375,
+          "quota": {
+            "daily_exhausted": false,
+            "observed_at": 1798654610.8887515,
+            "probe_once": false,
+            "remaining_requests": 95,
+            "remaining_tokens": 3974,
+            "request_limit": 100,
+            "requests_reset_at": 1798658930.8887515,
+            "retry_until": 0,
+            "token_limit": 8000,
+            "tokens_reset_at": 1798654641.0837514
+          },
+          "rate_wait_seconds": 0,
+          "reasoning_details_available": 2,
+          "reasoning_tokens_reported": 140,
+          "successful_http_calls": 2,
+          "unacknowledged_outcomes": 0,
+          "unknown_outcomes": 0,
+          "unknown_usage_reserved_tokens": 0
+        },
+        "new_model_requests": 0,
+        "new_tool_calls": 0,
+        "human_score": null
+      },
+      {
+        "case": "case-009",
+        "strategy": "fixed",
+        "source": ".runtime/phase8d-live-20261230/d7b0998edab8-case-009-fixed-0-validation-attempt-1.json",
+        "source_sha256": "403de566496e14e4bc84b00255836602e74b0804ebc81ed8de27083ea4817496",
+        "historical_outcome": "partial",
+        "reassembled_outcome": "partial",
+        "before_report_present": true,
+        "before_delivery_status": null,
+        "after_delivery_status": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 11,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "acquisition:0:service-cb4738f92915",
+              "acquisition:1:service-cb4738f92915",
+              "alerts",
+              "logs:service-cb4738f92915",
+              "runtime:service-cb4738f92915",
+              "topology"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "unavailable",
+            "failure_code": "provider_connection_unknown",
+            "accepted_hypotheses": 0,
+            "accepted_follow_up": 0,
+            "rejected": 0
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": "provider_connection_unknown",
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 21,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 5,
+              "NOT_CHECKABLE": 28
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "facts_identical": true,
+        "facts_rendered": 11,
+        "facts_omitted": 0,
+        "before_attention": {
+          "available": 1,
+          "addressed": 1
+        },
+        "after_attention": {
+          "available": 1,
+          "addressed": 1
+        },
+        "original_accounting": {
+          "attempts": 1,
+          "charged_tokens": 11765,
+          "completion_tokens": 0,
+          "failed_attempts": 0,
+          "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+          "financial_expenditure": 0,
+          "input_tokens": 0,
+          "known_total_tokens": 0,
+          "model_seconds": 29.67850971221924,
+          "quota": {
+            "daily_exhausted": false,
+            "observed_at": 1798654700.3640873,
+            "probe_once": false,
+            "remaining_requests": 95,
+            "remaining_tokens": 3974,
+            "request_limit": 100,
+            "requests_reset_at": 1798658930.8887515,
+            "retry_until": 0,
+            "token_limit": 8000,
+            "tokens_reset_at": 1798654641.0837514
+          },
+          "rate_wait_seconds": 0,
+          "reasoning_details_available": 0,
+          "reasoning_tokens_reported": 0,
+          "successful_http_calls": 0,
+          "unacknowledged_outcomes": 1,
+          "unknown_outcomes": 1,
+          "unknown_usage_reserved_tokens": 11765
+        },
+        "new_model_requests": 0,
+        "new_tool_calls": 0,
+        "human_score": null
+      }
+    ],
+    "summary": {
+      "reports_already_present_before": 8,
+      "reports_assembled_after": 8,
+      "investigations_partial_before": 8,
+      "investigations_partial_after": 8,
+      "acquired_groups_before": 60,
+      "acquired_groups_after": 60,
+      "facts_rendered": 226,
+      "facts_omitted": 0,
+      "interpretation": "Phase 8D already delivered factual reports. This demonstrates explicit delivery metadata and improved assembly presentation, not an increase from zero delivery or improved real-model diagnosis."
+    }
+  },
+  "regression": {
+    "python": "3.11.15",
+    "discovered": 658,
+    "executed": 658,
+    "passed": 658,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "duration_seconds": 36.936266,
+    "groups": {
+      "eval": 627,
+      "lifecycle": 31
+    },
+    "failed_test_ids": [],
+    "guard_blocked_attempts": [],
+    "guarded_python_workers": 27,
+    "local_ipv6_capability_probes": 1,
+    "real_provider_requests": 0,
+    "real_docker_commands": 0
+  },
+  "original_regression_tests_retained": 632,
+  "added_tests": 26,
+  "installed_wheel": {
+    "installed_package": ".runtime/phase8e/wheel-final/installed-venv/lib/python3.11/site-packages/postmortem_copilot",
+    "source_modules_matched": 48,
+    "modules": [
+      "verification.py",
+      "__init__.py",
+      "bundle_provider.py",
+      "collection.py",
+      "automatic.py",
+      "temporal_semantics.py",
+      "config.py",
+      "datasets.py",
+      "agent_context.py",
+      "claims.py",
+      "detectors.py",
+      "facts.py",
+      "validation.py",
+      "engine.py",
+      "verification_rules.py",
+      "diagnostics.py",
+      "recorder.py",
+      "agent_models.py",
+      "grounding.py",
+      "bundle_cli.py",
+      "sdk.py",
+      "agent.py",
+      "simulated_agent.py",
+      "request_summary.py",
+      "verification_v2.py",
+      "reliability.py",
+      "automatic_models.py",
+      "models.py",
+      "providers.py",
+      "replay.py",
+      "http.py",
+      "reporting.py",
+      "bundles.py",
+      "mcp.py",
+      "mcp_server.py",
+      "incident_store.py",
+      "privacy.py",
+      "recorder_provider.py",
+      "cli.py",
+      "agent_tools.py",
+      "bundle_format.py",
+      "_pipeline/__init__.py",
+      "_pipeline/evidence.py",
+      "_pipeline/prompts.py",
+      "_pipeline/steps.py",
+      "_pipeline/claim_verifier.py",
+      "_pipeline/state.py",
+      "_pipeline/provider_limits.py"
+    ],
+    "wheel_sha256": "0326b72412ae86af0a0532553361a978a2e88f743ad7e70a51a0c7b7ca24493a",
+    "sdk_fixed": true,
+    "sdk_agentic_native": true,
+    "automatic_worker": true,
+    "mcp_server_authorization": true,
+    "mcp_client_checks": "Not repeated: unaffected.",
+    "installed_focused_tests": 26,
+    "portable_export_import_verification": true,
+    "frozen_provider_replay": true,
+    "cli_investigate": true,
+    "cli_verifier_versions": [
+      "2.0",
+      "2.2",
+      "2.3"
+    ],
+    "real_provider_requests": 0,
+    "real_model_calls": 0,
+    "docker_operations": 0
+  },
+  "admission": {
+    "profiles": [
+      {
+        "fixture": "agentic-retained",
+        "stage": "planning",
+        "schema": "AgentDecision",
+        "request_bytes": 14084,
+        "input_upper_bound": 14596,
+        "output_cap": 1024,
+        "admission_estimate": 6914,
+        "limit": 8000
+      },
+      {
+        "fixture": "agentic-retained",
+        "stage": "finalization",
+        "schema": "ReportContribution",
+        "request_bytes": 12017,
+        "input_upper_bound": 12529,
+        "output_cap": 2048,
+        "admission_estimate": 7111,
+        "limit": 8000
+      },
+      {
+        "fixture": "case-004-fixed",
+        "stage": "correlation",
+        "schema": "CorrelationOutput",
+        "request_bytes": 13629,
+        "input_upper_bound": 14141,
+        "output_cap": 1280,
+        "admission_estimate": 6988,
+        "limit": 8000
+      },
+      {
+        "fixture": "case-004-fixed",
+        "stage": "hypothesis",
+        "schema": "HypothesisOutput",
+        "request_bytes": 15456,
+        "input_upper_bound": 15968,
+        "output_cap": 1280,
+        "admission_estimate": 7719,
+        "limit": 8000
+      },
+      {
+        "fixture": "case-004-fixed",
+        "stage": "finalization",
+        "schema": "ReportContribution",
+        "request_bytes": 10423,
+        "input_upper_bound": 10935,
+        "output_cap": 2048,
+        "admission_estimate": 6474,
+        "limit": 8000
+      },
+      {
+        "fixture": "case-007-fixed",
+        "stage": "correlation",
+        "schema": "CorrelationOutput",
+        "request_bytes": 13538,
+        "input_upper_bound": 14050,
+        "output_cap": 1280,
+        "admission_estimate": 6952,
+        "limit": 8000
+      },
+      {
+        "fixture": "case-007-fixed",
+        "stage": "hypothesis",
+        "schema": "HypothesisOutput",
+        "request_bytes": 15907,
+        "input_upper_bound": 16419,
+        "output_cap": 1280,
+        "admission_estimate": 7899,
+        "limit": 8000
+      },
+      {
+        "fixture": "case-007-fixed",
+        "stage": "finalization",
+        "schema": "ReportContribution",
+        "request_bytes": 12165,
+        "input_upper_bound": 12677,
+        "output_cap": 2048,
+        "admission_estimate": 7170,
+        "limit": 8000
+      }
+    ],
+    "model_clients_initialized": 0,
+    "provider_requests": 0,
+    "output_caps_changed": false
+  },
+  "paired_finalization_admission": {
+    "identical_facts_and_native_reference_enums": true,
+    "profiles": [
+      {
+        "fixture": "agentic-retained",
+        "before": {
+          "request_bytes": 12283,
+          "input_upper_bound": 12795,
+          "output_cap": 2048,
+          "admission_estimate": 7218
+        },
+        "after": {
+          "request_bytes": 12017,
+          "input_upper_bound": 12529,
+          "output_cap": 2048,
+          "admission_estimate": 7111
+        }
+      },
+      {
+        "fixture": "case-004-fixed",
+        "before": {
+          "request_bytes": 10475,
+          "input_upper_bound": 10987,
+          "output_cap": 2048,
+          "admission_estimate": 6494
+        },
+        "after": {
+          "request_bytes": 10423,
+          "input_upper_bound": 10935,
+          "output_cap": 2048,
+          "admission_estimate": 6474
+        }
+      },
+      {
+        "fixture": "case-007-fixed",
+        "before": {
+          "request_bytes": 12217,
+          "input_upper_bound": 12729,
+          "output_cap": 2048,
+          "admission_estimate": 7191
+        },
+        "after": {
+          "request_bytes": 12165,
+          "input_upper_bound": 12677,
+          "output_cap": 2048,
+          "admission_estimate": 7170
+        }
+      }
+    ],
+    "provider_requests": 0
+  },
+  "preservation": {
+    "protected_historical_files": 6462,
+    "changed_protected_files": [],
+    "original_workspace_modified": false,
+    "phase8d_ledger_attempts": 241,
+    "b09_unknown_attempt": 241,
+    "b09_unacknowledged": true,
+    "b09_full_reserve_tokens": 11765,
+    "b10_original_used": 4,
+    "b10_original_remaining": 2,
+    "new_b10_requests": 0,
+    "historical_classifications_changed": false,
+    "existing_test_files_changed": 0
+  },
+  "human_review": {
+    "worksheet": "docs/phase8e-human-review.csv",
+    "packet": ".runtime/phase8e/replay-final/human-review.zip",
+    "separate_answer_key": ".runtime/phase8e/replay-final/human-review-answer-key.json",
+    "reports": 16,
+    "human_ratings_entered": 0,
+    "independent_human_scores": null,
+    "blinding_limits": "Phase/strategy labels and verifier verdicts excluded; rendering style can reveal architecture. Operator answer key is separate and never a model input."
+  },
+  "release_assessment": {
+    "recommendation": "blocked_pending_semantic_review_and_focused_live_validation",
+    "observational_utility": "All eight reconstructions provide bounded source-backed observations, chronology, limitations and explicit model contribution availability. Existing 158 source-checked fact records are retained unchanged, not rescored as human-correct.",
+    "root_cause_perfection_required": false,
+    "blockers": [
+      "Independent semantic review remains unscored, including retained overreaching recovery/traffic proposals.",
+      "New native contribution contract has mocked-wire coverage but no real-model validation.",
+      "Provider connection failure origin remains unresolved; B09 outstanding outcome remains unacknowledged."
+    ],
+    "limitations": [
+      "Finite grammar may reject useful follow-up wording or leave speculation unproven.",
+      "Larger or conflicting evidence can remain incomplete; hard output/context caps are preserved.",
+      "No improved real-model accuracy, successful inference or new benchmark completion rate follows from offline reassembly."
+    ]
+  },
+  "minimal_live_plan": {
+    "authorized_now": false,
+    "execute_now": false,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "paid_expenditure_allowed": 0,
+    "prerequisites": [
+      "Separate inference approval.",
+      "Manual review of B09 outcome without erasing its full reserve or automatically replaying it.",
+      "Current free-tier quota review, no assumed daily reset."
+    ],
+    "steps": [
+      {
+        "case": "B07",
+        "strategy": "agentic",
+        "planned_generations": 2,
+        "retained_context_admission_estimate": 14025
+      },
+      {
+        "case": "B04",
+        "strategy": "fixed",
+        "planned_generations": 3,
+        "retained_context_admission_estimate": 21181
+      }
+    ],
+    "ordinary_generations": 5,
+    "ordinary_admission_estimate_sum": 35206,
+    "ordinary_coarse_admission_bound": 40000,
+    "with_one_finalization_correction_each_generations": 7,
+    "with_corrections_coarse_admission_bound": 56000,
+    "hard_actual_attempt_cap_each_new_reviewed_scope": 6,
+    "two_scope_coarse_hard_admission_bound": 96000,
+    "budget_warning": "Estimates include output reservations, not actual tokenizer usage or proven quota. Every retry counts. Preserve all original scopes; use a separately approved Phase 8E lineage. Stop on quota, unknown external outcome or request admission failure.",
+    "b10_new_requests": 0
+  },
+  "proposed_commit_files": [
+    "docs/phase8e-human-review.csv",
+    "docs/phase8e-results.json",
+    "docs/phase8e.md",
+    "eval/benchmark/model.py",
+    "eval/benchmark/validate_live.py",
+    "eval/phase8e.py",
+    "eval/tests/test_phase8e.py",
+    "src/postmortem_copilot/_pipeline/state.py",
+    "src/postmortem_copilot/_pipeline/steps.py",
+    "src/postmortem_copilot/agent.py",
+    "src/postmortem_copilot/automatic.py",
+    "src/postmortem_copilot/bundle_format.py",
+    "src/postmortem_copilot/bundles.py",
+    "src/postmortem_copilot/engine.py",
+    "src/postmortem_copilot/incident_store.py",
+    "src/postmortem_copilot/models.py",
+    "src/postmortem_copilot/reliability.py",
+    "src/postmortem_copilot/replay.py",
+    "src/postmortem_copilot/reporting.py"
+  ],
+  "tested_source_manifest": ".runtime/phase8e/tested-source.json"
+}

@@ -1,0 +1,649 @@
+{
+  "date_utc": "2027-01-01",
+  "baseline_commit": "ab711714757a8fead0a0c7ae030705803d8d74ad",
+  "branch": "dev/phase9",
+  "checkpoint_message": "Fix cross-platform offline acceptance and incident-store contention",
+  "evidence": {
+    "archive": "logs_143218120873.zip",
+    "sha256": "b2464d9a2f4226d0c586e25f8d46aabc362e5798c9460761352fc5ab1642e510",
+    "all_14_logs_match_baseline_sha": true,
+    "original_workflow_outcome": {
+      "passing_jobs": 9,
+      "failed_jobs": 5
+    },
+    "original_results_modified": false,
+    "api_logs_access": "403 without authentication; user-provided archive subsequently inspected"
+  },
+  "root_causes": {
+    "windows": "Example audit hook rejected socket.bind inside stdlib socketpair during asyncio Proactor initialization; worker coroutine was constructed before loop setup and startup failure was not synchronously visible.",
+    "sqlite": "Incident-store polling SELECT encountered writer contention; previous iteration decoded JSON while the read connection remained open. The Ubuntu 3.13 failure is separate from Windows socketpair; Windows 3.12 logs contain both mechanisms.",
+    "native_additional_evidence": [
+      "Preserved SDK/Flask example reproduced the original network denial and unawaited-coroutine warning on native Windows 3.13.14",
+      "First corrected native trial exposed native SQLite timeout overshoot (~1.9\u20132.0 seconds); final read policy bypasses native busy waiting",
+      "A later native trial exhausted bounded SDK reads in FastAPI polling; final example polling counts BUSY/LOCKED and retries only to its existing deadline"
+    ]
+  },
+  "corrections": [
+    "Shared trusted-example network audit helper allows only exact stdlib private socketpair endpoints; ordinary loopback, external sockets, DNS and datagrams remain blocked",
+    "Worker loop setup precedes coroutine creation; bounded startup handshake, safe failure status and lease cleanup",
+    "Read SELECTs fetch before connection close and decode after close; at most three pure read attempts with timeout=0 and two 0.2-second backoffs",
+    "Examples preserve completion assertions, count transient contention, stop at existing 20-second polling deadline and propagate persistent/non-busy errors"
+  ],
+  "invariants": {
+    "all_prior_677_tests_retained": true,
+    "new_regression_tests": 7,
+    "ci_jobs_disabled": false,
+    "assertions_weakened": false,
+    "writer_transactions_replayed": false,
+    "model_requests_replayed": false,
+    "real_provider_requests": 0,
+    "paid_expenditure_usd": 0,
+    "pushed": false,
+    "merged": false,
+    "published": false
+  },
+  "full_linux_regression": {
+    "311": {
+      "python": "3.11.15",
+      "discovered": 684,
+      "executed": 684,
+      "passed": 684,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 49.292659,
+      "groups": {
+        "eval": 653,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 27,
+      "guarded_posix_spawns": 0,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    },
+    "314": {
+      "python": "3.14.4",
+      "discovered": 684,
+      "executed": 684,
+      "passed": 684,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 47.788402,
+      "groups": {
+        "eval": 653,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 27,
+      "guarded_posix_spawns": 6,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    }
+  },
+  "installed_wheel_rounds": [
+    {
+      "artifact": "linux-final-311-round-1.json",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "frameworks": {
+        "flask": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        },
+        "fastapi": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        }
+      },
+      "reliability": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "python": "3.11.15",
+        "installed": true,
+        "real_provider_requests": 0
+      },
+      "read_contention": {
+        "management_seconds": 0.4015974770009052,
+        "evidence_seconds": 0.1070019389881054,
+        "failure_explicit": true,
+        "recovered": true
+      }
+    },
+    {
+      "artifact": "linux-final-311-round-2.json",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "frameworks": {
+        "flask": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        },
+        "fastapi": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        }
+      },
+      "reliability": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "python": "3.11.15",
+        "installed": true,
+        "real_provider_requests": 0
+      },
+      "read_contention": {
+        "management_seconds": 0.40147875499678776,
+        "evidence_seconds": 0.10619387199403718,
+        "failure_explicit": true,
+        "recovered": true
+      }
+    },
+    {
+      "artifact": "linux-final-311-round-3.json",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "frameworks": {
+        "flask": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        },
+        "fastapi": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        }
+      },
+      "reliability": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "python": "3.11.15",
+        "installed": true,
+        "real_provider_requests": 0
+      },
+      "read_contention": {
+        "management_seconds": 0.4016332210012479,
+        "evidence_seconds": 0.10723167299875058,
+        "failure_explicit": true,
+        "recovered": true
+      }
+    },
+    {
+      "artifact": "linux-final-314-round-1.json",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.4",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "frameworks": {
+        "flask": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        },
+        "fastapi": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        }
+      },
+      "reliability": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "python": "3.14.4",
+        "installed": true,
+        "real_provider_requests": 0
+      },
+      "read_contention": {
+        "management_seconds": 0.4044820510025602,
+        "evidence_seconds": 0.10697414400056005,
+        "failure_explicit": true,
+        "recovered": true
+      }
+    },
+    {
+      "artifact": "linux-final-314-round-2.json",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.4",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "frameworks": {
+        "flask": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        },
+        "fastapi": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        }
+      },
+      "reliability": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "python": "3.14.4",
+        "installed": true,
+        "real_provider_requests": 0
+      },
+      "read_contention": {
+        "management_seconds": 0.40402739999990445,
+        "evidence_seconds": 0.10737505900033284,
+        "failure_explicit": true,
+        "recovered": true
+      }
+    },
+    {
+      "artifact": "linux-final-314-round-3.json",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.4",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "frameworks": {
+        "flask": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        },
+        "fastapi": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        }
+      },
+      "reliability": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "python": "3.14.4",
+        "installed": true,
+        "real_provider_requests": 0
+      },
+      "read_contention": {
+        "management_seconds": 0.40594601100019645,
+        "evidence_seconds": 0.10777637499268167,
+        "failure_explicit": true,
+        "recovered": true
+      }
+    },
+    {
+      "artifact": "native-final-round-1.json",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.13.14",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "frameworks": {
+        "flask": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        },
+        "fastapi": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        }
+      },
+      "reliability": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "python": "3.13.14",
+        "installed": true,
+        "real_provider_requests": 0
+      },
+      "read_contention": {
+        "management_seconds": 0.4835499001201242,
+        "evidence_seconds": 0.3913653001654893,
+        "failure_explicit": true,
+        "recovered": true
+      }
+    },
+    {
+      "artifact": "native-final-round-2.json",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.13.14",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "frameworks": {
+        "flask": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        },
+        "fastapi": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        }
+      },
+      "reliability": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "python": "3.13.14",
+        "installed": true,
+        "real_provider_requests": 0
+      },
+      "read_contention": {
+        "management_seconds": 0.4840718999039382,
+        "evidence_seconds": 0.4406582999508828,
+        "failure_explicit": true,
+        "recovered": true
+      }
+    },
+    {
+      "artifact": "native-final-round-3.json",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.13.14",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "frameworks": {
+        "flask": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        },
+        "fastapi": {
+          "simulated": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "management_busy_reads": 0,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true
+        }
+      },
+      "reliability": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "python": "3.13.14",
+        "installed": true,
+        "real_provider_requests": 0
+      },
+      "read_contention": {
+        "management_seconds": 0.4661545001436025,
+        "evidence_seconds": 0.44822630006819963,
+        "failure_explicit": true,
+        "recovered": true
+      }
+    }
+  ],
+  "distributions": [
+    {
+      "file": "postmortem_copilot-0.9.0b1-py3-none-any.whl",
+      "bytes": 177519,
+      "sha256": "e11068e17a0b2bd6659ae4f1a76e4d2c9f08270e32dbd58e6a75dee0d1a44424",
+      "members": 57,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    },
+    {
+      "file": "postmortem_copilot-0.9.0b1.tar.gz",
+      "bytes": 170028,
+      "sha256": "e2b4d1207686364828aec54ce104bdf5b592b49d0132de34223fabd4906111aa",
+      "members": 77,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    }
+  ],
+  "native_windows": {
+    "available": true,
+    "python": "3.13.14",
+    "platform": "win32",
+    "execution": "native Windows interpreter through WSL interoperability",
+    "storage": "task-owned disposable NTFS directory; installed wheel, no repository SDK imports",
+    "original_failure_reproduced": {
+      "returncode": 1,
+      "expected_network_guard_failure": true,
+      "unawaited_warning": true,
+      "native_platform": "win32"
+    },
+    "final_full_installed_rounds_passed": 3,
+    "reliability_tests_per_round": 19,
+    "github_hosted_windows_patch_versions_not_claimed": true
+  },
+  "limitations": [
+    "GitHub matrix must be rerun after operator push; original run remains 9 passing / 5 failed",
+    "Native Windows 3.11/3.12/3.14 and Linux 3.12/3.13 were not locally available; GitHub CI must verify them",
+    "Native Windows 3.13.14 differs from hosted CI 3.13.17; this does not establish every Windows combination",
+    "Read retry exhaustion remains an explicit error; no empty/cache fallback; writes retain nominal native busy timeouts",
+    "Network helper protects trusted examples, not untrusted Python execution",
+    "Independent human semantic acceptance and release publication approval remain pending"
+  ],
+  "proposed_commit_files": [
+    "docs/phase9-ci-results.json",
+    "docs/phase9-ci.md",
+    "docs/phase9.md",
+    "docs/sdk/limitations.md",
+    "docs/sdk/quickstart.md",
+    "eval/offline_guard.py",
+    "eval/tests/test_release_reliability.py",
+    "examples/standalone/README.md",
+    "examples/standalone/fastapi_app.py",
+    "examples/standalone/flask_app.py",
+    "examples/standalone/offline_network.py",
+    "scripts/release/installed_acceptance.py",
+    "src/postmortem_copilot/automatic.py",
+    "src/postmortem_copilot/incident_store.py"
+  ],
+  "manual_push_command": "git push origin dev/phase9",
+  "recommendation": "Corrective checkpoint validated locally, including repeated native Windows; ready for operator push and full CI rerun, not publication.",
+  "dependency_audit": {
+    "auditable_packages": 51,
+    "known_advisories": 0,
+    "skipped": [
+      "postmortem-copilot"
+    ],
+    "scope": "corrected Linux Python 3.11 Flask/FastAPI/engine wheel environment"
+  },
+  "publication_checks": {
+    "corrective_files": 14,
+    "credential_privacy_scan": "passed",
+    "generated_artifacts_excluded": true,
+    "packaged_source_matches": 50,
+    "source_sdist_matches": true,
+    "original_ci_workflow_unchanged": true,
+    "protected_files_unchanged": 7187
+  }
+}

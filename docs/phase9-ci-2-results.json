@@ -1,0 +1,561 @@
+{
+  "date_utc": "2027-01-01",
+  "branch": "dev/phase9",
+  "baseline_commit": "32beded39a30806ef2b48d55d6ad5cf92977c516",
+  "checkpoint_message": "Resolve recorder lifecycle and concurrent SQLite reliability failures",
+  "original_ci": {
+    "run": 2,
+    "passing_jobs": 11,
+    "failed_jobs": 3,
+    "original_results_modified": false,
+    "archive": "logs_143607238955.zip",
+    "sha256": "127578177dff0b9392e94cb10a3d62e47179d707fee9d4ef9d2f9aba45a70a29",
+    "all_14_logs_match_baseline": true
+  },
+  "root_causes": {
+    "logger": "Multi-process transient BEGIN/COMMIT SQLite BUSY; confirmed active BUSY COMMIT and later lockstep acquisition starvation before retry deadline. Final policy uses bounded jitter under unchanged 400 ms total budget.",
+    "sdk_exception_capture": "Signal preceded recorder admission; detection time was coordinator time rather than source observation time.",
+    "capacity_fixture": "Production could extend past pre-frozen capture bounds, causing 97 stored but only 17 acquired, without drops.",
+    "shutdown_fixture": "20 ms shutdown budget also applied to startup/initial flush; failed assertions could delete the directory before a bounded close had finished.",
+    "failure_artifacts": "Only final 4000 stderr characters were retained; structured failure report was lost when the wrapper raised."
+  },
+  "preserved_reproductions": {
+    "delayed_exception": {
+      "recorded": 1,
+      "captured": 0,
+      "delay_seconds": 1
+    },
+    "capacity": {
+      "stored": 97,
+      "acquired": 17,
+      "drops": 0,
+      "state": "completed"
+    },
+    "logger_baseline": {
+      "controlled_lock_seconds": 0.2,
+      "iterations": 20,
+      "failed": 20
+    },
+    "acquisition_only_correction": {
+      "exact_guarded_test_failed_iteration": 2,
+      "profiled_failure_phase": "commit",
+      "sqlite_errorcode": 5,
+      "transaction_still_active": true,
+      "profiled_rows": [
+        40,
+        39,
+        40
+      ]
+    },
+    "native_initial_correction": {
+      "failed_iteration": 6,
+      "profile_confirming_failure_iteration": 6,
+      "phase": "begin",
+      "attempts": 9,
+      "elapsed_seconds": 0.3443967,
+      "budget_remaining_seconds": 0.0555995,
+      "database_entries_missing": 1
+    },
+    "host_setup_limitation": "Linux Python 3.14 lacks ensurepip. Clean core validation used a new no-pip venv populated through the existing build interpreter pip --python; system Python was unchanged."
+  },
+  "full_guarded_regressions": {
+    "311": {
+      "python": "3.11.15",
+      "discovered": 691,
+      "executed": 691,
+      "passed": 691,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 64.23124,
+      "groups": {
+        "eval": 660,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 28,
+      "guarded_posix_spawns": 0,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    },
+    "314": {
+      "python": "3.14.4",
+      "discovered": 691,
+      "executed": 691,
+      "passed": 691,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 63.134634,
+      "groups": {
+        "eval": 660,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 28,
+      "guarded_posix_spawns": 6,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    }
+  },
+  "retained_prior_tests": 684,
+  "new_focused_tests": 7,
+  "sdk_stress": {
+    "linux311": {
+      "python": "3.11.15",
+      "platform": "linux",
+      "iterations": 20,
+      "cases": [
+        "test_continuous_http_traffic_during_background_investigation",
+        "test_default_capacity_failure_is_explicit_and_never_replayed",
+        "test_explicit_capacity_preserves_complete_acquired_facts",
+        "test_recorder_shutdown_is_bounded_and_releases_after_busy_writer",
+        "test_delayed_signal_keeps_trigger_in_bounded_capture",
+        "test_exception_signal_follows_recorder_admission"
+      ],
+      "tests_passed": 120,
+      "failures": 0,
+      "errors": 0,
+      "controlled_650ms_producer_pause_iterations": 10,
+      "exception_retention_asserted_each_iteration": true,
+      "request_counter_equals_generated_traffic_each_iteration": true,
+      "default_capacity": {
+        "bytes": 262144,
+        "state": "failed",
+        "attempts": 1,
+        "explicit_result_byte_limit": true,
+        "automatic_replay": false,
+        "stored_events": 97,
+        "drops": 0
+      },
+      "explicit_capacity": {
+        "bytes": 524288,
+        "state": "completed",
+        "acquired_events": 97,
+        "canonical_facts_omitted": 0,
+        "rendered_facts_omitted_range": [
+          25,
+          25
+        ],
+        "assembly_states": [
+          "partial"
+        ],
+        "investigation_states": [
+          "partial"
+        ]
+      },
+      "continuous_traffic": {
+        "requests_range": [
+          101,
+          230
+        ],
+        "max_request_seconds": 0.07049519800057169,
+        "attempts": 1,
+        "investigation_states": [
+          "partial"
+        ]
+      },
+      "bounded_shutdown_and_file_reopen_asserted_each_iteration": true,
+      "real_provider_requests": 0
+    },
+    "linux314": {
+      "python": "3.14.4",
+      "platform": "linux",
+      "iterations": 20,
+      "cases": [
+        "test_continuous_http_traffic_during_background_investigation",
+        "test_default_capacity_failure_is_explicit_and_never_replayed",
+        "test_explicit_capacity_preserves_complete_acquired_facts",
+        "test_recorder_shutdown_is_bounded_and_releases_after_busy_writer",
+        "test_delayed_signal_keeps_trigger_in_bounded_capture",
+        "test_exception_signal_follows_recorder_admission"
+      ],
+      "tests_passed": 120,
+      "failures": 0,
+      "errors": 0,
+      "controlled_650ms_producer_pause_iterations": 10,
+      "exception_retention_asserted_each_iteration": true,
+      "request_counter_equals_generated_traffic_each_iteration": true,
+      "default_capacity": {
+        "bytes": 262144,
+        "state": "failed",
+        "attempts": 1,
+        "explicit_result_byte_limit": true,
+        "automatic_replay": false,
+        "stored_events": 97,
+        "drops": 0
+      },
+      "explicit_capacity": {
+        "bytes": 524288,
+        "state": "completed",
+        "acquired_events": 97,
+        "canonical_facts_omitted": 0,
+        "rendered_facts_omitted_range": [
+          25,
+          25
+        ],
+        "assembly_states": [
+          "partial"
+        ],
+        "investigation_states": [
+          "partial"
+        ]
+      },
+      "continuous_traffic": {
+        "requests_range": [
+          106,
+          222
+        ],
+        "max_request_seconds": 0.019311187992570922,
+        "attempts": 1,
+        "investigation_states": [
+          "partial"
+        ]
+      },
+      "bounded_shutdown_and_file_reopen_asserted_each_iteration": true,
+      "real_provider_requests": 0
+    },
+    "windows313": {
+      "python": "3.13.14",
+      "platform": "win32",
+      "iterations": 20,
+      "cases": [
+        "test_continuous_http_traffic_during_background_investigation",
+        "test_default_capacity_failure_is_explicit_and_never_replayed",
+        "test_explicit_capacity_preserves_complete_acquired_facts",
+        "test_recorder_shutdown_is_bounded_and_releases_after_busy_writer",
+        "test_delayed_signal_keeps_trigger_in_bounded_capture",
+        "test_exception_signal_follows_recorder_admission"
+      ],
+      "tests_passed": 120,
+      "failures": 0,
+      "errors": 0,
+      "controlled_650ms_producer_pause_iterations": 10,
+      "exception_retention_asserted_each_iteration": true,
+      "request_counter_equals_generated_traffic_each_iteration": true,
+      "default_capacity": {
+        "bytes": 262144,
+        "state": "failed",
+        "attempts": 1,
+        "explicit_result_byte_limit": true,
+        "automatic_replay": false,
+        "stored_events": 97,
+        "drops": 0
+      },
+      "explicit_capacity": {
+        "bytes": 524288,
+        "state": "completed",
+        "acquired_events": 97,
+        "canonical_facts_omitted": 0,
+        "rendered_facts_omitted_range": [
+          25,
+          25
+        ],
+        "assembly_states": [
+          "partial"
+        ],
+        "investigation_states": [
+          "partial"
+        ]
+      },
+      "continuous_traffic": {
+        "requests_range": [
+          121,
+          412
+        ],
+        "max_request_seconds": 0.04745409986935556,
+        "attempts": 1,
+        "investigation_states": [
+          "partial"
+        ]
+      },
+      "bounded_shutdown_and_file_reopen_asserted_each_iteration": true,
+      "real_provider_requests": 0
+    }
+  },
+  "logger_stress": {
+    "linux311": {
+      "python": "3.11.15",
+      "platform": "linux",
+      "iterations": 20,
+      "processes_per_iteration": 3,
+      "records_per_iteration": 120,
+      "all_service_counts": [
+        40,
+        40,
+        40
+      ],
+      "total_records": 2400,
+      "controlled_200ms_lock_iterations": 10,
+      "fallback_entries": 0,
+      "integrity": "ok",
+      "failures": 0
+    },
+    "windows313": {
+      "python": "3.13.14",
+      "platform": "win32",
+      "iterations": 20,
+      "processes_per_iteration": 3,
+      "records_per_iteration": 120,
+      "all_service_counts": [
+        40,
+        40,
+        40
+      ],
+      "total_records": 2400,
+      "controlled_200ms_lock_iterations": 10,
+      "fallback_entries": 0,
+      "integrity": "ok",
+      "failures": 0
+    },
+    "guarded_original_and_focused_cases": {
+      "iterations": 20,
+      "cases": [
+        "test_three_processes_write_same_fresh_database",
+        "test_transient_initialization_lock_retries_before_insert",
+        "test_lock_wait_is_short_and_recovers",
+        "test_commit_failure_rolls_back_and_closes",
+        "test_transient_busy_commit_keeps_transaction_and_does_not_reinsert",
+        "test_lock_retry_uses_bounded_deadline_without_lockstep_backoff"
+      ],
+      "tests_passed": 120,
+      "failures": 0,
+      "errors": 0,
+      "guard_blocked_attempts": []
+    }
+  },
+  "installed_acceptance": {
+    "linux311": {
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "frameworks": [
+        "flask",
+        "fastapi"
+      ],
+      "reliability_tests": 21,
+      "reliability_failures": 0,
+      "reliability_errors": 0,
+      "concurrent_contention": {
+        "requests": 120,
+        "maximum_request_seconds": 0.01678376499330625,
+        "dropped": 100,
+        "committed": 20,
+        "pruned": 20,
+        "storage_errors": 3,
+        "signal_drops": 1,
+        "automatic_after_unlock": "completed",
+        "attempts": 1,
+        "shutdown": true
+      },
+      "mandatory_human_review_and_verification_preserved": true,
+      "real_provider_requests": 0
+    },
+    "linux314": {
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.4",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "frameworks": [
+        "flask",
+        "fastapi"
+      ],
+      "reliability_tests": 21,
+      "reliability_failures": 0,
+      "reliability_errors": 0,
+      "concurrent_contention": {
+        "requests": 120,
+        "maximum_request_seconds": 0.000942576996749267,
+        "dropped": 100,
+        "committed": 20,
+        "pruned": 20,
+        "storage_errors": 4,
+        "signal_drops": 1,
+        "automatic_after_unlock": "completed",
+        "attempts": 1,
+        "shutdown": true
+      },
+      "mandatory_human_review_and_verification_preserved": true,
+      "real_provider_requests": 0
+    },
+    "windows313": {
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.13.14",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "frameworks": [
+        "flask",
+        "fastapi"
+      ],
+      "reliability_tests": 21,
+      "reliability_failures": 0,
+      "reliability_errors": 0,
+      "concurrent_contention": {
+        "requests": 120,
+        "maximum_request_seconds": 0.0022084000520408154,
+        "dropped": 100,
+        "committed": 20,
+        "pruned": 20,
+        "storage_errors": 3,
+        "signal_drops": 1,
+        "automatic_after_unlock": "completed",
+        "attempts": 1,
+        "shutdown": true
+      },
+      "mandatory_human_review_and_verification_preserved": true,
+      "real_provider_requests": 0
+    }
+  },
+  "core_only_acceptance": {
+    "311": {
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "core_only": true
+    },
+    "314": {
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.4",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "core_only": true
+    },
+    "win313": {
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.13.14",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "core_only": true
+    }
+  },
+  "diagnostic_failure_probe": {
+    "expected_failure": true,
+    "structured_result_retained": true,
+    "first_and_last_error_retained": true,
+    "stderr_bytes": 19552,
+    "secret_redacted": true,
+    "real_provider_requests": 0
+  },
+  "distribution_inspection": [
+    {
+      "file": "postmortem_copilot-0.9.0b1-py3-none-any.whl",
+      "bytes": 177756,
+      "sha256": "a9dda2aa853f47a450c01867e21a34d51c94bc2cf58c0bd7368964a5ec1438ed",
+      "members": 57,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    },
+    {
+      "file": "postmortem_copilot-0.9.0b1.tar.gz",
+      "bytes": 170442,
+      "sha256": "80df18122b5f8cd4a6a125fc00f438c8c0ac86d46e0e1e83ccd558aa449ee6ca",
+      "members": 77,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    }
+  ],
+  "tested_wheel_equivalence": {
+    "sdk_module_count": 50,
+    "tested_and_final_wheel_sdk_bytes_match_source": true,
+    "tested_wheel_sha256": "eaedc77fa4345f9bf6f588626b128d7f6e8e22f9fac6cd864685b8df36ec2492",
+    "final_wheel_sha256": "a9dda2aa853f47a450c01867e21a34d51c94bc2cf58c0bd7368964a5ec1438ed"
+  },
+  "native_installed_equivalence": {
+    "python": "3.13.14",
+    "platform": "win32",
+    "sdk_modules": 50,
+    "installed_bytes_match_final_wheel": true
+  },
+  "preservation": {
+    "files": 7453,
+    "mismatches": []
+  },
+  "invariants": {
+    "real_provider_requests": 0,
+    "paid_expenditure_usd": 0,
+    "model_requests_replayed": false,
+    "schema_or_insert_replayed": false,
+    "only_active_busy_commit_retried": true,
+    "capture_deadlines_increased": false,
+    "capacity_limits_increased": false,
+    "ci_jobs_disabled": false,
+    "assertions_weakened": false,
+    "automatic_test_retries_added": false,
+    "pushed": false,
+    "merged": false,
+    "published": false
+  },
+  "recommendation": "Ready for corrective commit and hosted CI rerun; release approval pending the unchanged full platform matrix and existing release checks.",
+  "remaining_limitations": [
+    "Native Windows execution covers available Python 3.13.14 only; hosted Windows 3.11/3.12/3.14 and Ubuntu 3.12/3.13 remain pending.",
+    "One recorder writer per storage directory; bounded local contention can still produce explicitly accounted telemetry loss.",
+    "97 acquired events and zero canonical omissions do not imply a fully rendered draft; explicit partial assembly remains supported.",
+    "No new model diagnostic-quality assessment or human approval."
+  ],
+  "proposed_commit_files": [
+    ".github/workflows/ci.yml",
+    "demo-services/shared/logger.py",
+    "docs/sdk/api.md",
+    "eval/tests/test_acceptance_diagnostics.py",
+    "eval/tests/test_logging_recovery.py",
+    "eval/tests/test_release_reliability.py",
+    "scripts/release/installed_acceptance.py",
+    "src/postmortem_copilot/automatic.py",
+    "src/postmortem_copilot/incident_store.py",
+    "src/postmortem_copilot/sdk.py",
+    "docs/phase9-ci-2.md",
+    "docs/phase9-ci-2-results.json"
+  ]
+}

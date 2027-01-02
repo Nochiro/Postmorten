@@ -1,0 +1,1610 @@
+{
+  "phase": "9",
+  "date_utc": "2026-12-31",
+  "version": "0.9.0b1",
+  "branch": "dev/phase9",
+  "baseline_implementation_commit": "a36d27abf6dee56b523f0de13cf5a2c3c516cb64",
+  "acceptance_checkpoint_commit": "cdba23d2e89c67103ce3bb98e4cc2ceed64a7349",
+  "pushed": false,
+  "published": false,
+  "real_provider_requests": 0,
+  "paid_expenditure_usd": 0,
+  "license": {
+    "expression": "MIT",
+    "copyright_holder": "Parth Ramesh Mokashi",
+    "scope": "original project contributions; applicable third-party terms preserved",
+    "explicitly_approved": true
+  },
+  "regressions": {
+    "311": {
+      "python": "3.11.15",
+      "discovered": 677,
+      "executed": 677,
+      "passed": 677,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 33.933018,
+      "groups": {
+        "eval": 646,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 27,
+      "guarded_posix_spawns": 0,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    },
+    "314": {
+      "python": "3.14.4",
+      "discovered": 677,
+      "executed": 677,
+      "passed": 677,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 33.982108,
+      "groups": {
+        "eval": 646,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 27,
+      "guarded_posix_spawns": 6,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    }
+  },
+  "installed_acceptance": {
+    "core311": {
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "version_command": "0.9.0b1",
+      "core_only": true,
+      "editable_install": false,
+      "repository_sdk_imports": false,
+      "copied_sdk_source": false,
+      "real_provider_requests": 0
+    },
+    "core314": {
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.4",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "version_command": "0.9.0b1",
+      "core_only": true,
+      "editable_install": false,
+      "repository_sdk_imports": false,
+      "copied_sdk_source": false,
+      "real_provider_requests": 0
+    },
+    "apps311": {
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "version_command": "0.9.0b1",
+      "flask": {
+        "id": "sdk-cfb9554af77640d99fb01d638cef6f24",
+        "simulated": true,
+        "automatic": true,
+        "persisted_report": true,
+        "restart_match": true,
+        "shutdown": true,
+        "human_review_required": true,
+        "report_assembly": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 35,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "alerts",
+              "runtime:standalone-api"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "partially_validated",
+            "failure_code": null,
+            "accepted_hypotheses": 0,
+            "accepted_follow_up": 1,
+            "rejected": 2
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": null,
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 45,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 5,
+              "NOT_CHECKABLE": 30
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "investigation": "partial",
+        "installed_cli_inspected": true,
+        "bundle_integrity_validated": true,
+        "bundle_verification_executed": true,
+        "citations_resolve": true,
+        "rendered_facts_not_omitted": true,
+        "recorded_requests": 21,
+        "recorded_failure": true,
+        "recorded_latency": true,
+        "recorded_exception": true
+      },
+      "fastapi": {
+        "id": "sdk-e6be065166c64900ab3c423e0d357f7b",
+        "simulated": true,
+        "automatic": true,
+        "persisted_report": true,
+        "restart_match": true,
+        "shutdown": true,
+        "human_review_required": true,
+        "report_assembly": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 34,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "alerts",
+              "runtime:standalone-api"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "partially_validated",
+            "failure_code": null,
+            "accepted_hypotheses": 0,
+            "accepted_follow_up": 1,
+            "rejected": 2
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": null,
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 44,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 5,
+              "NOT_CHECKABLE": 30
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "investigation": "partial",
+        "installed_cli_inspected": true,
+        "bundle_integrity_validated": true,
+        "bundle_verification_executed": true,
+        "citations_resolve": true,
+        "rendered_facts_not_omitted": true,
+        "recorded_requests": 21,
+        "recorded_failure": true,
+        "recorded_latency": true,
+        "recorded_exception": true
+      },
+      "reliability": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "python": "3.11.15",
+        "installed": true,
+        "real_provider_requests": 0,
+        "measurements": {
+          "read_contention": {
+            "management_seconds": 0.2035014430002775,
+            "evidence_seconds": 0.10774116200627759,
+            "failure_explicit": true,
+            "recovered": true
+          },
+          "close_after_unlock": {
+            "first_close": false,
+            "after_unlock": true,
+            "writer_stopped": true
+          },
+          "concurrent_contention": {
+            "requests": 120,
+            "maximum_request_seconds": 0.00044313199759926647,
+            "dropped": 100,
+            "committed": 20,
+            "pruned": 20,
+            "storage_errors": 3,
+            "signal_drops": 1,
+            "automatic_after_unlock": "completed",
+            "attempts": 1,
+            "shutdown": true
+          },
+          "continuous_background": {
+            "total_requests": 71,
+            "concurrent_requests": 54,
+            "maximum_request_seconds": 0.0016389869997510687,
+            "management_busy_reads": 0,
+            "attempts": 1,
+            "assembly": {
+              "status": "assembled",
+              "facts_rendered": 58,
+              "facts_omitted": 0
+            },
+            "investigation": "partial",
+            "source_records": 40,
+            "budget": 524288,
+            "persisted_bytes": 301170
+          },
+          "default_capacity": {
+            "state": "failed",
+            "failure": {
+              "stage": "result_persistence",
+              "code": "result_byte_limit",
+              "actual": 370037,
+              "limit": 262144
+            },
+            "requests_retained": 97,
+            "attempts": 1
+          },
+          "explicit_capacity": {
+            "state": "completed",
+            "limit": 524288,
+            "persisted_bytes": 370029,
+            "requests_retained": 97,
+            "facts_rendered": 90,
+            "facts_omitted": 25,
+            "assembly": "partial",
+            "canonical_facts_omitted": 0,
+            "investigation": "partial"
+          },
+          "persistence_contention": {
+            "state": "failed",
+            "model_executions": 1,
+            "attempts": 1,
+            "automatic_replay": false
+          }
+        }
+      },
+      "editable_install": false,
+      "repository_sdk_imports": false,
+      "copied_sdk_source": false,
+      "real_provider_requests": 0
+    },
+    "apps314": {
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.4",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "version_command": "0.9.0b1",
+      "flask": {
+        "id": "sdk-eac495dd9e564036a4435e73d3d0d3f7",
+        "simulated": true,
+        "automatic": true,
+        "persisted_report": true,
+        "restart_match": true,
+        "shutdown": true,
+        "human_review_required": true,
+        "report_assembly": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 35,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "alerts",
+              "runtime:standalone-api"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "partially_validated",
+            "failure_code": null,
+            "accepted_hypotheses": 0,
+            "accepted_follow_up": 1,
+            "rejected": 2
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": null,
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 45,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 5,
+              "NOT_CHECKABLE": 30
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "investigation": "partial",
+        "installed_cli_inspected": true,
+        "bundle_integrity_validated": true,
+        "bundle_verification_executed": true,
+        "citations_resolve": true,
+        "rendered_facts_not_omitted": true,
+        "recorded_requests": 21,
+        "recorded_failure": true,
+        "recorded_latency": true,
+        "recorded_exception": true
+      },
+      "fastapi": {
+        "id": "sdk-bc7fd6b7aa7b4a71abbe685f1455878d",
+        "simulated": true,
+        "automatic": true,
+        "persisted_report": true,
+        "restart_match": true,
+        "shutdown": true,
+        "human_review_required": true,
+        "report_assembly": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 35,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "alerts",
+              "runtime:standalone-api"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "partially_validated",
+            "failure_code": null,
+            "accepted_hypotheses": 0,
+            "accepted_follow_up": 1,
+            "rejected": 2
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": null,
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 45,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 5,
+              "NOT_CHECKABLE": 30
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "investigation": "partial",
+        "installed_cli_inspected": true,
+        "bundle_integrity_validated": true,
+        "bundle_verification_executed": true,
+        "citations_resolve": true,
+        "rendered_facts_not_omitted": true,
+        "recorded_requests": 21,
+        "recorded_failure": true,
+        "recorded_latency": true,
+        "recorded_exception": true
+      },
+      "reliability": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "python": "3.14.4",
+        "installed": true,
+        "real_provider_requests": 0,
+        "measurements": {
+          "read_contention": {
+            "management_seconds": 0.20480184101324994,
+            "evidence_seconds": 0.10750929500500206,
+            "failure_explicit": true,
+            "recovered": true
+          },
+          "close_after_unlock": {
+            "first_close": false,
+            "after_unlock": true,
+            "writer_stopped": true
+          },
+          "concurrent_contention": {
+            "requests": 120,
+            "maximum_request_seconds": 0.0004864670045208186,
+            "dropped": 100,
+            "committed": 20,
+            "pruned": 20,
+            "storage_errors": 4,
+            "signal_drops": 1,
+            "automatic_after_unlock": "completed",
+            "attempts": 1,
+            "shutdown": true
+          },
+          "continuous_background": {
+            "total_requests": 75,
+            "concurrent_requests": 58,
+            "maximum_request_seconds": 0.0014594099920941517,
+            "management_busy_reads": 0,
+            "attempts": 1,
+            "assembly": {
+              "status": "assembled",
+              "facts_rendered": 62,
+              "facts_omitted": 0
+            },
+            "investigation": "partial",
+            "source_records": 44,
+            "budget": 524288,
+            "persisted_bytes": 316672
+          },
+          "default_capacity": {
+            "state": "failed",
+            "failure": {
+              "stage": "result_persistence",
+              "code": "result_byte_limit",
+              "actual": 370060,
+              "limit": 262144
+            },
+            "requests_retained": 97,
+            "attempts": 1
+          },
+          "explicit_capacity": {
+            "state": "completed",
+            "limit": 524288,
+            "persisted_bytes": 370024,
+            "requests_retained": 97,
+            "facts_rendered": 90,
+            "facts_omitted": 25,
+            "assembly": "partial",
+            "canonical_facts_omitted": 0,
+            "investigation": "partial"
+          },
+          "persistence_contention": {
+            "state": "failed",
+            "model_executions": 1,
+            "attempts": 1,
+            "automatic_replay": false
+          }
+        }
+      },
+      "editable_install": false,
+      "repository_sdk_imports": false,
+      "copied_sdk_source": false,
+      "real_provider_requests": 0
+    }
+  },
+  "distributions": [
+    {
+      "file": "postmortem_copilot-0.9.0b1-py3-none-any.whl",
+      "bytes": 176753,
+      "sha256": "2ed77a615a5ee8a48d3e2289d98a847f203ce8af562e6ab861a3da9b285ba9a8",
+      "members": 57,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    },
+    {
+      "file": "postmortem_copilot-0.9.0b1.tar.gz",
+      "bytes": 167934,
+      "sha256": "e4aeca04cb95042b8a0985dff9ec88d25241552c24f48af8587a91a22be2dd5b",
+      "members": 76,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    }
+  ],
+  "source_wheel_comparison": {
+    "modules": 50,
+    "mismatches": []
+  },
+  "dependency_audit": {
+    "known_advisories": 0,
+    "auditable_packages": 51,
+    "skipped": [
+      {
+        "name": "postmortem-copilot",
+        "reason": "Dependency not found on PyPI and could not be audited: postmortem-copilot (0.9.0b1)"
+      }
+    ],
+    "scope": "new clean Python 3.11 wheel installation with flask, fastapi and engine extras; earlier all-extra audit retained in previous_checkpoint",
+    "corrected_tools": {
+      "pip": "26.3.1",
+      "setuptools": "84.2.1"
+    }
+  },
+  "preservation": {
+    "protected_files": 7092,
+    "mismatches": []
+  },
+  "prior_failed_checks_preserved": [
+    {
+      "check": "first independent app checks on Python 3.11 and 3.14",
+      "outcome": "automatic lifecycle failed with sanitized ValueError",
+      "exact_root_cause": "unresolved; original detailed exception unavailable",
+      "resolution_scope": "finite 21-request examples passed; no claimed SDK root-cause fix"
+    },
+    {
+      "check": "original-example diagnostic reproduction",
+      "outcome": "transient SQLite database-is-locked read error",
+      "resolution_scope": "documented bounded-read limitation; no SDK behavior change"
+    },
+    {
+      "check": "resolved 3.11 extended full suite",
+      "passed": 660,
+      "failed": 2,
+      "cause": "missing development-only prometheus_client",
+      "correction": "explicit CI requirements; later full suite passed"
+    },
+    {
+      "check": "first full 3.14 qualification",
+      "passed": 657,
+      "errors": 5,
+      "cause": "offline guard rejected reviewed Python posix_spawn path",
+      "correction": "same interpreter/argv/environment predicate at both boundaries; three new guard regressions; later full suite passed"
+    }
+  ],
+  "platforms": {
+    "linux_python311": "passed full guarded suite and installed acceptance",
+    "linux_python314": "passed full guarded suite and installed acceptance",
+    "python312": "CI configured, not executed",
+    "python313": "CI configured, not executed",
+    "windows": "CI configured, native execution pending",
+    "other_platforms": "not validated"
+  },
+  "ci": {
+    "active_ci_file": ".github/workflows/ci.yml",
+    "native_actions_execution": false,
+    "publication_template": "docs/release/publish.yml.example",
+    "publication_active": false,
+    "actions_pinned": true,
+    "installed_reliability_tests": 12
+  },
+  "pypi_name_check": {
+    "name": "postmortem-copilot",
+    "status": 404,
+    "date_utc": "2026-12-31",
+    "meaning": "no current listed distribution; no reservation or registration guarantee"
+  },
+  "remote_main": {
+    "sha": "84e5db66cfaf7bfd74f9c313d64dc48525d8389e",
+    "subject": "Merge pull request #1 from Nochiro/dev/phase2a",
+    "not_fetched_into_original_worktree": true
+  },
+  "preserved_accounting": {
+    "b09": "outstanding original uncertain outcome retained",
+    "b10_original_request_slots_remaining": 2,
+    "new_inference_requests": 0
+  },
+  "human_acceptance": "pending; ratings unchanged and blank",
+  "recommendation": "Conditionally ready for bounded SDK beta and platform CI review: reliability findings are fixed or safely bounded with evidence; independent human acceptance and native platform CI remain pending; no publication authorized.",
+  "publication_blockers": [
+    "Independent human semantic acceptance pending; ratings remain blank",
+    "Native Windows and Python 3.12/3.13 CI not executed; review the actual matrix before claiming validation",
+    "Review this committed checkpoint and integrate through a separately approved PR without modifying the dirty active main worktree",
+    "Confirm PyPI name/control and protected trusted publisher; explicit publication approval still required"
+  ],
+  "proposed_commit_files": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "MANIFEST.in",
+    "README.md",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/phase9-results.json",
+    "docs/phase9.md",
+    "docs/release/publish.yml.example",
+    "docs/sdk/api.md",
+    "docs/sdk/architecture.md",
+    "docs/sdk/cli.md",
+    "docs/sdk/limitations.md",
+    "docs/sdk/privacy.md",
+    "docs/sdk/providers.md",
+    "docs/sdk/quickstart.md",
+    "eval/offline_guard.py",
+    "eval/test_offline.py",
+    "eval/tests/test_release_portability.py",
+    "eval/tests/test_release_reliability.py",
+    "examples/standalone/README.md",
+    "examples/standalone/fastapi_app.py",
+    "examples/standalone/flask_app.py",
+    "pyproject.toml",
+    "scripts/release/inspect_dist.py",
+    "scripts/release/installed_acceptance.py",
+    "scripts/release/requirements-ci.txt",
+    "src/postmortem_copilot/__init__.py",
+    "src/postmortem_copilot/_locking.py",
+    "src/postmortem_copilot/_version.py",
+    "src/postmortem_copilot/automatic.py",
+    "src/postmortem_copilot/incident_store.py",
+    "src/postmortem_copilot/recorder.py"
+  ],
+  "final_publication_checks": {
+    "state": "pre-stage checks passed",
+    "proposed_files": 36,
+    "inventory_matches": true,
+    "scoped_credential_path_scan": "passed",
+    "reviewed_pattern_literal": "scripts/release/inspect_dist.py SECRET definition",
+    "generated_artifacts_excluded": true,
+    "source_wheel_sdist_matches": true,
+    "source_modules": 50,
+    "license_metadata_checked": true,
+    "yaml_parsed": true,
+    "actions_immutable": true,
+    "publication_inactive": true,
+    "native_ci_execution": false
+  },
+  "configuration_error_acceptance": {
+    "installed_cli": true,
+    "exit_code": 2,
+    "field_specific": true,
+    "input_values_not_echoed": true
+  },
+  "installed_dependency_checks": [
+    {
+      "environment": "core311",
+      "pip_check": "No broken requirements found.",
+      "installed_acceptance": "passed"
+    },
+    {
+      "environment": "core314",
+      "pip_check": "No broken requirements found.",
+      "installed_acceptance": "passed"
+    },
+    {
+      "environment": "apps311",
+      "pip_check": "No broken requirements found.",
+      "installed_acceptance": "passed"
+    },
+    {
+      "environment": "apps314",
+      "pip_check": "No broken requirements found.",
+      "installed_acceptance": "passed"
+    }
+  ],
+  "checkpoint": {
+    "authorized": true,
+    "message": "Prepare installable SDK beta with documentation, CI and integration validation",
+    "state": "validated for authorized development commit",
+    "commit_identity": "Recorded by Git history and the handoff; no self-referential commit hash embedded"
+  },
+  "previous_checkpoint": {
+    "regressions": {
+      "311": {
+        "python": "3.11.15",
+        "discovered": 665,
+        "executed": 665,
+        "passed": 665,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0,
+        "duration_seconds": 36.774055,
+        "groups": {
+          "eval": 634,
+          "lifecycle": 31
+        },
+        "failed_test_ids": [],
+        "guard_blocked_attempts": [],
+        "guarded_python_workers": 27,
+        "guarded_posix_spawns": 0,
+        "local_ipv6_capability_probes": 1,
+        "real_provider_requests": 0,
+        "real_docker_commands": 0
+      },
+      "314": {
+        "python": "3.14.4",
+        "discovered": 665,
+        "executed": 665,
+        "passed": 665,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0,
+        "duration_seconds": 36.358329,
+        "groups": {
+          "eval": 634,
+          "lifecycle": 31
+        },
+        "failed_test_ids": [],
+        "guard_blocked_attempts": [],
+        "guarded_python_workers": 27,
+        "guarded_posix_spawns": 6,
+        "local_ipv6_capability_probes": 1,
+        "real_provider_requests": 0,
+        "real_docker_commands": 0
+      }
+    },
+    "installed_acceptance": {
+      "core311": {
+        "package": {
+          "version": "0.9.0b1",
+          "python": "3.11.15",
+          "platform": "linux",
+          "installed_under_venv": true,
+          "lazy_optional_imports": true
+        },
+        "version_command": "0.9.0b1",
+        "core_only": true,
+        "editable_install": false,
+        "repository_sdk_imports": false,
+        "copied_sdk_source": false,
+        "real_provider_requests": 0
+      },
+      "core314": {
+        "package": {
+          "version": "0.9.0b1",
+          "python": "3.14.4",
+          "platform": "linux",
+          "installed_under_venv": true,
+          "lazy_optional_imports": true
+        },
+        "version_command": "0.9.0b1",
+        "core_only": true,
+        "editable_install": false,
+        "repository_sdk_imports": false,
+        "copied_sdk_source": false,
+        "real_provider_requests": 0
+      },
+      "apps311": {
+        "package": {
+          "version": "0.9.0b1",
+          "python": "3.11.15",
+          "platform": "linux",
+          "installed_under_venv": true,
+          "lazy_optional_imports": true
+        },
+        "version_command": "0.9.0b1",
+        "flask": {
+          "id": "sdk-f070abcc17894c0a8a9a826ec7bbb9ba",
+          "simulated": true,
+          "automatic": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "report_assembly": {
+            "schema_version": "1.0",
+            "assembly": {
+              "status": "assembled",
+              "facts_rendered": 34,
+              "facts_omitted": 0
+            },
+            "evidence_collection": {
+              "status": "incomplete",
+              "scope": "configured acquired sources only; never complete traffic",
+              "source_gaps": [
+                "alerts",
+                "runtime:standalone-api"
+              ],
+              "conflicting_evidence": false
+            },
+            "model_contribution": {
+              "status": "partially_validated",
+              "failure_code": null,
+              "accepted_hypotheses": 0,
+              "accepted_follow_up": 1,
+              "rejected": 2
+            },
+            "investigation": {
+              "outcome": "partial",
+              "complete": false,
+              "termination_reason": null,
+              "scope": "existing investigation protocol; not proof of initiating cause"
+            },
+            "verification": {
+              "status": "blocked",
+              "version": "2.3",
+              "counts": {
+                "SUPPORTED": 44,
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 5,
+                "NOT_CHECKABLE": 30
+              }
+            },
+            "human_approval": {
+              "status": "blocked",
+              "required": true
+            }
+          },
+          "investigation": "partial",
+          "installed_cli_inspected": true,
+          "bundle_integrity_validated": true,
+          "bundle_verification_executed": true,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true,
+          "recorded_requests": 21,
+          "recorded_failure": true,
+          "recorded_latency": true,
+          "recorded_exception": true
+        },
+        "fastapi": {
+          "id": "sdk-28c03fd6977a4aaaada1083800b2d309",
+          "simulated": true,
+          "automatic": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "report_assembly": {
+            "schema_version": "1.0",
+            "assembly": {
+              "status": "assembled",
+              "facts_rendered": 34,
+              "facts_omitted": 0
+            },
+            "evidence_collection": {
+              "status": "incomplete",
+              "scope": "configured acquired sources only; never complete traffic",
+              "source_gaps": [
+                "alerts",
+                "runtime:standalone-api"
+              ],
+              "conflicting_evidence": false
+            },
+            "model_contribution": {
+              "status": "partially_validated",
+              "failure_code": null,
+              "accepted_hypotheses": 0,
+              "accepted_follow_up": 1,
+              "rejected": 2
+            },
+            "investigation": {
+              "outcome": "partial",
+              "complete": false,
+              "termination_reason": null,
+              "scope": "existing investigation protocol; not proof of initiating cause"
+            },
+            "verification": {
+              "status": "blocked",
+              "version": "2.3",
+              "counts": {
+                "SUPPORTED": 44,
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 5,
+                "NOT_CHECKABLE": 30
+              }
+            },
+            "human_approval": {
+              "status": "blocked",
+              "required": true
+            }
+          },
+          "investigation": "partial",
+          "installed_cli_inspected": true,
+          "bundle_integrity_validated": true,
+          "bundle_verification_executed": true,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true,
+          "recorded_requests": 21,
+          "recorded_failure": true,
+          "recorded_latency": true,
+          "recorded_exception": true
+        },
+        "editable_install": false,
+        "repository_sdk_imports": false,
+        "copied_sdk_source": false,
+        "real_provider_requests": 0
+      },
+      "apps314": {
+        "package": {
+          "version": "0.9.0b1",
+          "python": "3.14.4",
+          "platform": "linux",
+          "installed_under_venv": true,
+          "lazy_optional_imports": true
+        },
+        "version_command": "0.9.0b1",
+        "flask": {
+          "id": "sdk-519f6c4655b44d668fcee71ff692b6ad",
+          "simulated": true,
+          "automatic": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "report_assembly": {
+            "schema_version": "1.0",
+            "assembly": {
+              "status": "assembled",
+              "facts_rendered": 35,
+              "facts_omitted": 0
+            },
+            "evidence_collection": {
+              "status": "incomplete",
+              "scope": "configured acquired sources only; never complete traffic",
+              "source_gaps": [
+                "alerts",
+                "runtime:standalone-api"
+              ],
+              "conflicting_evidence": false
+            },
+            "model_contribution": {
+              "status": "partially_validated",
+              "failure_code": null,
+              "accepted_hypotheses": 0,
+              "accepted_follow_up": 1,
+              "rejected": 2
+            },
+            "investigation": {
+              "outcome": "partial",
+              "complete": false,
+              "termination_reason": null,
+              "scope": "existing investigation protocol; not proof of initiating cause"
+            },
+            "verification": {
+              "status": "blocked",
+              "version": "2.3",
+              "counts": {
+                "SUPPORTED": 45,
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 5,
+                "NOT_CHECKABLE": 30
+              }
+            },
+            "human_approval": {
+              "status": "blocked",
+              "required": true
+            }
+          },
+          "investigation": "partial",
+          "installed_cli_inspected": true,
+          "bundle_integrity_validated": true,
+          "bundle_verification_executed": true,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true,
+          "recorded_requests": 21,
+          "recorded_failure": true,
+          "recorded_latency": true,
+          "recorded_exception": true
+        },
+        "fastapi": {
+          "id": "sdk-11e8fb1b92804ca0a591ebe71d9077c6",
+          "simulated": true,
+          "automatic": true,
+          "persisted_report": true,
+          "restart_match": true,
+          "shutdown": true,
+          "human_review_required": true,
+          "report_assembly": {
+            "schema_version": "1.0",
+            "assembly": {
+              "status": "assembled",
+              "facts_rendered": 34,
+              "facts_omitted": 0
+            },
+            "evidence_collection": {
+              "status": "incomplete",
+              "scope": "configured acquired sources only; never complete traffic",
+              "source_gaps": [
+                "alerts",
+                "runtime:standalone-api"
+              ],
+              "conflicting_evidence": false
+            },
+            "model_contribution": {
+              "status": "partially_validated",
+              "failure_code": null,
+              "accepted_hypotheses": 0,
+              "accepted_follow_up": 1,
+              "rejected": 2
+            },
+            "investigation": {
+              "outcome": "partial",
+              "complete": false,
+              "termination_reason": null,
+              "scope": "existing investigation protocol; not proof of initiating cause"
+            },
+            "verification": {
+              "status": "blocked",
+              "version": "2.3",
+              "counts": {
+                "SUPPORTED": 44,
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 5,
+                "NOT_CHECKABLE": 30
+              }
+            },
+            "human_approval": {
+              "status": "blocked",
+              "required": true
+            }
+          },
+          "investigation": "partial",
+          "installed_cli_inspected": true,
+          "bundle_integrity_validated": true,
+          "bundle_verification_executed": true,
+          "citations_resolve": true,
+          "rendered_facts_not_omitted": true,
+          "recorded_requests": 21,
+          "recorded_failure": true,
+          "recorded_latency": true,
+          "recorded_exception": true
+        },
+        "editable_install": false,
+        "repository_sdk_imports": false,
+        "copied_sdk_source": false,
+        "real_provider_requests": 0
+      }
+    },
+    "distributions": [
+      {
+        "file": "postmortem_copilot-0.9.0b1-py3-none-any.whl",
+        "bytes": 176354,
+        "sha256": "848ac87080433be6a22c10874e6e717d0dc5d4d04cd4f16431218d4e59b214c8",
+        "members": 57,
+        "allowlist_passed": true,
+        "credential_path_scan_passed": true
+      },
+      {
+        "file": "postmortem_copilot-0.9.0b1.tar.gz",
+        "bytes": 165973,
+        "sha256": "f991c494658904b8120756dd82690083acfcd3cf2bbe36f44517260fe2a58cf0",
+        "members": 76,
+        "allowlist_passed": true,
+        "credential_path_scan_passed": true
+      }
+    ],
+    "dependency_audit": {
+      "known_advisories": 0,
+      "auditable_packages": 70,
+      "skipped": [
+        {
+          "name": "postmortem-copilot",
+          "reason": "Dependency not found on PyPI and could not be audited: postmortem-copilot (0.9.0b1)"
+        }
+      ],
+      "scope": "resolved Python 3.11 all-extra environment before adding development-only prometheus-client",
+      "initial_findings": [
+        {
+          "name": "pip",
+          "version": "24.0",
+          "advisory_entries": 12
+        },
+        {
+          "name": "setuptools",
+          "version": "79.0.1",
+          "advisory_entries": 3
+        }
+      ],
+      "corrected_tools": {
+        "pip": "26.3.1",
+        "setuptools": "84.2.1"
+      }
+    },
+    "preservation": {
+      "protected_files": 7003,
+      "mismatches": []
+    },
+    "recommendation": "Phase 9 preparation complete for review; publication blocked pending approvals, native CI, semantic acceptance and disposition of continuous-load limitations",
+    "publication_blockers": [
+      "Independent human semantic acceptance pending",
+      "Windows and Python 3.12/3.13 CI not yet executed; no GitHub workflow execution claimed",
+      "Original continuous-traffic example ValueError not conclusively diagnosed; bounded examples do not qualify continuous-load robustness; SQLite contention remains observable",
+      "Review and approve Phase 9 changes, integration PR and release candidate",
+      "Confirm PyPI name/control and configure protected trusted publisher; no publication authorization"
+    ]
+  },
+  "reliability_findings": {
+    "continuous_traffic": {
+      "disposition": "test-harness persistence-budget mismatch at an enforced SDK resource boundary; not a reproduced window/timestamp/concurrent-writer defect",
+      "original_inner_trace_available": false,
+      "historical_limit": "The original temporary first-failure state was not retained; its generic ValueError cannot be retroactively assigned an exact inner traceback.",
+      "deterministic_preserved_candidate_reproduction": {
+        "311": {
+          "state": "failed",
+          "persisted_error": "Investigation failed: ValueError",
+          "requests": 97,
+          "window_seconds": 0.40821313858032227,
+          "exception_type": "ValueError",
+          "exception_message": "result byte cap",
+          "traceback_frames": [
+            {
+              "file": "reproduce.py",
+              "line": 21,
+              "function": "inspected"
+            },
+            {
+              "file": "automatic.py",
+              "line": 37,
+              "function": "sanitized_result"
+            }
+          ],
+          "profile": {
+            "limit": 262144,
+            "default_json_bytes": 398014,
+            "compact_json_bytes": 372669,
+            "components": {
+              "incident_id": 38,
+              "trigger_reason": 31,
+              "affected_services": 18,
+              "start_time": 34,
+              "end_time": 34,
+              "runtime_evidence": 126,
+              "alerts": 50,
+              "topology": 66,
+              "logs": 35438,
+              "metrics": 22,
+              "correlated_findings": 597,
+              "evidence_catalog": 48739,
+              "hypotheses": 272,
+              "draft": 13637,
+              "review_status": 9,
+              "review_notes": 76,
+              "claim_verification": 207437,
+              "verification_context": 2,
+              "collection_status": 1788,
+              "evidence_policy": 2,
+              "model_metadata": 19,
+              "incident_facts": 86036,
+              "model_candidate": 589,
+              "report_construction": 673,
+              "investigation_strategy": 7,
+              "execution_trace": 254,
+              "investigation_outcome": 9,
+              "report_status": 945,
+              "automatic_context": 496
+            }
+          }
+        },
+        "314": {
+          "state": "failed",
+          "persisted_error": "Investigation failed: ValueError",
+          "requests": 97,
+          "window_seconds": 0.410306453704834,
+          "exception_type": "ValueError",
+          "exception_message": "result byte cap",
+          "traceback_frames": [
+            {
+              "file": "reproduce.py",
+              "line": 21,
+              "function": "inspected"
+            },
+            {
+              "file": "automatic.py",
+              "line": 37,
+              "function": "sanitized_result"
+            }
+          ],
+          "profile": {
+            "limit": 262144,
+            "default_json_bytes": 398034,
+            "compact_json_bytes": 372689,
+            "components": {
+              "incident_id": 38,
+              "trigger_reason": 31,
+              "affected_services": 18,
+              "start_time": 34,
+              "end_time": 34,
+              "runtime_evidence": 126,
+              "alerts": 50,
+              "topology": 66,
+              "logs": 35446,
+              "metrics": 22,
+              "correlated_findings": 597,
+              "evidence_catalog": 48747,
+              "hypotheses": 272,
+              "draft": 13636,
+              "review_status": 9,
+              "review_notes": 76,
+              "claim_verification": 207435,
+              "verification_context": 2,
+              "collection_status": 1788,
+              "evidence_policy": 2,
+              "model_metadata": 19,
+              "incident_facts": 86043,
+              "model_candidate": 589,
+              "report_construction": 673,
+              "investigation_strategy": 7,
+              "execution_trace": 254,
+              "investigation_outcome": 9,
+              "report_status": 945,
+              "automatic_context": 496
+            }
+          }
+        }
+      },
+      "current_default_limit_outcomes": {
+        "311": {
+          "state": "failed",
+          "failure": {
+            "stage": "result_persistence",
+            "code": "result_byte_limit",
+            "actual": 370037,
+            "limit": 262144
+          },
+          "requests_retained": 97,
+          "attempts": 1
+        },
+        "314": {
+          "state": "failed",
+          "failure": {
+            "stage": "result_persistence",
+            "code": "result_byte_limit",
+            "actual": 370060,
+            "limit": 262144
+          },
+          "requests_retained": 97,
+          "attempts": 1
+        }
+      },
+      "current_explicit_budget_outcomes": {
+        "311": {
+          "state": "completed",
+          "limit": 524288,
+          "persisted_bytes": 370029,
+          "requests_retained": 97,
+          "facts_rendered": 90,
+          "facts_omitted": 25,
+          "assembly": "partial",
+          "canonical_facts_omitted": 0,
+          "investigation": "partial"
+        },
+        "314": {
+          "state": "completed",
+          "limit": 524288,
+          "persisted_bytes": 370024,
+          "requests_retained": 97,
+          "facts_rendered": 90,
+          "facts_omitted": 25,
+          "assembly": "partial",
+          "canonical_facts_omitted": 0,
+          "investigation": "partial"
+        }
+      },
+      "current_continuous_background": {
+        "311": {
+          "total_requests": 71,
+          "concurrent_requests": 54,
+          "maximum_request_seconds": 0.0016389869997510687,
+          "management_busy_reads": 0,
+          "attempts": 1,
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 58,
+            "facts_omitted": 0
+          },
+          "investigation": "partial",
+          "source_records": 40,
+          "budget": 524288,
+          "persisted_bytes": 301170
+        },
+        "314": {
+          "total_requests": 75,
+          "concurrent_requests": 58,
+          "maximum_request_seconds": 0.0014594099920941517,
+          "management_busy_reads": 0,
+          "attempts": 1,
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 62,
+            "facts_omitted": 0
+          },
+          "investigation": "partial",
+          "source_records": 44,
+          "budget": 524288,
+          "persisted_bytes": 316672
+        }
+      },
+      "correction": "Safe typed failed-lifecycle diagnostics; explicit workload persistence policy. No cap increase by default, no silent truncation, no model replay, no verification reduction.",
+      "default_result_bytes_unchanged": 262144,
+      "tested_explicit_result_bytes": 524288,
+      "maximum_configurable_result_bytes": 1048576,
+      "node_limit_unchanged": 20000,
+      "depth_limit_unchanged": 24
+    },
+    "sqlite_contention": {
+      "before_close_probe": {
+        "first_close": false,
+        "first_seconds": 0.20231314600096084,
+        "second_close_after_unlock": false,
+        "recorder_alive": true,
+        "shutdown_drained": true,
+        "shutdown_ok": false
+      },
+      "confirmed_defects_fixed": [
+        "Failed final lifecycle drain was latched as drained, preventing a later close from stopping the recorder after unlocking",
+        "Unchanged lifecycle records were rewritten on every advance, unnecessarily rewriting large results",
+        "Connections were not closed on every setup exception"
+      ],
+      "current_measurements": {
+        "311": {
+          "read_contention": {
+            "management_seconds": 0.2035014430002775,
+            "evidence_seconds": 0.10774116200627759,
+            "failure_explicit": true,
+            "recovered": true
+          },
+          "close_after_unlock": {
+            "first_close": false,
+            "after_unlock": true,
+            "writer_stopped": true
+          },
+          "concurrent_contention": {
+            "requests": 120,
+            "maximum_request_seconds": 0.00044313199759926647,
+            "dropped": 100,
+            "committed": 20,
+            "pruned": 20,
+            "storage_errors": 3,
+            "signal_drops": 1,
+            "automatic_after_unlock": "completed",
+            "attempts": 1,
+            "shutdown": true
+          },
+          "persistence_contention": {
+            "state": "failed",
+            "model_executions": 1,
+            "attempts": 1,
+            "automatic_replay": false
+          }
+        },
+        "314": {
+          "read_contention": {
+            "management_seconds": 0.20480184101324994,
+            "evidence_seconds": 0.10750929500500206,
+            "failure_explicit": true,
+            "recovered": true
+          },
+          "close_after_unlock": {
+            "first_close": false,
+            "after_unlock": true,
+            "writer_stopped": true
+          },
+          "concurrent_contention": {
+            "requests": 120,
+            "maximum_request_seconds": 0.0004864670045208186,
+            "dropped": 100,
+            "committed": 20,
+            "pruned": 20,
+            "storage_errors": 4,
+            "signal_drops": 1,
+            "automatic_after_unlock": "completed",
+            "attempts": 1,
+            "shutdown": true
+          },
+          "persistence_contention": {
+            "state": "failed",
+            "model_executions": 1,
+            "attempts": 1,
+            "automatic_replay": false
+          }
+        }
+      },
+      "limits": {
+        "recorder_busy_timeout_seconds": 0.1,
+        "lifecycle_busy_timeout_seconds": 0.2,
+        "automatic_retries_of_uncertain_model_work": false,
+        "management_busy_error_remains_explicit": true,
+        "single_recorder_and_worker_lease_per_directory": true
+      },
+      "resolution": "Confirmed close-retry defect fixed; expected bounded busy reads remain explicit and documented. No distributed store or recorder redesign."
+    }
+  },
+  "targeted_regressions": {
+    "311": {
+      "python": "3.11.15",
+      "tests": 12,
+      "passed": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 6.053794139006641,
+      "guard_blocked_attempts": [],
+      "real_provider_requests": 0,
+      "measurements": {
+        "read_contention": {
+          "management_seconds": 0.20374652299506124,
+          "evidence_seconds": 0.1069625780073693,
+          "failure_explicit": true,
+          "recovered": true
+        },
+        "close_after_unlock": {
+          "first_close": false,
+          "after_unlock": true,
+          "writer_stopped": true
+        },
+        "concurrent_contention": {
+          "requests": 120,
+          "maximum_request_seconds": 0.00039820699021220207,
+          "dropped": 100,
+          "committed": 20,
+          "pruned": 20,
+          "storage_errors": 3,
+          "signal_drops": 1,
+          "automatic_after_unlock": "completed",
+          "attempts": 1,
+          "shutdown": true
+        },
+        "continuous_background": {
+          "total_requests": 72,
+          "concurrent_requests": 55,
+          "maximum_request_seconds": 0.0011685089993989095,
+          "management_busy_reads": 0,
+          "attempts": 1,
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 62,
+            "facts_omitted": 0
+          },
+          "investigation": "partial",
+          "source_records": 44,
+          "budget": 524288,
+          "persisted_bytes": 316809
+        },
+        "default_capacity": {
+          "state": "failed",
+          "failure": {
+            "stage": "result_persistence",
+            "code": "result_byte_limit",
+            "actual": 370046,
+            "limit": 262144
+          },
+          "requests_retained": 97,
+          "attempts": 1
+        },
+        "explicit_capacity": {
+          "state": "completed",
+          "limit": 524288,
+          "persisted_bytes": 370076,
+          "requests_retained": 97,
+          "facts_rendered": 90,
+          "facts_omitted": 25,
+          "assembly": "partial",
+          "canonical_facts_omitted": 0,
+          "investigation": "partial"
+        },
+        "persistence_contention": {
+          "state": "failed",
+          "model_executions": 1,
+          "attempts": 1,
+          "automatic_replay": false
+        }
+      }
+    },
+    "314": {
+      "python": "3.14.4",
+      "tests": 12,
+      "passed": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 5.897292007008218,
+      "guard_blocked_attempts": [],
+      "real_provider_requests": 0,
+      "measurements": {
+        "read_contention": {
+          "management_seconds": 0.2084663390123751,
+          "evidence_seconds": 0.10784260099171661,
+          "failure_explicit": true,
+          "recovered": true
+        },
+        "close_after_unlock": {
+          "first_close": false,
+          "after_unlock": true,
+          "writer_stopped": true
+        },
+        "concurrent_contention": {
+          "requests": 120,
+          "maximum_request_seconds": 0.0007468319963663816,
+          "dropped": 100,
+          "committed": 20,
+          "pruned": 20,
+          "storage_errors": 3,
+          "signal_drops": 1,
+          "automatic_after_unlock": "completed",
+          "attempts": 1,
+          "shutdown": true
+        },
+        "continuous_background": {
+          "total_requests": 74,
+          "concurrent_requests": 57,
+          "maximum_request_seconds": 0.0012115169956814498,
+          "management_busy_reads": 0,
+          "attempts": 1,
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 61,
+            "facts_omitted": 0
+          },
+          "investigation": "partial",
+          "source_records": 43,
+          "budget": 524288,
+          "persisted_bytes": 312961
+        },
+        "default_capacity": {
+          "state": "failed",
+          "failure": {
+            "stage": "result_persistence",
+            "code": "result_byte_limit",
+            "actual": 370006,
+            "limit": 262144
+          },
+          "requests_retained": 97,
+          "attempts": 1
+        },
+        "explicit_capacity": {
+          "state": "completed",
+          "limit": 524288,
+          "persisted_bytes": 370015,
+          "requests_retained": 97,
+          "facts_rendered": 90,
+          "facts_omitted": 25,
+          "assembly": "partial",
+          "canonical_facts_omitted": 0,
+          "investigation": "partial"
+        },
+        "persistence_contention": {
+          "state": "failed",
+          "model_executions": 1,
+          "attempts": 1,
+          "automatic_replay": false
+        }
+      }
+    }
+  },
+  "manual_push_commands": [
+    "git push --dry-run origin dev/phase9",
+    "git push --set-upstream origin dev/phase9"
+  ]
+}

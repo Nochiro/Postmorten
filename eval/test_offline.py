@@ -11,6 +11,7 @@ import time
 import unittest
 
 from eval.offline_guard import ROOT, SITE, install
+sys.path.insert(0, str(ROOT / "src"))
 
 
 def flatten(suite):
@@ -41,7 +42,7 @@ def main():
         for key in ('GROQ_BASE_URL', 'GROQ_API_BASE', 'INCIDENT_WEBHOOK_TOKEN',
                     'INCIDENT_WEBHOOK_TOKEN_FILE', 'AUTOMATION_DB_PATH', 'LANGSMITH_API_KEY', 'LANGCHAIN_API_KEY'):
             os.environ.pop(key, None)
-        os.environ['PYTHONPATH'] = os.pathsep.join((str(SITE), str(ROOT)))
+        os.environ['PYTHONPATH'] = os.pathsep.join((str(SITE), str(ROOT), str(ROOT / "src")))
         tempfile.tempdir = workspace
         policy = install(workspace, report)
         suite = unittest.TestSuite()
@@ -59,7 +60,7 @@ def main():
                    'expected_failures': len(result.expectedFailures), 'unexpected_successes': len(result.unexpectedSuccesses),
                    'duration_seconds': round(time.monotonic() - start, 6), 'groups': dict(groups),
                    'failed_test_ids': [test.id() for test, _ in result.failures + result.errors],
-                   'guard_blocked_attempts': policy.blocked, 'guarded_python_workers': policy.python_workers,
+                   'guard_blocked_attempts': policy.blocked, 'guarded_python_workers': policy.python_workers, 'guarded_posix_spawns': policy.posix_spawns,
                    'local_ipv6_capability_probes': policy.local_capability_probes,
                    'real_provider_requests': 0, 'real_docker_commands': 0}
         if report:

@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from ..investigation import SUPPORTED_SERVICES
+from ..demo import compatibility_config
 
 SERVICES = SUPPORTED_SERVICES
 ALERT_NAMES = {'DemoServiceDown', 'DemoHigh5xx', 'DemoHighLatency'}
@@ -27,11 +28,12 @@ class Alert(BaseModel):
 
     @model_validator(mode='after')
     def valid_alert(self):
-        if self.labels.get('alertname') not in ALERT_NAMES:
+        config = compatibility_config()
+        if self.labels.get('alertname') not in config.alert_names:
             raise ValueError('unsupported alertname')
-        if self.labels.get('service') not in SERVICES:
+        if self.labels.get('service') not in {service.name for service in config.services}:
             raise ValueError('unsupported service')
-        if self.labels.get('cluster') != 'recovery' or self.labels.get('incident_family') != 'demo-checkout':
+        if any(self.labels.get(key) != value for key, value in config.alert_scope.items()) or not all(self.labels.get(key) for key in ['cluster','incident_family']):
             raise ValueError('unsupported incident scope')
         if self.status == 'resolved' and self.endsAt < self.startsAt:
             raise ValueError('resolved endsAt precedes startsAt')

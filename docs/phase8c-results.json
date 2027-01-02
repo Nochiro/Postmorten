@@ -1,0 +1,2113 @@
+{
+  "phase": "8C",
+  "live_requests": 0,
+  "paid_expenditure": 0,
+  "b10_remaining_slots": 4,
+  "phase9_allowed": false,
+  "branch": "dev/phase8b",
+  "head": "792b0c3078591fab01ab262c4418fccb07d7535f",
+  "default_strategy": "fixed",
+  "default_verifier": "2.2",
+  "historical_completion": {
+    "agentic_genuine": 6,
+    "agentic_early": 3,
+    "agentic_quota_blocked": 1,
+    "partial": 0,
+    "terminal_failures": 0,
+    "fixed_fallbacks": 0,
+    "fixed_recovered": 2
+  },
+  "known_false_support_claims_before": 3,
+  "known_false_support_claims_after": 0,
+  "legacy_verdict_comparisons_unchanged": 58,
+  "comparison_scope": {
+    "development": [
+      "case-003",
+      "case-004",
+      "case-005",
+      "case-006",
+      "case-007"
+    ],
+    "held_out": [
+      "case-001",
+      "case-002",
+      "case-008",
+      "case-009"
+    ],
+    "quota_reference_only": [
+      "case-010"
+    ],
+    "limitation": "Previously audited incidents; this is a separated implementation replay, not an untouched external generalization set."
+  },
+  "acquisition": {
+    "case-001": {
+      "fixed": {
+        "before": {
+          "tool_calls": 4,
+          "evidence_bytes": 3062,
+          "denied_calls": 0,
+          "essential_groups_available": 5,
+          "essential_groups_acquired": 1,
+          "missing_groups": [
+            [
+              "service-cb4738f92915",
+              "exception",
+              500,
+              "RuntimeError",
+              "id-2d234c97703ce824",
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "latency_variation",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "post_peak_timing",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 7,
+          "frozen_representatives_acquired": 1,
+          "acquired_groups": 1,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 0,
+          "frozen_report_attention_issues": [
+            "unsupported_latency_candidate"
+          ]
+        },
+        "after": {
+          "tool_calls": 6,
+          "evidence_bytes": 12660,
+          "denied_calls": 0,
+          "essential_groups_available": 5,
+          "essential_groups_acquired": 5,
+          "missing_groups": [],
+          "frozen_representatives_available": 7,
+          "frozen_representatives_acquired": 7,
+          "acquired_groups": 5,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 4,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted"
+          ]
+        }
+      },
+      "agentic": {
+        "before": {
+          "tool_calls": 4,
+          "evidence_bytes": 9368,
+          "denied_calls": 0,
+          "essential_groups_available": 5,
+          "essential_groups_acquired": 4,
+          "missing_groups": [
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 7,
+          "frozen_representatives_acquired": 5,
+          "acquired_groups": 4,
+          "frozen_report_addressed_candidates": 2,
+          "frozen_report_omitted_acquired": 2,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted",
+            "unqualified_causality_candidate",
+            "unquantified_population_impact_candidate"
+          ]
+        },
+        "after": {
+          "tool_calls": 7,
+          "evidence_bytes": 22494,
+          "denied_calls": 0,
+          "essential_groups_available": 5,
+          "essential_groups_acquired": 5,
+          "missing_groups": [],
+          "frozen_representatives_available": 7,
+          "frozen_representatives_acquired": 7,
+          "acquired_groups": 5,
+          "frozen_report_addressed_candidates": 2,
+          "frozen_report_omitted_acquired": 3,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted",
+            "unqualified_causality_candidate",
+            "unquantified_population_impact_candidate"
+          ]
+        }
+      }
+    },
+    "case-002": {
+      "fixed": {
+        "before": {
+          "tool_calls": 6,
+          "evidence_bytes": 5816,
+          "denied_calls": 0,
+          "essential_groups_available": 8,
+          "essential_groups_acquired": 2,
+          "missing_groups": [
+            [
+              "service-cb4738f92915",
+              "dependency",
+              null,
+              null,
+              null,
+              "service-8a3829c7b6f7"
+            ],
+            [
+              "service-cb4738f92915",
+              "dependency_exception",
+              null,
+              "URLError",
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "http_failure",
+              502,
+              null,
+              "id-2d234c97703ce824",
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "latency_variation",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "post_peak_timing",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 10,
+          "frozen_representatives_acquired": 2,
+          "acquired_groups": 2,
+          "frozen_report_addressed_candidates": 2,
+          "frozen_report_omitted_acquired": 0,
+          "frozen_report_attention_issues": [
+            "unsupported_impact_candidate"
+          ]
+        },
+        "after": {
+          "tool_calls": 10,
+          "evidence_bytes": 21155,
+          "denied_calls": 0,
+          "essential_groups_available": 8,
+          "essential_groups_acquired": 8,
+          "missing_groups": [],
+          "frozen_representatives_available": 10,
+          "frozen_representatives_acquired": 8,
+          "acquired_groups": 10,
+          "frozen_report_addressed_candidates": 3,
+          "frozen_report_omitted_acquired": 7,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted"
+          ]
+        }
+      },
+      "agentic": {
+        "before": {
+          "tool_calls": 6,
+          "evidence_bytes": 12537,
+          "denied_calls": 0,
+          "essential_groups_available": 8,
+          "essential_groups_acquired": 7,
+          "missing_groups": [
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 10,
+          "frozen_representatives_acquired": 5,
+          "acquired_groups": 8,
+          "frozen_report_addressed_candidates": 5,
+          "frozen_report_omitted_acquired": 3,
+          "frozen_report_attention_issues": [
+            "failure_impact_denial_candidate",
+            "material_observations_omitted",
+            "unqualified_causality_candidate"
+          ]
+        },
+        "after": {
+          "tool_calls": 11,
+          "evidence_bytes": 31259,
+          "denied_calls": 0,
+          "essential_groups_available": 8,
+          "essential_groups_acquired": 8,
+          "missing_groups": [],
+          "frozen_representatives_available": 10,
+          "frozen_representatives_acquired": 10,
+          "acquired_groups": 12,
+          "frozen_report_addressed_candidates": 5,
+          "frozen_report_omitted_acquired": 7,
+          "frozen_report_attention_issues": [
+            "failure_impact_denial_candidate",
+            "material_observations_omitted",
+            "unqualified_causality_candidate"
+          ]
+        }
+      }
+    },
+    "case-003": {
+      "fixed": {
+        "before": {
+          "tool_calls": 4,
+          "evidence_bytes": 3062,
+          "denied_calls": 0,
+          "essential_groups_available": 3,
+          "essential_groups_acquired": 1,
+          "missing_groups": [
+            [
+              "service-cb4738f92915",
+              "exception",
+              500,
+              "OperationalError",
+              "id-2d234c97703ce824",
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 5,
+          "frozen_representatives_acquired": 1,
+          "acquired_groups": 1,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 0,
+          "frozen_report_attention_issues": []
+        },
+        "after": {
+          "tool_calls": 6,
+          "evidence_bytes": 12672,
+          "denied_calls": 0,
+          "essential_groups_available": 3,
+          "essential_groups_acquired": 3,
+          "missing_groups": [],
+          "frozen_representatives_available": 5,
+          "frozen_representatives_acquired": 5,
+          "acquired_groups": 3,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 2,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted"
+          ]
+        }
+      },
+      "agentic": {
+        "before": {
+          "tool_calls": 4,
+          "evidence_bytes": 8636,
+          "denied_calls": 0,
+          "essential_groups_available": 3,
+          "essential_groups_acquired": 2,
+          "missing_groups": [
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 5,
+          "frozen_representatives_acquired": 2,
+          "acquired_groups": 2,
+          "frozen_report_addressed_candidates": 2,
+          "frozen_report_omitted_acquired": 0,
+          "frozen_report_attention_issues": [
+            "failure_impact_denial_candidate"
+          ]
+        },
+        "after": {
+          "tool_calls": 7,
+          "evidence_bytes": 21788,
+          "denied_calls": 0,
+          "essential_groups_available": 3,
+          "essential_groups_acquired": 3,
+          "missing_groups": [],
+          "frozen_representatives_available": 5,
+          "frozen_representatives_acquired": 5,
+          "acquired_groups": 3,
+          "frozen_report_addressed_candidates": 2,
+          "frozen_report_omitted_acquired": 1,
+          "frozen_report_attention_issues": [
+            "failure_impact_denial_candidate",
+            "material_observations_omitted"
+          ]
+        }
+      }
+    },
+    "case-004": {
+      "fixed": {
+        "before": {
+          "tool_calls": 6,
+          "evidence_bytes": 5820,
+          "denied_calls": 0,
+          "essential_groups_available": 10,
+          "essential_groups_acquired": 2,
+          "missing_groups": [
+            [
+              "service-8a3829c7b6f7",
+              "latency_variation",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-8a3829c7b6f7",
+              "post_peak_timing",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "dependency",
+              null,
+              null,
+              null,
+              "service-8a3829c7b6f7"
+            ],
+            [
+              "service-cb4738f92915",
+              "dependency_exception",
+              null,
+              "TimeoutError",
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "http_failure",
+              502,
+              null,
+              "id-2d234c97703ce824",
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "latency_variation",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "post_peak_timing",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 15,
+          "frozen_representatives_acquired": 2,
+          "acquired_groups": 2,
+          "frozen_report_addressed_candidates": 2,
+          "frozen_report_omitted_acquired": 0,
+          "frozen_report_attention_issues": []
+        },
+        "after": {
+          "tool_calls": 10,
+          "evidence_bytes": 25218,
+          "denied_calls": 0,
+          "essential_groups_available": 10,
+          "essential_groups_acquired": 10,
+          "missing_groups": [],
+          "frozen_representatives_available": 15,
+          "frozen_representatives_acquired": 13,
+          "acquired_groups": 12,
+          "frozen_report_addressed_candidates": 3,
+          "frozen_report_omitted_acquired": 9,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted"
+          ]
+        }
+      },
+      "agentic": {
+        "before": {
+          "tool_calls": 8,
+          "evidence_bytes": 19640,
+          "denied_calls": 0,
+          "essential_groups_available": 10,
+          "essential_groups_acquired": 8,
+          "missing_groups": [
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "post_peak_timing",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 15,
+          "frozen_representatives_acquired": 9,
+          "acquired_groups": 9,
+          "frozen_report_addressed_candidates": 5,
+          "frozen_report_omitted_acquired": 4,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted"
+          ]
+        },
+        "after": {
+          "tool_calls": 12,
+          "evidence_bytes": 39038,
+          "denied_calls": 0,
+          "essential_groups_available": 10,
+          "essential_groups_acquired": 10,
+          "missing_groups": [],
+          "frozen_representatives_available": 15,
+          "frozen_representatives_acquired": 15,
+          "acquired_groups": 14,
+          "frozen_report_addressed_candidates": 5,
+          "frozen_report_omitted_acquired": 9,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted"
+          ]
+        }
+      }
+    },
+    "case-005": {
+      "fixed": {
+        "before": {
+          "tool_calls": 4,
+          "evidence_bytes": 3056,
+          "denied_calls": 0,
+          "essential_groups_available": 3,
+          "essential_groups_acquired": 1,
+          "missing_groups": [
+            [
+              "service-cb4738f92915",
+              "latency_variation",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "post_peak_timing",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 5,
+          "frozen_representatives_acquired": 1,
+          "acquired_groups": 1,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 0,
+          "frozen_report_attention_issues": [
+            "unsupported_impact_candidate",
+            "unsupported_latency_candidate"
+          ]
+        },
+        "after": {
+          "tool_calls": 6,
+          "evidence_bytes": 13828,
+          "denied_calls": 0,
+          "essential_groups_available": 3,
+          "essential_groups_acquired": 3,
+          "missing_groups": [],
+          "frozen_representatives_available": 5,
+          "frozen_representatives_acquired": 5,
+          "acquired_groups": 3,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 2,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted",
+            "unsupported_impact_candidate"
+          ]
+        }
+      },
+      "agentic": {
+        "before": {
+          "tool_calls": 3,
+          "evidence_bytes": 5083,
+          "denied_calls": 0,
+          "essential_groups_available": 3,
+          "essential_groups_acquired": 1,
+          "missing_groups": [
+            [
+              "service-cb4738f92915",
+              "latency_variation",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "post_peak_timing",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 5,
+          "frozen_representatives_acquired": 1,
+          "acquired_groups": 1,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 0,
+          "frozen_report_attention_issues": [
+            "unsupported_latency_candidate"
+          ]
+        },
+        "after": {
+          "tool_calls": 5,
+          "evidence_bytes": 15855,
+          "denied_calls": 0,
+          "essential_groups_available": 3,
+          "essential_groups_acquired": 3,
+          "missing_groups": [],
+          "frozen_representatives_available": 5,
+          "frozen_representatives_acquired": 5,
+          "acquired_groups": 3,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 2,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted"
+          ]
+        }
+      }
+    },
+    "case-006": {
+      "fixed": {
+        "before": {
+          "tool_calls": 6,
+          "evidence_bytes": 5828,
+          "denied_calls": 0,
+          "essential_groups_available": 8,
+          "essential_groups_acquired": 2,
+          "missing_groups": [
+            [
+              "service-8a3829c7b6f7",
+              "http_failure",
+              503,
+              null,
+              "id-2d234c97703ce824",
+              null
+            ],
+            [
+              "service-8a3829c7b6f7",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "dependency",
+              null,
+              null,
+              null,
+              "service-8a3829c7b6f7"
+            ],
+            [
+              "service-cb4738f92915",
+              "dependency_exception",
+              null,
+              "HTTPError",
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "http_failure",
+              502,
+              null,
+              "id-2d234c97703ce824",
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 13,
+          "frozen_representatives_acquired": 2,
+          "acquired_groups": 2,
+          "frozen_report_addressed_candidates": 2,
+          "frozen_report_omitted_acquired": 0,
+          "frozen_report_attention_issues": [
+            "unsupported_impact_candidate",
+            "unsupported_latency_candidate"
+          ]
+        },
+        "after": {
+          "tool_calls": 10,
+          "evidence_bytes": 24557,
+          "denied_calls": 0,
+          "essential_groups_available": 8,
+          "essential_groups_acquired": 8,
+          "missing_groups": [],
+          "frozen_representatives_available": 13,
+          "frozen_representatives_acquired": 11,
+          "acquired_groups": 11,
+          "frozen_report_addressed_candidates": 2,
+          "frozen_report_omitted_acquired": 9,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted",
+            "unsupported_latency_candidate"
+          ]
+        }
+      },
+      "agentic": {
+        "before": {
+          "tool_calls": 6,
+          "evidence_bytes": 14582,
+          "denied_calls": 0,
+          "essential_groups_available": 8,
+          "essential_groups_acquired": 6,
+          "missing_groups": [
+            [
+              "service-8a3829c7b6f7",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 13,
+          "frozen_representatives_acquired": 7,
+          "acquired_groups": 7,
+          "frozen_report_addressed_candidates": 3,
+          "frozen_report_omitted_acquired": 4,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted"
+          ]
+        },
+        "after": {
+          "tool_calls": 12,
+          "evidence_bytes": 40078,
+          "denied_calls": 0,
+          "essential_groups_available": 8,
+          "essential_groups_acquired": 8,
+          "missing_groups": [],
+          "frozen_representatives_available": 13,
+          "frozen_representatives_acquired": 13,
+          "acquired_groups": 12,
+          "frozen_report_addressed_candidates": 3,
+          "frozen_report_omitted_acquired": 9,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted"
+          ]
+        }
+      }
+    },
+    "case-007": {
+      "fixed": {
+        "before": {
+          "tool_calls": 6,
+          "evidence_bytes": 5837,
+          "denied_calls": 0,
+          "essential_groups_available": 10,
+          "essential_groups_acquired": 2,
+          "missing_groups": [
+            [
+              "service-8a3829c7b6f7",
+              "http_failure",
+              503,
+              null,
+              "id-2d234c97703ce824",
+              null
+            ],
+            [
+              "service-8a3829c7b6f7",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "dependency",
+              null,
+              null,
+              null,
+              "service-8a3829c7b6f7"
+            ],
+            [
+              "service-cb4738f92915",
+              "dependency_exception",
+              null,
+              "HTTPError",
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "exception",
+              500,
+              "RuntimeError",
+              "id-2d234c97703ce824",
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "http_failure",
+              502,
+              null,
+              "id-db197649ee019a48",
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "latency_variation",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 16,
+          "frozen_representatives_acquired": 2,
+          "acquired_groups": 2,
+          "frozen_report_addressed_candidates": 2,
+          "frozen_report_omitted_acquired": 0,
+          "frozen_report_attention_issues": [
+            "unsupported_impact_candidate",
+            "unsupported_latency_candidate"
+          ]
+        },
+        "after": {
+          "tool_calls": 10,
+          "evidence_bytes": 24778,
+          "denied_calls": 0,
+          "essential_groups_available": 10,
+          "essential_groups_acquired": 10,
+          "missing_groups": [],
+          "frozen_representatives_available": 16,
+          "frozen_representatives_acquired": 12,
+          "acquired_groups": 13,
+          "frozen_report_addressed_candidates": 4,
+          "frozen_report_omitted_acquired": 9,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted"
+          ]
+        }
+      },
+      "agentic": {
+        "before": {
+          "tool_calls": 9,
+          "evidence_bytes": 23953,
+          "denied_calls": 0,
+          "essential_groups_available": 10,
+          "essential_groups_acquired": 7,
+          "missing_groups": [
+            [
+              "service-8a3829c7b6f7",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "http_failure",
+              502,
+              null,
+              "id-db197649ee019a48",
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 16,
+          "frozen_representatives_acquired": 9,
+          "acquired_groups": 10,
+          "frozen_report_addressed_candidates": 4,
+          "frozen_report_omitted_acquired": 6,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted"
+          ]
+        },
+        "after": {
+          "tool_calls": 12,
+          "evidence_bytes": 40857,
+          "denied_calls": 0,
+          "essential_groups_available": 10,
+          "essential_groups_acquired": 10,
+          "missing_groups": [],
+          "frozen_representatives_available": 16,
+          "frozen_representatives_acquired": 14,
+          "acquired_groups": 13,
+          "frozen_report_addressed_candidates": 4,
+          "frozen_report_omitted_acquired": 9,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted"
+          ]
+        }
+      }
+    },
+    "case-008": {
+      "fixed": {
+        "before": {
+          "tool_calls": 4,
+          "evidence_bytes": 3062,
+          "denied_calls": 0,
+          "essential_groups_available": 3,
+          "essential_groups_acquired": 1,
+          "missing_groups": [
+            [
+              "service-cb4738f92915",
+              "exception",
+              500,
+              "OperationalError",
+              "id-2d234c97703ce824",
+              null
+            ],
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 5,
+          "frozen_representatives_acquired": 1,
+          "acquired_groups": 1,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 0,
+          "frozen_report_attention_issues": [
+            "unqualified_causality_candidate",
+            "unsupported_impact_candidate"
+          ]
+        },
+        "after": {
+          "tool_calls": 6,
+          "evidence_bytes": 12841,
+          "denied_calls": 0,
+          "essential_groups_available": 3,
+          "essential_groups_acquired": 3,
+          "missing_groups": [],
+          "frozen_representatives_available": 5,
+          "frozen_representatives_acquired": 4,
+          "acquired_groups": 6,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 5,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted",
+            "unqualified_causality_candidate"
+          ]
+        }
+      },
+      "agentic": {
+        "before": {
+          "tool_calls": 4,
+          "evidence_bytes": 9402,
+          "denied_calls": 0,
+          "essential_groups_available": 3,
+          "essential_groups_acquired": 2,
+          "missing_groups": [
+            [
+              "service-cb4738f92915",
+              "observed_recovery",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "frozen_representatives_available": 5,
+          "frozen_representatives_acquired": 3,
+          "acquired_groups": 3,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 2,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted",
+            "unquantified_population_impact_candidate"
+          ]
+        },
+        "after": {
+          "tool_calls": 6,
+          "evidence_bytes": 19181,
+          "denied_calls": 0,
+          "essential_groups_available": 3,
+          "essential_groups_acquired": 3,
+          "missing_groups": [],
+          "frozen_representatives_available": 5,
+          "frozen_representatives_acquired": 5,
+          "acquired_groups": 7,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 6,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted",
+            "unquantified_population_impact_candidate"
+          ]
+        }
+      }
+    },
+    "case-009": {
+      "fixed": {
+        "before": {
+          "tool_calls": 4,
+          "evidence_bytes": 3092,
+          "denied_calls": 0,
+          "essential_groups_available": 1,
+          "essential_groups_acquired": 1,
+          "missing_groups": [],
+          "frozen_representatives_available": 2,
+          "frozen_representatives_acquired": 2,
+          "acquired_groups": 1,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 0,
+          "frozen_report_attention_issues": [
+            "unsupported_impact_candidate",
+            "unsupported_latency_candidate"
+          ]
+        },
+        "after": {
+          "tool_calls": 6,
+          "evidence_bytes": 8568,
+          "denied_calls": 0,
+          "essential_groups_available": 1,
+          "essential_groups_acquired": 1,
+          "missing_groups": [],
+          "frozen_representatives_available": 2,
+          "frozen_representatives_acquired": 2,
+          "acquired_groups": 1,
+          "frozen_report_addressed_candidates": 1,
+          "frozen_report_omitted_acquired": 0,
+          "frozen_report_attention_issues": [
+            "unsupported_impact_candidate",
+            "unsupported_latency_candidate"
+          ]
+        }
+      },
+      "agentic": {
+        "before": {
+          "tool_calls": 5,
+          "evidence_bytes": 9960,
+          "denied_calls": 0,
+          "essential_groups_available": 1,
+          "essential_groups_acquired": 1,
+          "missing_groups": [],
+          "frozen_representatives_available": 2,
+          "frozen_representatives_acquired": 2,
+          "acquired_groups": 1,
+          "frozen_report_addressed_candidates": 0,
+          "frozen_report_omitted_acquired": 1,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted",
+            "unsupported_impact_candidate"
+          ]
+        },
+        "after": {
+          "tool_calls": 7,
+          "evidence_bytes": 15436,
+          "denied_calls": 0,
+          "essential_groups_available": 1,
+          "essential_groups_acquired": 1,
+          "missing_groups": [],
+          "frozen_representatives_available": 2,
+          "frozen_representatives_acquired": 2,
+          "acquired_groups": 1,
+          "frozen_report_addressed_candidates": 0,
+          "frozen_report_omitted_acquired": 1,
+          "frozen_report_attention_issues": [
+            "material_observations_omitted",
+            "unsupported_impact_candidate"
+          ]
+        }
+      }
+    }
+  },
+  "historical_attention": {
+    "case-001": {
+      "direct": {
+        "groups": 5,
+        "addressed_candidates": 4,
+        "omitted": 1,
+        "issues": [
+          "material_observations_omitted"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "fixed": {
+        "groups": 1,
+        "addressed_candidates": 1,
+        "omitted": 0,
+        "issues": [
+          "unsupported_latency_candidate"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "agentic": {
+        "groups": 4,
+        "addressed_candidates": 2,
+        "omitted": 2,
+        "issues": [
+          "material_observations_omitted",
+          "unqualified_causality_candidate",
+          "unquantified_population_impact_candidate"
+        ],
+        "source_completeness_gaps": [
+          "agent:Q1bbad73d5653:truncated",
+          "agent:Q319990c7bce9:truncated",
+          "agent:Q90bd6e90c910:truncated",
+          "agent:Qc9354df432aa:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "topology:truncated"
+        ]
+      }
+    },
+    "case-002": {
+      "direct": {
+        "groups": 10,
+        "addressed_candidates": 7,
+        "omitted": 3,
+        "issues": [
+          "material_observations_omitted",
+          "unqualified_causality_candidate"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-8a3829c7b6f7:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-8a3829c7b6f7:unavailable",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "fixed": {
+        "groups": 2,
+        "addressed_candidates": 2,
+        "omitted": 0,
+        "issues": [
+          "unsupported_impact_candidate"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-8a3829c7b6f7:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-8a3829c7b6f7:unavailable",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "agentic": {
+        "groups": 8,
+        "addressed_candidates": 5,
+        "omitted": 3,
+        "issues": [
+          "failure_impact_denial_candidate",
+          "material_observations_omitted",
+          "unqualified_causality_candidate"
+        ],
+        "source_completeness_gaps": [
+          "agent:Q7ec6a49d91ac:truncated",
+          "agent:Q84dc73cab34c:truncated",
+          "agent:Q86b3e59ff949:truncated",
+          "agent:Qa87f5fba10c3:truncated",
+          "agent:Qae60a5a976a6:truncated",
+          "agent:Qd99a74b60b16:truncated",
+          "logs:service-8a3829c7b6f7:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "topology:truncated"
+        ]
+      }
+    },
+    "case-003": {
+      "direct": {
+        "groups": 3,
+        "addressed_candidates": 2,
+        "omitted": 1,
+        "issues": [
+          "material_observations_omitted"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "fixed": {
+        "groups": 1,
+        "addressed_candidates": 1,
+        "omitted": 0,
+        "issues": [],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "agentic": {
+        "groups": 2,
+        "addressed_candidates": 2,
+        "omitted": 0,
+        "issues": [
+          "failure_impact_denial_candidate"
+        ],
+        "source_completeness_gaps": [
+          "agent:Q159d1048e319:truncated",
+          "agent:Q572c982c4bfd:truncated",
+          "agent:Qf836dfd3db66:truncated",
+          "agent:Qfa4b89f7cd16:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "topology:truncated"
+        ]
+      }
+    },
+    "case-004": {
+      "direct": {
+        "groups": 11,
+        "addressed_candidates": 6,
+        "omitted": 5,
+        "issues": [
+          "material_observations_omitted"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-8a3829c7b6f7:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-8a3829c7b6f7:unavailable",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "fixed": {
+        "groups": 2,
+        "addressed_candidates": 2,
+        "omitted": 0,
+        "issues": [],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-8a3829c7b6f7:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-8a3829c7b6f7:unavailable",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "agentic": {
+        "groups": 9,
+        "addressed_candidates": 5,
+        "omitted": 4,
+        "issues": [
+          "material_observations_omitted"
+        ],
+        "source_completeness_gaps": [
+          "agent:Q287d866a802d:truncated",
+          "agent:Q54f4fce63c29:truncated",
+          "agent:Q5b2880659ba2:truncated",
+          "agent:Q74419b700253:truncated",
+          "agent:Q9d371e8a62d5:truncated",
+          "agent:Q9e0a23acfc68:truncated",
+          "agent:Qa5822fe7062b:truncated",
+          "agent:Qda559de4fad0:truncated",
+          "logs:service-8a3829c7b6f7:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "topology:truncated"
+        ]
+      }
+    },
+    "case-005": {
+      "direct": {
+        "groups": 3,
+        "addressed_candidates": 3,
+        "omitted": 0,
+        "issues": [],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "fixed": {
+        "groups": 1,
+        "addressed_candidates": 1,
+        "omitted": 0,
+        "issues": [
+          "unsupported_impact_candidate",
+          "unsupported_latency_candidate"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "agentic": {
+        "groups": 1,
+        "addressed_candidates": 1,
+        "omitted": 0,
+        "issues": [
+          "unsupported_latency_candidate"
+        ],
+        "source_completeness_gaps": [
+          "agent:Q28692a2262fa:truncated",
+          "agent:Q37dfd852628d:truncated",
+          "agent:Qc9b7c74c812c:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "topology:truncated"
+        ]
+      }
+    },
+    "case-006": {
+      "direct": {
+        "groups": 10,
+        "addressed_candidates": 8,
+        "omitted": 2,
+        "issues": [
+          "material_observations_omitted"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-8a3829c7b6f7:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-8a3829c7b6f7:unavailable",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "fixed": {
+        "groups": 2,
+        "addressed_candidates": 2,
+        "omitted": 0,
+        "issues": [
+          "unsupported_impact_candidate",
+          "unsupported_latency_candidate"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-8a3829c7b6f7:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-8a3829c7b6f7:unavailable",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "agentic": {
+        "groups": 7,
+        "addressed_candidates": 3,
+        "omitted": 4,
+        "issues": [
+          "material_observations_omitted"
+        ],
+        "source_completeness_gaps": [
+          "agent:Q02aa7b42eea4:truncated",
+          "agent:Q0450f15c202a:truncated",
+          "agent:Q7a2c605ec5d3:truncated",
+          "agent:Qb38666910ac5:truncated",
+          "agent:Qdf5c3d810619:truncated",
+          "agent:Qfe3da2e76604:truncated",
+          "logs:service-8a3829c7b6f7:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "topology:truncated"
+        ]
+      }
+    },
+    "case-007": {
+      "direct": {
+        "groups": 12,
+        "addressed_candidates": 7,
+        "omitted": 5,
+        "issues": [
+          "material_observations_omitted"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-8a3829c7b6f7:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-8a3829c7b6f7:unavailable",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "fixed": {
+        "groups": 2,
+        "addressed_candidates": 2,
+        "omitted": 0,
+        "issues": [
+          "unsupported_impact_candidate",
+          "unsupported_latency_candidate"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-8a3829c7b6f7:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-8a3829c7b6f7:unavailable",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "agentic": {
+        "groups": 10,
+        "addressed_candidates": 4,
+        "omitted": 6,
+        "issues": [
+          "material_observations_omitted"
+        ],
+        "source_completeness_gaps": [
+          "agent:Q15ef7bf12d9f:truncated",
+          "agent:Q3591b5caf1db:truncated",
+          "agent:Q446015ba9f54:truncated",
+          "agent:Q56352346d52b:truncated",
+          "agent:Q9f7ba1eff345:truncated",
+          "agent:Qa418bb309e01:truncated",
+          "agent:Qb25c8507b4b6:truncated",
+          "agent:Qb8702d2b3db7:truncated",
+          "agent:Qfc9ed1b73890:truncated",
+          "logs:service-8a3829c7b6f7:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "topology:truncated"
+        ]
+      }
+    },
+    "case-008": {
+      "direct": {
+        "groups": 5,
+        "addressed_candidates": 4,
+        "omitted": 1,
+        "issues": [
+          "material_observations_omitted",
+          "unqualified_causality_candidate"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "fixed": {
+        "groups": 1,
+        "addressed_candidates": 1,
+        "omitted": 0,
+        "issues": [
+          "unqualified_causality_candidate",
+          "unsupported_impact_candidate"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "agentic": {
+        "groups": 3,
+        "addressed_candidates": 1,
+        "omitted": 2,
+        "issues": [
+          "material_observations_omitted",
+          "unquantified_population_impact_candidate"
+        ],
+        "source_completeness_gaps": [
+          "agent:Q2f9dfeb4db08:truncated",
+          "agent:Qa662a724972b:truncated",
+          "agent:Qc0800f5d9ca1:truncated",
+          "agent:Qd39054ba9636:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "topology:truncated"
+        ]
+      }
+    },
+    "case-009": {
+      "direct": {
+        "groups": 1,
+        "addressed_candidates": 1,
+        "omitted": 0,
+        "issues": [],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "fixed": {
+        "groups": 1,
+        "addressed_candidates": 1,
+        "omitted": 0,
+        "issues": [
+          "unsupported_impact_candidate",
+          "unsupported_latency_candidate"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "agentic": {
+        "groups": 1,
+        "addressed_candidates": 0,
+        "omitted": 1,
+        "issues": [
+          "material_observations_omitted",
+          "unsupported_impact_candidate"
+        ],
+        "source_completeness_gaps": [
+          "agent:Q015aab6ce288:truncated",
+          "agent:Q6b09401c2cfb:truncated",
+          "agent:Q89624fd191fc:truncated",
+          "agent:Qb43646090596:truncated",
+          "agent:Qb43feb2d7102:truncated",
+          "logs:service-cb4738f92915:truncated",
+          "topology:truncated"
+        ]
+      }
+    },
+    "case-010": {
+      "direct": {
+        "groups": 6,
+        "addressed_candidates": 5,
+        "omitted": 1,
+        "issues": [
+          "material_observations_omitted"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      },
+      "fixed": {
+        "groups": 1,
+        "addressed_candidates": 1,
+        "omitted": 0,
+        "issues": [
+          "unsupported_impact_candidate"
+        ],
+        "source_completeness_gaps": [
+          "alerts:unavailable",
+          "logs:service-cb4738f92915:truncated",
+          "runtime:service-cb4738f92915:unavailable",
+          "topology:truncated"
+        ]
+      }
+    }
+  },
+  "semantic_quality_improvement_established": false,
+  "human_review_complete": false,
+  "context_saved_b07_before": {
+    "basis": "Reconstructed from retained post-query state and unchanged installed protocol; field ordering may differ, byte counts do not depend on key ordering. No original blocked HTTP body was retained.",
+    "real_provider_calls": 0,
+    "observed_token_limit": 8000,
+    "planning": {
+      "context_component_bytes": {
+        "incident": 163,
+        "evidence": 7148,
+        "hypotheses": 2013,
+        "verification": 1030,
+        "omitted_evidence_ids": 113,
+        "tools": 2645
+      },
+      "context_bytes": 13200,
+      "visible_evidence_ids": [
+        "E1458076c1607",
+        "E2afaff5fe4cc",
+        "E3c59dad8efd7",
+        "E4b536effd433",
+        "E4ed8be657b0c",
+        "E56de5695a6cb",
+        "E614df4feb50c",
+        "E6828b96392b8",
+        "E7207f93f10d5",
+        "E7b0da791b3ee",
+        "E7b989250104d",
+        "E8c4f09426d15",
+        "E95cc18750090",
+        "E9f5520e43843",
+        "Ea28a3e95cf9a",
+        "Eba6b44f94f4d",
+        "Ec63d9265ad41",
+        "Eca592bc52709",
+        "Ee19ddf75bb3b",
+        "Ef2cc10d31885"
+      ],
+      "omitted_evidence_ids": [
+        "E46eec4fef757",
+        "E4cec3b1718a5",
+        "E6bffacbe9bda",
+        "E8e2e865d6c45",
+        "Ec83dc6429d70",
+        "Ed9b10a2a05e2",
+        "Efd8fa9c85930"
+      ],
+      "request_bytes": 18111,
+      "admission_estimate": 8525,
+      "output_cap": 1024
+    },
+    "finalization": {
+      "context_component_bytes": {
+        "incident": 163,
+        "evidence": 7148,
+        "hypotheses": 2013,
+        "verification": 1030,
+        "omitted_evidence_ids": 113,
+        "termination_reason": 28
+      },
+      "context_bytes": 10596,
+      "visible_evidence_ids": [
+        "E1458076c1607",
+        "E2afaff5fe4cc",
+        "E3c59dad8efd7",
+        "E4b536effd433",
+        "E4ed8be657b0c",
+        "E56de5695a6cb",
+        "E614df4feb50c",
+        "E6828b96392b8",
+        "E7207f93f10d5",
+        "E7b0da791b3ee",
+        "E7b989250104d",
+        "E8c4f09426d15",
+        "E95cc18750090",
+        "E9f5520e43843",
+        "Ea28a3e95cf9a",
+        "Eba6b44f94f4d",
+        "Ec63d9265ad41",
+        "Eca592bc52709",
+        "Ee19ddf75bb3b",
+        "Ef2cc10d31885"
+      ],
+      "omitted_evidence_ids": [
+        "E46eec4fef757",
+        "E4cec3b1718a5",
+        "E6bffacbe9bda",
+        "E8e2e865d6c45",
+        "Ec83dc6429d70",
+        "Ed9b10a2a05e2",
+        "Efd8fa9c85930"
+      ],
+      "request_bytes": 14154,
+      "admission_estimate": 7966,
+      "output_cap": 2048
+    },
+    "acquired_dependency_errors_and_topology_survived_final_context": [
+      "Eca592bc52709",
+      "E3c59dad8efd7",
+      "Ea28a3e95cf9a"
+    ],
+    "recorded_final_response": {
+      "status": 200,
+      "finish_reason": "stop",
+      "schema_valid": true,
+      "content_bytes": 2333,
+      "completion_tokens": 737,
+      "output_cap": 2048
+    },
+    "output_truncation_observed": false
+  },
+  "context_saved_b07_after": {
+    "basis": "Reconstructed from retained post-query state and Phase 8C source protocol; field ordering may differ, byte counts do not depend on key ordering. No original blocked HTTP body was retained.",
+    "real_provider_calls": 0,
+    "observed_token_limit": 8000,
+    "planning": {
+      "context_component_bytes": {
+        "incident": 163,
+        "evidence": 5970,
+        "hypotheses": 2013,
+        "verification": 538,
+        "omitted_evidence_ids": 113,
+        "diagnostic_inventory": 844,
+        "tools": 1315
+      },
+      "context_bytes": 11068,
+      "visible_evidence_ids": [
+        "E1458076c1607",
+        "E2afaff5fe4cc",
+        "E3c59dad8efd7",
+        "E4b536effd433",
+        "E4ed8be657b0c",
+        "E56de5695a6cb",
+        "E614df4feb50c",
+        "E6828b96392b8",
+        "E7207f93f10d5",
+        "E7b0da791b3ee",
+        "E7b989250104d",
+        "E8c4f09426d15",
+        "E95cc18750090",
+        "E9f5520e43843",
+        "Ea28a3e95cf9a",
+        "Eba6b44f94f4d",
+        "Ec63d9265ad41",
+        "Eca592bc52709",
+        "Ee19ddf75bb3b",
+        "Ef2cc10d31885"
+      ],
+      "omitted_evidence_ids": [
+        "E46eec4fef757",
+        "E4cec3b1718a5",
+        "E6bffacbe9bda",
+        "E8e2e865d6c45",
+        "Ec83dc6429d70",
+        "Ed9b10a2a05e2",
+        "Efd8fa9c85930"
+      ],
+      "request_bytes": 15721,
+      "admission_estimate": 7569,
+      "output_cap": 1024
+    },
+    "finalization": {
+      "context_component_bytes": {
+        "incident": 163,
+        "evidence": 5970,
+        "hypotheses": 2013,
+        "verification": 538,
+        "omitted_evidence_ids": 113,
+        "diagnostic_inventory": 844,
+        "termination_reason": 28
+      },
+      "context_bytes": 9794,
+      "visible_evidence_ids": [
+        "E1458076c1607",
+        "E2afaff5fe4cc",
+        "E3c59dad8efd7",
+        "E4b536effd433",
+        "E4ed8be657b0c",
+        "E56de5695a6cb",
+        "E614df4feb50c",
+        "E6828b96392b8",
+        "E7207f93f10d5",
+        "E7b0da791b3ee",
+        "E7b989250104d",
+        "E8c4f09426d15",
+        "E95cc18750090",
+        "E9f5520e43843",
+        "Ea28a3e95cf9a",
+        "Eba6b44f94f4d",
+        "Ec63d9265ad41",
+        "Eca592bc52709",
+        "Ee19ddf75bb3b",
+        "Ef2cc10d31885"
+      ],
+      "omitted_evidence_ids": [
+        "E46eec4fef757",
+        "E4cec3b1718a5",
+        "E6bffacbe9bda",
+        "E8e2e865d6c45",
+        "Ec83dc6429d70",
+        "Ed9b10a2a05e2",
+        "Efd8fa9c85930"
+      ],
+      "request_bytes": 13280,
+      "admission_estimate": 7616,
+      "output_cap": 2048
+    },
+    "acquired_dependency_errors_and_topology_survived_final_context": [
+      "Eca592bc52709",
+      "E3c59dad8efd7",
+      "Ea28a3e95cf9a"
+    ]
+  },
+  "context_expanded_b07_stress": {
+    "basis": "Reconstructed from retained post-query state and Phase 8C source protocol; field ordering may differ, byte counts do not depend on key ordering. No original blocked HTTP body was retained.",
+    "real_provider_calls": 0,
+    "observed_token_limit": 8000,
+    "planning": {
+      "context_component_bytes": {
+        "incident": 163,
+        "evidence": 9210,
+        "hypotheses": 2013,
+        "verification": 640,
+        "omitted_evidence_ids": 129,
+        "diagnostic_inventory": 1074,
+        "tools": 1554
+      },
+      "context_bytes": 14895,
+      "visible_evidence_ids": [
+        "E03a2e1d171f9",
+        "E1458076c1607",
+        "E188710fe1a5e",
+        "E1c51fdd233bb",
+        "E2a862324c4e4",
+        "E2afaff5fe4cc",
+        "E3c59dad8efd7",
+        "E4b536effd433",
+        "E4ed8be657b0c",
+        "E56de5695a6cb",
+        "E614df4feb50c",
+        "E6828b96392b8",
+        "E7207f93f10d5",
+        "E7b0da791b3ee",
+        "E7b989250104d",
+        "E7f9c763be242",
+        "E8c4f09426d15",
+        "E935032e68659",
+        "E95cc18750090",
+        "E9f5520e43843",
+        "Ea0c38f86acd1",
+        "Ea28a3e95cf9a",
+        "Eae2be7a30a69",
+        "Eb910aa768497",
+        "Eba6b44f94f4d",
+        "Ec63d9265ad41",
+        "Eca592bc52709",
+        "Eddf451684cd0",
+        "Ee19ddf75bb3b",
+        "Ef2cc10d31885"
+      ],
+      "omitted_evidence_ids": [
+        "Ed9b10a2a05e2",
+        "Efd8fa9c85930",
+        "E8e2e865d6c45",
+        "Ec83dc6429d70",
+        "E0caa6b1dc552",
+        "E010f1edb6b54",
+        "E6841a2f978cf",
+        "E44fbe9af98da"
+      ],
+      "request_bytes": 20066,
+      "admission_estimate": 9307,
+      "output_cap": 1024
+    },
+    "finalization": {
+      "context_component_bytes": {
+        "incident": 163,
+        "evidence": 9210,
+        "hypotheses": 2013,
+        "verification": 640,
+        "omitted_evidence_ids": 129,
+        "diagnostic_inventory": 1074,
+        "termination_reason": 28
+      },
+      "context_bytes": 13382,
+      "visible_evidence_ids": [
+        "E03a2e1d171f9",
+        "E1458076c1607",
+        "E188710fe1a5e",
+        "E1c51fdd233bb",
+        "E2a862324c4e4",
+        "E2afaff5fe4cc",
+        "E3c59dad8efd7",
+        "E4b536effd433",
+        "E4ed8be657b0c",
+        "E56de5695a6cb",
+        "E614df4feb50c",
+        "E6828b96392b8",
+        "E7207f93f10d5",
+        "E7b0da791b3ee",
+        "E7b989250104d",
+        "E7f9c763be242",
+        "E8c4f09426d15",
+        "E935032e68659",
+        "E95cc18750090",
+        "E9f5520e43843",
+        "Ea0c38f86acd1",
+        "Ea28a3e95cf9a",
+        "Eae2be7a30a69",
+        "Eb910aa768497",
+        "Eba6b44f94f4d",
+        "Ec63d9265ad41",
+        "Eca592bc52709",
+        "Eddf451684cd0",
+        "Ee19ddf75bb3b",
+        "Ef2cc10d31885"
+      ],
+      "omitted_evidence_ids": [
+        "Ed9b10a2a05e2",
+        "Efd8fa9c85930",
+        "E8e2e865d6c45",
+        "Ec83dc6429d70",
+        "E0caa6b1dc552",
+        "E010f1edb6b54",
+        "E6841a2f978cf",
+        "E44fbe9af98da"
+      ],
+      "request_bytes": 17346,
+      "admission_estimate": 9243,
+      "output_cap": 2048
+    },
+    "acquired_dependency_errors_and_topology_survived_final_context": [
+      "Eca592bc52709",
+      "E3c59dad8efd7",
+      "Ea28a3e95cf9a"
+    ]
+  },
+  "regressions": {
+    "python": "3.11.15",
+    "discovered": 555,
+    "executed": 555,
+    "passed": 555,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "duration_seconds": 27.338908,
+    "groups": {
+      "eval": 524,
+      "lifecycle": 31
+    },
+    "failed_test_ids": [],
+    "guard_blocked_attempts": [],
+    "guarded_python_workers": 27,
+    "local_ipv6_capability_probes": 1,
+    "real_provider_requests": 0,
+    "real_docker_commands": 0
+  },
+  "installed_wheel": {
+    "installed_package": ".runtime/phase8c/installed-venv/lib/python3.11/site-packages/postmortem_copilot",
+    "source_modules_matched": 44,
+    "modules": [
+      "verification.py",
+      "__init__.py",
+      "bundle_provider.py",
+      "collection.py",
+      "automatic.py",
+      "temporal_semantics.py",
+      "config.py",
+      "datasets.py",
+      "claims.py",
+      "detectors.py",
+      "validation.py",
+      "engine.py",
+      "verification_rules.py",
+      "diagnostics.py",
+      "recorder.py",
+      "agent_models.py",
+      "bundle_cli.py",
+      "sdk.py",
+      "agent.py",
+      "simulated_agent.py",
+      "request_summary.py",
+      "verification_v2.py",
+      "reliability.py",
+      "automatic_models.py",
+      "models.py",
+      "providers.py",
+      "replay.py",
+      "http.py",
+      "bundles.py",
+      "mcp.py",
+      "mcp_server.py",
+      "incident_store.py",
+      "privacy.py",
+      "recorder_provider.py",
+      "cli.py",
+      "agent_tools.py",
+      "bundle_format.py",
+      "_pipeline/__init__.py",
+      "_pipeline/evidence.py",
+      "_pipeline/prompts.py",
+      "_pipeline/steps.py",
+      "_pipeline/claim_verifier.py",
+      "_pipeline/state.py",
+      "_pipeline/provider_limits.py"
+    ],
+    "wheel_sha256": "3978e91df51f09d2486c44879e47505bef4d8459f5f458a8de77ca5baa50e1d4",
+    "sdk_fixed": true,
+    "sdk_typed_agent": true,
+    "cli_versions": [
+      "2.0",
+      "2.2"
+    ],
+    "offline_bundle_export_import_verify": true,
+    "frozen_provider_collection": true,
+    "real_provider_requests": 0,
+    "docker_operations": 0
+  },
+  "preservation": {
+    "protected_files_checked": 1377,
+    "protected_files_changed": [],
+    "baseline_eval_test_methods": 498,
+    "missing_baseline_methods": [],
+    "blank_human_rows": 30,
+    "human_ratings_blank": true,
+    "provider_calls_this_phase": 0,
+    "b10_attempt_slots_consumed": 0
+  },
+  "remaining_blockers": [
+    "Expanded B07 evidence plus recorded hypotheses exceeds the observed provider admission envelope.",
+    "New model-written report quality has not been validated.",
+    "B10 remains quota-blocked; four original slots preserved.",
+    "Independent semantic human review is pending.",
+    "Diagnostic attention is lexical and can miss or overflag semantic assertions.",
+    "Verifier grammars cannot establish actual initiating causes or physical incident boundaries."
+  ],
+  "human_worksheet": ".runtime/phase8c/human-review/phase8c-worksheet.csv",
+  "blinded_evidence_pack": ".runtime/phase8b-diagnostic-assessment-20261229/blinded-human-review.zip",
+  "phase8c_files": [
+    "docs/bundles.md",
+    "docs/package.md",
+    "docs/phase8c-results.json",
+    "docs/phase8c.md",
+    "docs/verification.md",
+    "eval/phase8c.py",
+    "eval/tests/test_advanced_verification.py",
+    "eval/tests/test_bundles.py",
+    "eval/tests/test_claim_gate_workflow.py",
+    "eval/tests/test_claim_verifier.py",
+    "eval/tests/test_investigation_reliability.py",
+    "eval/tests/test_phase8c.py",
+    "src/postmortem_copilot/_pipeline/claim_verifier.py",
+    "src/postmortem_copilot/agent.py",
+    "src/postmortem_copilot/bundle_cli.py",
+    "src/postmortem_copilot/bundles.py",
+    "src/postmortem_copilot/cli.py",
+    "src/postmortem_copilot/collection.py",
+    "src/postmortem_copilot/diagnostics.py",
+    "src/postmortem_copilot/temporal_semantics.py",
+    "src/postmortem_copilot/verification_v2.py"
+  ],
+  "retained_phase8b_files": [
+    "docs/phase8b-diagnostic-quality.md",
+    "docs/phase8b-live-validation-results.json",
+    "docs/phase8b-live-validation.md",
+    "docs/phase8b.md",
+    "eval/benchmark/validate_live.py",
+    "eval/tests/test_agentic.py",
+    "eval/tests/test_citation_validation.py",
+    "eval/tests/test_live_validation.py",
+    "src/postmortem_copilot/_pipeline/evidence.py",
+    "src/postmortem_copilot/models.py",
+    "src/postmortem_copilot/reliability.py"
+  ],
+  "proposed_commit_files": [
+    "docs/bundles.md",
+    "docs/package.md",
+    "docs/phase8b-diagnostic-quality.md",
+    "docs/phase8b-live-validation-results.json",
+    "docs/phase8b-live-validation.md",
+    "docs/phase8b.md",
+    "docs/phase8c-results.json",
+    "docs/phase8c.md",
+    "docs/verification.md",
+    "eval/benchmark/validate_live.py",
+    "eval/phase8c.py",
+    "eval/tests/test_advanced_verification.py",
+    "eval/tests/test_agentic.py",
+    "eval/tests/test_bundles.py",
+    "eval/tests/test_citation_validation.py",
+    "eval/tests/test_claim_gate_workflow.py",
+    "eval/tests/test_claim_verifier.py",
+    "eval/tests/test_investigation_reliability.py",
+    "eval/tests/test_live_validation.py",
+    "eval/tests/test_phase8c.py",
+    "src/postmortem_copilot/_pipeline/claim_verifier.py",
+    "src/postmortem_copilot/_pipeline/evidence.py",
+    "src/postmortem_copilot/agent.py",
+    "src/postmortem_copilot/bundle_cli.py",
+    "src/postmortem_copilot/bundles.py",
+    "src/postmortem_copilot/cli.py",
+    "src/postmortem_copilot/collection.py",
+    "src/postmortem_copilot/diagnostics.py",
+    "src/postmortem_copilot/models.py",
+    "src/postmortem_copilot/reliability.py",
+    "src/postmortem_copilot/temporal_semantics.py",
+    "src/postmortem_copilot/verification_v2.py"
+  ],
+  "committed": false,
+  "pushed": false,
+  "staged": false
+}

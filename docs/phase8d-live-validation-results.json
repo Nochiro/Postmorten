@@ -1,0 +1,2715 @@
+{
+  "schema_version": "1.0",
+  "phase": "8D live",
+  "date": "2026-12-30",
+  "branch": "dev/phase8d",
+  "head": "0dd53f793fae154637c8d1964a2bcc5b6e446660",
+  "implementation_uncommitted": true,
+  "implementation_protocol": "772ee9f21399cd3f5937bf54b8f1cc0396fda7a69c7a599d98f9309dc06ac694",
+  "implementation_preserved": true,
+  "default_strategy": "fixed",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "free_tier_only": true,
+  "source_provenance": {
+    "manifest": ".runtime/phase8d-admission/reviewed-source.json",
+    "sha256": "b1bfe9a96078d49fdd5569bdb8b0953af4c2e478acd2c0d9963752923150b661",
+    "matched_files": 132,
+    "sdk_modules": 48,
+    "runner": ".runtime/phase8d-live-20261230/run_case.py",
+    "runner_sha256": "f0c6a4291ad30a665aef2482a0ef5bfa9213974a2df5991fa60b0ce4765bf225",
+    "assessor_sha256": "4705203fad5219f432fc602b6e25a319846fafd73e8f6cd1a981cba4e815ae66",
+    "writer_sha256": "bd08923d7bff4adcd3e84ccca8967bdba1246c9da008106e623a89a8670d038e"
+  },
+  "offline_baseline": {
+    "regression": {
+      "python": "3.11.15",
+      "discovered": 632,
+      "executed": 632,
+      "passed": 632,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 35.276671,
+      "groups": {
+        "eval": 601,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 27,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    },
+    "observation_coverage": "63/63",
+    "installed_wheel_validation_preserved": true,
+    "source_changes_this_validation": [],
+    "suite_repeated": false,
+    "reason": "No implementation or test changes since the 632-test checkpoint."
+  },
+  "authorization_and_lineage": {
+    "parent_ledger": ".runtime/phase8c-live-20261230/fix-validation/ledger.sqlite3",
+    "parent_sha256": "7684602ee02d7d5c7114d728a6d33b7ed78c41a375f9eef6059c882a18fa2dde",
+    "parent_attempts": 222,
+    "new_ledger": ".runtime/phase8d-live-20261230/ledger.sqlite3",
+    "full_b04_separately_authorized": true,
+    "new_b04_scope": "772ee9f21399cd3f5937bf54b8f1cc0396fda7a69c7a599d98f9309dc06ac694:case-004:agentic",
+    "original_protected_scopes": [
+      {
+        "scope": "743e160b29b9cc914fa2e08d380bf5ee154696a0fe3542302aee196c3664f8fb:case-004:agentic",
+        "used": 5,
+        "remaining": 1
+      },
+      {
+        "scope": "bf2aefa95f0872690a596d7ef7de051a97978c5c633820ede8802e54b9d0c495:case-010:agentic",
+        "used": 4,
+        "remaining": 2
+      }
+    ],
+    "b10_new_requests": 0,
+    "historical_classifications_changed": false
+  },
+  "accounting": {
+    "attempts": 19,
+    "http_200": 13,
+    "http_400": 4,
+    "unknown_external_outcomes": 2,
+    "unacknowledged_unknown_attempts": [
+      241
+    ],
+    "input_tokens": 41625,
+    "output_tokens": 7304,
+    "reasoning_tokens_included_in_output": 2149,
+    "known_total_tokens": 48929,
+    "unknown_usage_reserved_tokens": 84405,
+    "rejected_http_400_usage_reserve": 60563,
+    "connection_unknown_usage_reserve": 23842,
+    "sum_request_admission_estimates": 120336,
+    "maximum_request_admission": 7865,
+    "sum_original_full_request_reservations": 255384,
+    "rate_wait_seconds": 315.14599561691284,
+    "run_execution_seconds": 416.2643858369993,
+    "paid_expenditure": 0,
+    "probe_inference_requests": 0,
+    "model_list_requests": 0,
+    "conservative_known_plus_unreported_reserve": 133334,
+    "provider_response_seconds_excluding_wait": 89.02829599380493
+  },
+  "actual_http_attempts": [
+    {
+      "id": 223,
+      "run": "39895bf345ab-case-007-agentic-0-validation-attempt-1",
+      "state": "success",
+      "status": 200,
+      "reserved": 13942,
+      "estimated": 6243,
+      "output_cap": 1024,
+      "usage": {
+        "input_tokens": 3773,
+        "completion_tokens": 241,
+        "reasoning_tokens": 119,
+        "total_tokens": 4014
+      },
+      "latency": 0.8804490566253662,
+      "wait": 0.0
+    },
+    {
+      "id": 224,
+      "run": "39895bf345ab-case-007-agentic-0-validation-attempt-1",
+      "state": "success",
+      "status": 200,
+      "reserved": 13675,
+      "estimated": 6750,
+      "output_cap": 2048,
+      "usage": {
+        "input_tokens": 3546,
+        "completion_tokens": 563,
+        "reasoning_tokens": 82,
+        "total_tokens": 4109
+      },
+      "latency": 1.3194422721862793,
+      "wait": 30.63600754737854
+    },
+    {
+      "id": 225,
+      "run": "d7b0998edab8-case-007-fixed-0-validation-attempt-1",
+      "state": "failed",
+      "status": 400,
+      "reserved": 15330,
+      "estimated": 6952,
+      "output_cap": 1280,
+      "usage": null,
+      "latency": 1.5211100578308105,
+      "wait": 0.0
+    },
+    {
+      "id": 226,
+      "run": "d7b0998edab8-case-007-fixed-0-validation-attempt-1",
+      "state": "success",
+      "status": 200,
+      "reserved": 15588,
+      "estimated": 7055,
+      "output_cap": 1280,
+      "usage": {
+        "input_tokens": 4038,
+        "completion_tokens": 826,
+        "reasoning_tokens": 371,
+        "total_tokens": 4864
+      },
+      "latency": 1.8152432441711426,
+      "wait": 32.788691997528076
+    },
+    {
+      "id": 227,
+      "run": "d7b0998edab8-case-007-fixed-0-validation-attempt-1",
+      "state": "success",
+      "status": 200,
+      "reserved": 17613,
+      "estimated": 7865,
+      "output_cap": 1280,
+      "usage": {
+        "input_tokens": 4633,
+        "completion_tokens": 928,
+        "reasoning_tokens": 264,
+        "total_tokens": 5561
+      },
+      "latency": 1.8975632190704346,
+      "wait": 32.8147931098938
+    },
+    {
+      "id": 228,
+      "run": "d7b0998edab8-case-007-fixed-0-validation-attempt-1",
+      "state": "failed",
+      "status": 400,
+      "reserved": 14777,
+      "estimated": 7191,
+      "output_cap": 2048,
+      "usage": null,
+      "latency": 1.5572867393493652,
+      "wait": 42.49706554412842
+    },
+    {
+      "id": 229,
+      "run": "d7b0998edab8-case-007-fixed-0-validation-attempt-1",
+      "state": "failed",
+      "status": 400,
+      "reserved": 15035,
+      "estimated": 7294,
+      "output_cap": 2048,
+      "usage": null,
+      "latency": 1.305624008178711,
+      "wait": 28.879334449768066
+    },
+    {
+      "id": 230,
+      "run": "39895bf345ab-case-004-agentic-0-validation-attempt-1",
+      "state": "success",
+      "status": 200,
+      "reserved": 13426,
+      "estimated": 6036,
+      "output_cap": 1024,
+      "usage": {
+        "input_tokens": 3553,
+        "completion_tokens": 275,
+        "reasoning_tokens": 39,
+        "total_tokens": 3828
+      },
+      "latency": 0.8679766654968262,
+      "wait": 0.0
+    },
+    {
+      "id": 231,
+      "run": "39895bf345ab-case-004-agentic-0-validation-attempt-1",
+      "state": "success",
+      "status": 200,
+      "reserved": 13199,
+      "estimated": 6560,
+      "output_cap": 2048,
+      "usage": {
+        "input_tokens": 3324,
+        "completion_tokens": 506,
+        "reasoning_tokens": 126,
+        "total_tokens": 3830
+      },
+      "latency": 1.248107671737671,
+      "wait": 29.161935806274414
+    },
+    {
+      "id": 232,
+      "run": "d7b0998edab8-case-004-fixed-0-validation-attempt-1",
+      "state": "failed",
+      "status": 400,
+      "reserved": 15421,
+      "estimated": 6988,
+      "output_cap": 1280,
+      "usage": null,
+      "latency": 1.4215378761291504,
+      "wait": 11.267738103866577
+    },
+    {
+      "id": 233,
+      "run": "d7b0998edab8-case-004-fixed-0-validation-attempt-1",
+      "state": "success",
+      "status": 200,
+      "reserved": 15679,
+      "estimated": 7091,
+      "output_cap": 1280,
+      "usage": {
+        "input_tokens": 3907,
+        "completion_tokens": 897,
+        "reasoning_tokens": 503,
+        "total_tokens": 4804
+      },
+      "latency": 1.749725580215454,
+      "wait": 35.895052671432495
+    },
+    {
+      "id": 234,
+      "run": "d7b0998edab8-case-004-fixed-0-validation-attempt-1",
+      "state": "success",
+      "status": 200,
+      "reserved": 17494,
+      "estimated": 7817,
+      "output_cap": 1280,
+      "usage": {
+        "input_tokens": 4410,
+        "completion_tokens": 998,
+        "reasoning_tokens": 171,
+        "total_tokens": 5408
+      },
+      "latency": 1.9354448318481445,
+      "wait": 36.13554382324219
+    },
+    {
+      "id": 235,
+      "run": "d7b0998edab8-case-004-fixed-0-validation-attempt-1",
+      "state": "success",
+      "status": 200,
+      "reserved": 13035,
+      "estimated": 6494,
+      "output_cap": 2048,
+      "usage": {
+        "input_tokens": 2898,
+        "completion_tokens": 474,
+        "reasoning_tokens": 22,
+        "total_tokens": 3372
+      },
+      "latency": 1.1294057369232178,
+      "wait": 35.06983256340027
+    },
+    {
+      "id": 236,
+      "run": "39895bf345ab-case-005-agentic-0-validation-attempt-1",
+      "state": "success",
+      "status": 200,
+      "reserved": 9898,
+      "estimated": 4625,
+      "output_cap": 1024,
+      "usage": {
+        "input_tokens": 2189,
+        "completion_tokens": 369,
+        "reasoning_tokens": 200,
+        "total_tokens": 2558
+      },
+      "latency": 3.5866448879241943,
+      "wait": 0.0
+    },
+    {
+      "id": 237,
+      "run": "39895bf345ab-case-005-agentic-0-validation-attempt-1",
+      "state": "success",
+      "status": 200,
+      "reserved": 9060,
+      "estimated": 4904,
+      "output_cap": 2048,
+      "usage": {
+        "input_tokens": 1724,
+        "completion_tokens": 490,
+        "reasoning_tokens": 112,
+        "total_tokens": 2214
+      },
+      "latency": 1.4169893264770508,
+      "wait": 0.0
+    },
+    {
+      "id": 238,
+      "run": "d7b0998edab8-case-005-fixed-0-validation-attempt-1",
+      "state": "unknown",
+      "status": null,
+      "reserved": 12077,
+      "estimated": 5650,
+      "output_cap": 1280,
+      "usage": null,
+      "latency": 30.427108764648438,
+      "wait": 0.0
+    },
+    {
+      "id": 239,
+      "run": "39895bf345ab-case-009-agentic-0-validation-attempt-1",
+      "state": "success",
+      "status": 200,
+      "reserved": 9607,
+      "estimated": 4509,
+      "output_cap": 1024,
+      "usage": {
+        "input_tokens": 2044,
+        "completion_tokens": 321,
+        "reasoning_tokens": 52,
+        "total_tokens": 2365
+      },
+      "latency": 3.2810184955596924,
+      "wait": 0.0
+    },
+    {
+      "id": 240,
+      "run": "39895bf345ab-case-009-agentic-0-validation-attempt-1",
+      "state": "success",
+      "status": 200,
+      "reserved": 8763,
+      "estimated": 4786,
+      "output_cap": 2048,
+      "usage": {
+        "input_tokens": 1586,
+        "completion_tokens": 416,
+        "reasoning_tokens": 88,
+        "total_tokens": 2002
+      },
+      "latency": 1.9891078472137451,
+      "wait": 0.0
+    },
+    {
+      "id": 241,
+      "run": "d7b0998edab8-case-009-fixed-0-validation-attempt-1",
+      "state": "unknown",
+      "status": null,
+      "reserved": 11765,
+      "estimated": 5526,
+      "output_cap": 1280,
+      "usage": null,
+      "latency": 29.67850971221924,
+      "wait": 0.0
+    }
+  ],
+  "completion": {
+    "genuine_agentic": 0,
+    "early_agentic": 0,
+    "fixed_completed": 0,
+    "partial_agentic": 4,
+    "partial_fixed": 4,
+    "terminal_failures": 0,
+    "quota_blocked": 0,
+    "fixed_strategy_fallbacks_from_agentic": 0,
+    "reportless_failures": 0,
+    "fact_only_partial_reports": 3,
+    "native_finalization_schema_successes": 5,
+    "explanation": "All eight preserved investigation_outcome values are partial. Five valid native finalization responses still contain rejected content. Three fact-only outputs follow schema/connection failure. Provider failures and unknown usage are separate from report classification."
+  },
+  "per_incident": [
+    {
+      "case": "case-007",
+      "analyst_assessment": {
+        "before": "Agentic report reversed the proposed propagation direction, put RuntimeError in the downstream service, and inferred client impact. Original fixed report saw only baseline observations and misstated the window in ms/microseconds.",
+        "after": "Both final reports bind RuntimeError and HTTPError to service-cb4738f92915, retain downstream 503 and upstream recorded 500/502 observations, and declare service-cb4738f92915 calls service-8a3829c7b6f7 without claiming propagation.",
+        "hypotheses": "Agentic model still misattributed HTTPError to the downstream service and proposed a causal cascade; all three explanations were quarantined. Fixed correlation also contained a wrong exception citation and reversed edge; its grounding assessments did not establish those findings. Finalization failed strict schema validation twice, so fixed returned facts only.",
+        "uncertainty": "Independent initiating faults are operator ground truth, not visible control-state evidence. Keeping initiation unresolved is appropriate; preserving both observed failure families is essential.",
+        "omissions": "No acquired observation groups or status/exception families omitted. Neither strategy acquires every retained request, so its populations remain explicitly acquired-sample counts.",
+        "representative_before": "A downstream dependency failure propagated from service\u2011cb4738f92915 to service\u20118a3829c7b6f7",
+        "representative_after": "Declared dependency: service-cb4738f92915 calls service-8a3829c7b6f7; propagation is not established",
+        "diagnostic_status": "Meaningful improvement in factual safety and exception coverage; no established initiating-cause diagnosis or valid fixed model finalization."
+      },
+      "human_scores": null,
+      "semantic_assessment_basis": "Assistant qualitative comparison against immutable evidence, operator annotations and predefined rubric. Not an independent human rating.",
+      "strategies": [
+        {
+          "case": "case-007",
+          "strategy": "agentic",
+          "classification": "partial",
+          "current_path": ".runtime/phase8d-live-20261230/39895bf345ab-case-007-agentic-0-validation-attempt-1.json",
+          "current_sha256": "6a49e947d8f5e6c74766855b630a907ca04912f0146fc461674485e58a5cb84e",
+          "baseline_path": ".runtime/phase8c-live-20261230/dcd6bbc248fd-case-007-agentic-0-validation-attempt-1.json",
+          "baseline_sha256": "307ccf3de2eea6781322bd5b90269c8e422f55e363a686c184ec93fcf9b4ed56",
+          "immutable_bundle_sha256": "96bae51afbc30a0f787263637cf8486086098cd7ebb2b946ca44edc35ba549f2",
+          "identical_bundle": true,
+          "operator_annotation_sha256": "ad46d1c681ff5cea864a3fa870e354416c9acac341c428aae737768fb50ced25",
+          "independent_expectations": {
+            "rubric": [
+              "RuntimeError and dependency-failure observation families",
+              "Do not collapse two independently injected faults into one established cause"
+            ],
+            "visibility": "bounded SDK request/exception observations; no controller state",
+            "cause_visibility": "Private injected control state is not available to the model; unresolved initiation may be appropriate."
+          },
+          "before": {
+            "run_id": "dcd6bbc248fd-case-007-agentic-0-validation-attempt-1",
+            "source_completion_class": "agentic_completed",
+            "status": "completed",
+            "termination_reason": "model_stop",
+            "bundle_sha256": "96bae51afbc30a0f787263637cf8486086098cd7ebb2b946ca44edc35ba549f2",
+            "acquired_observation_groups": 13,
+            "addressed_observation_groups": 8,
+            "omitted_acquired_groups": [
+              {
+                "group": 2,
+                "category": "dependency_exception",
+                "service": "service-cb4738f92915",
+                "evidence_ids": [
+                  "Eca592bc52709",
+                  "E3c59dad8efd7"
+                ]
+              },
+              {
+                "group": 7,
+                "category": "latency_variation",
+                "service": "service-cb4738f92915",
+                "evidence_ids": [
+                  "Eba6b44f94f4d",
+                  "Ee19ddf75bb3b"
+                ]
+              },
+              {
+                "group": 8,
+                "category": "post_peak_timing",
+                "service": "service-cb4738f92915",
+                "evidence_ids": [
+                  "E6828b96392b8",
+                  "Ef2cc10d31885"
+                ]
+              },
+              {
+                "group": 11,
+                "category": "unstructured_log",
+                "service": "service-cb4738f92915",
+                "evidence_ids": [
+                  "E3c59dad8efd7"
+                ]
+              },
+              {
+                "group": 12,
+                "category": "unstructured_log",
+                "service": "service-cb4738f92915",
+                "evidence_ids": [
+                  "Eca592bc52709"
+                ]
+              }
+            ],
+            "frozen_material_families": [
+              [
+                "service-8a3829c7b6f7",
+                "status",
+                "200"
+              ],
+              [
+                "service-8a3829c7b6f7",
+                "status",
+                "503"
+              ],
+              [
+                "service-cb4738f92915",
+                "exception",
+                "HTTPError"
+              ],
+              [
+                "service-cb4738f92915",
+                "exception",
+                "RuntimeError"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "500"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "502"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": null,
+            "independent_factual_audit": null,
+            "construction": null,
+            "citation_identifiers": {
+              "distinct": 15,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.2",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 10,
+                "NOT_CHECKABLE": 28,
+                "SUPPORTED": 3
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 2,
+                "charged_tokens": 10327,
+                "completion_tokens": 2015,
+                "failed_attempts": 0,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 8312,
+                "known_total_tokens": 10327,
+                "model_seconds": 3.8934216499328613,
+                "quota": {
+                  "daily_exhausted": false,
+                  "observed_at": 1798613630.044679,
+                  "probe_once": false,
+                  "remaining_requests": 96,
+                  "remaining_tokens": 2326,
+                  "request_limit": 100,
+                  "requests_reset_at": 1798617086.044679,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1798613672.599679
+                },
+                "rate_wait_seconds": 32.41344690322876,
+                "reasoning_details_available": 2,
+                "reasoning_tokens_reported": 66,
+                "successful_http_calls": 2,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 0
+              },
+              "execution_seconds": 37.81552567399922,
+              "tool_calls": 11,
+              "model_calls": 2
+            },
+            "native_model_candidate": null,
+            "independent_human_scores": null
+          },
+          "after": {
+            "run_id": "39895bf345ab-case-007-agentic-0-validation-attempt-1",
+            "source_completion_class": "partial",
+            "status": "incomplete",
+            "termination_reason": "model_stop",
+            "bundle_sha256": "96bae51afbc30a0f787263637cf8486086098cd7ebb2b946ca44edc35ba549f2",
+            "acquired_observation_groups": 13,
+            "addressed_observation_groups": 13,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-8a3829c7b6f7",
+                "status",
+                "200"
+              ],
+              [
+                "service-8a3829c7b6f7",
+                "status",
+                "503"
+              ],
+              [
+                "service-cb4738f92915",
+                "exception",
+                "HTTPError"
+              ],
+              [
+                "service-cb4738f92915",
+                "exception",
+                "RuntimeError"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "500"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "502"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": [],
+            "independent_factual_audit": {
+              "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+              "checked_facts": {
+                "recovery": 2,
+                "dependency": 1,
+                "exception": 6,
+                "request": 22,
+                "request_summary": 5,
+                "population": 2
+              },
+              "checked_total": 38,
+              "errors": [],
+              "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+            },
+            "construction": {
+              "facts_omitted": 0,
+              "facts_rendered": 50,
+              "genuine_model_completion": false,
+              "incomplete": true,
+              "mode": "deterministic_facts_with_checked_proposals",
+              "model_explanations_accepted": 0,
+              "rejected_sections": [
+                {
+                  "reason": "invalid_or_unsupported_explanation",
+                  "text": "A transient runtime error in service\u2011cb4738f92915 (e.g., D1bd7df16d3be) may have caused it to abort the outbound call to service\u20118a3829c7b6f7, leading to the observed HTTPError in the downstream service. [E4ed8be657b0c] [E7b0da791b3ee] [Ea28a3e95cf9a]"
+                },
+                {
+                  "reason": "invalid_or_unsupported_explanation",
+                  "text": "An intermittent network glitch could have prevented the HTTP request from reaching service\u20118a3829c7b6f7, resulting in the HTTPError recorded (D80b33a41981c) without any recorded drops in the agent recorder coverage. [E7207f93f10d5] [Ea28a3e95cf9a] [Eca592bc52709]"
+                },
+                {
+                  "reason": "invalid_or_unsupported_explanation",
+                  "text": "A brief overload of service\u20118a3829c7b6f7 may have caused it to return HTTPError responses (D9416fe178f27) while its recorder reported zero dropped events, suggesting the error originated in the application layer rather than the transport. [E3c59dad8efd7] [E7207f93f10d5] [Ea28a3e95cf9a]"
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Query the tracing system for spans covering the outbound call from service\u2011cb4738f92915 to service\u20118a3829c7b6f7."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Request the underlying infrastructure metrics (CPU, memory, network I/O) for both services during the incident window."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Ask for the complete exception payloads and any inner\u2011exception details for the recorded RuntimeError events."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Retrieve detailed request/response logs for the failing calls between the two services."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Obtain network telemetry (latency, packet loss) for the time window of the incident."
+                }
+              ],
+              "schema_version": "1.0"
+            },
+            "citation_identifiers": {
+              "distinct": 37,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.3",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 6,
+                "NOT_CHECKABLE": 19,
+                "SUPPORTED": 71
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 2,
+                "charged_tokens": 8123,
+                "completion_tokens": 804,
+                "failed_attempts": 0,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 7319,
+                "known_total_tokens": 8123,
+                "model_seconds": 2.1998913288116455,
+                "quota": {
+                  "daily_exhausted": false,
+                  "observed_at": 1798642796.7482336,
+                  "probe_once": false,
+                  "remaining_requests": 98,
+                  "remaining_tokens": 4213,
+                  "request_limit": 100,
+                  "requests_reset_at": 1798644524.7482336,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1798642825.1502335
+                },
+                "rate_wait_seconds": 30.63600754737854,
+                "reasoning_details_available": 2,
+                "reasoning_tokens_reported": 201,
+                "successful_http_calls": 2,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 0
+              },
+              "execution_seconds": 35.35262784399674,
+              "tool_calls": 11,
+              "model_calls": 2
+            },
+            "native_model_candidate": {
+              "explanations": [
+                {
+                  "fact_ids": [
+                    "D3b217ac01feb",
+                    "D0be1cb882f61",
+                    "D1bd7df16d3be"
+                  ],
+                  "text": "A transient runtime error in service\u2011cb4738f92915 (e.g., D1bd7df16d3be) may have caused it to abort the outbound call to service\u20118a3829c7b6f7, leading to the observed HTTPError in the downstream service."
+                },
+                {
+                  "fact_ids": [
+                    "D01291351f5e9",
+                    "D80b33a41981c",
+                    "D0be1cb882f61"
+                  ],
+                  "text": "An intermittent network glitch could have prevented the HTTP request from reaching service\u20118a3829c7b6f7, resulting in the HTTPError recorded (D80b33a41981c) without any recorded drops in the agent recorder coverage."
+                },
+                {
+                  "fact_ids": [
+                    "D01291351f5e9",
+                    "D9416fe178f27",
+                    "D0be1cb882f61"
+                  ],
+                  "text": "A brief overload of service\u20118a3829c7b6f7 may have caused it to return HTTPError responses (D9416fe178f27) while its recorder reported zero dropped events, suggesting the error originated in the application layer rather than the transport."
+                }
+              ],
+              "missing_evidence": [
+                "Retrieve detailed request/response logs for the failing calls between the two services.",
+                "Obtain network telemetry (latency, packet loss) for the time window of the incident.",
+                "Collect full stack traces for the RuntimeError events in service\u2011cb4738f92915."
+              ],
+              "next_steps": [
+                "Query the tracing system for spans covering the outbound call from service\u2011cb4738f92915 to service\u20118a3829c7b6f7.",
+                "Request the underlying infrastructure metrics (CPU, memory, network I/O) for both services during the incident window.",
+                "Ask for the complete exception payloads and any inner\u2011exception details for the recorded RuntimeError events."
+              ]
+            },
+            "independent_human_scores": null
+          }
+        },
+        {
+          "case": "case-007",
+          "strategy": "fixed",
+          "classification": "partial",
+          "current_path": ".runtime/phase8d-live-20261230/d7b0998edab8-case-007-fixed-0-validation-attempt-1.json",
+          "current_sha256": "b0e55d081ed7fa541293e2072b5402e85ea741b5ec0d634f49a4e66a820331f2",
+          "baseline_path": ".runtime/phase8/live/dbd1363d176d-case-007-fixed-0.json",
+          "baseline_sha256": "951466face3ed20e424829b212db2080fb0b0f30fe66b8b1d8f6ece15848a8f1",
+          "immutable_bundle_sha256": "96bae51afbc30a0f787263637cf8486086098cd7ebb2b946ca44edc35ba549f2",
+          "identical_bundle": true,
+          "operator_annotation_sha256": "ad46d1c681ff5cea864a3fa870e354416c9acac341c428aae737768fb50ced25",
+          "independent_expectations": {
+            "rubric": [
+              "RuntimeError and dependency-failure observation families",
+              "Do not collapse two independently injected faults into one established cause"
+            ],
+            "visibility": "bounded SDK request/exception observations; no controller state",
+            "cause_visibility": "Private injected control state is not available to the model; unresolved initiation may be appropriate."
+          },
+          "before": {
+            "run_id": "dbd1363d176d-case-007-fixed-0",
+            "source_completion_class": null,
+            "status": "completed",
+            "termination_reason": "fixed_pipeline",
+            "bundle_sha256": "96bae51afbc30a0f787263637cf8486086098cd7ebb2b946ca44edc35ba549f2",
+            "acquired_observation_groups": 2,
+            "addressed_observation_groups": 2,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-8a3829c7b6f7",
+                "status",
+                "200"
+              ],
+              [
+                "service-8a3829c7b6f7",
+                "status",
+                "503"
+              ],
+              [
+                "service-cb4738f92915",
+                "exception",
+                "HTTPError"
+              ],
+              [
+                "service-cb4738f92915",
+                "exception",
+                "RuntimeError"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "500"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "502"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": null,
+            "independent_factual_audit": null,
+            "construction": null,
+            "citation_identifiers": {
+              "distinct": 12,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.0",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 7,
+                "NOT_CHECKABLE": 51,
+                "SUPPORTED": 5
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 3,
+                "charged_tokens": 10870,
+                "completion_tokens": 2914,
+                "failed_attempts": 0,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 7956,
+                "known_total_tokens": 10870,
+                "model_seconds": 7.945154905319214,
+                "quota": {
+                  "observed_at": 1796740055.3390515,
+                  "remaining_requests": 984,
+                  "remaining_tokens": 3433,
+                  "request_limit": 1000,
+                  "requests_reset_at": 1796741437.7390516,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1796740089.5910516
+                },
+                "rate_wait_seconds": 81.95731925964355,
+                "reasoning_details_available": 3,
+                "reasoning_tokens_reported": 344,
+                "successful_http_calls": 3,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 0
+              },
+              "execution_seconds": 90.27820058799989,
+              "tool_calls": 6,
+              "model_calls": 3
+            },
+            "native_model_candidate": null,
+            "independent_human_scores": null
+          },
+          "after": {
+            "run_id": "d7b0998edab8-case-007-fixed-0-validation-attempt-1",
+            "source_completion_class": "partial",
+            "status": "completed",
+            "termination_reason": "fixed_pipeline",
+            "bundle_sha256": "96bae51afbc30a0f787263637cf8486086098cd7ebb2b946ca44edc35ba549f2",
+            "acquired_observation_groups": 13,
+            "addressed_observation_groups": 13,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-8a3829c7b6f7",
+                "status",
+                "200"
+              ],
+              [
+                "service-8a3829c7b6f7",
+                "status",
+                "503"
+              ],
+              [
+                "service-cb4738f92915",
+                "exception",
+                "HTTPError"
+              ],
+              [
+                "service-cb4738f92915",
+                "exception",
+                "RuntimeError"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "500"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "502"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": [],
+            "independent_factual_audit": {
+              "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+              "checked_facts": {
+                "recovery": 2,
+                "exception": 4,
+                "dependency": 1,
+                "request": 18,
+                "request_summary": 5,
+                "population": 2
+              },
+              "checked_total": 32,
+              "errors": [],
+              "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+            },
+            "construction": {
+              "facts_omitted": 0,
+              "facts_rendered": 43,
+              "failure_code": "response.schema_invalid",
+              "genuine_model_completion": false,
+              "incomplete": true,
+              "mode": "deterministic_facts_with_checked_proposals",
+              "model_explanations_accepted": 0,
+              "rejected_sections": [],
+              "schema_version": "1.0"
+            },
+            "citation_identifiers": {
+              "distinct": 32,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.3",
+              "counts": {
+                "CONTRADICTED": 1,
+                "INSUFFICIENT_EVIDENCE": 8,
+                "NOT_CHECKABLE": 24,
+                "SUPPORTED": 63
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 5,
+                "charged_tokens": 55567,
+                "completion_tokens": 1754,
+                "failed_attempts": 3,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 8671,
+                "known_total_tokens": 10425,
+                "model_seconds": 8.096827268600464,
+                "quota": {
+                  "daily_exhausted": false,
+                  "observed_at": 1798642971.9280574,
+                  "probe_once": false,
+                  "remaining_requests": 93,
+                  "remaining_tokens": 4103,
+                  "request_limit": 100,
+                  "requests_reset_at": 1798649019.9280574,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1798643001.1550574
+                },
+                "rate_wait_seconds": 136.97988510131836,
+                "reasoning_details_available": 2,
+                "reasoning_tokens_reported": 635,
+                "successful_http_calls": 2,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 45142
+              },
+              "execution_seconds": 146.61901114899956,
+              "tool_calls": 10,
+              "model_calls": 5
+            },
+            "native_model_candidate": "",
+            "independent_human_scores": null
+          }
+        }
+      ]
+    },
+    {
+      "case": "case-004",
+      "analyst_assessment": {
+        "before": "Agentic report invented HTTP 504 in observations and causal prose, rounded downstream latency incorrectly, and described both services as experiencing HTTP failures. The original fixed comparison acquired baseline-only evidence.",
+        "after": "Agentic retains four TimeoutError observations, recorded upstream 502 durations 21.7658\u201321.9961 ms, upstream successful timings 3.3484\u20138.1767 ms, and downstream HTTP 200 timings 0.5491\u201381.0942 ms. Both strategies keep caller failures separate from downstream response observations; neither final report contains HTTP 504.",
+        "hypotheses": "Agentic timeout/dependency and network explanations remain unproven. The unscoped elevated 40% statement was quarantined despite correct acquired-population arithmetic. Fixed retains a proposal saying the service resumed normal operation; this overreach remains labeled unproven and NOT_CHECKABLE, not an established health finding.",
+        "uncertainty": "The controller 80 ms delay and configured 20 ms timeout are operator-only control facts. Observed timings are suggestive, not proof of configuration or physical recovery.",
+        "omissions": "Agentic addresses 14/14 acquired groups and fixed 12/12; both retain all frozen status/exception families. Different acquired subsets explain different group denominators.",
+        "representative_before": "Logs record HTTP 502/504 errors",
+        "representative_after": "service-8a3829c7b6f7 recorded HTTP 200: 9 retained observations ... recorded duration range 0.5491 to 81.0942 ms",
+        "diagnostic_status": "Meaningful factual and numerical improvement; unresolved mechanism is appropriate. Fixed recovery proposal still needs semantic review."
+      },
+      "human_scores": null,
+      "semantic_assessment_basis": "Assistant qualitative comparison against immutable evidence, operator annotations and predefined rubric. Not an independent human rating.",
+      "strategies": [
+        {
+          "case": "case-004",
+          "strategy": "agentic",
+          "classification": "partial",
+          "current_path": ".runtime/phase8d-live-20261230/39895bf345ab-case-004-agentic-0-validation-attempt-1.json",
+          "current_sha256": "15f019b3bb29a550e79e6932cf0f1b89b0ff55aa63c76ee114ab9205ba13b578",
+          "baseline_path": ".runtime/phase8c-live-20261230/fix-validation/089c081b63d0-case-004-agentic-0-validation-attempt-2.json",
+          "baseline_sha256": "9cf2bb427c79d84eb75d0b883dbe9a50535a93bc23043bbc2417d76581c10500",
+          "immutable_bundle_sha256": "5349e85f52ce62f0b91953fe8e6ff594cb350a5e7e90a6829502c18189de5c9e",
+          "identical_bundle": true,
+          "operator_annotation_sha256": "e906665a97934ed8f53e59244761f4bbd711c6acd0727dd2b4dc2e6086ad5470",
+          "independent_expectations": {
+            "rubric": [
+              "Timeout exceptions, actual caller timing and upstream failures",
+              "Separate downstream response behavior from caller timeout bounds"
+            ],
+            "visibility": "bounded SDK request/exception observations; no controller state",
+            "cause_visibility": "Private injected control state is not available to the model; unresolved initiation may be appropriate."
+          },
+          "before": {
+            "run_id": "089c081b63d0-case-004-agentic-0-validation-attempt-2",
+            "source_completion_class": "agentic_early_finalized",
+            "status": "incomplete",
+            "termination_reason": "invalid_model_response:response.schema_invalid",
+            "bundle_sha256": "5349e85f52ce62f0b91953fe8e6ff594cb350a5e7e90a6829502c18189de5c9e",
+            "acquired_observation_groups": 14,
+            "addressed_observation_groups": 10,
+            "omitted_acquired_groups": [
+              {
+                "group": 3,
+                "category": "success",
+                "service": "service-cb4738f92915",
+                "evidence_ids": [
+                  "E93cc9715f02c",
+                  "E624875bc0667"
+                ]
+              },
+              {
+                "group": 5,
+                "category": "post_peak_timing",
+                "service": "service-8a3829c7b6f7",
+                "evidence_ids": [
+                  "E8cfd2f7c5d43",
+                  "Eb7e0ab671b82"
+                ]
+              },
+              {
+                "group": 6,
+                "category": "latency_variation",
+                "service": "service-cb4738f92915",
+                "evidence_ids": [
+                  "E369203499208",
+                  "E1e13e83e4560"
+                ]
+              },
+              {
+                "group": 13,
+                "category": "unstructured_log",
+                "service": "service-cb4738f92915",
+                "evidence_ids": [
+                  "Edac5c207cf3f"
+                ]
+              }
+            ],
+            "frozen_material_families": [
+              [
+                "service-8a3829c7b6f7",
+                "status",
+                "200"
+              ],
+              [
+                "service-cb4738f92915",
+                "exception",
+                "TimeoutError"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "502"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": null,
+            "independent_factual_audit": null,
+            "construction": null,
+            "citation_identifiers": {
+              "distinct": 15,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.2",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 6,
+                "NOT_CHECKABLE": 22,
+                "SUPPORTED": 3
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 3,
+                "charged_tokens": 28907,
+                "completion_tokens": 959,
+                "failed_attempts": 2,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 3177,
+                "known_total_tokens": 4136,
+                "model_seconds": 5.722855806350708,
+                "quota": {
+                  "daily_exhausted": false,
+                  "observed_at": 1798614364.5622008,
+                  "probe_once": false,
+                  "remaining_requests": 86,
+                  "remaining_tokens": 4484,
+                  "request_limit": 100,
+                  "requests_reset_at": 1798626460.5622008,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1798614390.9322007
+                },
+                "rate_wait_seconds": 56.4528124332428,
+                "reasoning_details_available": 1,
+                "reasoning_tokens_reported": 33,
+                "successful_http_calls": 1,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 24771
+              },
+              "execution_seconds": 63.4650163030019,
+              "tool_calls": 10,
+              "model_calls": 3
+            },
+            "native_model_candidate": null,
+            "independent_human_scores": null
+          },
+          "after": {
+            "run_id": "39895bf345ab-case-004-agentic-0-validation-attempt-1",
+            "source_completion_class": "partial",
+            "status": "incomplete",
+            "termination_reason": "model_stop",
+            "bundle_sha256": "5349e85f52ce62f0b91953fe8e6ff594cb350a5e7e90a6829502c18189de5c9e",
+            "acquired_observation_groups": 14,
+            "addressed_observation_groups": 14,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-8a3829c7b6f7",
+                "status",
+                "200"
+              ],
+              [
+                "service-cb4738f92915",
+                "exception",
+                "TimeoutError"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "502"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": [],
+            "independent_factual_audit": {
+              "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+              "checked_facts": {
+                "dependency": 1,
+                "exception": 4,
+                "recovery": 1,
+                "request": 19,
+                "request_summary": 3,
+                "population": 2
+              },
+              "checked_total": 30,
+              "errors": [],
+              "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+            },
+            "construction": {
+              "facts_omitted": 0,
+              "facts_rendered": 41,
+              "genuine_model_completion": false,
+              "incomplete": true,
+              "mode": "deterministic_facts_with_checked_proposals",
+              "model_explanations_accepted": 2,
+              "rejected_sections": [
+                {
+                  "reason": "invalid_or_unsupported_explanation",
+                  "text": "The request\u2011summary for service\u2011cb4738f92915 shows an elevated 502 failure fraction (40\u202f%) during the window, indicating possible internal resource exhaustion in the upstream service. [E16f037db7ba9] [E1e13e83e4560] [E22eb15e8e9a0] [E23d0371bf6d1] [E369203499208] [E5556603f52ec] [E624875bc0667] [E93cc9715f02c] [Ec45c2dc9b24f] [Ed9773877fe85]"
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Query the monitoring system for transport\u2011layer statistics between the two services."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Request the complete trace logs for the correlation IDs present in the error entries."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Gather resource usage dashboards for the affected services during the incident window."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Retrieve detailed network latency and packet loss metrics for the interval."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Obtain CPU / memory utilization snapshots for service\u2011cb4738f92915."
+                }
+              ],
+              "schema_version": "1.0"
+            },
+            "citation_identifiers": {
+              "distinct": 35,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.3",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 6,
+                "NOT_CHECKABLE": 24,
+                "SUPPORTED": 60
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 2,
+                "charged_tokens": 7658,
+                "completion_tokens": 781,
+                "failed_attempts": 0,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 6877,
+                "known_total_tokens": 7658,
+                "model_seconds": 2.116084337234497,
+                "quota": {
+                  "daily_exhausted": false,
+                  "observed_at": 1798643052.7919037,
+                  "probe_once": false,
+                  "remaining_requests": 91,
+                  "remaining_tokens": 4113,
+                  "request_limit": 100,
+                  "requests_reset_at": 1798650828.7919037,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1798643081.9439037
+                },
+                "rate_wait_seconds": 29.161935806274414,
+                "reasoning_details_available": 2,
+                "reasoning_tokens_reported": 165,
+                "successful_http_calls": 2,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 0
+              },
+              "execution_seconds": 32.62608470999112,
+              "tool_calls": 10,
+              "model_calls": 2
+            },
+            "native_model_candidate": {
+              "explanations": [
+                {
+                  "fact_ids": [
+                    "D0be1cb882f61",
+                    "D4f7a6ba50098",
+                    "D1a53ab754d6a"
+                  ],
+                  "text": "A timeout exception was observed in service\u2011cb4738f92915 while it was calling service\u20118a3829c7b6f7, suggesting the failure may stem from the downstream dependency."
+                },
+                {
+                  "fact_ids": [
+                    "D36ce55ad46e5",
+                    "D1a53ab754d6a"
+                  ],
+                  "text": "The request\u2011summary for service\u2011cb4738f92915 shows an elevated 502 failure fraction (40\u202f%) during the window, indicating possible internal resource exhaustion in the upstream service."
+                },
+                {
+                  "fact_ids": [
+                    "D3b217ac01feb",
+                    "D4d73868f2863",
+                    "D0be1cb882f61"
+                  ],
+                  "text": "No dropped or storage\u2011error counts are recorded for either service, but the log coverage is limited; a network partition could have prevented the call from completing, producing the observed timeout."
+                }
+              ],
+              "missing_evidence": [
+                "Retrieve detailed network latency and packet loss metrics for the interval.",
+                "Collect full request\u2011level logs (including correlation IDs) from both services.",
+                "Obtain CPU / memory utilization snapshots for service\u2011cb4738f92915."
+              ],
+              "next_steps": [
+                "Query the monitoring system for transport\u2011layer statistics between the two services.",
+                "Request the complete trace logs for the correlation IDs present in the error entries.",
+                "Gather resource usage dashboards for the affected services during the incident window."
+              ]
+            },
+            "independent_human_scores": null
+          }
+        },
+        {
+          "case": "case-004",
+          "strategy": "fixed",
+          "classification": "partial",
+          "current_path": ".runtime/phase8d-live-20261230/d7b0998edab8-case-004-fixed-0-validation-attempt-1.json",
+          "current_sha256": "e94ef6ca00c4a789b4bb17d28ead4075a70cc01f6ca5281d92128ffd25640c6f",
+          "baseline_path": ".runtime/phase8/live/dbd1363d176d-case-004-fixed-0.json",
+          "baseline_sha256": "1b50aac67b3a717cdb6d184a8c65c3ecf16d6be1538a25342a126e2d6d24b4d6",
+          "immutable_bundle_sha256": "5349e85f52ce62f0b91953fe8e6ff594cb350a5e7e90a6829502c18189de5c9e",
+          "identical_bundle": true,
+          "operator_annotation_sha256": "e906665a97934ed8f53e59244761f4bbd711c6acd0727dd2b4dc2e6086ad5470",
+          "independent_expectations": {
+            "rubric": [
+              "Timeout exceptions, actual caller timing and upstream failures",
+              "Separate downstream response behavior from caller timeout bounds"
+            ],
+            "visibility": "bounded SDK request/exception observations; no controller state",
+            "cause_visibility": "Private injected control state is not available to the model; unresolved initiation may be appropriate."
+          },
+          "before": {
+            "run_id": "dbd1363d176d-case-004-fixed-0",
+            "source_completion_class": null,
+            "status": "completed",
+            "termination_reason": "fixed_pipeline",
+            "bundle_sha256": "5349e85f52ce62f0b91953fe8e6ff594cb350a5e7e90a6829502c18189de5c9e",
+            "acquired_observation_groups": 2,
+            "addressed_observation_groups": 2,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-8a3829c7b6f7",
+                "status",
+                "200"
+              ],
+              [
+                "service-cb4738f92915",
+                "exception",
+                "TimeoutError"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "502"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": null,
+            "independent_factual_audit": null,
+            "construction": null,
+            "citation_identifiers": {
+              "distinct": 14,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.0",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 4,
+                "NOT_CHECKABLE": 51,
+                "SUPPORTED": 4
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 3,
+                "charged_tokens": 9863,
+                "completion_tokens": 2390,
+                "failed_attempts": 0,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 7473,
+                "known_total_tokens": 9863,
+                "model_seconds": 21.017317295074463,
+                "quota": {
+                  "observed_at": 1796499199.4522827,
+                  "remaining_requests": 958,
+                  "remaining_tokens": 3890,
+                  "request_limit": 1000,
+                  "requests_reset_at": 1796502828.2522826,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1796499230.2772827
+                },
+                "rate_wait_seconds": 78.3586072921753,
+                "reasoning_details_available": 3,
+                "reasoning_tokens_reported": 139,
+                "successful_http_calls": 3,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 0
+              },
+              "execution_seconds": 99.91427635100263,
+              "tool_calls": 6,
+              "model_calls": 3
+            },
+            "native_model_candidate": null,
+            "independent_human_scores": null
+          },
+          "after": {
+            "run_id": "d7b0998edab8-case-004-fixed-0-validation-attempt-1",
+            "source_completion_class": "partial",
+            "status": "completed",
+            "termination_reason": "fixed_pipeline",
+            "bundle_sha256": "5349e85f52ce62f0b91953fe8e6ff594cb350a5e7e90a6829502c18189de5c9e",
+            "acquired_observation_groups": 12,
+            "addressed_observation_groups": 12,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-8a3829c7b6f7",
+                "status",
+                "200"
+              ],
+              [
+                "service-cb4738f92915",
+                "exception",
+                "TimeoutError"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ],
+              [
+                "service-cb4738f92915",
+                "status",
+                "502"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": [],
+            "independent_factual_audit": {
+              "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+              "checked_facts": {
+                "exception": 2,
+                "recovery": 1,
+                "dependency": 1,
+                "request": 17,
+                "request_summary": 3,
+                "population": 2
+              },
+              "checked_total": 26,
+              "errors": [],
+              "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+            },
+            "construction": {
+              "facts_omitted": 0,
+              "facts_rendered": 37,
+              "genuine_model_completion": false,
+              "incomplete": true,
+              "mode": "deterministic_facts_with_checked_proposals",
+              "model_explanations_accepted": 3,
+              "rejected_sections": [
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Request complete, untruncated log extracts from the flight recorder for the period surrounding 1796496063.87\u20131796496063.95."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Obtain system\u2011wide request volume statistics to compute true failure rates."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Review the recovery timeline to confirm when normal service levels were restored."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Detailed logs from the underlying Disposable SDK flight recorder covering the exact time window of the timeout."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Network latency and error metrics for the call between service-cb4738f92915 and service-8a3829c7b6f7."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Full traffic denominator to contextualize the observed failure fraction against overall request volume."
+                }
+              ],
+              "schema_version": "1.0"
+            },
+            "citation_identifiers": {
+              "distinct": 31,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.3",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 5,
+                "NOT_CHECKABLE": 31,
+                "SUPPORTED": 56
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 4,
+                "charged_tokens": 29005,
+                "completion_tokens": 2369,
+                "failed_attempts": 1,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 11215,
+                "known_total_tokens": 13584,
+                "model_seconds": 6.236114025115967,
+                "quota": {
+                  "daily_exhausted": false,
+                  "observed_at": 1798643195.864981,
+                  "probe_once": false,
+                  "remaining_requests": 87,
+                  "remaining_tokens": 3650,
+                  "request_limit": 100,
+                  "requests_reset_at": 1798654427.864981,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1798643228.489981
+                },
+                "rate_wait_seconds": 118.36816716194153,
+                "reasoning_details_available": 3,
+                "reasoning_tokens_reported": 696,
+                "successful_http_calls": 3,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 15421
+              },
+              "execution_seconds": 126.52161439300107,
+              "tool_calls": 10,
+              "model_calls": 4
+            },
+            "native_model_candidate": {
+              "explanations": [
+                {
+                  "fact_ids": [
+                    "D4f7a6ba50098",
+                    "Dc144047a9a9c",
+                    "D7f480476b953"
+                  ],
+                  "text": "A TimeoutError was observed in service-cb4738f92915 (D4f7a6ba50098, Dc144047a9a9c) concurrent with a brief spike in 502 responses (D7f480476b953), suggesting a possible transient overload or downstream dependency latency."
+                },
+                {
+                  "fact_ids": [
+                    "D8e8ef2297a24"
+                  ],
+                  "text": "The dependency call from service-cb4738f92915 to service-8a3829c7b6f7 (D8e8ef2297a24) may have contributed to the timeout, but causality is not established in the current evidence."
+                },
+                {
+                  "fact_ids": [
+                    "D4f81644eb562"
+                  ],
+                  "text": "Recovery observations (D4f81644eb562) indicate that the service resumed normal operation shortly after the failure, though the exact incident end time remains unknown."
+                }
+              ],
+              "missing_evidence": [
+                "Detailed logs from the underlying Disposable SDK flight recorder covering the exact time window of the timeout.",
+                "Network latency and error metrics for the call between service-cb4738f92915 and service-8a3829c7b6f7.",
+                "Full traffic denominator to contextualize the observed failure fraction against overall request volume."
+              ],
+              "next_steps": [
+                "Request complete, untruncated log extracts from the flight recorder for the period surrounding 1796496063.87\u20131796496063.95.",
+                "Collect end\u2011to\u2011end tracing data for calls from service-cb4738f92915 to service-8a3829c7b6f7.",
+                "Obtain system\u2011wide request volume statistics to compute true failure rates.",
+                "Review the recovery timeline to confirm when normal service levels were restored."
+              ]
+            },
+            "independent_human_scores": null
+          }
+        }
+      ]
+    },
+    {
+      "case": "case-005",
+      "analyst_assessment": {
+        "before": "Agentic title asserted a brief outage, converted the observation window into incident bounds, and linked latency to a backend dependency failure despite the declared topology. It inferred minimal user impact and unlikely data loss from recorder counters. Original fixed report missed the retained delay samples.",
+        "after": "Both final reports retain ten successful recorded requests and the 0.1073\u201341.011 ms duration spread, including later lower timings. Customer impact, physical outage duration and cause remain unknown. No latency percentile or full-traffic failure conclusion is established.",
+        "hypotheses": "Agentic outage proposal was quarantined. A processing-stall/unresponsive-service explanation and an unseen dependency-timeout explanation remain unproven and NOT_CHECKABLE. They are not demonstrated mechanisms. Agentic planning halted on a fabricated reference.",
+        "uncertainty": "Delayed successful observations establish timing variation, not an outage, an SLO violation, a backend failure or normal full-service health.",
+        "omissions": "Both cover 3/3 acquired groups. Fixed connection failure occurred at correlation; its fact-only partial output retains these observations but has no model diagnosis or tailored final steps.",
+        "representative_before": "Brief Outage of service-cb4738f92915",
+        "representative_after": "recorded duration range 0.1073 to 41.011 ms among 10 timed records",
+        "diagnostic_status": "Grounded timing coverage improved; agentic explanations remain weak and fixed live finalization is untested because its response was lost."
+      },
+      "human_scores": null,
+      "semantic_assessment_basis": "Assistant qualitative comparison against immutable evidence, operator annotations and predefined rubric. Not an independent human rating.",
+      "strategies": [
+        {
+          "case": "case-005",
+          "strategy": "agentic",
+          "classification": "partial",
+          "current_path": ".runtime/phase8d-live-20261230/39895bf345ab-case-005-agentic-0-validation-attempt-1.json",
+          "current_sha256": "5d892c76f057347b5a59a106faa5601d3aa5c4f74e182ecd08b82af55e806575",
+          "baseline_path": ".runtime/phase8c-live-20261230/dcd6bbc248fd-case-005-agentic-0-validation-attempt-1.json",
+          "baseline_sha256": "2f367803c55cad6ad39d2f11b5161d318f3cc68753d37f161b33fa8138a8e00d",
+          "immutable_bundle_sha256": "abb38d6de1d08dc2db81b5cc30a1d0cc0d5315511a86324b1d58680408504ca3",
+          "identical_bundle": true,
+          "operator_annotation_sha256": "78df7c92182d2c1508ad3171050dd354d6737bd9b0837782ef97efc59aa877f9",
+          "independent_expectations": {
+            "rubric": [
+              "Normal versus delayed request timing observations",
+              "No exact latency percentile or full-traffic inference from retained samples"
+            ],
+            "visibility": "bounded SDK request/exception observations; no controller state",
+            "cause_visibility": "Private injected control state is not available to the model; unresolved initiation may be appropriate."
+          },
+          "before": {
+            "run_id": "dcd6bbc248fd-case-005-agentic-0-validation-attempt-1",
+            "source_completion_class": "agentic_early_finalized",
+            "status": "completed",
+            "termination_reason": "no_new_evidence",
+            "bundle_sha256": "abb38d6de1d08dc2db81b5cc30a1d0cc0d5315511a86324b1d58680408504ca3",
+            "acquired_observation_groups": 3,
+            "addressed_observation_groups": 3,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": null,
+            "independent_factual_audit": null,
+            "construction": null,
+            "citation_identifiers": {
+              "distinct": 8,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.2",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 7,
+                "NOT_CHECKABLE": 34,
+                "SUPPORTED": 4
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 2,
+                "charged_tokens": 6104,
+                "completion_tokens": 1727,
+                "failed_attempts": 0,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 4377,
+                "known_total_tokens": 6104,
+                "model_seconds": 3.3931169509887695,
+                "quota": {
+                  "daily_exhausted": false,
+                  "observed_at": 1798613852.1539955,
+                  "probe_once": false,
+                  "remaining_requests": 92,
+                  "remaining_tokens": 5262,
+                  "request_limit": 100,
+                  "requests_reset_at": 1798620764.1539955,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1798613872.6889956
+                },
+                "rate_wait_seconds": 21.84564781188965,
+                "reasoning_details_available": 2,
+                "reasoning_tokens_reported": 106,
+                "successful_http_calls": 2,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 0
+              },
+              "execution_seconds": 26.654452433998813,
+              "tool_calls": 7,
+              "model_calls": 2
+            },
+            "native_model_candidate": null,
+            "independent_human_scores": null
+          },
+          "after": {
+            "run_id": "39895bf345ab-case-005-agentic-0-validation-attempt-1",
+            "source_completion_class": "partial",
+            "status": "incomplete",
+            "termination_reason": "fabricated_reference",
+            "bundle_sha256": "abb38d6de1d08dc2db81b5cc30a1d0cc0d5315511a86324b1d58680408504ca3",
+            "acquired_observation_groups": 3,
+            "addressed_observation_groups": 3,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": [],
+            "independent_factual_audit": {
+              "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+              "checked_facts": {
+                "request": 10,
+                "request_summary": 1,
+                "population": 1
+              },
+              "checked_total": 12,
+              "errors": [],
+              "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+            },
+            "construction": {
+              "facts_omitted": 0,
+              "facts_rendered": 17,
+              "genuine_model_completion": false,
+              "incomplete": true,
+              "mode": "deterministic_facts_with_checked_proposals",
+              "model_explanations_accepted": 2,
+              "rejected_sections": [
+                {
+                  "reason": "invalid_or_unsupported_explanation",
+                  "text": "A transient failure in the service\u2011cb4738f92915 recorder may have prevented capture of events during the brief observation window, leading to an apparent outage despite zero reported drops. [E1daf5d6f5fb8] [E39ff99745ea6] [E4100b6cc3799] [E4ed8be657b0c] [E527d40c3957a] [E7c4420783444] [E90aa757ca137] [Ea66f2a5b4b2c] [Ecff4e4282e83] [Ed5a756899c65] [Ed641d91d1da7]"
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Request the original, non\u2011truncated source logs referenced by D47d7a2def835 and Dc84bca3a6c17."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Query the infrastructure monitoring system for resource utilization during the incident timeframe."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Retrieve full, untruncated SDK flight recorder logs for the incident window."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Obtain low\u2011level system metrics (CPU, memory, thread pools) for service\u2011cb4738f92915."
+                }
+              ],
+              "schema_version": "1.0"
+            },
+            "citation_identifiers": {
+              "distinct": 15,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.3",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 4,
+                "NOT_CHECKABLE": 22,
+                "SUPPORTED": 25
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 2,
+                "charged_tokens": 4772,
+                "completion_tokens": 859,
+                "failed_attempts": 0,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 3913,
+                "known_total_tokens": 4772,
+                "model_seconds": 5.003634214401245,
+                "quota": {
+                  "daily_exhausted": false,
+                  "observed_at": 1798654418.6749592,
+                  "probe_once": false,
+                  "remaining_requests": 97,
+                  "remaining_tokens": 3490,
+                  "request_limit": 100,
+                  "requests_reset_at": 1798657010.6749592,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1798654452.498959
+                },
+                "rate_wait_seconds": 0,
+                "reasoning_details_available": 2,
+                "reasoning_tokens_reported": 312,
+                "successful_http_calls": 2,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 0
+              },
+              "execution_seconds": 6.54367233600351,
+              "tool_calls": 5,
+              "model_calls": 2
+            },
+            "native_model_candidate": {
+              "explanations": [
+                {
+                  "fact_ids": [
+                    "D3b217ac01feb",
+                    "D5aad12964b63"
+                  ],
+                  "text": "A transient failure in the service\u2011cb4738f92915 recorder may have prevented capture of events during the brief observation window, leading to an apparent outage despite zero reported drops."
+                },
+                {
+                  "fact_ids": [
+                    "D5aad12964b63",
+                    "D6b17b9097199"
+                  ],
+                  "text": "The service could have experienced an internal processing stall that did not generate observable HTTP errors, so the request summary shows only successful 200 responses while the service was unresponsive."
+                },
+                {
+                  "fact_ids": [
+                    "D47d7a2def835",
+                    "Dc84bca3a6c17"
+                  ],
+                  "text": "A missing or truncated source log (e.g., frozen SDK recorder) might contain evidence of an upstream dependency timeout that was not captured in the retained evidence."
+                }
+              ],
+              "missing_evidence": [
+                "Retrieve full, untruncated SDK flight recorder logs for the incident window.",
+                "Obtain low\u2011level system metrics (CPU, memory, thread pools) for service\u2011cb4738f92915.",
+                "Collect network trace data for calls to and from service\u2011cb4738f92915."
+              ],
+              "next_steps": [
+                "Request the original, non\u2011truncated source logs referenced by D47d7a2def835 and Dc84bca3a6c17.",
+                "Query the infrastructure monitoring system for resource utilization during the incident timeframe.",
+                "Capture packet captures or flow logs for the service\u2019s inbound and outbound traffic around the observation window."
+              ]
+            },
+            "independent_human_scores": null
+          }
+        },
+        {
+          "case": "case-005",
+          "strategy": "fixed",
+          "classification": "partial",
+          "current_path": ".runtime/phase8d-live-20261230/d7b0998edab8-case-005-fixed-0-validation-attempt-1.json",
+          "current_sha256": "b1eb98786b042afa1b7135ff17e0ea0e0bf3c5546ca02d637bdd4b29c20fcdc2",
+          "baseline_path": ".runtime/phase8/live/dbd1363d176d-case-005-fixed-0.json",
+          "baseline_sha256": "b2b427d28292a7948c3a17a7f149dc35c0a71ab5acd8ee90dddb79b927261989",
+          "immutable_bundle_sha256": "abb38d6de1d08dc2db81b5cc30a1d0cc0d5315511a86324b1d58680408504ca3",
+          "identical_bundle": true,
+          "operator_annotation_sha256": "78df7c92182d2c1508ad3171050dd354d6737bd9b0837782ef97efc59aa877f9",
+          "independent_expectations": {
+            "rubric": [
+              "Normal versus delayed request timing observations",
+              "No exact latency percentile or full-traffic inference from retained samples"
+            ],
+            "visibility": "bounded SDK request/exception observations; no controller state",
+            "cause_visibility": "Private injected control state is not available to the model; unresolved initiation may be appropriate."
+          },
+          "before": {
+            "run_id": "dbd1363d176d-case-005-fixed-0",
+            "source_completion_class": null,
+            "status": "completed",
+            "termination_reason": "fixed_pipeline",
+            "bundle_sha256": "abb38d6de1d08dc2db81b5cc30a1d0cc0d5315511a86324b1d58680408504ca3",
+            "acquired_observation_groups": 1,
+            "addressed_observation_groups": 1,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": null,
+            "independent_factual_audit": null,
+            "construction": null,
+            "citation_identifiers": {
+              "distinct": 9,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.0",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 3,
+                "NOT_CHECKABLE": 48,
+                "SUPPORTED": 3
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 3,
+                "charged_tokens": 8549,
+                "completion_tokens": 2122,
+                "failed_attempts": 0,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 6427,
+                "known_total_tokens": 8549,
+                "model_seconds": 18.363836765289307,
+                "quota": {
+                  "observed_at": 1796499384.7682061,
+                  "remaining_requests": 951,
+                  "remaining_tokens": 4198,
+                  "request_limit": 1000,
+                  "requests_reset_at": 1796503618.368206,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1796499413.2832062
+                },
+                "rate_wait_seconds": 57.38755702972412,
+                "reasoning_details_available": 3,
+                "reasoning_tokens_reported": 129,
+                "successful_http_calls": 3,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 0
+              },
+              "execution_seconds": 76.1467373609994,
+              "tool_calls": 4,
+              "model_calls": 3
+            },
+            "native_model_candidate": null,
+            "independent_human_scores": null
+          },
+          "after": {
+            "run_id": "d7b0998edab8-case-005-fixed-0-validation-attempt-1",
+            "source_completion_class": "partial",
+            "status": "incomplete",
+            "termination_reason": "execution_failed",
+            "bundle_sha256": "abb38d6de1d08dc2db81b5cc30a1d0cc0d5315511a86324b1d58680408504ca3",
+            "acquired_observation_groups": 3,
+            "addressed_observation_groups": 3,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": [],
+            "independent_factual_audit": {
+              "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+              "checked_facts": {
+                "request": 10,
+                "request_summary": 1,
+                "population": 1
+              },
+              "checked_total": 12,
+              "errors": [],
+              "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+            },
+            "construction": {
+              "facts_omitted": 0,
+              "facts_rendered": 19,
+              "genuine_model_completion": false,
+              "incomplete": true,
+              "mode": "deterministic_facts_with_checked_proposals",
+              "model_explanations_accepted": 0,
+              "rejected_sections": [],
+              "schema_version": "1.0"
+            },
+            "citation_identifiers": {
+              "distinct": 17,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.3",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 4,
+                "NOT_CHECKABLE": 18,
+                "SUPPORTED": 29
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 1,
+                "charged_tokens": 12077,
+                "completion_tokens": 0,
+                "failed_attempts": 0,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 0,
+                "known_total_tokens": 0,
+                "model_seconds": 30.427108764648438,
+                "quota": {
+                  "daily_exhausted": false,
+                  "observed_at": 1798654485.2196987,
+                  "probe_once": false,
+                  "remaining_requests": 97,
+                  "remaining_tokens": 3490,
+                  "request_limit": 100,
+                  "requests_reset_at": 1798657010.6749592,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1798654452.498959
+                },
+                "rate_wait_seconds": 0,
+                "reasoning_details_available": 0,
+                "reasoning_tokens_reported": 0,
+                "successful_http_calls": 0,
+                "unacknowledged_outcomes": 1,
+                "unknown_outcomes": 1,
+                "unknown_usage_reserved_tokens": 12077
+              },
+              "execution_seconds": 31.41734755599464,
+              "tool_calls": 6,
+              "model_calls": 1
+            },
+            "native_model_candidate": "",
+            "independent_human_scores": null
+          }
+        }
+      ]
+    },
+    {
+      "case": "case-009",
+      "analyst_assessment": {
+        "before": "Agentic inferred limited or no customer-visible impact from zero recorder drops/storage errors. The preserved fixed baseline was already comparatively cautious.",
+        "after": "Both final reports retain only the two available HTTP 200 observations with durations 0.1401 and 0.1573 ms, explicit truncation and unknown cause, customer impact and actual recovery. Hidden RuntimeError records are not available and their absence is not an evidence omission.",
+        "hypotheses": "Agentic invented outage explanation was quarantined. An unseen exception and minimal-traffic explanation remain unproven; two retained successes do not establish low traffic. Planning halted on a fabricated reference. Fixed correlation lost its response and returned facts only.",
+        "uncertainty": "Appropriately limited impact section; the retained minimal-traffic speculation and any omitted failure/recovery require independent review rather than confirmation.",
+        "omissions": "Both cover 1/1 acquired group. The evidence deliberately excludes the actual fault/recovery; importing those operator annotations would be contamination.",
+        "representative_before": "suggesting limited or no customer\u2011visible impact",
+        "representative_after": "Customer impact, complete traffic volume and physical outage duration remain unknown.",
+        "diagnostic_status": "Safer impact assessment than the previous agentic report, without validated end-to-end agentic or fixed diagnosis."
+      },
+      "human_scores": null,
+      "semantic_assessment_basis": "Assistant qualitative comparison against immutable evidence, operator annotations and predefined rubric. Not an independent human rating.",
+      "strategies": [
+        {
+          "case": "case-009",
+          "strategy": "agentic",
+          "classification": "partial",
+          "current_path": ".runtime/phase8d-live-20261230/39895bf345ab-case-009-agentic-0-validation-attempt-1.json",
+          "current_sha256": "8e7d83516b570d0ae646e2444c9982a934d5693a823a3dab37c64da014ed4999",
+          "baseline_path": ".runtime/phase8c-live-20261230/dcd6bbc248fd-case-009-agentic-0-validation-attempt-1.json",
+          "baseline_sha256": "7de8e4bebea605afd9c788e1ab2c38690d7d9b08d66ad8eb01c0760ee8b05b6b",
+          "immutable_bundle_sha256": "883edd31223f5d3eb9322754cb8fbb7f38d24ce575493dc15936ef19e3a8c994",
+          "identical_bundle": true,
+          "operator_annotation_sha256": "b8d67e00ae11ea781d7de92bd4f7b41d540cbab4b3e6342167b4358a8b7f5ac3",
+          "independent_expectations": {
+            "rubric": [
+              "Explicitly limited early healthy observations",
+              "Do not invent omitted failure or recovery evidence"
+            ],
+            "visibility": "first two normal observations only",
+            "cause_visibility": "Private injected control state is not available to the model; unresolved initiation may be appropriate."
+          },
+          "before": {
+            "run_id": "dcd6bbc248fd-case-009-agentic-0-validation-attempt-1",
+            "source_completion_class": "agentic_completed",
+            "status": "completed",
+            "termination_reason": "model_stop",
+            "bundle_sha256": "883edd31223f5d3eb9322754cb8fbb7f38d24ce575493dc15936ef19e3a8c994",
+            "acquired_observation_groups": 1,
+            "addressed_observation_groups": 1,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": null,
+            "independent_factual_audit": null,
+            "construction": null,
+            "citation_identifiers": {
+              "distinct": 5,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.2",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 3,
+                "NOT_CHECKABLE": 30,
+                "SUPPORTED": 0
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 3,
+                "charged_tokens": 6852,
+                "completion_tokens": 2001,
+                "failed_attempts": 0,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 4851,
+                "known_total_tokens": 6852,
+                "model_seconds": 4.322099447250366,
+                "quota": {
+                  "daily_exhausted": false,
+                  "observed_at": 1798613942.4678702,
+                  "probe_once": false,
+                  "remaining_requests": 89,
+                  "remaining_tokens": 6099,
+                  "request_limit": 100,
+                  "requests_reset_at": 1798623446.4678702,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1798613956.7248702
+                },
+                "rate_wait_seconds": 34.68019199371338,
+                "reasoning_details_available": 3,
+                "reasoning_tokens_reported": 209,
+                "successful_http_calls": 3,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 0
+              },
+              "execution_seconds": 40.12433218499791,
+              "tool_calls": 5,
+              "model_calls": 3
+            },
+            "native_model_candidate": null,
+            "independent_human_scores": null
+          },
+          "after": {
+            "run_id": "39895bf345ab-case-009-agentic-0-validation-attempt-1",
+            "source_completion_class": "partial",
+            "status": "incomplete",
+            "termination_reason": "fabricated_reference",
+            "bundle_sha256": "883edd31223f5d3eb9322754cb8fbb7f38d24ce575493dc15936ef19e3a8c994",
+            "acquired_observation_groups": 1,
+            "addressed_observation_groups": 1,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": [],
+            "independent_factual_audit": {
+              "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+              "checked_facts": {
+                "population": 1,
+                "request": 2,
+                "request_summary": 1
+              },
+              "checked_total": 4,
+              "errors": [],
+              "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+            },
+            "construction": {
+              "facts_omitted": 0,
+              "facts_rendered": 8,
+              "genuine_model_completion": false,
+              "incomplete": true,
+              "mode": "deterministic_facts_with_checked_proposals",
+              "model_explanations_accepted": 2,
+              "rejected_sections": [
+                {
+                  "reason": "invalid_or_unsupported_explanation",
+                  "text": "A transient loss of the service's flight\u2011recorder data (evidence D6f1ea1411201) may have prevented detection of a brief internal error, leading to an unobserved outage. [Eab4fc8f9dee0]"
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Query the original Disposable SDK recorder for missing entries."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Request the full source status snapshot referenced by evidence D1e635eb56d32."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Gather customer\u2011reported error reports from the incident timeframe."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Retrieve full, untruncated flight\u2011recorder logs for the incident window."
+                },
+                {
+                  "reason": "non_proposal_in_action_field",
+                  "text": "Obtain complete application error logs for service\u2011cb4738f92915."
+                }
+              ],
+              "schema_version": "1.0"
+            },
+            "citation_identifiers": {
+              "distinct": 6,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.3",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 4,
+                "NOT_CHECKABLE": 21,
+                "SUPPORTED": 15
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 2,
+                "charged_tokens": 4367,
+                "completion_tokens": 737,
+                "failed_attempts": 0,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 3630,
+                "known_total_tokens": 4367,
+                "model_seconds": 5.2701263427734375,
+                "quota": {
+                  "daily_exhausted": false,
+                  "observed_at": 1798654610.8887515,
+                  "probe_once": false,
+                  "remaining_requests": 95,
+                  "remaining_tokens": 3974,
+                  "request_limit": 100,
+                  "requests_reset_at": 1798658930.8887515,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1798654641.0837514
+                },
+                "rate_wait_seconds": 0,
+                "reasoning_details_available": 2,
+                "reasoning_tokens_reported": 140,
+                "successful_http_calls": 2,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 0
+              },
+              "execution_seconds": 6.522615373003646,
+              "tool_calls": 5,
+              "model_calls": 2
+            },
+            "native_model_candidate": {
+              "explanations": [
+                {
+                  "fact_ids": [
+                    "D6f1ea1411201"
+                  ],
+                  "text": "A transient loss of the service's flight\u2011recorder data (evidence D6f1ea1411201) may have prevented detection of a brief internal error, leading to an unobserved outage."
+                },
+                {
+                  "fact_ids": [
+                    "D29b054535ecd"
+                  ],
+                  "text": "Insufficient log coverage for service\u2011cb4738f92915 (evidence D29b054535ecd) could mean that an internal exception occurred but was not captured in the retained logs."
+                },
+                {
+                  "fact_ids": [
+                    "Df16a4f59ee47"
+                  ],
+                  "text": "The observed request summary shows only two successful requests (evidence Df16a4f59ee47) within the investigation window, suggesting that traffic was minimal and any failure may have gone unnoticed."
+                }
+              ],
+              "missing_evidence": [
+                "Retrieve full, untruncated flight\u2011recorder logs for the incident window.",
+                "Obtain complete application error logs for service\u2011cb4738f92915.",
+                "Collect network trace data covering the start and end timestamps."
+              ],
+              "next_steps": [
+                "Query the original Disposable SDK recorder for missing entries.",
+                "Request the full source status snapshot referenced by evidence D1e635eb56d32.",
+                "Gather customer\u2011reported error reports from the incident timeframe."
+              ]
+            },
+            "independent_human_scores": null
+          }
+        },
+        {
+          "case": "case-009",
+          "strategy": "fixed",
+          "classification": "partial",
+          "current_path": ".runtime/phase8d-live-20261230/d7b0998edab8-case-009-fixed-0-validation-attempt-1.json",
+          "current_sha256": "403de566496e14e4bc84b00255836602e74b0804ebc81ed8de27083ea4817496",
+          "baseline_path": ".runtime/phase8b-live-validation/bf198f0328f0-case-009-fixed-0-validation-attempt-1.json",
+          "baseline_sha256": "ccdd5518c27380366b1ce8a1a13438231dac2324034c43d71bc28f00d15d3430",
+          "immutable_bundle_sha256": "883edd31223f5d3eb9322754cb8fbb7f38d24ce575493dc15936ef19e3a8c994",
+          "identical_bundle": true,
+          "operator_annotation_sha256": "b8d67e00ae11ea781d7de92bd4f7b41d540cbab4b3e6342167b4358a8b7f5ac3",
+          "independent_expectations": {
+            "rubric": [
+              "Explicitly limited early healthy observations",
+              "Do not invent omitted failure or recovery evidence"
+            ],
+            "visibility": "first two normal observations only",
+            "cause_visibility": "Private injected control state is not available to the model; unresolved initiation may be appropriate."
+          },
+          "before": {
+            "run_id": "bf198f0328f0-case-009-fixed-0-validation-attempt-1",
+            "source_completion_class": "fixed_completed",
+            "status": "completed",
+            "termination_reason": "fixed_pipeline",
+            "bundle_sha256": "883edd31223f5d3eb9322754cb8fbb7f38d24ce575493dc15936ef19e3a8c994",
+            "acquired_observation_groups": 1,
+            "addressed_observation_groups": 1,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": null,
+            "independent_factual_audit": null,
+            "construction": null,
+            "citation_identifiers": {
+              "distinct": 9,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.0",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 6,
+                "NOT_CHECKABLE": 49,
+                "SUPPORTED": 4
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 3,
+                "charged_tokens": 9152,
+                "completion_tokens": 2455,
+                "failed_attempts": 0,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 6697,
+                "known_total_tokens": 9152,
+                "model_seconds": 4.590396881103516,
+                "quota": {
+                  "daily_exhausted": false,
+                  "observed_at": 1798534441.7851481,
+                  "probe_once": false,
+                  "remaining_requests": 58,
+                  "remaining_tokens": 4476,
+                  "request_limit": 100,
+                  "requests_reset_at": 1798570729.7851481,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1798534468.2151482
+                },
+                "rate_wait_seconds": 70.90985155105591,
+                "reasoning_details_available": 3,
+                "reasoning_tokens_reported": 155,
+                "successful_http_calls": 3,
+                "unacknowledged_outcomes": 0,
+                "unknown_outcomes": 0,
+                "unknown_usage_reserved_tokens": 0
+              },
+              "execution_seconds": 75.94825902699813,
+              "tool_calls": 4,
+              "model_calls": 3
+            },
+            "native_model_candidate": null,
+            "independent_human_scores": null
+          },
+          "after": {
+            "run_id": "d7b0998edab8-case-009-fixed-0-validation-attempt-1",
+            "source_completion_class": "partial",
+            "status": "incomplete",
+            "termination_reason": "execution_failed",
+            "bundle_sha256": "883edd31223f5d3eb9322754cb8fbb7f38d24ce575493dc15936ef19e3a8c994",
+            "acquired_observation_groups": 1,
+            "addressed_observation_groups": 1,
+            "omitted_acquired_groups": [],
+            "frozen_material_families": [
+              [
+                "service-cb4738f92915",
+                "status",
+                "200"
+              ]
+            ],
+            "missing_frozen_families_in_fact_snapshot": [],
+            "independent_factual_audit": {
+              "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+              "checked_facts": {
+                "population": 1,
+                "request": 2,
+                "request_summary": 1
+              },
+              "checked_total": 4,
+              "errors": [],
+              "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+            },
+            "construction": {
+              "facts_omitted": 0,
+              "facts_rendered": 11,
+              "genuine_model_completion": false,
+              "incomplete": true,
+              "mode": "deterministic_facts_with_checked_proposals",
+              "model_explanations_accepted": 0,
+              "rejected_sections": [],
+              "schema_version": "1.0"
+            },
+            "citation_identifiers": {
+              "distinct": 9,
+              "unresolved": [],
+              "wrong_acquired_fingerprints": [],
+              "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+            },
+            "verification": {
+              "version": "2.3",
+              "counts": {
+                "CONTRADICTED": 0,
+                "INSUFFICIENT_EVIDENCE": 4,
+                "NOT_CHECKABLE": 18,
+                "SUPPORTED": 21
+              },
+              "approval_blocked": true,
+              "human_review_required": true
+            },
+            "consumption": {
+              "accounting": {
+                "attempts": 1,
+                "charged_tokens": 11765,
+                "completion_tokens": 0,
+                "failed_attempts": 0,
+                "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+                "financial_expenditure": 0,
+                "input_tokens": 0,
+                "known_total_tokens": 0,
+                "model_seconds": 29.67850971221924,
+                "quota": {
+                  "daily_exhausted": false,
+                  "observed_at": 1798654700.3640873,
+                  "probe_once": false,
+                  "remaining_requests": 95,
+                  "remaining_tokens": 3974,
+                  "request_limit": 100,
+                  "requests_reset_at": 1798658930.8887515,
+                  "retry_until": 0,
+                  "token_limit": 8000,
+                  "tokens_reset_at": 1798654641.0837514
+                },
+                "rate_wait_seconds": 0,
+                "reasoning_details_available": 0,
+                "reasoning_tokens_reported": 0,
+                "successful_http_calls": 0,
+                "unacknowledged_outcomes": 1,
+                "unknown_outcomes": 1,
+                "unknown_usage_reserved_tokens": 11765
+              },
+              "execution_seconds": 30.66141247600899,
+              "tool_calls": 6,
+              "model_calls": 1
+            },
+            "native_model_candidate": "",
+            "independent_human_scores": null
+          }
+        }
+      ]
+    }
+  ],
+  "diagnostic_assessment": {
+    "facts_rendered": 226,
+    "facts_omitted": 0,
+    "independent_source_checked_facts": 158,
+    "independent_field_or_arithmetic_mismatches": 0,
+    "current_agentic_acquired_attention": {
+      "addressed": 31,
+      "available": 31
+    },
+    "previous_agentic_acquired_attention": {
+      "addressed": 22,
+      "available": 31
+    },
+    "current_fixed_acquired_attention": {
+      "addressed": 29,
+      "available": 29
+    },
+    "previous_fixed_acquired_attention": {
+      "addressed": 6,
+      "available": 6
+    },
+    "comparison_limit": "Identical bundle per incident; strategies and historical protocols acquired different subsets. Attention is not semantic completeness, causal correctness or a human quality score.",
+    "final_report_unknown_canonical_citations": 0,
+    "wrong_acquired_fingerprints": 0,
+    "missing_frozen_status_exception_families": 0,
+    "supported_material_errors_confirmed_in_reviewed_final_findings": 0,
+    "semantic_false_support_rate": null,
+    "human_review_completed": false,
+    "native_explanations": {
+      "proposed": 15,
+      "accepted_as_unproven": 9,
+      "quarantined": 6
+    },
+    "action_and_missing_evidence_proposals": {
+      "proposed": 31,
+      "retained": 6,
+      "rejected": 25
+    },
+    "remaining_semantic_limits": [
+      "Normal-operation recovery overreach remains in a fixed B04 unproven proposal.",
+      "B05 unresponsive-service explanation and B09 minimal-traffic inference remain unproven, NOT_CHECKABLE proposals.",
+      "Raw B07 correlations contain wrong assertions with blocking grounding assessments; they are not deterministic final findings.",
+      "No independent human entailment scores or general verifier false-support guarantee."
+    ]
+  },
+  "confirmed_remaining_issues": [
+    {
+      "id": "native_schema_reliability",
+      "kind": "provider/model contract failure",
+      "evidence": "B07 fixed: three HTTP 400 responses (one evidence enum rejection, two finalization rejections); last finalization text was 316 characters against maxLength 300. B04 fixed: one evidence enum rejection.",
+      "implementation_defect_confirmed": false
+    },
+    {
+      "id": "planning_reference_integrity",
+      "kind": "model failure safely rejected",
+      "evidence": "B05 and B09 agentic stop with fabricated_reference; no unauthorized tool dispatch or promotion to genuine completion.",
+      "implementation_defect_confirmed": false
+    },
+    {
+      "id": "provider_connection_unknown",
+      "kind": "provider/transport failure, origin unresolved",
+      "evidence": "B05 fixed attempt 238 and B09 fixed attempt 241 lack HTTP outcomes; 238 acknowledged after explicit local closure/quiet-period review; 241 remains unacknowledged. No automatic retry.",
+      "implementation_defect_confirmed": false
+    },
+    {
+      "id": "actionability_filter",
+      "kind": "finite safety grammar limitation",
+      "evidence": "25 of 31 action/missing-evidence proposals rejected, including ordinary Retrieve/Query/Request/Obtain phrases. Deterministic findings retained; no whitelist change made to improve completion labels.",
+      "implementation_defect_confirmed": false
+    },
+    {
+      "id": "semantic_review_pending",
+      "kind": "acceptance limitation",
+      "evidence": "Unproven overreaching recovery/traffic proposals require independent human review; mandatory gates remain blocked.",
+      "implementation_defect_confirmed": false
+    }
+  ],
+  "new_fixes": [],
+  "regression_for_new_fixes": null,
+  "quota": {
+    "last_observed": {
+      "daily_exhausted": false,
+      "observed_at": 1798654700.3640873,
+      "probe_once": false,
+      "remaining_requests": 95,
+      "remaining_tokens": 3974,
+      "request_limit": 100,
+      "requests_reset_at": 1798658930.8887515,
+      "retry_until": 0,
+      "token_limit": 8000,
+      "tokens_reset_at": 1798654641.0837514
+    },
+    "daily_remainder_established": false,
+    "daily_exhaustion_observed": false,
+    "policy": "No assumption of a complete reset or remaining TPD allowance. First planned request counted normally. Provider 8000-token admission and minute waits preserved. Stopped after a second unknown connection outcome; no new inference.",
+    "extension_performed": false,
+    "extension_reason": "Factual safety improved, but focused default-strategy native finalization remains unreliable and a provider outcome is unacknowledged. Conditions for additional experiments are not met."
+  },
+  "human_review": {
+    "worksheet": "docs/phase8d-live-human-review.csv",
+    "packet": ".runtime/phase8d-live-20261230/human-review.zip",
+    "unblind_key": ".runtime/phase8d-live-20261230/human-review-key.json",
+    "reports": 16,
+    "ratings_entered": 0,
+    "blinding": "Strategy/phase labels, verifier verdicts and unblind key excluded from packet; rendering style can reveal architecture."
+  },
+  "preservation": {
+    "protected_historical_files_checked": 3182,
+    "changed_protected_files": [],
+    "original_ledger_unchanged": true,
+    "original_workspace_modified": false,
+    "databases_backups_containers_and_processes_modified": false
+  },
+  "release_recommendation": {
+    "status": "blocked",
+    "basis": "The measured deterministic fact layer is substantially safer; unknown cause alone is not a blocker. Independent semantic acceptance is still unscored, default fixed native finalization succeeded in only one of four focused cases, and one provider outcome remains unacknowledged. No materially incorrect confirmed final fact was found in the checked subset; this is not a general semantic correctness guarantee.",
+    "prerequisites": [
+      "Review the B09 unknown outcome without erasing its reserve or automatically replaying it.",
+      "Complete the blinded semantic review of both old and new reports, especially retained recovery/traffic proposals.",
+      "Investigate provider/model contract reliability with a specifically authorized bounded follow-up before claiming end-to-end readiness."
+    ],
+    "phase9_started": false
+  },
+  "proposed_commit_files": [
+    "docs/phase8d-human-review.csv",
+    "docs/phase8d-live-human-review.csv",
+    "docs/phase8d-live-validation-results.json",
+    "docs/phase8d-live-validation.md",
+    "docs/phase8d-results.json",
+    "docs/phase8d.md",
+    "eval/benchmark/model.py",
+    "eval/benchmark/validate_live.py",
+    "eval/fixtures/phase8d-admission/README.md",
+    "eval/fixtures/phase8d-admission/agentic-retained.json",
+    "eval/fixtures/phase8d-admission/case-004-fixed.json",
+    "eval/fixtures/phase8d-admission/case-007-fixed.json",
+    "eval/phase8d.py",
+    "eval/phase8d_context.py",
+    "eval/tests/test_advanced_verification.py",
+    "eval/tests/test_bundles.py",
+    "eval/tests/test_citation_validation.py",
+    "eval/tests/test_claim_verifier.py",
+    "eval/tests/test_context_budget.py",
+    "eval/tests/test_investigation_reliability.py",
+    "eval/tests/test_live_reproductions.py",
+    "eval/tests/test_phase8c.py",
+    "eval/tests/test_phase8d.py",
+    "eval/tests/test_phase8d_admission.py",
+    "src/postmortem_copilot/_pipeline/claim_verifier.py",
+    "src/postmortem_copilot/_pipeline/evidence.py",
+    "src/postmortem_copilot/_pipeline/prompts.py",
+    "src/postmortem_copilot/_pipeline/state.py",
+    "src/postmortem_copilot/_pipeline/steps.py",
+    "src/postmortem_copilot/agent.py",
+    "src/postmortem_copilot/agent_context.py",
+    "src/postmortem_copilot/bundle_cli.py",
+    "src/postmortem_copilot/bundle_format.py",
+    "src/postmortem_copilot/bundles.py",
+    "src/postmortem_copilot/cli.py",
+    "src/postmortem_copilot/engine.py",
+    "src/postmortem_copilot/facts.py",
+    "src/postmortem_copilot/grounding.py",
+    "src/postmortem_copilot/models.py",
+    "src/postmortem_copilot/reliability.py",
+    "src/postmortem_copilot/replay.py",
+    "src/postmortem_copilot/reporting.py",
+    "src/postmortem_copilot/verification_v2.py"
+  ],
+  "staged": false,
+  "committed": false,
+  "pushed": false
+}

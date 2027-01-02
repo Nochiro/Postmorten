@@ -1,0 +1,623 @@
+{
+  "date_utc": "2027-01-01",
+  "branch": "dev/phase9",
+  "baseline_commit": "3f17acb22dc5e4df05add0865b80cbda8c26e13d",
+  "checkpoint_message": "Fix stale capture timing and retain safe operational diagnostics",
+  "original_hosted_ci": {
+    "progression_passing": [
+      9,
+      11,
+      12
+    ],
+    "total_jobs": 14,
+    "original_results_modified": false,
+    "run_id": 53096420765,
+    "archive": "logs_143620454547.zip",
+    "sha256": "c874aa523ac903c6b7ad2318657a0148cebd536eb7351be6e0a45d471d09a560",
+    "all_14_top_level_logs_match_baseline": true
+  },
+  "artifact_access": [
+    {
+      "artifact": 18383473651,
+      "status": 401,
+      "message": "Requires authentication"
+    },
+    {
+      "artifact": 18383583927,
+      "status": 401,
+      "message": "Requires authentication"
+    }
+  ],
+  "windows312": {
+    "classification": "unresolved",
+    "confirmed_log": "Standalone Flask prefix 004: failed investigation, Investigation failed: OperationalError",
+    "underlying_error_package_code_operation": "Not established by supplied logs. Worker retained only class name. Artifact requires authentication and was requested.",
+    "sqlite_contention_assumed": false,
+    "native_python312_available": false,
+    "requested_artifact_id": 18383473651
+  },
+  "windows313_capture": {
+    "classification": "confirmed implementation defect; corrected locally",
+    "cause": "Coordinator time sampled before counter/signal collection became stale across scheduling pause. min(old_now, observed_at) anchored the capture before the newly admitted exception, excluding it from the evidence window.",
+    "fix": "Collect counters and drain queued signals before sampling processing time and evaluating detectors. Preserve original bounds and source-time anchoring.",
+    "actual_historical_host_scheduling_sequence_known": false,
+    "exact_baseline_assertion_reproduction": {
+      "linux": {
+        "admitted_exceptions": 5,
+        "persisted_exceptions": 5,
+        "source_timestamps": [
+          1798783605.449155,
+          1798783605.4795806,
+          1798783605.5059395,
+          1798783605.532577,
+          1798783605.5597584
+        ],
+        "capture_deadline": 1798783604.6315436,
+        "detected_at": 1798783603.1315436,
+        "processed_at": 1798783603.1315436,
+        "returned_exceptions": 0,
+        "dropped": 0,
+        "storage_errors": 0,
+        "state": "completed",
+        "attempts": 1,
+        "raw_snapshot_truncated": false
+      },
+      "windows": {
+        "admitted_exceptions": 5,
+        "persisted_exceptions": 5,
+        "source_timestamps": [
+          1798783611.492289,
+          1798783611.5198817,
+          1798783611.5473528,
+          1798783611.5753353,
+          1798783611.6026363
+        ],
+        "capture_deadline": 1798783610.623985,
+        "detected_at": 1798783609.123985,
+        "processed_at": 1798783609.123985,
+        "returned_exceptions": 0,
+        "dropped": 0,
+        "storage_errors": 0,
+        "state": "completed",
+        "attempts": 1,
+        "raw_snapshot_truncated": false
+      }
+    },
+    "separate_provider_to_report_before": {
+      "linux": {
+        "final_state": "completed",
+        "final_report_exceptions": 0,
+        "model_attempts": 1,
+        "python": "3.11.15",
+        "platform": "linux",
+        "raw_events": 2,
+        "raw_exceptions": 1,
+        "provider_exceptions": 0,
+        "dropped": 0,
+        "storage_errors": 0,
+        "source_timestamp": 1798783016.183185,
+        "detected_at": 1798783014.4545665,
+        "processed_at": 1798783014.4545665,
+        "capture_start": 1798783014.1545665,
+        "capture_deadline": 1798783015.9545665,
+        "source_after_capture_deadline": true,
+        "source_priority": "critical",
+        "signal_count": {
+          "exception": 1
+        },
+        "provider_status": "truncated",
+        "provider_source_ids": [],
+        "real_provider_requests": 0
+      },
+      "windows": {
+        "python": "3.13.14",
+        "platform": "win32",
+        "raw_events": 2,
+        "raw_exceptions": 1,
+        "provider_exceptions": 0,
+        "dropped": 0,
+        "storage_errors": 0,
+        "source_timestamp": 1798782949.8751962,
+        "detected_at": 1798782948.1440363,
+        "processed_at": 1798782948.1440363,
+        "capture_start": 1798782947.8440363,
+        "capture_deadline": 1798782949.6440363,
+        "source_after_capture_deadline": true,
+        "source_priority": "critical",
+        "signal_count": {
+          "exception": 1
+        },
+        "provider_status": "truncated",
+        "provider_source_ids": [],
+        "real_provider_requests": 0
+      }
+    },
+    "provider_to_report_after": {
+      "linux311": {
+        "final_state": "completed",
+        "final_report_exceptions": 1,
+        "model_attempts": 1,
+        "python": "3.11.15",
+        "platform": "linux",
+        "raw_events": 2,
+        "raw_exceptions": 1,
+        "provider_exceptions": 1,
+        "dropped": 0,
+        "storage_errors": 0,
+        "source_timestamp": 1798783540.4533303,
+        "detected_at": 1798783540.4533303,
+        "processed_at": 1798783540.454711,
+        "capture_start": 1798783540.1533303,
+        "capture_deadline": 1798783541.9533303,
+        "source_after_capture_deadline": false,
+        "source_priority": "critical",
+        "signal_count": {
+          "exception": 1
+        },
+        "provider_status": "ok",
+        "provider_source_ids": [
+          2
+        ],
+        "real_provider_requests": 0
+      },
+      "linux314": {
+        "final_state": "completed",
+        "final_report_exceptions": 1,
+        "model_attempts": 1,
+        "python": "3.14.4",
+        "platform": "linux",
+        "raw_events": 2,
+        "raw_exceptions": 1,
+        "provider_exceptions": 1,
+        "dropped": 0,
+        "storage_errors": 0,
+        "source_timestamp": 1798783542.025704,
+        "detected_at": 1798783542.025704,
+        "processed_at": 1798783542.0276496,
+        "capture_start": 1798783541.725704,
+        "capture_deadline": 1798783543.525704,
+        "source_after_capture_deadline": false,
+        "source_priority": "critical",
+        "signal_count": {
+          "exception": 1
+        },
+        "provider_status": "ok",
+        "provider_source_ids": [
+          2
+        ],
+        "real_provider_requests": 0
+      },
+      "windows313": {
+        "final_state": "completed",
+        "final_report_exceptions": 1,
+        "model_attempts": 1,
+        "python": "3.13.14",
+        "platform": "win32",
+        "raw_events": 2,
+        "raw_exceptions": 1,
+        "provider_exceptions": 1,
+        "dropped": 0,
+        "storage_errors": 0,
+        "source_timestamp": 1798783654.6249928,
+        "detected_at": 1798783654.6249928,
+        "processed_at": 1798783654.646574,
+        "capture_start": 1798783654.324993,
+        "capture_deadline": 1798783656.1249928,
+        "source_after_capture_deadline": false,
+        "source_priority": "critical",
+        "signal_count": {
+          "exception": 1
+        },
+        "provider_status": "ok",
+        "provider_source_ids": [
+          2
+        ],
+        "real_provider_requests": 0
+      }
+    }
+  },
+  "preserved_candidate_operational_failure": {
+    "classification": "unresolved; not erased by later passing batches",
+    "platform": "native Windows 3.13.14",
+    "batch": "windows-scheduling-stress.json",
+    "failed_iteration": 12,
+    "executed_tests": 34,
+    "passed_tests": 33,
+    "failures": 1,
+    "confirmed_state": "failed",
+    "confirmed_error": "Investigation failed: OperationalError",
+    "operation_and_sqlite_code": "Not captured before failed-state assertion; temporary fixture subsequently cleaned up.",
+    "stale_previous_iteration_measurements_used_as_evidence": false,
+    "correction_to_diagnostic_harness": "Save failed row state/error/failure before assertions, clear per-iteration measurements, and inspect closed fixtures read-only instead of attempting another flush.",
+    "same_cause_as_hosted_windows312_proven": false
+  },
+  "final_guarded_regressions": {
+    "311": {
+      "python": "3.11.15",
+      "discovered": 695,
+      "executed": 695,
+      "passed": 695,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 61.515063,
+      "groups": {
+        "eval": 664,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 28,
+      "guarded_posix_spawns": 0,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    },
+    "314": {
+      "python": "3.14.4",
+      "discovered": 695,
+      "executed": 695,
+      "passed": 695,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 60.935985,
+      "groups": {
+        "eval": 664,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 28,
+      "guarded_posix_spawns": 6,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    }
+  },
+  "all_prior_tests_retained": 691,
+  "new_deterministic_tests": 4,
+  "installed_acceptance": {
+    "linux311": {
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "reliability_tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "frameworks": [
+        "flask",
+        "fastapi"
+      ],
+      "real_provider_requests": 0
+    },
+    "linux314": {
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.14.4",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "reliability_tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "frameworks": [
+        "flask",
+        "fastapi"
+      ],
+      "real_provider_requests": 0
+    },
+    "windows313": {
+      "status": "passed",
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.13.14",
+        "platform": "win32",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "reliability_tests": 25,
+      "failures": 0,
+      "errors": 0,
+      "frameworks": [
+        "flask",
+        "fastapi"
+      ],
+      "real_provider_requests": 0
+    }
+  },
+  "core_only_acceptance": {
+    "311": "passed",
+    "314": "passed",
+    "win313": "passed"
+  },
+  "scheduling_stress": {
+    "linux311": {
+      "python": "3.11.15",
+      "platform": "linux",
+      "iterations": 20,
+      "tests_passed": 60,
+      "failures": 0,
+      "errors": 0,
+      "cases": [
+        "test_continuous_http_traffic_during_background_investigation",
+        "test_signal_during_delayed_snapshot_retains_exception_through_report",
+        "test_coarse_timestamp_delayed_snapshot_retains_exception_through_report"
+      ],
+      "preemption_seconds": [
+        1.7,
+        2
+      ],
+      "clock": {
+        "implementation": "clock_gettime(CLOCK_REALTIME)",
+        "monotonic": false,
+        "adjustable": true,
+        "resolution": 1e-09
+      },
+      "exceptions_per_trial": {
+        "admitted": 5,
+        "persisted": 5,
+        "inside_investigation_window": 5,
+        "returned": 5
+      },
+      "drops_range": [
+        0,
+        0
+      ],
+      "storage_errors_range": [
+        0,
+        0
+      ]
+    },
+    "linux314": {
+      "python": "3.14.4",
+      "platform": "linux",
+      "iterations": 20,
+      "tests_passed": 60,
+      "failures": 0,
+      "errors": 0,
+      "cases": [
+        "test_continuous_http_traffic_during_background_investigation",
+        "test_signal_during_delayed_snapshot_retains_exception_through_report",
+        "test_coarse_timestamp_delayed_snapshot_retains_exception_through_report"
+      ],
+      "preemption_seconds": [
+        1.7,
+        2
+      ],
+      "clock": {
+        "implementation": "clock_gettime(CLOCK_REALTIME)",
+        "monotonic": false,
+        "adjustable": true,
+        "resolution": 1e-09
+      },
+      "exceptions_per_trial": {
+        "admitted": 5,
+        "persisted": 5,
+        "inside_investigation_window": 5,
+        "returned": 5
+      },
+      "drops_range": [
+        0,
+        0
+      ],
+      "storage_errors_range": [
+        0,
+        0
+      ]
+    },
+    "windows313_diagnostic_batch": {
+      "python": "3.13.14",
+      "platform": "win32",
+      "iterations": 20,
+      "tests_passed": 60,
+      "failures": 0,
+      "errors": 0,
+      "cases": [
+        "test_continuous_http_traffic_during_background_investigation",
+        "test_signal_during_delayed_snapshot_retains_exception_through_report",
+        "test_coarse_timestamp_delayed_snapshot_retains_exception_through_report"
+      ],
+      "preemption_seconds": [
+        1.7,
+        2
+      ],
+      "clock": {
+        "implementation": "GetSystemTimePreciseAsFileTime()",
+        "monotonic": false,
+        "adjustable": true,
+        "resolution": 1e-07
+      },
+      "exceptions_per_trial": {
+        "admitted": 5,
+        "persisted": 5,
+        "inside_investigation_window": 5,
+        "returned": 5
+      },
+      "drops_range": [
+        0,
+        0
+      ],
+      "storage_errors_range": [
+        0,
+        0
+      ]
+    },
+    "windows313_concurrent_management_load": {
+      "python": "3.13.14",
+      "platform": "win32",
+      "iterations": 20,
+      "tests_passed": 60,
+      "failures": 0,
+      "errors": 0,
+      "cases": [
+        "test_continuous_http_traffic_during_background_investigation",
+        "test_signal_during_delayed_snapshot_retains_exception_through_report",
+        "test_coarse_timestamp_delayed_snapshot_retains_exception_through_report"
+      ],
+      "preemption_seconds": [
+        1.7,
+        2
+      ],
+      "clock": {
+        "implementation": "GetSystemTimePreciseAsFileTime()",
+        "monotonic": false,
+        "adjustable": true,
+        "resolution": 1e-07
+      },
+      "exceptions_per_trial": {
+        "admitted": 5,
+        "persisted": 5,
+        "inside_investigation_window": 5,
+        "returned": 5
+      },
+      "drops_range": [
+        0,
+        0
+      ],
+      "storage_errors_range": [
+        0,
+        0
+      ],
+      "management_load": {
+        "concurrent_reader_threads": 5,
+        "successful_reads": 5903,
+        "explicit_busy_read_failures": 0,
+        "other_errors": []
+      }
+    }
+  },
+  "safe_diagnostics": {
+    "failed_job_stage_captured_before_assertion": true,
+    "worker_failure_includes": [
+      "stage",
+      "standard error_type",
+      "SQLite numeric/primary code and canonical primary name if available",
+      "up to eight SDK-only module/function/line locations"
+    ],
+    "excluded": [
+      "raw exception messages",
+      "SQL text",
+      "absolute paths",
+      "application frames",
+      "locals",
+      "credentials"
+    ],
+    "fault_tests_use_real_sqlite_error_code": 1,
+    "worker_stages_tested": [
+      "worker_heartbeat",
+      "investigation_execution",
+      "incident_snapshot",
+      "lifecycle_status",
+      "result_persistence"
+    ],
+    "model_replay": false
+  },
+  "preserved_test_harness_failures": {
+    "targeted-initial": {
+      "tests": 25,
+      "passed": 23,
+      "failures": 2,
+      "cause": "New fake-clock fixture queried future simulated records with real-time default raw horizon; corrected explicit horizon."
+    },
+    "first_baseline_supplementary_snapshots": "A flush attempted after the original test had closed the recorder; original assertion failure remained. Separate read-only traces subsequently retained the counts."
+  },
+  "distributions": [
+    {
+      "file": "postmortem_copilot-0.9.0b1-py3-none-any.whl",
+      "bytes": 178725,
+      "sha256": "7b40b90e3ae4665ad00d1a717f8552125d0046cc737c37f8009b7b977141d512",
+      "members": 57,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    },
+    {
+      "file": "postmortem_copilot-0.9.0b1.tar.gz",
+      "bytes": 171621,
+      "sha256": "96c34279f4835d2b855cf47c87be8e92f2aee789931e92a738a046e54b03b4e0",
+      "members": 77,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    }
+  ],
+  "source_equivalence": {
+    "sdk_modules": 50,
+    "wheel_matches_source": true,
+    "installed": [
+      {
+        "python": "3.11.15",
+        "platform": "linux",
+        "modules_match": 50,
+        "installed_matches_wheel": true
+      },
+      {
+        "python": "3.14.4",
+        "platform": "linux",
+        "modules_match": 50,
+        "installed_matches_wheel": true
+      },
+      {
+        "python": "3.13.14",
+        "platform": "win32",
+        "modules_match": 50,
+        "installed_matches_wheel": true
+      }
+    ]
+  },
+  "preservation": {
+    "files": 7830,
+    "mismatches": []
+  },
+  "invariants": {
+    "paid_expenditure_usd": 0,
+    "real_provider_requests": 0,
+    "capture_deadline_increased": false,
+    "capacity_limit_increased": false,
+    "assertions_weakened": false,
+    "ci_jobs_disabled": false,
+    "automatic_model_replay": false,
+    "automatic_ci_rerun_added": false,
+    "pushed": false,
+    "merged": false,
+    "published": false
+  },
+  "release_recommendation": "Blocked: original Windows 3.12 operation and locally observed Windows 3.13 OperationalError remain unresolved. Capture defect corrected; provide artifacts or rerun unchanged CI matrix with safe diagnostics.",
+  "proposed_commit_files": [
+    "src/postmortem_copilot/automatic.py",
+    "eval/tests/test_release_reliability.py",
+    "examples/standalone/flask_app.py",
+    "examples/standalone/fastapi_app.py",
+    "docs/sdk/api.md",
+    "docs/phase9-ci-3.md",
+    "docs/phase9-ci-3-results.json"
+  ]
+}

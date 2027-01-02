@@ -1,0 +1,1242 @@
+{
+  "schema_version": "1.0",
+  "date": "2027-01-02",
+  "branch": "dev/phase9",
+  "baseline_commit": "4bb7bda24671993aeae393f8278671ec04851140",
+  "recommendation": "Corrections verified locally; release approval blocked pending full hosted CI and review.",
+  "historical_ci": {
+    "run": 53100439952,
+    "jobs_passed": 11,
+    "jobs_total": 14,
+    "logs_sha256": "a661cd5cd9e0ea120ddde9e18eb5e4dd4613693dda907b828e6ab568935c080d",
+    "windows314_artifact_sha256": "610a02a8867813e0c9d50795caadba133a0fe13acde6f7e27d0288c22cfb333a",
+    "artifact_digest_matches_uploaded_log": true,
+    "windows314": {
+      "admitted_exceptions": 5,
+      "persisted_exceptions": [
+        {
+          "id": 13,
+          "timestamp": 1798784863.3427594,
+          "priority": "critical",
+          "in_investigation_window": true
+        },
+        {
+          "id": 14,
+          "timestamp": 1798784863.3688953,
+          "priority": "critical",
+          "in_investigation_window": true
+        },
+        {
+          "id": 15,
+          "timestamp": 1798784863.3951907,
+          "priority": "critical",
+          "in_investigation_window": true
+        },
+        {
+          "id": 16,
+          "timestamp": 1798784863.4209926,
+          "priority": "critical",
+          "in_investigation_window": true
+        },
+        {
+          "id": 17,
+          "timestamp": 1798784863.446887,
+          "priority": "critical",
+          "in_investigation_window": true
+        }
+      ],
+      "returned_exception_ids": [],
+      "returned_records": 0,
+      "collection_status": {
+        "alerts": {
+          "status": "unavailable",
+          "source": "disabled",
+          "detail": "alert provider disabled"
+        },
+        "topology": {
+          "status": "ok",
+          "source": "configured service registry",
+          "detail": ""
+        },
+        "logs:continuous-api": {
+          "status": "failed",
+          "source": "local flight recorder",
+          "detail": "recorder read failed; no absence inference"
+        },
+        "runtime:continuous-api": {
+          "status": "unavailable",
+          "source": "disabled",
+          "detail": "runtime provider disabled; event absence is unknown"
+        }
+      },
+      "recorder_counters": {
+        "dropped": 0,
+        "storage_errors": 0,
+        "committed": 327,
+        "aggregated": 0,
+        "evicted": 0,
+        "pruned": 0
+      },
+      "capture_start": 1798784863.0427594,
+      "capture_end": 1798784864.8427594,
+      "raw_snapshot_truncated": false,
+      "failure_boundary": "evidence acquisition: recorder source read failed",
+      "underlying_historical_exception": "Unknown: original adapter discarded the exception. Historical SQLITE_BUSY for this job is not established."
+    }
+  },
+  "baseline_reproduction": {
+    "platform": "native Windows 3.13.14",
+    "wheel_equivalence": {
+      "commit": "4bb7bda24671993aeae393f8278671ec04851140",
+      "wheel_sha256": "7b40b90e3ae4665ad00d1a717f8552125d0046cc737c37f8009b7b977141d512",
+      "modules": 50,
+      "baseline_wheel_matches_git": true
+    },
+    "tests": 7,
+    "expected_assertion_failures": 7,
+    "errors": 0,
+    "measurements": {
+      "competing_writer_incident_snapshot": {
+        "state": "failed",
+        "failure": {
+          "stage": "incident_snapshot",
+          "code": "sqlite_error",
+          "error_type": "OperationalError",
+          "sqlite_errorcode": 5,
+          "sqlite_primary_code": 5,
+          "sqlite_errorname": "SQLITE_BUSY",
+          "sdk_frames": [
+            {
+              "module": "postmortem_copilot.automatic",
+              "function": "_tick",
+              "line": 178
+            },
+            {
+              "module": "postmortem_copilot.incident_store",
+              "function": "get",
+              "line": 114
+            },
+            {
+              "module": "postmortem_copilot.incident_store",
+              "function": "_read",
+              "line": 93
+            }
+          ]
+        },
+        "raw_sqlite_busy": [
+          5,
+          5,
+          5
+        ],
+        "writer_errors": [],
+        "engine_calls": 1,
+        "attempts": 1
+      },
+      "competing_writer_lifecycle_status": {
+        "state": "failed",
+        "failure": {
+          "stage": "lifecycle_status",
+          "code": "sqlite_error",
+          "error_type": "OperationalError",
+          "sqlite_errorcode": 5,
+          "sqlite_primary_code": 5,
+          "sqlite_errorname": "SQLITE_BUSY",
+          "sdk_frames": [
+            {
+              "module": "postmortem_copilot.automatic",
+              "function": "_tick",
+              "line": 187
+            },
+            {
+              "module": "postmortem_copilot.incident_store",
+              "function": "status",
+              "line": 123
+            },
+            {
+              "module": "postmortem_copilot.incident_store",
+              "function": "_read",
+              "line": 93
+            },
+            {
+              "module": "postmortem_copilot.incident_store",
+              "function": "query",
+              "line": 120
+            }
+          ]
+        },
+        "raw_sqlite_busy": [
+          5,
+          5,
+          5
+        ],
+        "writer_errors": [],
+        "engine_calls": 1,
+        "attempts": 1
+      },
+      "commit_contention": {
+        "state": "failed",
+        "failure": {
+          "stage": "result_persistence",
+          "code": "sqlite_error",
+          "error_type": "OperationalError",
+          "sqlite_errorcode": 5,
+          "sqlite_primary_code": 5,
+          "sqlite_errorname": "SQLITE_BUSY",
+          "sdk_frames": [
+            {
+              "module": "postmortem_copilot.automatic",
+              "function": "_tick",
+              "line": 199
+            },
+            {
+              "module": "postmortem_copilot.incident_store",
+              "function": "finish",
+              "line": 211
+            },
+            {
+              "module": "postmortem_copilot.incident_store",
+              "function": "transaction",
+              "line": 70
+            }
+          ]
+        },
+        "busy_commits": [
+          {
+            "code": 5,
+            "active": true
+          }
+        ],
+        "body_inserts": 2,
+        "engine_calls": 1,
+        "attempts": 1
+      },
+      "capture_barrier": {
+        "executed_before_ack": true,
+        "model_calls": 1,
+        "attempts": 1,
+        "state": "completed",
+        "failure": null,
+        "error": null,
+        "persisted_exceptions": 1,
+        "returned_exceptions": 0,
+        "dropped": 0
+      },
+      "reader_writer_contention": {
+        "flush_ack": false,
+        "busy_commits": [
+          5
+        ],
+        "admitted_exceptions": 5,
+        "persisted_exceptions": 0,
+        "dropped": 5,
+        "storage_errors": 1
+      },
+      "provider_contention": {
+        "status": "failed",
+        "read_failure": null,
+        "persisted_exceptions": 5,
+        "returned_exceptions": 0,
+        "dropped": 0,
+        "storage_errors": 0
+      }
+    }
+  },
+  "guarded_regressions": [
+    {
+      "python": "3.11.15",
+      "discovered": 713,
+      "executed": 713,
+      "passed": 713,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 59.70046,
+      "groups": {
+        "eval": 682,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 29,
+      "guarded_posix_spawns": 0,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    },
+    {
+      "python": "3.14.4",
+      "discovered": 713,
+      "executed": 713,
+      "passed": 713,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 57.973908,
+      "groups": {
+        "eval": 682,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 29,
+      "guarded_posix_spawns": 7,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    }
+  ],
+  "installed_complete_batches": [
+    {
+      "tag": "linux311",
+      "planned_complete_runs": 3,
+      "affinity": {
+        "requested_cpus": 2,
+        "applied": true,
+        "logical_cpus": 2,
+        "cpus": [
+          0,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "cpu_load_processes": 0,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 24.543320993994712,
+          "report": "linux311-complete-1.json",
+          "status": "passed",
+          "reliability_tests": 42,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "run": 2,
+          "cpu_load_processes": 2,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 44.96930379400146,
+          "report": "linux311-complete-2.json",
+          "status": "passed",
+          "reliability_tests": 42,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "run": 3,
+          "cpu_load_processes": 2,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 45.56186320200504,
+          "report": "linux311-complete-3.json",
+          "status": "passed",
+          "reliability_tests": 42,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "real_provider_requests": 0,
+      "retry_until_pass": false
+    },
+    {
+      "tag": "linux314",
+      "planned_complete_runs": 3,
+      "affinity": {
+        "requested_cpus": 2,
+        "applied": true,
+        "logical_cpus": 2,
+        "cpus": [
+          2,
+          3
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "cpu_load_processes": 0,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 24.99100377599825,
+          "report": "linux314-complete-1.json",
+          "status": "passed",
+          "reliability_tests": 42,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "run": 2,
+          "cpu_load_processes": 2,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 45.5781181009952,
+          "report": "linux314-complete-2.json",
+          "status": "passed",
+          "reliability_tests": 42,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "run": 3,
+          "cpu_load_processes": 2,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 45.43160758299928,
+          "report": "linux314-complete-3.json",
+          "status": "passed",
+          "reliability_tests": 42,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "real_provider_requests": 0,
+      "retry_until_pass": false
+    },
+    {
+      "tag": "windows313",
+      "planned_complete_runs": 3,
+      "affinity": {
+        "requested_cpus": 2,
+        "applied": true,
+        "logical_cpus": 2,
+        "mask": 48
+      },
+      "runs": [
+        {
+          "run": 1,
+          "cpu_load_processes": 0,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 41.762003700016066,
+          "report": "windows313-complete-1.json",
+          "status": "passed",
+          "reliability_tests": 42,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "run": 2,
+          "cpu_load_processes": 2,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 80.06070309993811,
+          "report": "windows313-complete-2.json",
+          "status": "passed",
+          "reliability_tests": 42,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "run": 3,
+          "cpu_load_processes": 2,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 96.90533420001157,
+          "report": "windows313-complete-3.json",
+          "status": "passed",
+          "reliability_tests": 42,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "real_provider_requests": 0,
+      "retry_until_pass": false
+    }
+  ],
+  "final_installed_acceptance": {
+    "linux311": {
+      "status": "passed",
+      "python": "3.11.15",
+      "reliability_tests": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "measurements": {
+        "competing_writer_incident_snapshot": {
+          "state": "completed",
+          "failure": null,
+          "raw_sqlite_busy": [],
+          "writer_errors": [],
+          "engine_calls": 1,
+          "attempts": 1
+        },
+        "competing_writer_lifecycle_status": {
+          "state": "completed",
+          "failure": null,
+          "raw_sqlite_busy": [],
+          "writer_errors": [],
+          "engine_calls": 1,
+          "attempts": 1
+        },
+        "commit_contention": {
+          "state": "completed",
+          "failure": null,
+          "busy_commits": [
+            {
+              "code": 5,
+              "active": true
+            }
+          ],
+          "body_inserts": 1,
+          "engine_calls": 1,
+          "attempts": 1
+        },
+        "capture_barrier": {
+          "executed_before_ack": false,
+          "model_calls": 1,
+          "attempts": 1,
+          "state": "completed",
+          "failure": null,
+          "error": null,
+          "persisted_exceptions": 1,
+          "returned_exceptions": 1,
+          "dropped": 0
+        },
+        "reader_writer_contention": {
+          "flush_ack": true,
+          "busy_commits": [],
+          "admitted_exceptions": 5,
+          "persisted_exceptions": 5,
+          "dropped": 0,
+          "storage_errors": 0
+        },
+        "provider_contention": {
+          "status": "ok",
+          "read_failure": null,
+          "persisted_exceptions": 5,
+          "returned_exceptions": 5,
+          "dropped": 0,
+          "storage_errors": 0
+        }
+      },
+      "other_measurements": {
+        "read_contention": {
+          "management_seconds": 0.40051418299844954,
+          "evidence_seconds": 0.23852533999888692,
+          "failure_explicit": true,
+          "recovered": true
+        },
+        "continuous_background": {
+          "total_requests": 89,
+          "concurrent_requests": 72,
+          "maximum_request_seconds": 0.0014444859989453107,
+          "management_busy_reads": 0,
+          "attempts": 1,
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 61,
+            "facts_omitted": 0
+          },
+          "investigation": "partial",
+          "source_records": 43,
+          "budget": 524288,
+          "persisted_bytes": 312718
+        },
+        "default_capacity": {
+          "state": "failed",
+          "failure": {
+            "stage": "result_persistence",
+            "code": "result_byte_limit",
+            "actual": 370148,
+            "limit": 262144
+          },
+          "requests_retained": 97,
+          "attempts": 1
+        },
+        "explicit_capacity": {
+          "state": "completed",
+          "limit": 524288,
+          "persisted_bytes": 370154,
+          "requests_retained": 97,
+          "facts_rendered": 90,
+          "facts_omitted": 25,
+          "assembly": "partial",
+          "canonical_facts_omitted": 0,
+          "investigation": "partial"
+        },
+        "concurrent_contention": {
+          "requests": 120,
+          "maximum_request_seconds": 0.0009291129972552881,
+          "dropped": 100,
+          "committed": 20,
+          "pruned": 20,
+          "storage_errors": 5,
+          "signal_drops": 1,
+          "automatic_after_unlock": "completed",
+          "attempts": 1,
+          "shutdown": true
+        },
+        "persistence_contention": {
+          "state": "failed",
+          "model_executions": 1,
+          "attempts": 1,
+          "automatic_replay": false
+        }
+      },
+      "exception_journeys": [
+        {
+          "request_id": "expected-exception-0",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871874.7719867,
+          "queue_sequence": 13,
+          "recorder_id": 13,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        },
+        {
+          "request_id": "expected-exception-1",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871874.798179,
+          "queue_sequence": 15,
+          "recorder_id": 14,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        },
+        {
+          "request_id": "expected-exception-2",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871874.8241622,
+          "queue_sequence": 16,
+          "recorder_id": 15,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        },
+        {
+          "request_id": "expected-exception-3",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871874.8500342,
+          "queue_sequence": 17,
+          "recorder_id": 16,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        },
+        {
+          "request_id": "expected-exception-4",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871874.8761637,
+          "queue_sequence": 18,
+          "recorder_id": 17,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        }
+      ],
+      "real_provider_requests": 0
+    },
+    "linux314": {
+      "status": "passed",
+      "python": "3.14.4",
+      "reliability_tests": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "measurements": {
+        "competing_writer_incident_snapshot": {
+          "state": "completed",
+          "failure": null,
+          "raw_sqlite_busy": [],
+          "writer_errors": [],
+          "engine_calls": 1,
+          "attempts": 1
+        },
+        "competing_writer_lifecycle_status": {
+          "state": "completed",
+          "failure": null,
+          "raw_sqlite_busy": [],
+          "writer_errors": [],
+          "engine_calls": 1,
+          "attempts": 1
+        },
+        "commit_contention": {
+          "state": "completed",
+          "failure": null,
+          "busy_commits": [
+            {
+              "code": 5,
+              "active": true
+            }
+          ],
+          "body_inserts": 1,
+          "engine_calls": 1,
+          "attempts": 1
+        },
+        "capture_barrier": {
+          "executed_before_ack": false,
+          "model_calls": 1,
+          "attempts": 1,
+          "state": "completed",
+          "failure": null,
+          "error": null,
+          "persisted_exceptions": 1,
+          "returned_exceptions": 1,
+          "dropped": 0
+        },
+        "reader_writer_contention": {
+          "flush_ack": true,
+          "busy_commits": [],
+          "admitted_exceptions": 5,
+          "persisted_exceptions": 5,
+          "dropped": 0,
+          "storage_errors": 0
+        },
+        "provider_contention": {
+          "status": "ok",
+          "read_failure": null,
+          "persisted_exceptions": 5,
+          "returned_exceptions": 5,
+          "dropped": 0,
+          "storage_errors": 0
+        }
+      },
+      "other_measurements": {
+        "read_contention": {
+          "management_seconds": 0.40047609400062356,
+          "evidence_seconds": 0.23961387899180409,
+          "failure_explicit": true,
+          "recovered": true
+        },
+        "continuous_background": {
+          "total_requests": 108,
+          "concurrent_requests": 91,
+          "maximum_request_seconds": 0.0018482659943401814,
+          "management_busy_reads": 0,
+          "attempts": 1,
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 62,
+            "facts_omitted": 0
+          },
+          "investigation": "partial",
+          "source_records": 44,
+          "budget": 524288,
+          "persisted_bytes": 316583
+        },
+        "default_capacity": {
+          "state": "failed",
+          "failure": {
+            "stage": "result_persistence",
+            "code": "result_byte_limit",
+            "actual": 370167,
+            "limit": 262144
+          },
+          "requests_retained": 97,
+          "attempts": 1
+        },
+        "explicit_capacity": {
+          "state": "completed",
+          "limit": 524288,
+          "persisted_bytes": 370176,
+          "requests_retained": 97,
+          "facts_rendered": 90,
+          "facts_omitted": 25,
+          "assembly": "partial",
+          "canonical_facts_omitted": 0,
+          "investigation": "partial"
+        },
+        "concurrent_contention": {
+          "requests": 120,
+          "maximum_request_seconds": 0.0007481659995391965,
+          "dropped": 100,
+          "committed": 20,
+          "pruned": 20,
+          "storage_errors": 5,
+          "signal_drops": 1,
+          "automatic_after_unlock": "completed",
+          "attempts": 1,
+          "shutdown": true
+        },
+        "persistence_contention": {
+          "state": "failed",
+          "model_executions": 1,
+          "attempts": 1,
+          "automatic_replay": false
+        }
+      },
+      "exception_journeys": [
+        {
+          "request_id": "expected-exception-0",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871875.6857173,
+          "queue_sequence": 13,
+          "recorder_id": 13,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        },
+        {
+          "request_id": "expected-exception-1",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871875.7118993,
+          "queue_sequence": 15,
+          "recorder_id": 14,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        },
+        {
+          "request_id": "expected-exception-2",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871875.7380912,
+          "queue_sequence": 16,
+          "recorder_id": 15,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        },
+        {
+          "request_id": "expected-exception-3",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871875.7641425,
+          "queue_sequence": 17,
+          "recorder_id": 16,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        },
+        {
+          "request_id": "expected-exception-4",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871875.7900643,
+          "queue_sequence": 18,
+          "recorder_id": 17,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        }
+      ],
+      "real_provider_requests": 0
+    },
+    "windows313": {
+      "status": "passed",
+      "python": "3.13.14",
+      "reliability_tests": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "measurements": {
+        "competing_writer_incident_snapshot": {
+          "state": "completed",
+          "failure": null,
+          "raw_sqlite_busy": [],
+          "writer_errors": [],
+          "engine_calls": 1,
+          "attempts": 1
+        },
+        "competing_writer_lifecycle_status": {
+          "state": "completed",
+          "failure": null,
+          "raw_sqlite_busy": [],
+          "writer_errors": [],
+          "engine_calls": 1,
+          "attempts": 1
+        },
+        "commit_contention": {
+          "state": "completed",
+          "failure": null,
+          "busy_commits": [
+            {
+              "code": 5,
+              "active": true
+            }
+          ],
+          "body_inserts": 1,
+          "engine_calls": 1,
+          "attempts": 1
+        },
+        "capture_barrier": {
+          "executed_before_ack": false,
+          "model_calls": 1,
+          "attempts": 1,
+          "state": "completed",
+          "failure": null,
+          "error": null,
+          "persisted_exceptions": 1,
+          "returned_exceptions": 1,
+          "dropped": 0
+        },
+        "reader_writer_contention": {
+          "flush_ack": true,
+          "busy_commits": [],
+          "admitted_exceptions": 5,
+          "persisted_exceptions": 5,
+          "dropped": 0,
+          "storage_errors": 0
+        },
+        "provider_contention": {
+          "status": "ok",
+          "read_failure": null,
+          "persisted_exceptions": 5,
+          "returned_exceptions": 5,
+          "dropped": 0,
+          "storage_errors": 0
+        }
+      },
+      "other_measurements": {
+        "read_contention": {
+          "management_seconds": 0.4216376000549644,
+          "evidence_seconds": 0.42494360008277,
+          "failure_explicit": true,
+          "recovered": true
+        },
+        "continuous_background": {
+          "total_requests": 90,
+          "concurrent_requests": 73,
+          "maximum_request_seconds": 0.0025665999855846167,
+          "management_busy_reads": 0,
+          "attempts": 1,
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 56,
+            "facts_omitted": 0
+          },
+          "investigation": "partial",
+          "source_records": 38,
+          "budget": 524288,
+          "persisted_bytes": 293273
+        },
+        "default_capacity": {
+          "state": "failed",
+          "failure": {
+            "stage": "result_persistence",
+            "code": "result_byte_limit",
+            "actual": 370155,
+            "limit": 262144
+          },
+          "requests_retained": 97,
+          "attempts": 1
+        },
+        "explicit_capacity": {
+          "state": "completed",
+          "limit": 524288,
+          "persisted_bytes": 370164,
+          "requests_retained": 97,
+          "facts_rendered": 90,
+          "facts_omitted": 25,
+          "assembly": "partial",
+          "canonical_facts_omitted": 0,
+          "investigation": "partial"
+        },
+        "concurrent_contention": {
+          "requests": 120,
+          "maximum_request_seconds": 0.013500499771907926,
+          "dropped": 100,
+          "committed": 20,
+          "pruned": 20,
+          "storage_errors": 3,
+          "signal_drops": 1,
+          "automatic_after_unlock": "completed",
+          "attempts": 1,
+          "shutdown": true
+        },
+        "persistence_contention": {
+          "state": "failed",
+          "model_executions": 1,
+          "attempts": 1,
+          "automatic_replay": false
+        }
+      },
+      "exception_journeys": [
+        {
+          "request_id": "expected-exception-0",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871890.490763,
+          "queue_sequence": 13,
+          "recorder_id": 13,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        },
+        {
+          "request_id": "expected-exception-1",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871890.5172286,
+          "queue_sequence": 15,
+          "recorder_id": 14,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        },
+        {
+          "request_id": "expected-exception-2",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871890.5432515,
+          "queue_sequence": 16,
+          "recorder_id": 15,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        },
+        {
+          "request_id": "expected-exception-3",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871890.570053,
+          "queue_sequence": 17,
+          "recorder_id": 16,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        },
+        {
+          "request_id": "expected-exception-4",
+          "instrumented": true,
+          "admitted": true,
+          "source_timestamp": 1798871890.5969307,
+          "queue_sequence": 18,
+          "recorder_id": 17,
+          "inside_source_window": true,
+          "before_capture_barrier": true,
+          "acquired": true,
+          "returned": true,
+          "stage": "returned"
+        }
+      ],
+      "real_provider_requests": 0
+    }
+  },
+  "core_only_acceptance": [
+    {
+      "python": "3.11.15",
+      "status": "passed"
+    },
+    {
+      "python": "3.14.4",
+      "status": "passed"
+    },
+    {
+      "python": "3.13.14",
+      "status": "passed"
+    }
+  ],
+  "distribution": [
+    {
+      "file": "postmortem_copilot-0.9.0b1-py3-none-any.whl",
+      "bytes": 181845,
+      "sha256": "3285697e8224ca0667050186cab4f66fe7893f5d6866bca1598b3fb2eecf67d8",
+      "members": 59,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    },
+    {
+      "file": "postmortem_copilot-0.9.0b1.tar.gz",
+      "bytes": 175320,
+      "sha256": "720e5873ce9e1e9d5c8640a3157546d5972a7ccbc26e8057bfa652ff8b887ec7",
+      "members": 79,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    }
+  ],
+  "content_checks": {
+    "module_count": 52,
+    "comparisons": [
+      "dist-reviewed wheel: all 52 SDK modules match",
+      "apps311: all SDK modules match",
+      "apps314: all SDK modules match",
+      "core311: all SDK modules match",
+      "core314: all SDK modules match",
+      "windows313: all SDK modules match",
+      "core: all SDK modules match",
+      "reviewed sdist: all SDK modules and SDK documentation match"
+    ],
+    "existing_reliability_tests": 25,
+    "current_reliability_tests": 43,
+    "removed_tests": [],
+    "ci_workflows_unchanged": true,
+    "protected_files_unchanged": 8375
+  },
+  "added_regression_tests": [
+    "test_busy_commit_preserves_model_result_without_reexecuting_body",
+    "test_capture_job_is_not_visible_before_recorder_barrier_acknowledgement",
+    "test_capture_query_boundaries_are_inclusive_without_outside_evidence",
+    "test_event_utc_and_numeric_timestamp_share_one_source_sample",
+    "test_external_process_persistent_lock_is_bounded_and_does_not_claim",
+    "test_failed_capture_barrier_is_explicit_and_never_calls_model",
+    "test_late_exception_outside_frozen_scope_remains_visible_and_unreplayed",
+    "test_live_owner_must_finalize_before_worker_deadline_recovery",
+    "test_post_model_busy_metadata_read_retains_report_and_blocks_review",
+    "test_pre_model_read_contention_does_not_consume_a_second_attempt",
+    "test_same_store_instances_share_mutex_without_blocking_other_stores",
+    "test_sdk_reader_pause_does_not_drop_admitted_exceptions",
+    "test_sdk_writer_cannot_starve_post_model_incident_snapshot",
+    "test_sdk_writer_cannot_starve_post_model_lifecycle_status",
+    "test_sdk_writer_pause_cannot_hide_persisted_exceptions_from_provider",
+    "test_shutdown_during_sdk_transaction_is_bounded_and_recovers",
+    "test_signals_after_verification_are_blocked_atomically_at_persistence",
+    "test_store_startup_waits_for_transient_external_transaction"
+  ],
+  "retained_unsuccessful_runs": [
+    {
+      "artifact": "barrier-before-linux.json",
+      "reason": "Initial fault fixture paused after target event was already durable; proves early publication only."
+    },
+    {
+      "artifact": "barrier-controlled-before-linux.json",
+      "reason": "Initial fixture used different trigger correlation groups; corrected before final before/after comparison."
+    },
+    {
+      "artifact": "barrier-diagnostic-before-linux.json",
+      "reason": "Diagnostic correlation-group attempt retained; not used as a valid SDK disappearance reproduction."
+    },
+    {
+      "artifact": "targeted-comprehensive.json",
+      "reason": "Offline guard rejected new subprocess fixture argument shape; fixture changed to guarded -c invocation, no guard relaxation."
+    },
+    {
+      "artifact": "native-controller.log",
+      "reason": "Previous disposable baseline interpreter missing; bootstrap failed before tests. New disposable baseline recreated from preserved, Git-equivalent wheel."
+    },
+    {
+      "artifact": "native-baseline-faults-recreated.json",
+      "reason": "Seven deliberate baseline assertion failures, preserved with actual SQLite and capture metrics."
+    },
+    {
+      "artifact": "build-reviewed.log",
+      "reason": "Non-isolated rebuild lacked wheel in its old build environment; failed before artifact creation. Normal isolated build passed."
+    },
+    {
+      "artifacts": [
+        "apps311-reviewed-core.json",
+        "apps314-reviewed-core.json",
+        "windows313-reviewed-core.json"
+      ],
+      "reason": "Validation command mistakenly used core-only mode in application environments containing optional dependencies. Failed optional-dependency-absence assertion before the SDK exercise. Corrected invocation modes without changing SDK or assertions."
+    }
+  ],
+  "safety": {
+    "real_provider_requests": 0,
+    "paid_expenditure": 0,
+    "historical_artifacts_modified": false,
+    "ci_workflows_changed": false,
+    "automatic_retries_until_pass": false,
+    "push_performed": false,
+    "merge_performed": false,
+    "publication_performed": false
+  },
+  "remaining_limitations": [
+    "Native Windows available only on Python 3.13.14; Windows 3.11, 3.12 and 3.14 require hosted CI.",
+    "Original Windows 3.14 read exception is unrecoverable from old artifacts; exact historical SQL operation cannot be named.",
+    "Process-local locks coordinate SDK-owned SQL only. External processes remain subject to bounded contention handling and explicit failure.",
+    "One recorder writer and one worker owner per directory; no multi-writer or distributed-storage support.",
+    "Wait deadlines bound retries, not OS scheduling, local filesystem stalls or whole-investigation latency.",
+    "Source bounds, FIFO commit acknowledgement and per-query snapshots do not establish complete traffic coverage; retention, aggregation, caps and explicit gaps remain.",
+    "No new real-model or independent human semantic acceptance was performed."
+  ],
+  "proposed_commit_files": [
+    "src/postmortem_copilot/_operation_error.py",
+    "src/postmortem_copilot/_storage_lock.py",
+    "src/postmortem_copilot/automatic.py",
+    "src/postmortem_copilot/bundles.py",
+    "src/postmortem_copilot/collection.py",
+    "src/postmortem_copilot/incident_store.py",
+    "src/postmortem_copilot/recorder.py",
+    "src/postmortem_copilot/recorder_provider.py",
+    "src/postmortem_copilot/sdk.py",
+    "eval/tests/test_release_reliability.py",
+    "docs/sdk/api.md",
+    "docs/sdk/architecture.md",
+    "docs/sdk/limitations.md",
+    "docs/phase9-concurrency.md",
+    "docs/phase9-concurrency-results.json"
+  ],
+  "whitespace_only_correction": {
+    "file": "src/postmortem_copilot/_operation_error.py",
+    "before_sha256": "70924b29c9d4183033cc765f673623988d5b685e133db45730d1d12f18d1811f",
+    "after_sha256": "78f69835ce6d95c80e76daefea7ae8b98320b2a83823fec9f925ad7e9fb7211e",
+    "ast_identical": true,
+    "change": "Remove redundant final blank line identified by staged whitespace check.",
+    "sdk_syntax_trees_identical": 52,
+    "reviewed_wheel_complete_acceptance_runs": 3,
+    "reviewed_wheel_core_only_acceptance_runs": 3
+  },
+  "preceding_complete_43_test_runs": [
+    {
+      "environment": "linux311",
+      "status": "passed",
+      "python": "3.11.15",
+      "tests": 43,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "environment": "linux314",
+      "status": "passed",
+      "python": "3.14.4",
+      "tests": 43,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "environment": "windows313",
+      "status": "passed",
+      "python": "3.13.14",
+      "tests": 43,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "complete_installed_acceptance_counts": {
+    "total": 15,
+    "passed": 15,
+    "cpu_loaded_runs": 6,
+    "then_current_42_test_runs": 9,
+    "final_43_test_runs": 6
+  }
+}
