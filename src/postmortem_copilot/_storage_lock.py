@@ -25,9 +25,13 @@ def storage_mutex(path):
 
 @contextmanager
 def serialized(mutex,deadline):
-    if not mutex.acquire(timeout=max(0,deadline-time.monotonic())):
+    started=time.monotonic();budget=max(0,deadline-started)
+    if not mutex.acquire(timeout=budget):
         error=sqlite3.OperationalError('storage busy; bounded wait exhausted')
         error.sqlite_errorcode=sqlite3.SQLITE_BUSY;error.sqlite_errorname='SQLITE_BUSY'
+        error._copilot_storage_origin='sdk_mutex'
+        error._copilot_lock_wait_seconds=time.monotonic()-started
+        error._copilot_lock_budget_seconds=budget
         raise error
     try:yield
     finally:mutex.release()

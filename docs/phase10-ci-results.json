@@ -1,0 +1,2123 @@
+{
+  "schema_version": "1.0",
+  "date": "2027-01-02",
+  "branch": "dev/phase10",
+  "baseline_commit": "9af84f10af25802011ab12c262330fc5e24a53a3",
+  "hosted_runs": [
+    {
+      "id": 53275293722,
+      "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+      "event": "push",
+      "run_number": 6,
+      "conclusion": "failure",
+      "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722",
+      "jobs": [
+        {
+          "name": "distributions",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985230832"
+        },
+        {
+          "name": "guarded-regression (3.13)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985230983"
+        },
+        {
+          "name": "guarded-regression (3.12)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985231005"
+        },
+        {
+          "name": "guarded-regression (3.11)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985231054"
+        },
+        {
+          "name": "guarded-regression (3.14)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985231101"
+        },
+        {
+          "name": "dependency-audit",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985320469"
+        },
+        {
+          "name": "installed-applications (ubuntu-latest, 3.13)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985320522"
+        },
+        {
+          "name": "installed-applications (ubuntu-latest, 3.12)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985320529"
+        },
+        {
+          "name": "installed-applications (windows-latest, 3.12)",
+          "conclusion": "failure",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985320531"
+        },
+        {
+          "name": "installed-applications (windows-latest, 3.13)",
+          "conclusion": "failure",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985320549"
+        },
+        {
+          "name": "installed-applications (windows-latest, 3.11)",
+          "conclusion": "failure",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985320555"
+        },
+        {
+          "name": "installed-applications (ubuntu-latest, 3.11)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985320560"
+        },
+        {
+          "name": "installed-applications (windows-latest, 3.14)",
+          "conclusion": "failure",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985320575"
+        },
+        {
+          "name": "installed-applications (ubuntu-latest, 3.14)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275293722/job/164985320584"
+        }
+      ]
+    },
+    {
+      "id": 53275390099,
+      "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+      "event": "pull_request",
+      "run_number": 7,
+      "conclusion": "failure",
+      "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099",
+      "jobs": [
+        {
+          "name": "distributions",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985543017"
+        },
+        {
+          "name": "guarded-regression (3.12)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985543239"
+        },
+        {
+          "name": "guarded-regression (3.14)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985543249"
+        },
+        {
+          "name": "guarded-regression (3.11)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985543282"
+        },
+        {
+          "name": "guarded-regression (3.13)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985543304"
+        },
+        {
+          "name": "dependency-audit",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985742930"
+        },
+        {
+          "name": "installed-applications (ubuntu-latest, 3.11)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985742947"
+        },
+        {
+          "name": "installed-applications (windows-latest, 3.11)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985742965"
+        },
+        {
+          "name": "installed-applications (ubuntu-latest, 3.12)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985742966"
+        },
+        {
+          "name": "installed-applications (windows-latest, 3.13)",
+          "conclusion": "failure",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985742968"
+        },
+        {
+          "name": "installed-applications (ubuntu-latest, 3.14)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985742976"
+        },
+        {
+          "name": "installed-applications (windows-latest, 3.12)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985742981"
+        },
+        {
+          "name": "installed-applications (ubuntu-latest, 3.13)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985742983"
+        },
+        {
+          "name": "installed-applications (windows-latest, 3.14)",
+          "conclusion": "success",
+          "head_sha": "9af84f10af25802011ab12c262330fc5e24a53a3",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53275390099/job/164985743011"
+        }
+      ]
+    }
+  ],
+  "log_archives": [
+    {
+      "archive": "logs_144121228088.zip",
+      "sha256": "d39cb4c706fd1d4d80ff651535baf9c1b31e986e648c84bdc750095267f15fea",
+      "failed_jobs": [
+        {
+          "file": "1_installed-applications (windows-latest, 3.14).txt",
+          "lines": [
+            "2027-01-02T08:58:48.5727532Z - distributions (ID: 18456438421, Size: 352758, Expected Digest: sha256:46f7aa69d5bf7834f3bfa5e76ca9265dedc72178f080118b210890e7439c3983)",
+            "2027-01-02T08:58:48.8687868Z SHA256 digest of downloaded artifact is 46f7aa69d5bf7834f3bfa5e76ca9265dedc72178f080118b210890e7439c3983",
+            "2027-01-02T09:00:59.8577466Z FAIL: test_capture_job_is_not_visible_before_recorder_barrier_acknowledgement (__main__.ReleaseReliabilityTests.test_capture_job_is_not_visible_before_recorder_barrier_acknowledgement)",
+            "2027-01-02T09:00:59.8582464Z AssertionError: False is not true",
+            "2027-01-02T09:01:00.0610421Z Artifact name is valid!",
+            "2027-01-02T09:01:00.4442821Z SHA256 digest of uploaded artifact zip is 9707db54736656f8ec63d6cd4894df334c7db839fcbd3b81e0b5eceb95b568cb",
+            "2027-01-02T09:01:00.7777417Z Artifact installed-windows-latest-3.14.zip successfully finalized. Artifact ID 18457050835",
+            "2027-01-02T09:01:00.7778201Z Artifact installed-windows-latest-3.14 has been successfully uploaded! Final size is 136928 bytes. Artifact ID is 18457050835",
+            "2027-01-02T09:01:00.7785833Z Artifact download URL: https://github.com/Nochiro/Postmorten/actions/runs/53275293722/artifacts/18457050835"
+          ]
+        },
+        {
+          "file": "2_installed-applications (windows-latest, 3.12).txt",
+          "lines": [
+            "2027-01-02T08:58:45.0885371Z - distributions (ID: 18456438421, Size: 352758, Expected Digest: sha256:46f7aa69d5bf7834f3bfa5e76ca9265dedc72178f080118b210890e7439c3983)",
+            "2027-01-02T08:58:45.5970983Z SHA256 digest of downloaded artifact is 46f7aa69d5bf7834f3bfa5e76ca9265dedc72178f080118b210890e7439c3983",
+            "2027-01-02T09:00:29.7235488Z FAIL: test_capture_job_is_not_visible_before_recorder_barrier_acknowledgement (__main__.ReleaseReliabilityTests.test_capture_job_is_not_visible_before_recorder_barrier_acknowledgement)",
+            "2027-01-02T09:00:29.7239941Z AssertionError: False is not true",
+            "2027-01-02T09:00:29.9203637Z Artifact name is valid!",
+            "2027-01-02T09:00:30.5720524Z SHA256 digest of uploaded artifact zip is eac04dc1d9109a10618aae72e14d6a7ada3e564eb6fc9fd7ea397f014554f4dc",
+            "2027-01-02T09:00:30.9730182Z Artifact installed-windows-latest-3.12.zip successfully finalized. Artifact ID 18456383572",
+            "2027-01-02T09:00:30.9730952Z Artifact installed-windows-latest-3.12 has been successfully uploaded! Final size is 140338 bytes. Artifact ID is 18456383572",
+            "2027-01-02T09:00:30.9738177Z Artifact download URL: https://github.com/Nochiro/Postmorten/actions/runs/53275293722/artifacts/18456383572"
+          ]
+        },
+        {
+          "file": "4_installed-applications (windows-latest, 3.13).txt",
+          "lines": [
+            "2027-01-02T08:58:44.9983749Z - distributions (ID: 18456438421, Size: 352758, Expected Digest: sha256:46f7aa69d5bf7834f3bfa5e76ca9265dedc72178f080118b210890e7439c3983)",
+            "2027-01-02T08:58:45.2074304Z SHA256 digest of downloaded artifact is 46f7aa69d5bf7834f3bfa5e76ca9265dedc72178f080118b210890e7439c3983",
+            "2027-01-02T09:00:40.7518253Z FAIL: test_capture_job_is_not_visible_before_recorder_barrier_acknowledgement (__main__.ReleaseReliabilityTests.test_capture_job_is_not_visible_before_recorder_barrier_acknowledgement)",
+            "2027-01-02T09:00:40.7522118Z AssertionError: False is not true",
+            "2027-01-02T09:00:41.0276978Z Artifact name is valid!",
+            "2027-01-02T09:00:41.4243815Z SHA256 digest of uploaded artifact zip is 02a5b5dd6d558d90e2bbdb93ce4f3153503652028dea6646a1302f23a48437ad",
+            "2027-01-02T09:00:41.7637719Z Artifact installed-windows-latest-3.13.zip successfully finalized. Artifact ID 18456152705",
+            "2027-01-02T09:00:41.7639569Z Artifact installed-windows-latest-3.13 has been successfully uploaded! Final size is 140974 bytes. Artifact ID is 18456152705",
+            "2027-01-02T09:00:41.7648773Z Artifact download URL: https://github.com/Nochiro/Postmorten/actions/runs/53275293722/artifacts/18456152705"
+          ]
+        },
+        {
+          "file": "5_installed-applications (windows-latest, 3.11).txt",
+          "lines": [
+            "2027-01-02T08:58:44.8407556Z - distributions (ID: 18456438421, Size: 352758, Expected Digest: sha256:46f7aa69d5bf7834f3bfa5e76ca9265dedc72178f080118b210890e7439c3983)",
+            "2027-01-02T08:58:45.3639279Z SHA256 digest of downloaded artifact is 46f7aa69d5bf7834f3bfa5e76ca9265dedc72178f080118b210890e7439c3983",
+            "2027-01-02T09:00:44.1320113Z FAIL: test_continuous_http_traffic_during_background_investigation (__main__.ReleaseReliabilityTests.test_continuous_http_traffic_during_background_investigation)",
+            "2027-01-02T09:00:44.1324967Z AssertionError: 'failed' != 'completed'",
+            "2027-01-02T09:00:44.1328104Z  : ('Investigation failed: OperationalError', {'stage': 'worker_heartbeat', 'code': 'sqlite_error', 'error_type': 'OperationalError', 'sqlite_errorcode': 5, 'sqlite_primary_code': 5, 'sqlite_errorname': 'SQLITE_BUSY', 'sdk_frames': [{'module': 'postmortem_copilot.automatic', 'function': '_tick', 'line': 131}, {'module': 'postmortem_copilot.automatic', 'function': 'heartbeat', 'line': 98}, {'module': 'postmortem_copilot.incident_store', 'function': 'transaction', 'line': 101}, {'module': 'postmortem_copilot.incident_store', 'function': 'serialized', 'line': 96}, {'module': 'postmortem_copilot._storage_lock', 'function': 'serialized', 'line': 31}]})",
+            "2027-01-02T09:00:44.3388638Z Artifact name is valid!",
+            "2027-01-02T09:00:44.9261736Z SHA256 digest of uploaded artifact zip is b19df684bd56910e375f98288a19212e5753d4710a36b2e15f527ba0674e881b",
+            "2027-01-02T09:00:45.3052469Z Artifact installed-windows-latest-3.11.zip successfully finalized. Artifact ID 18456034579",
+            "2027-01-02T09:00:45.3053369Z Artifact installed-windows-latest-3.11 has been successfully uploaded! Final size is 137699 bytes. Artifact ID is 18456034579",
+            "2027-01-02T09:00:45.3061258Z Artifact download URL: https://github.com/Nochiro/Postmorten/actions/runs/53275293722/artifacts/18456034579"
+          ]
+        }
+      ]
+    },
+    {
+      "archive": "logs_144121505438.zip",
+      "sha256": "81dd34ca668b35bc3699bf5f51f0f7683e4bc4d46487bd62d49bb162b76aacdb",
+      "failed_jobs": [
+        {
+          "file": "8_installed-applications (windows-latest, 3.13).txt",
+          "lines": [
+            "2027-01-02T09:00:08.8683195Z - distributions (ID: 18456117549, Size: 352761, Expected Digest: sha256:e77dbbc323c4c7bfa188eb5d36d0ef322eaa0050fbdd94423ae202c5f75e2b08)",
+            "2027-01-02T09:00:09.6401627Z SHA256 digest of downloaded artifact is e77dbbc323c4c7bfa188eb5d36d0ef322eaa0050fbdd94423ae202c5f75e2b08",
+            "2027-01-02T09:01:55.7581283Z FAIL: test_capture_job_is_not_visible_before_recorder_barrier_acknowledgement (__main__.ReleaseReliabilityTests.test_capture_job_is_not_visible_before_recorder_barrier_acknowledgement)",
+            "2027-01-02T09:01:55.7585158Z AssertionError: False is not true",
+            "2027-01-02T09:01:56.0310147Z Artifact name is valid!",
+            "2027-01-02T09:01:56.8937805Z SHA256 digest of uploaded artifact zip is a36bcad7b80529dc281316a35df2a4550f678ded813122249f65345f478eeb11",
+            "2027-01-02T09:01:57.3332325Z Artifact installed-windows-latest-3.13.zip successfully finalized. Artifact ID 18455384622",
+            "2027-01-02T09:01:57.3333358Z Artifact installed-windows-latest-3.13 has been successfully uploaded! Final size is 141142 bytes. Artifact ID is 18455384622",
+            "2027-01-02T09:01:57.3341758Z Artifact download URL: https://github.com/Nochiro/Postmorten/actions/runs/53275390099/artifacts/18455384622"
+          ]
+        }
+      ]
+    }
+  ],
+  "artifact_access": [
+    {
+      "artifact_id": 18457050835,
+      "http_status": 401
+    },
+    {
+      "artifact_id": 18456383572,
+      "http_status": 401
+    },
+    {
+      "artifact_id": 18456152705,
+      "http_status": 401
+    },
+    {
+      "artifact_id": 18456034579,
+      "http_status": 401
+    },
+    {
+      "artifact_id": 18455384622,
+      "http_status": 401
+    }
+  ],
+  "historical_capture_limit": "The old capture test did not record its event/window timestamps or collection status. Current structured artifacts remain authentication-blocked; exact historical capture omission stage is not established. Do not substitute a capable reproduction for an observed historical interleaving.",
+  "confirmed_corrections": [
+    "Test source and lifecycle clock consistency; preserve original RuntimeError assertion and add exact FIFO, timestamp, persistence and returned-ID checks.",
+    "Ownership, attempt, job lease and investigating heartbeat share one claim transaction; no second post-claim SQL-lock acquisition before engine execution.",
+    "Precommit failure remains explicit, rolls back the attempt and never executes the model; normal polling can later claim once.",
+    "Safe diagnostics distinguish SDK mutex admission expiry from actual SQLite errors and retain bounded lock timing metadata."
+  ],
+  "baseline_equivalence": {
+    "commit": "9af84f10af25802011ab12c262330fc5e24a53a3",
+    "wheel_sha256": "5e6e74f2420a5839d555dfa6b242a788e8584eae4d36976198bd199a3cf405df",
+    "sdk_modules_matching": 52
+  },
+  "before_reproductions": {
+    "before-linux-bounded.json": {
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "measurements": {
+        "capture_barrier": {
+          "executed_before_ack": false,
+          "model_calls": 1,
+          "attempts": 1,
+          "state": "completed",
+          "failure": null,
+          "error": null,
+          "persisted_exceptions": 1,
+          "returned_exceptions": 0,
+          "dropped": 0
+        },
+        "claim_heartbeat": {
+          "state": "failed",
+          "failure": {
+            "stage": "worker_heartbeat",
+            "code": "sqlite_error",
+            "error_type": "OperationalError",
+            "sqlite_errorcode": 5,
+            "sqlite_primary_code": 5,
+            "sqlite_errorname": "SQLITE_BUSY",
+            "sdk_frames": [
+              {
+                "module": "postmortem_copilot.automatic",
+                "function": "_tick",
+                "line": 131
+              },
+              {
+                "module": "postmortem_copilot.automatic",
+                "function": "heartbeat",
+                "line": 98
+              },
+              {
+                "module": "postmortem_copilot.incident_store",
+                "function": "transaction",
+                "line": 101
+              },
+              {
+                "module": "postmortem_copilot.incident_store",
+                "function": "serialized",
+                "line": 96
+              },
+              {
+                "module": "postmortem_copilot._storage_lock",
+                "function": "serialized",
+                "line": 31
+              }
+            ]
+          },
+          "model_calls": 0,
+          "attempts": 1,
+          "scheduled_writer_hold_seconds": [
+            0.6504724019905552
+          ],
+          "writer_errors": []
+        }
+      },
+      "trace": [
+        {
+          "stage": "forced_source_time",
+          "detected_at": 1798891612.9312518,
+          "deadline": 1798891613.4312518,
+          "event_timestamp": 1798891613.5562518,
+          "inside_window": false
+        },
+        {
+          "stage": "before_result_persistence",
+          "start": "2027-01-02T12:06:51.931252+00:00",
+          "end": "2027-01-02T12:06:53.431252+00:00",
+          "collection_status": {
+            "alerts": {
+              "status": "unavailable",
+              "source": "disabled",
+              "detail": "alert provider disabled"
+            },
+            "topology": {
+              "status": "ok",
+              "source": "configured service registry",
+              "detail": ""
+            },
+            "logs:continuous-api": {
+              "status": "truncated",
+              "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+              "detail": "recorded loss, capture gap or query limit"
+            },
+            "runtime:continuous-api": {
+              "status": "unavailable",
+              "source": "disabled",
+              "detail": "runtime provider disabled; event absence is unknown"
+            },
+            "acquisition:0:continuous-api": {
+              "status": "truncated",
+              "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+              "detail": "recorded loss, capture gap or query limit",
+              "query": {
+                "tool": "logs",
+                "service": "continuous-api",
+                "start_time": "2027-01-02T12:06:51.931252+00:00",
+                "end_time": "2027-01-02T12:06:53.431252+00:00",
+                "levels": [],
+                "statuses": [],
+                "exception_only": false,
+                "limit": 40
+              }
+            }
+          },
+          "persisted_exceptions": [
+            {
+              "id": 2,
+              "timestamp": 1798891613.5562518
+            }
+          ],
+          "returned_exceptions": []
+        }
+      ]
+    },
+    "before-windows313.json": {
+      "tests": 4,
+      "failures": 4,
+      "errors": 0,
+      "measurements": {
+        "capture_barrier": {
+          "executed_before_ack": false,
+          "model_calls": 1,
+          "attempts": 1,
+          "state": "completed",
+          "failure": null,
+          "error": null,
+          "persisted_exceptions": 1,
+          "returned_exceptions": 0,
+          "dropped": 0
+        },
+        "claim_heartbeat": {
+          "state": "failed",
+          "failure": {
+            "stage": "worker_heartbeat",
+            "code": "sqlite_error",
+            "error_type": "OperationalError",
+            "sqlite_errorcode": 5,
+            "sqlite_primary_code": 5,
+            "sqlite_errorname": "SQLITE_BUSY",
+            "sdk_frames": [
+              {
+                "module": "postmortem_copilot.automatic",
+                "function": "_tick",
+                "line": 131
+              },
+              {
+                "module": "postmortem_copilot.automatic",
+                "function": "heartbeat",
+                "line": 98
+              },
+              {
+                "module": "postmortem_copilot.incident_store",
+                "function": "transaction",
+                "line": 101
+              },
+              {
+                "module": "postmortem_copilot.incident_store",
+                "function": "serialized",
+                "line": 96
+              },
+              {
+                "module": "postmortem_copilot._storage_lock",
+                "function": "serialized",
+                "line": 31
+              }
+            ]
+          },
+          "model_calls": 0,
+          "attempts": 1,
+          "scheduled_writer_hold_seconds": [
+            0.659165799850598
+          ],
+          "writer_errors": []
+        }
+      },
+      "trace": [
+        {
+          "stage": "forced_source_time",
+          "detected_at": 1798891618.8760896,
+          "deadline": 1798891619.3760896,
+          "event_timestamp": 1798891619.5010896,
+          "inside_window": false
+        },
+        {
+          "stage": "before_result_persistence",
+          "start": "2027-01-02T12:06:57.876090+00:00",
+          "end": "2027-01-02T12:06:59.376090+00:00",
+          "collection_status": {
+            "alerts": {
+              "status": "unavailable",
+              "source": "disabled",
+              "detail": "alert provider disabled"
+            },
+            "topology": {
+              "status": "ok",
+              "source": "configured service registry",
+              "detail": ""
+            },
+            "logs:continuous-api": {
+              "status": "truncated",
+              "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+              "detail": "recorded loss, capture gap or query limit"
+            },
+            "runtime:continuous-api": {
+              "status": "unavailable",
+              "source": "disabled",
+              "detail": "runtime provider disabled; event absence is unknown"
+            },
+            "acquisition:0:continuous-api": {
+              "status": "truncated",
+              "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+              "detail": "recorded loss, capture gap or query limit",
+              "query": {
+                "tool": "logs",
+                "service": "continuous-api",
+                "start_time": "2027-01-02T12:06:57.876090+00:00",
+                "end_time": "2027-01-02T12:06:59.376090+00:00",
+                "levels": [],
+                "statuses": [],
+                "exception_only": false,
+                "limit": 40
+              }
+            }
+          },
+          "persisted_exceptions": [
+            {
+              "id": 2,
+              "timestamp": 1798891619.5010896
+            }
+          ],
+          "returned_exceptions": []
+        }
+      ]
+    },
+    "before-delay-linux.json": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "measurements": {
+        "capture_barrier": {
+          "executed_before_ack": false,
+          "model_calls": 1,
+          "attempts": 1,
+          "state": "completed",
+          "failure": null,
+          "error": null,
+          "persisted_exceptions": 1,
+          "returned_exceptions": 0,
+          "dropped": 0
+        }
+      },
+      "trace": [
+        {
+          "stage": "real_scheduling_delay",
+          "detected_at": 1798892259.965993,
+          "deadline": 1798892260.465993,
+          "wall_before_admission": 1798892260.636447,
+          "delay_seconds": 0.65
+        },
+        {
+          "stage": "before_result_persistence",
+          "start": "2027-01-02T12:17:38.965993+00:00",
+          "end": "2027-01-02T12:17:40.465993+00:00",
+          "collection_status": {
+            "alerts": {
+              "status": "unavailable",
+              "source": "disabled",
+              "detail": "alert provider disabled"
+            },
+            "topology": {
+              "status": "ok",
+              "source": "configured service registry",
+              "detail": ""
+            },
+            "logs:continuous-api": {
+              "status": "truncated",
+              "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+              "detail": "recorded loss, capture gap or query limit"
+            },
+            "runtime:continuous-api": {
+              "status": "unavailable",
+              "source": "disabled",
+              "detail": "runtime provider disabled; event absence is unknown"
+            },
+            "acquisition:0:continuous-api": {
+              "status": "truncated",
+              "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+              "detail": "recorded loss, capture gap or query limit",
+              "query": {
+                "tool": "logs",
+                "service": "continuous-api",
+                "start_time": "2027-01-02T12:17:38.965993+00:00",
+                "end_time": "2027-01-02T12:17:40.465993+00:00",
+                "levels": [],
+                "statuses": [],
+                "exception_only": false,
+                "limit": 40
+              }
+            }
+          },
+          "persisted_exceptions": [
+            {
+              "id": 2,
+              "timestamp": 1798892260.6365278
+            }
+          ],
+          "returned_exceptions": []
+        }
+      ]
+    }
+  },
+  "native_after_controlled": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "measurements": {
+      "capture_barrier": {
+        "executed_before_ack": false,
+        "model_calls": 1,
+        "attempts": 1,
+        "state": "completed",
+        "failure": null,
+        "error": null,
+        "persisted_exceptions": 1,
+        "returned_exceptions": 1,
+        "dropped": 0,
+        "setup_delay_seconds": 0,
+        "event_source_timestamp": 1798892209.722307,
+        "detected_at": 1798892209.722307,
+        "capture_deadline": 1798892210.222307,
+        "numeric_capture_start": 1798892208.722307,
+        "numeric_capture_end": 1798892210.222307,
+        "request_start": 1798892208.722307,
+        "request_end": 1798892210.222307,
+        "capture_finalization": {
+          "status": "acknowledged",
+          "at": 1798892210.722307
+        },
+        "persisted_exception_details": [
+          {
+            "id": 2,
+            "timestamp": 1798892209.722307,
+            "inside_source_window": true
+          }
+        ],
+        "returned_exception_ids": [
+          2
+        ],
+        "collection_status": {
+          "alerts": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "alert provider disabled"
+          },
+          "topology": {
+            "status": "ok",
+            "source": "configured service registry",
+            "detail": ""
+          },
+          "logs:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit"
+          },
+          "runtime:continuous-api": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "runtime provider disabled; event absence is unknown"
+          },
+          "acquisition:0:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "logs",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:16:48.722307+00:00",
+              "end_time": "2027-01-02T12:16:50.222307+00:00",
+              "levels": [],
+              "statuses": [],
+              "exception_only": false,
+              "limit": 40
+            }
+          },
+          "acquisition:1:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "requests",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:16:48.722307+00:00",
+              "end_time": "2027-01-02T12:16:50.222307+00:00",
+              "levels": [],
+              "statuses": [
+                500
+              ],
+              "exception_only": false,
+              "limit": 40
+            }
+          }
+        },
+        "queue_order": [
+          {
+            "sequence": 1,
+            "kind": "flush"
+          },
+          {
+            "sequence": 2,
+            "kind": "event",
+            "timestamp": 1798892209.722307
+          },
+          {
+            "sequence": 3,
+            "kind": "complete"
+          }
+        ],
+        "flush_results": [
+          true
+        ]
+      },
+      "claim_heartbeat": {
+        "state": "completed",
+        "failure": null,
+        "model_calls": 1,
+        "attempts": 1,
+        "scheduled_writer_hold_seconds": [
+          0.017424499848857522
+        ],
+        "writer_errors": []
+      }
+    }
+  },
+  "guarded_regression": [
+    {
+      "python": "3.11.15",
+      "discovered": 718,
+      "executed": 718,
+      "passed": 718,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 64.533829,
+      "groups": {
+        "eval": 687,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 29,
+      "guarded_posix_spawns": 0,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    },
+    {
+      "python": "3.14.4",
+      "discovered": 718,
+      "executed": 718,
+      "passed": 718,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 63.29347,
+      "groups": {
+        "eval": 687,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 29,
+      "guarded_posix_spawns": 7,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    }
+  ],
+  "complete_acceptance_batches": [
+    {
+      "tag": "linux311",
+      "planned_complete_runs": 3,
+      "affinity": {
+        "requested_cpus": 2,
+        "applied": true,
+        "logical_cpus": 2,
+        "cpus": [
+          0,
+          1
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "cpu_load_processes": 0,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 37.00521365299937,
+          "report": "linux311-complete-1.json",
+          "reliability_tests": 48,
+          "status": "passed",
+          "real_provider_requests": 0
+        },
+        {
+          "run": 2,
+          "cpu_load_processes": 2,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 57.77268347800418,
+          "report": "linux311-complete-2.json",
+          "reliability_tests": 48,
+          "status": "passed",
+          "real_provider_requests": 0
+        },
+        {
+          "run": 3,
+          "cpu_load_processes": 2,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 60.94446947700635,
+          "report": "linux311-complete-3.json",
+          "reliability_tests": 48,
+          "status": "passed",
+          "real_provider_requests": 0
+        }
+      ],
+      "real_provider_requests": 0,
+      "retry_until_pass": false
+    },
+    {
+      "tag": "linux314",
+      "planned_complete_runs": 3,
+      "affinity": {
+        "requested_cpus": 2,
+        "applied": true,
+        "logical_cpus": 2,
+        "cpus": [
+          2,
+          3
+        ]
+      },
+      "runs": [
+        {
+          "run": 1,
+          "cpu_load_processes": 0,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 36.59951857000124,
+          "report": "linux314-complete-1.json",
+          "reliability_tests": 48,
+          "status": "passed",
+          "real_provider_requests": 0
+        },
+        {
+          "run": 2,
+          "cpu_load_processes": 2,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 58.45133519399678,
+          "report": "linux314-complete-2.json",
+          "reliability_tests": 48,
+          "status": "passed",
+          "real_provider_requests": 0
+        },
+        {
+          "run": 3,
+          "cpu_load_processes": 2,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 61.84599240600073,
+          "report": "linux314-complete-3.json",
+          "reliability_tests": 48,
+          "status": "passed",
+          "real_provider_requests": 0
+        }
+      ],
+      "real_provider_requests": 0,
+      "retry_until_pass": false
+    },
+    {
+      "tag": "windows313-physical",
+      "planned_complete_runs": 3,
+      "affinity": {
+        "requested_cpus": 2,
+        "applied": true,
+        "physical_cores": 2,
+        "logical_cpus": 2,
+        "mask": 5
+      },
+      "runs": [
+        {
+          "run": 1,
+          "cpu_load_processes": 0,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 94.05107400007546,
+          "report": "windows313-physical-complete-1.json",
+          "reliability_tests": 48,
+          "status": "passed",
+          "real_provider_requests": 0
+        },
+        {
+          "run": 2,
+          "cpu_load_processes": 2,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 178.740130599821,
+          "report": "windows313-physical-complete-2.json",
+          "reliability_tests": 48,
+          "status": "passed",
+          "real_provider_requests": 0
+        },
+        {
+          "run": 3,
+          "cpu_load_processes": 2,
+          "returncode": 0,
+          "controller_error": null,
+          "seconds": 178.9847037999425,
+          "report": "windows313-physical-complete-3.json",
+          "reliability_tests": 48,
+          "status": "passed",
+          "real_provider_requests": 0
+        }
+      ],
+      "real_provider_requests": 0,
+      "retry_until_pass": false
+    }
+  ],
+  "additional_unloaded_native_success": {
+    "report": "windows313-complete-1.json",
+    "status": "passed",
+    "reliability_tests": 48,
+    "seconds": 92.42873789998703
+  },
+  "complete_successes": 10,
+  "final_measurements": {
+    "linux311": {
+      "capture_barrier": {
+        "executed_before_ack": false,
+        "model_calls": 1,
+        "attempts": 1,
+        "state": "completed",
+        "failure": null,
+        "error": null,
+        "persisted_exceptions": 1,
+        "returned_exceptions": 1,
+        "dropped": 0,
+        "setup_delay_seconds": 0,
+        "event_source_timestamp": 1798892252.5042794,
+        "detected_at": 1798892252.5042794,
+        "capture_deadline": 1798892253.0042794,
+        "numeric_capture_start": 1798892251.5042794,
+        "numeric_capture_end": 1798892253.0042794,
+        "request_start": 1798892251.504279,
+        "request_end": 1798892253.004279,
+        "capture_finalization": {
+          "status": "acknowledged",
+          "at": 1798892253.5042794
+        },
+        "persisted_exception_details": [
+          {
+            "id": 2,
+            "timestamp": 1798892252.5042794,
+            "inside_source_window": true
+          }
+        ],
+        "returned_exception_ids": [
+          2
+        ],
+        "collection_status": {
+          "alerts": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "alert provider disabled"
+          },
+          "topology": {
+            "status": "ok",
+            "source": "configured service registry",
+            "detail": ""
+          },
+          "logs:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit"
+          },
+          "runtime:continuous-api": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "runtime provider disabled; event absence is unknown"
+          },
+          "acquisition:0:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "logs",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:17:31.504279+00:00",
+              "end_time": "2027-01-02T12:17:33.004279+00:00",
+              "levels": [],
+              "statuses": [],
+              "exception_only": false,
+              "limit": 40
+            }
+          },
+          "acquisition:1:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "requests",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:17:31.504279+00:00",
+              "end_time": "2027-01-02T12:17:33.004279+00:00",
+              "levels": [],
+              "statuses": [
+                500
+              ],
+              "exception_only": false,
+              "limit": 40
+            }
+          }
+        },
+        "queue_order": [
+          {
+            "sequence": 1,
+            "kind": "flush"
+          },
+          {
+            "sequence": 2,
+            "kind": "event",
+            "timestamp": 1798892252.5042794
+          },
+          {
+            "sequence": 3,
+            "kind": "complete"
+          }
+        ],
+        "flush_results": [
+          true
+        ]
+      },
+      "capture_barrier_delayed": {
+        "executed_before_ack": false,
+        "model_calls": 1,
+        "attempts": 1,
+        "state": "completed",
+        "failure": null,
+        "error": null,
+        "persisted_exceptions": 1,
+        "returned_exceptions": 1,
+        "dropped": 0,
+        "setup_delay_seconds": 0.65,
+        "event_source_timestamp": 1798892250.5941217,
+        "detected_at": 1798892250.5941217,
+        "capture_deadline": 1798892251.0941217,
+        "numeric_capture_start": 1798892249.5941217,
+        "numeric_capture_end": 1798892251.0941217,
+        "request_start": 1798892249.594122,
+        "request_end": 1798892251.094122,
+        "capture_finalization": {
+          "status": "acknowledged",
+          "at": 1798892251.5941217
+        },
+        "persisted_exception_details": [
+          {
+            "id": 2,
+            "timestamp": 1798892250.5941217,
+            "inside_source_window": true
+          }
+        ],
+        "returned_exception_ids": [
+          2
+        ],
+        "collection_status": {
+          "alerts": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "alert provider disabled"
+          },
+          "topology": {
+            "status": "ok",
+            "source": "configured service registry",
+            "detail": ""
+          },
+          "logs:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit"
+          },
+          "runtime:continuous-api": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "runtime provider disabled; event absence is unknown"
+          },
+          "acquisition:0:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "logs",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:17:29.594122+00:00",
+              "end_time": "2027-01-02T12:17:31.094122+00:00",
+              "levels": [],
+              "statuses": [],
+              "exception_only": false,
+              "limit": 40
+            }
+          },
+          "acquisition:1:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "requests",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:17:29.594122+00:00",
+              "end_time": "2027-01-02T12:17:31.094122+00:00",
+              "levels": [],
+              "statuses": [
+                500
+              ],
+              "exception_only": false,
+              "limit": 40
+            }
+          }
+        },
+        "queue_order": [
+          {
+            "sequence": 1,
+            "kind": "flush"
+          },
+          {
+            "sequence": 2,
+            "kind": "event",
+            "timestamp": 1798892250.5941217
+          },
+          {
+            "sequence": 3,
+            "kind": "complete"
+          }
+        ],
+        "flush_results": [
+          true
+        ]
+      },
+      "capture_barrier_outside": {
+        "executed_before_ack": false,
+        "model_calls": 1,
+        "attempts": 1,
+        "state": "completed",
+        "failure": null,
+        "error": null,
+        "persisted_exceptions": 1,
+        "returned_exceptions": 0,
+        "dropped": 0,
+        "setup_delay_seconds": 0,
+        "event_source_timestamp": 1798892252.5372887,
+        "detected_at": 1798892251.9122887,
+        "capture_deadline": 1798892252.4122887,
+        "numeric_capture_start": 1798892250.9122887,
+        "numeric_capture_end": 1798892252.4122887,
+        "request_start": 1798892250.912289,
+        "request_end": 1798892252.412289,
+        "capture_finalization": {
+          "status": "acknowledged",
+          "at": 1798892252.9122887
+        },
+        "persisted_exception_details": [
+          {
+            "id": 2,
+            "timestamp": 1798892252.5372887,
+            "inside_source_window": false
+          }
+        ],
+        "returned_exception_ids": [],
+        "collection_status": {
+          "alerts": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "alert provider disabled"
+          },
+          "topology": {
+            "status": "ok",
+            "source": "configured service registry",
+            "detail": ""
+          },
+          "logs:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit"
+          },
+          "runtime:continuous-api": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "runtime provider disabled; event absence is unknown"
+          },
+          "acquisition:0:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "logs",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:17:30.912289+00:00",
+              "end_time": "2027-01-02T12:17:32.412289+00:00",
+              "levels": [],
+              "statuses": [],
+              "exception_only": false,
+              "limit": 40
+            }
+          }
+        },
+        "queue_order": [
+          {
+            "sequence": 1,
+            "kind": "flush"
+          },
+          {
+            "sequence": 2,
+            "kind": "event",
+            "timestamp": 1798892252.5372887
+          },
+          {
+            "sequence": 3,
+            "kind": "complete"
+          }
+        ],
+        "flush_results": [
+          true
+        ]
+      },
+      "claim_heartbeat": {
+        "state": "completed",
+        "failure": null,
+        "model_calls": 1,
+        "attempts": 1,
+        "scheduled_writer_hold_seconds": [
+          0.011286280991043895
+        ],
+        "writer_errors": []
+      },
+      "persistence_contention": {
+        "state": "failed",
+        "model_executions": 1,
+        "attempts": 1,
+        "automatic_replay": false
+      },
+      "continuous_background": {
+        "total_requests": 153,
+        "concurrent_requests": 136,
+        "maximum_request_seconds": 0.04979931500565726,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 55,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 37,
+        "budget": 524288,
+        "persisted_bytes": 289372
+      }
+    },
+    "linux314": {
+      "capture_barrier": {
+        "executed_before_ack": false,
+        "model_calls": 1,
+        "attempts": 1,
+        "state": "completed",
+        "failure": null,
+        "error": null,
+        "persisted_exceptions": 1,
+        "returned_exceptions": 1,
+        "dropped": 0,
+        "setup_delay_seconds": 0,
+        "event_source_timestamp": 1798892257.7250295,
+        "detected_at": 1798892257.7250295,
+        "capture_deadline": 1798892258.2250295,
+        "numeric_capture_start": 1798892256.7250295,
+        "numeric_capture_end": 1798892258.2250295,
+        "request_start": 1798892256.725029,
+        "request_end": 1798892258.225029,
+        "capture_finalization": {
+          "status": "acknowledged",
+          "at": 1798892258.7250295
+        },
+        "persisted_exception_details": [
+          {
+            "id": 2,
+            "timestamp": 1798892257.7250295,
+            "inside_source_window": true
+          }
+        ],
+        "returned_exception_ids": [
+          2
+        ],
+        "collection_status": {
+          "alerts": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "alert provider disabled"
+          },
+          "topology": {
+            "status": "ok",
+            "source": "configured service registry",
+            "detail": ""
+          },
+          "logs:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit"
+          },
+          "runtime:continuous-api": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "runtime provider disabled; event absence is unknown"
+          },
+          "acquisition:0:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "logs",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:17:36.725029+00:00",
+              "end_time": "2027-01-02T12:17:38.225029+00:00",
+              "levels": [],
+              "statuses": [],
+              "exception_only": false,
+              "limit": 40
+            }
+          },
+          "acquisition:1:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "requests",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:17:36.725029+00:00",
+              "end_time": "2027-01-02T12:17:38.225029+00:00",
+              "levels": [],
+              "statuses": [
+                500
+              ],
+              "exception_only": false,
+              "limit": 40
+            }
+          }
+        },
+        "queue_order": [
+          {
+            "sequence": 1,
+            "kind": "flush"
+          },
+          {
+            "sequence": 2,
+            "kind": "event",
+            "timestamp": 1798892257.7250295
+          },
+          {
+            "sequence": 3,
+            "kind": "complete"
+          }
+        ],
+        "flush_results": [
+          true
+        ]
+      },
+      "capture_barrier_delayed": {
+        "executed_before_ack": false,
+        "model_calls": 1,
+        "attempts": 1,
+        "state": "completed",
+        "failure": null,
+        "error": null,
+        "persisted_exceptions": 1,
+        "returned_exceptions": 1,
+        "dropped": 0,
+        "setup_delay_seconds": 0.65,
+        "event_source_timestamp": 1798892255.621176,
+        "detected_at": 1798892255.621176,
+        "capture_deadline": 1798892256.121176,
+        "numeric_capture_start": 1798892254.621176,
+        "numeric_capture_end": 1798892256.121176,
+        "request_start": 1798892254.621176,
+        "request_end": 1798892256.121176,
+        "capture_finalization": {
+          "status": "acknowledged",
+          "at": 1798892256.621176
+        },
+        "persisted_exception_details": [
+          {
+            "id": 2,
+            "timestamp": 1798892255.621176,
+            "inside_source_window": true
+          }
+        ],
+        "returned_exception_ids": [
+          2
+        ],
+        "collection_status": {
+          "alerts": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "alert provider disabled"
+          },
+          "topology": {
+            "status": "ok",
+            "source": "configured service registry",
+            "detail": ""
+          },
+          "logs:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit"
+          },
+          "runtime:continuous-api": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "runtime provider disabled; event absence is unknown"
+          },
+          "acquisition:0:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "logs",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:17:34.621176+00:00",
+              "end_time": "2027-01-02T12:17:36.121176+00:00",
+              "levels": [],
+              "statuses": [],
+              "exception_only": false,
+              "limit": 40
+            }
+          },
+          "acquisition:1:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "requests",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:17:34.621176+00:00",
+              "end_time": "2027-01-02T12:17:36.121176+00:00",
+              "levels": [],
+              "statuses": [
+                500
+              ],
+              "exception_only": false,
+              "limit": 40
+            }
+          }
+        },
+        "queue_order": [
+          {
+            "sequence": 1,
+            "kind": "flush"
+          },
+          {
+            "sequence": 2,
+            "kind": "event",
+            "timestamp": 1798892255.621176
+          },
+          {
+            "sequence": 3,
+            "kind": "complete"
+          }
+        ],
+        "flush_results": [
+          true
+        ]
+      },
+      "capture_barrier_outside": {
+        "executed_before_ack": false,
+        "model_calls": 1,
+        "attempts": 1,
+        "state": "completed",
+        "failure": null,
+        "error": null,
+        "persisted_exceptions": 1,
+        "returned_exceptions": 0,
+        "dropped": 0,
+        "setup_delay_seconds": 0,
+        "event_source_timestamp": 1798892257.6461627,
+        "detected_at": 1798892257.0211627,
+        "capture_deadline": 1798892257.5211627,
+        "numeric_capture_start": 1798892256.0211627,
+        "numeric_capture_end": 1798892257.5211627,
+        "request_start": 1798892256.021163,
+        "request_end": 1798892257.521163,
+        "capture_finalization": {
+          "status": "acknowledged",
+          "at": 1798892258.0211627
+        },
+        "persisted_exception_details": [
+          {
+            "id": 2,
+            "timestamp": 1798892257.6461627,
+            "inside_source_window": false
+          }
+        ],
+        "returned_exception_ids": [],
+        "collection_status": {
+          "alerts": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "alert provider disabled"
+          },
+          "topology": {
+            "status": "ok",
+            "source": "configured service registry",
+            "detail": ""
+          },
+          "logs:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit"
+          },
+          "runtime:continuous-api": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "runtime provider disabled; event absence is unknown"
+          },
+          "acquisition:0:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "logs",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:17:36.021163+00:00",
+              "end_time": "2027-01-02T12:17:37.521163+00:00",
+              "levels": [],
+              "statuses": [],
+              "exception_only": false,
+              "limit": 40
+            }
+          }
+        },
+        "queue_order": [
+          {
+            "sequence": 1,
+            "kind": "flush"
+          },
+          {
+            "sequence": 2,
+            "kind": "event",
+            "timestamp": 1798892257.6461627
+          },
+          {
+            "sequence": 3,
+            "kind": "complete"
+          }
+        ],
+        "flush_results": [
+          true
+        ]
+      },
+      "claim_heartbeat": {
+        "state": "completed",
+        "failure": null,
+        "model_calls": 1,
+        "attempts": 1,
+        "scheduled_writer_hold_seconds": [
+          0.005319953997968696
+        ],
+        "writer_errors": []
+      },
+      "persistence_contention": {
+        "state": "failed",
+        "model_executions": 1,
+        "attempts": 1,
+        "automatic_replay": false
+      },
+      "continuous_background": {
+        "total_requests": 138,
+        "concurrent_requests": 121,
+        "maximum_request_seconds": 0.02436897599545773,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 55,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 37,
+        "budget": 524288,
+        "persisted_bytes": 289408
+      }
+    },
+    "windows313-physical": {
+      "capture_barrier": {
+        "executed_before_ack": false,
+        "model_calls": 1,
+        "attempts": 1,
+        "state": "completed",
+        "failure": null,
+        "error": null,
+        "persisted_exceptions": 1,
+        "returned_exceptions": 1,
+        "dropped": 0,
+        "setup_delay_seconds": 0,
+        "event_source_timestamp": 1798893411.7077825,
+        "detected_at": 1798893411.7077825,
+        "capture_deadline": 1798893412.2077825,
+        "numeric_capture_start": 1798893410.7077825,
+        "numeric_capture_end": 1798893412.2077825,
+        "request_start": 1798893410.707783,
+        "request_end": 1798893412.207783,
+        "capture_finalization": {
+          "status": "acknowledged",
+          "at": 1798893412.7077825
+        },
+        "persisted_exception_details": [
+          {
+            "id": 2,
+            "timestamp": 1798893411.7077825,
+            "inside_source_window": true
+          }
+        ],
+        "returned_exception_ids": [
+          2
+        ],
+        "collection_status": {
+          "alerts": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "alert provider disabled"
+          },
+          "topology": {
+            "status": "ok",
+            "source": "configured service registry",
+            "detail": ""
+          },
+          "logs:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit"
+          },
+          "runtime:continuous-api": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "runtime provider disabled; event absence is unknown"
+          },
+          "acquisition:0:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "logs",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:36:50.707783+00:00",
+              "end_time": "2027-01-02T12:36:52.207783+00:00",
+              "levels": [],
+              "statuses": [],
+              "exception_only": false,
+              "limit": 40
+            }
+          },
+          "acquisition:1:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "requests",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:36:50.707783+00:00",
+              "end_time": "2027-01-02T12:36:52.207783+00:00",
+              "levels": [],
+              "statuses": [
+                500
+              ],
+              "exception_only": false,
+              "limit": 40
+            }
+          }
+        },
+        "queue_order": [
+          {
+            "sequence": 1,
+            "kind": "flush"
+          },
+          {
+            "sequence": 2,
+            "kind": "event",
+            "timestamp": 1798893411.7077825
+          },
+          {
+            "sequence": 3,
+            "kind": "complete"
+          }
+        ],
+        "flush_results": [
+          true
+        ]
+      },
+      "capture_barrier_delayed": {
+        "executed_before_ack": false,
+        "model_calls": 1,
+        "attempts": 1,
+        "state": "completed",
+        "failure": null,
+        "error": null,
+        "persisted_exceptions": 1,
+        "returned_exceptions": 1,
+        "dropped": 0,
+        "setup_delay_seconds": 0.65,
+        "event_source_timestamp": 1798893407.8195956,
+        "detected_at": 1798893407.8195956,
+        "capture_deadline": 1798893408.3195956,
+        "numeric_capture_start": 1798893406.8195956,
+        "numeric_capture_end": 1798893408.3195956,
+        "request_start": 1798893406.819596,
+        "request_end": 1798893408.319596,
+        "capture_finalization": {
+          "status": "acknowledged",
+          "at": 1798893408.8195956
+        },
+        "persisted_exception_details": [
+          {
+            "id": 2,
+            "timestamp": 1798893407.8195956,
+            "inside_source_window": true
+          }
+        ],
+        "returned_exception_ids": [
+          2
+        ],
+        "collection_status": {
+          "alerts": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "alert provider disabled"
+          },
+          "topology": {
+            "status": "ok",
+            "source": "configured service registry",
+            "detail": ""
+          },
+          "logs:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit"
+          },
+          "runtime:continuous-api": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "runtime provider disabled; event absence is unknown"
+          },
+          "acquisition:0:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "logs",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:36:46.819596+00:00",
+              "end_time": "2027-01-02T12:36:48.319596+00:00",
+              "levels": [],
+              "statuses": [],
+              "exception_only": false,
+              "limit": 40
+            }
+          },
+          "acquisition:1:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "requests",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:36:46.819596+00:00",
+              "end_time": "2027-01-02T12:36:48.319596+00:00",
+              "levels": [],
+              "statuses": [
+                500
+              ],
+              "exception_only": false,
+              "limit": 40
+            }
+          }
+        },
+        "queue_order": [
+          {
+            "sequence": 1,
+            "kind": "flush"
+          },
+          {
+            "sequence": 2,
+            "kind": "event",
+            "timestamp": 1798893407.8195956
+          },
+          {
+            "sequence": 3,
+            "kind": "complete"
+          }
+        ],
+        "flush_results": [
+          true
+        ]
+      },
+      "capture_barrier_outside": {
+        "executed_before_ack": false,
+        "model_calls": 1,
+        "attempts": 1,
+        "state": "completed",
+        "failure": null,
+        "error": null,
+        "persisted_exceptions": 1,
+        "returned_exceptions": 0,
+        "dropped": 0,
+        "setup_delay_seconds": 0,
+        "event_source_timestamp": 1798893410.7578874,
+        "detected_at": 1798893410.1328874,
+        "capture_deadline": 1798893410.6328874,
+        "numeric_capture_start": 1798893409.1328874,
+        "numeric_capture_end": 1798893410.6328874,
+        "request_start": 1798893409.132887,
+        "request_end": 1798893410.632887,
+        "capture_finalization": {
+          "status": "acknowledged",
+          "at": 1798893411.1328874
+        },
+        "persisted_exception_details": [
+          {
+            "id": 2,
+            "timestamp": 1798893410.7578874,
+            "inside_source_window": false
+          }
+        ],
+        "returned_exception_ids": [],
+        "collection_status": {
+          "alerts": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "alert provider disabled"
+          },
+          "topology": {
+            "status": "ok",
+            "source": "configured service registry",
+            "detail": ""
+          },
+          "logs:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit"
+          },
+          "runtime:continuous-api": {
+            "status": "unavailable",
+            "source": "disabled",
+            "detail": "runtime provider disabled; event absence is unknown"
+          },
+          "acquisition:0:continuous-api": {
+            "status": "truncated",
+            "source": "local flight recorder schema=1; stable recorder_id plus service/timestamp",
+            "detail": "recorded loss, capture gap or query limit",
+            "query": {
+              "tool": "logs",
+              "service": "continuous-api",
+              "start_time": "2027-01-02T12:36:49.132887+00:00",
+              "end_time": "2027-01-02T12:36:50.632887+00:00",
+              "levels": [],
+              "statuses": [],
+              "exception_only": false,
+              "limit": 40
+            }
+          }
+        },
+        "queue_order": [
+          {
+            "sequence": 1,
+            "kind": "flush"
+          },
+          {
+            "sequence": 2,
+            "kind": "event",
+            "timestamp": 1798893410.7578874
+          },
+          {
+            "sequence": 3,
+            "kind": "complete"
+          }
+        ],
+        "flush_results": [
+          true
+        ]
+      },
+      "claim_heartbeat": {
+        "state": "completed",
+        "failure": null,
+        "model_calls": 1,
+        "attempts": 1,
+        "scheduled_writer_hold_seconds": [
+          0.03247609990648925
+        ],
+        "writer_errors": []
+      },
+      "persistence_contention": {
+        "state": "failed",
+        "model_executions": 1,
+        "attempts": 1,
+        "automatic_replay": false
+      },
+      "continuous_background": {
+        "total_requests": 95,
+        "concurrent_requests": 78,
+        "maximum_request_seconds": 0.04175430000759661,
+        "management_busy_reads": 0,
+        "attempts": 1,
+        "assembly": {
+          "status": "assembled",
+          "facts_rendered": 34,
+          "facts_omitted": 0
+        },
+        "investigation": "partial",
+        "source_records": 16,
+        "budget": 524288,
+        "persisted_bytes": 207916
+      }
+    }
+  },
+  "core_only": {
+    "status": "passed",
+    "package": {
+      "version": "0.9.0b1",
+      "python": "3.11.15",
+      "platform": "linux",
+      "installed_under_venv": true,
+      "lazy_optional_imports": true
+    },
+    "core_only": true,
+    "real_provider_requests": 0
+  },
+  "distribution": [
+    {
+      "file": "postmortem_copilot-0.9.0b1-py3-none-any.whl",
+      "bytes": 182330,
+      "sha256": "082709368f10fba46d88ae27240bac0371461e15d50202ac35e9a1867a484eaa",
+      "members": 59,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    },
+    {
+      "file": "postmortem_copilot-0.9.0b1.tar.gz",
+      "bytes": 176201,
+      "sha256": "4851d39fd4e4695f44b996547ffed36d62c0a0bdb6fffb8d2b5062496fc3738e",
+      "members": 80,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    }
+  ],
+  "retained_incomplete_stress_runs": [
+    {
+      "run": 2,
+      "cpu_load_processes": 2,
+      "returncode": null,
+      "controller_error": "TimeoutExpired",
+      "seconds": 180.19144600001164,
+      "report": "windows313-complete-2.json",
+      "configuration": "Two CPU burners plus acceptance on one physical SMT core; third planned run cancelled by fail-fast."
+    },
+    {
+      "run": 2,
+      "cpu_load_processes": 2,
+      "returncode": null,
+      "controller_error": "TimeoutExpired",
+      "seconds": 180.13828760012984,
+      "report": "windows313-diagnostic-complete-2.json",
+      "configuration": "One explicitly instrumented repetition of the same saturated SMT configuration; same 180-second deadline."
+    }
+  ],
+  "overload_diagnosis": {
+    "topology": {
+      "cores": [
+        {
+          "physical_core": 0,
+          "masks": [
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "physical_core": 1,
+          "masks": [
+            [
+              12,
+              0
+            ]
+          ]
+        },
+        {
+          "physical_core": 2,
+          "masks": [
+            [
+              48,
+              0
+            ]
+          ]
+        },
+        {
+          "physical_core": 3,
+          "masks": [
+            [
+              192,
+              0
+            ]
+          ]
+        }
+      ],
+      "previous_selected_logical_cpus": [
+        4,
+        5
+      ]
+    },
+    "completed_cli_steps_before_timeout": 19,
+    "cli_seconds_unloaded": 36.98,
+    "cli_seconds_instrumented_saturated_smt": 141.54,
+    "instrumented_first_case_seconds": 19.2798762,
+    "stack_observation": "Cold dependency imports through importlib/tenacity/langchain_core/langgraph/engine.build_graph; recorder queue thread idle. Progress resumes through further cases. No lock deadlock or new assertion is established by this timeout.",
+    "controller_deadline_seconds": 180,
+    "child_deadline_seconds": 90,
+    "deadlines_changed": false,
+    "remaining_limit": "The full acceptance controller cannot complete within its existing deadline under this deliberately saturated single-physical-core configuration; do not count those runs as passes or promise reliable elapsed time under CPU starvation."
+  },
+  "other_retained_unsuccessful_attempts": [
+    {
+      "artifact": "before-linux.log",
+      "status": "stalled_no_report",
+      "detail": "Initial restricted-sandbox reproduction stalled and only the verified task-owned process was stopped. No stack was captured; its cause remains unproven. Bounded authorized reproduction completed four expected assertion failures."
+    },
+    {
+      "artifact": "targeted-linux.json",
+      "status": "47_passed_1_failed",
+      "detail": "New outside-window fixture was itself hidden from a diagnostic raw read ending at real time. Corrected only its diagnostic upper bound to the virtual clock; provider/capture windows unchanged."
+    },
+    {
+      "artifact": "native-before-delay-controller.log",
+      "status": "bootstrap_failed_no_tests",
+      "detail": "Optional additional native delay probe could not start: task-created baseline interpreter launcher was missing. Its filesystem disappearance is unexplained; no test pass is claimed. Earlier native four-case baseline proof is intact."
+    },
+    {
+      "artifact": "native-processes-after-timeout.json",
+      "status": "read_only_inspection_blocked",
+      "detail": "Windows execution policy rejected an unsigned diagnostic PS1. A standard read-only inline query succeeded without any execution-policy change; no task-owned orphan Python process remained."
+    }
+  ],
+  "added_tests": [
+    "test_atomic_claim_heartbeat_failure_rolls_back_attempt_and_is_visible",
+    "test_capture_barrier_clock_is_consistent_after_hosted_scheduling_delay",
+    "test_capture_barrier_does_not_imply_membership_outside_source_window",
+    "test_claim_heartbeat_cannot_be_interrupted_by_scheduled_sdk_writer",
+    "test_mutex_timeout_diagnostics_distinguish_sqlite_from_lock_admission"
+  ],
+  "previous_tests_retained": 713,
+  "current_tests": 718,
+  "ci_matrix_changed": false,
+  "model_mode": "deterministic_simulated",
+  "real_provider_requests": 0,
+  "paid_expenditure": 0,
+  "historical_results_modified": false,
+  "publication_or_merge_performed": false,
+  "review_recommendation": "Commit the verified narrow corrections for repeated complete push/PR hosted validation. Release remains blocked; local passes do not approve release or resolve absent historical capture diagnostics.",
+  "proposed_commit_files": [
+    "src/postmortem_copilot/_storage_lock.py",
+    "src/postmortem_copilot/_operation_error.py",
+    "src/postmortem_copilot/automatic.py",
+    "src/postmortem_copilot/incident_store.py",
+    "eval/tests/test_release_reliability.py",
+    "docs/phase10-ci.md",
+    "docs/phase10-ci-results.json"
+  ],
+  "content_checks": {
+    "sdk_modules": 52,
+    "all_installed_modules_match_source": true,
+    "installed_environments": 4,
+    "wheel_and_sdist_match_source": true,
+    "old_reliability_tests_retained": 43,
+    "new_reliability_tests": 48,
+    "ci_and_metadata_unchanged": true,
+    "protected_files_unchanged": 9696,
+    "original_worktree_status_unchanged": true
+  },
+  "publication_safety": {
+    "active_workflows_unchanged": true,
+    "package_metadata_unchanged": true,
+    "publishing_not_activated": true,
+    "protected_files_checked": 9696,
+    "protected_files_changed": 0,
+    "original_worktree_status_unchanged": true
+  }
+}

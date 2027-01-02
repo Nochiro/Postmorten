@@ -123,13 +123,17 @@ class AutomaticWorker:
         stuck=self.store.running_jobs(self.owner)
         for ident in stuck:self.store.finish(ident,self.owner,now,error='Previous result persistence uncertain; no automatic replay',
             failure=self.last_failure if self.last_failure_id==ident else None)
-        self.heartbeat('idle')
-        record=self.store.claim(self.owner,now)
-        if not record:return False
-        ident=record['id'];stage='worker_heartbeat'
+        stage='worker_heartbeat'
         try:
-            self.heartbeat('investigating')
-            stage='capture_finalization'
+            self.heartbeat('idle')
+            stage='worker_claim'
+            record=self.store.claim(self.owner,now)
+        except Exception as error:
+            self.last_failure=operational_failure(error,stage);self.last_failure_id=None;self.last_error=self.last_failure['error_type']
+            raise
+        if not record:return False
+        ident=record['id'];stage='capture_finalization'
+        try:
             if record.get('capture_finalization',{}).get('status')=='failed':raise RuntimeError('capture finalization failed')
             stage='engine_initialization'
             if self.engine is None:

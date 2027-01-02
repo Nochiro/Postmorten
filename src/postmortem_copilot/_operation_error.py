@@ -1,12 +1,13 @@
 """Safe storage/worker failure metadata without SQL, paths, messages or locals."""
 from pathlib import Path
+import math
 import re
 import sqlite3
 
 
 def operational_failure(error,stage):
     """Bounded operation metadata; never exception text, SQL, paths or locals."""
-    stages={'worker_heartbeat','capture_finalization','engine_initialization','investigation_execution','claim_verification',
+    stages={'worker_heartbeat','worker_claim','capture_finalization','engine_initialization','investigation_execution','claim_verification',
             'incident_snapshot','lifecycle_status','result_sanitization','result_persistence','recorder_snapshot','recorder_presence'}
     known=(sqlite3.Error,sqlite3.DatabaseError,sqlite3.OperationalError,sqlite3.IntegrityError,
            sqlite3.ProgrammingError,sqlite3.InterfaceError,sqlite3.DataError,sqlite3.NotSupportedError,
@@ -20,6 +21,12 @@ def operational_failure(error,stage):
                'CONSTRAINT','MISUSE','NOTADB','PERM','NOMEM','INTERRUPT','ABORT','PROTOCOL','TOOBIG','AUTH')
         name=next(('SQLITE_'+name for name in names if getattr(sqlite3,'SQLITE_'+name)==primary),'SQLITE_UNKNOWN')
         failure.update(code='sqlite_error',sqlite_errorcode=number,sqlite_primary_code=primary,sqlite_errorname=name)
+        failure['storage_origin']='sqlite'
+        if primary==sqlite3.SQLITE_BUSY and getattr(error,'_copilot_storage_origin',None)=='sdk_mutex':
+            failure.update(storage_origin='sdk_mutex',lock_stage='acquire')
+            for field in ('lock_wait_seconds','lock_budget_seconds'):
+                value=getattr(error,'_copilot_'+field,None)
+                if type(value) in (int,float) and math.isfinite(value) and 0<=value<=3600:failure[field]=round(value,6)
     frames=[];tb=error.__traceback__;package=Path(__file__).resolve().parent
     while tb:
         path=Path(tb.tb_frame.f_code.co_filename).resolve()

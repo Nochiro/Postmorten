@@ -262,6 +262,10 @@ class LifecycleStore:
             self._transition(record,'investigating',now,'owned worker claim');record['attempts']=attempts+1;record['investigation_status']='investigating'
             db.execute("UPDATE jobs SET state='running',owner=?,lease_until=?,attempts=attempts+1,updated=? WHERE id=? AND state='queued'",(owner,now+self.settings.investigation_timeout+5,now,ident))
             db.execute("INSERT INTO attempts(incident_id,started,outcome) VALUES(?,?,'running')",(ident,now))
+            # Publish ownership, attempt and investigating heartbeat atomically.
+            # A scheduled SDK writer must not interrupt a second post-claim wait.
+            self._status(db,'worker',dict(owner=owner,recorded_state='investigating',at=now,
+                                         lease_until=now+self.settings.investigation_timeout+5))
             self._save(db,record);return record
 
     def checkpoint(self,ident,owner,trace):
