@@ -78,6 +78,7 @@ class AutomaticWorker:
         self.engine=engine;self.owner=uuid.uuid4().hex;self.lease=None;self.closed=threading.Event();self.thread=None;self.errors=0;self.tick_lock=threading.Lock()
         self._startup_done=threading.Event();self.startup_error=None;self.last_error=None;self.status_persistence_failed=False
         self.last_failure=None;self.last_failure_id=None
+        self._heartbeat_state=None;self._heartbeat_written=0
     def acquire(self):
         if self.lease and not self.lease.closed:return
         if not self.settings.automatic_model:raise ValueError('automatic model execution requires explicit opt-in')
@@ -95,7 +96,13 @@ class AutomaticWorker:
         if self.startup_error:
             raise RuntimeError('automatic worker startup failed: '+self.startup_error) from None
     def heartbeat(self,state):
+        # Polling for jobs must not turn an unchanged idle lease into a FULL-sync
+        # commit every 20 ms. State transitions remain immediate; refresh well
+        # within the existing lease even with the shortest investigation timeout.
+        refresh=min(1,self.settings.investigation_timeout/3)
+        if state==self._heartbeat_state and time.monotonic()-self._heartbeat_written<refresh:return
         with self.store.transaction() as db:self.store._status(db,'worker',dict(owner=self.owner,recorded_state=state,at=self.clock(),lease_until=self.clock()+self.settings.investigation_timeout+5))
+        self._heartbeat_state=state;self._heartbeat_written=time.monotonic()
     async def tick(self):
         if self.lease is None or self.lease.closed:raise ValueError('worker lease required')
         if not self.tick_lock.acquire(blocking=False):return False
@@ -132,6 +139,9 @@ class AutomaticWorker:
             self.last_failure=operational_failure(error,stage);self.last_failure_id=None;self.last_error=self.last_failure['error_type']
             raise
         if not record:return False
+        # claim() committed an investigating heartbeat, bypassing heartbeat().
+        # The next idle transition must therefore be persisted immediately.
+        self._heartbeat_state=None
         ident=record['id'];stage='capture_finalization'
         try:
             if record.get('capture_finalization',{}).get('status')=='failed':raise RuntimeError('capture finalization failed')
@@ -253,6 +263,8 @@ class AutomaticLifecycle:
             raise ValueError('automatic windows exceed recorder capture bounds')
         self.store=LifecycleStore(storage,self.settings);self.detectors=Detectors(self.settings)
         self.signals=queue.Queue(self.settings.signal_capacity);self.signal_drops=0;self.signal_lock=threading.Lock();self.exceptions=deque(maxlen=math.ceil(self.settings.window_seconds/self.settings.poll_seconds)+3);self.errors=0;self.inflight_signals=0;self.last_signal={};self.closed=threading.Event();self.thread=None;self.shutdown_drained=False;self.shutdown_ok=True
+        self.shutdown_failures=[]
+        self._detector_status=None;self._detector_status_written=0
         self.worker=AutomaticWorker(self.store,self.config,self.settings,privacy=copilot.privacy,clock=clock) if embedded_worker and self.settings.automatic_model else None
     def offer(self,kind,group=None,*,observed_at=None):
         if os.getpid()!=self.pid or self.closed.is_set():return False
@@ -325,24 +337,33 @@ class AutomaticLifecycle:
                 # Do not hold an incident-store lock across this recorder wait.
                 acknowledged=self.copilot.recorder.complete(ident)
                 self.store.finish_capture(ident,self.clock(),acknowledged)
-        with self.store.transaction() as db:self.store._status(db,'detector',dict(at=now,observation_status=self.detectors.status,resets=self.detectors.resets,signal_drops=self.signal_drops,errors=self.errors,epoch=counters['epoch']))
+        status=dict(observation_status=self.detectors.status,resets=self.detectors.resets,signal_drops=self.signal_drops,errors=self.errors,epoch=counters['epoch'])
+        # Epochs, losses, errors and observation transitions are correctness
+        # inputs and publish immediately. Only an identical status is coalesced.
+        if status!=self._detector_status or time.monotonic()-self._detector_status_written>=1:
+            with self.store.transaction() as db:self.store._status(db,'detector',dict(at=now,**status))
+            self._detector_status=status;self._detector_status_written=time.monotonic()
     def _run(self):
         while not self.closed.wait(self.settings.poll_seconds):
             try:self.tick()
             except Exception:pass
     def close(self):
+        self.shutdown_failures=[]
         self.closed.set()
         if self.worker:self.worker.closed.set()
         if self.thread:self.thread.join(self.settings.poll_seconds+self.copilot.recorder.settings.shutdown_seconds+1)
         monitor_stopped=not self.thread or not self.thread.is_alive()
+        if not monitor_stopped:self.shutdown_failures.append(dict(phase='monitor_join',code='bounded_join_exhausted'))
         if monitor_stopped and not self.shutdown_drained:
             try:
                 self.tick();self.shutdown_drained=True;self.shutdown_ok=True
-            except Exception:
+            except Exception as error:
                 # A later explicit close may drain after transient storage contention.
                 # Do not latch failure as a successful drain or retry indefinitely here.
                 self.shutdown_ok=False
+                self.shutdown_failures.append(dict(phase='drain',failure=operational_failure(error,'shutdown')))
         worker_stopped=self.worker.close() if self.worker else True
+        if not worker_stopped:self.shutdown_failures.append(dict(phase='worker_join',code='bounded_join_exhausted'))
         return monitor_stopped and worker_stopped and self.shutdown_ok
     def status(self):
         worker=self.worker
@@ -350,4 +371,4 @@ class AutomaticLifecycle:
                     worker_alive=bool(worker and worker.thread and worker.thread.is_alive()),
                     worker_error_type=worker.last_error if worker else None,
                     worker_status_persistence_failed=bool(worker and worker.status_persistence_failed),
-                    worker_failure=worker.last_failure if worker else None)
+                    worker_failure=worker.last_failure if worker else None,shutdown_failures=list(self.shutdown_failures))

@@ -46,6 +46,24 @@ def run_child(argv,cwd,env,prefix):
     return stdout
 
 
+def preserve_reliability_report(base,diagnostics):
+    complete=base/'reliability.json';progress=base/'reliability.progress.jsonl';report=None;interrupted=False
+    if complete.is_file():
+        try:report=json.loads(complete.read_text(encoding='utf-8'))
+        except json.JSONDecodeError:interrupted=True
+    if report is None and progress.is_file():
+        with progress.open(encoding='utf-8') as source:
+            for line in source:
+                try:record=json.loads(line)
+                except json.JSONDecodeError:interrupted=True;continue
+                report=record
+    if report is not None:
+        report=sanitize_tree(report)
+        if interrupted:report['interrupted_checkpoint']=True
+        (diagnostics/'reliability-results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+        return report
+
+
 def exercise(args,results,diagnostics):
     python=args.python.absolute()
     cli=python.parent/('postmortem.exe' if os.name=='nt' else 'postmortem')
@@ -125,11 +143,10 @@ print(json.dumps({'blocked_events':blocked,'private_socketpair':True,'asyncio_re
             shutil.copyfile(args.examples/'offline_network.py',base/'offline_network.py')
             try:run([python,'-I','-B','reliability.py','--report',base/'reliability.json'])
             finally:
-                if (base/'reliability.json').is_file():
-                    report=sanitize_tree(json.loads((base/'reliability.json').read_text()))
-                    (diagnostics/'reliability-results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
-                    results['reliability']=report
+                report=preserve_reliability_report(base,diagnostics)
+                if report is not None:results['reliability']=report
             assert results['reliability']['failures']==results['reliability']['errors']==0
+            assert results['reliability']['complete'] is True
         results.update(editable_install=False,repository_sdk_imports=False,copied_sdk_source=False,real_provider_requests=0)
 
 
