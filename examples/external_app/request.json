@@ -1,0 +1,10 @@
+{
+  "incident_id": "external-synthetic-01",
+  "trigger_reason": "SIMULATED payment failures reported",
+  "affected_services": [
+    "payments-api",
+    "ledger-worker"
+  ],
+  "start_time": "2026-11-15T00:00:00Z",
+  "end_time": "2026-11-15T00:01:00Z"
+}

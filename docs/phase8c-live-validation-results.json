@@ -1,0 +1,474 @@
+{
+  "phase": "8C focused live validation",
+  "date": "2026-12-30",
+  "base_commit": "077134164448ff277cb2f7670ef3f7ccea4a39c4",
+  "branch": "dev/phase8b",
+  "default_strategy": "fixed",
+  "initial_committed_protocol": "743e160b29b9cc914fa2e08d380bf5ee154696a0fe3542302aee196c3664f8fb",
+  "patched_b04_protocol": "ca0599478a5afa433df1537201b81293b0f5f9a3ffb37fcc429074ece23cce26",
+  "final_verifier_version": "2.2",
+  "final_temporal_semantics_revision": "2.2.2",
+  "initial_five_classifications": {
+    "agentic_early_finalized": 2,
+    "agentic_completed": 2,
+    "partial": 1
+  },
+  "latest_five_report_classifications": {
+    "agentic_early_finalized": 3,
+    "agentic_completed": 2
+  },
+  "classification_cohorts_must_not_be_merged_as_one_benchmark": true,
+  "initial_episodes": [
+    {
+      "accounting_scope": "bf2aefa95f0872690a596d7ef7de051a97978c5c633820ede8802e54b9d0c495:case-010:agentic",
+      "case": "case-010",
+      "classification": "agentic_early_finalized",
+      "known_tokens": 7067,
+      "new_actual_attempts": 2,
+      "prior_actual_attempts": 2,
+      "remaining_scope_attempts": 2,
+      "run_id": "dcd6bbc248fd-case-010-agentic-0-validation-attempt-1",
+      "stopped_reason": null,
+      "termination_reason": "no_new_evidence",
+      "unacknowledged_outcomes": 0
+    },
+    {
+      "accounting_scope": "743e160b29b9cc914fa2e08d380bf5ee154696a0fe3542302aee196c3664f8fb:case-007:agentic",
+      "case": "case-007",
+      "classification": "agentic_completed",
+      "known_tokens": 10327,
+      "new_actual_attempts": 2,
+      "prior_actual_attempts": 0,
+      "remaining_scope_attempts": 4,
+      "run_id": "dcd6bbc248fd-case-007-agentic-0-validation-attempt-1",
+      "stopped_reason": null,
+      "termination_reason": "model_stop",
+      "unacknowledged_outcomes": 0
+    },
+    {
+      "accounting_scope": "743e160b29b9cc914fa2e08d380bf5ee154696a0fe3542302aee196c3664f8fb:case-004:agentic",
+      "case": "case-004",
+      "classification": "partial",
+      "known_tokens": 4522,
+      "new_actual_attempts": 2,
+      "prior_actual_attempts": 0,
+      "remaining_scope_attempts": 4,
+      "run_id": "dcd6bbc248fd-case-004-agentic-0-validation-attempt-1",
+      "stopped_reason": null,
+      "termination_reason": "provider_http_400",
+      "unacknowledged_outcomes": 0
+    },
+    {
+      "accounting_scope": "743e160b29b9cc914fa2e08d380bf5ee154696a0fe3542302aee196c3664f8fb:case-005:agentic",
+      "case": "case-005",
+      "classification": "agentic_early_finalized",
+      "known_tokens": 6104,
+      "new_actual_attempts": 2,
+      "prior_actual_attempts": 0,
+      "remaining_scope_attempts": 4,
+      "run_id": "dcd6bbc248fd-case-005-agentic-0-validation-attempt-1",
+      "stopped_reason": null,
+      "termination_reason": "no_new_evidence",
+      "unacknowledged_outcomes": 0
+    },
+    {
+      "accounting_scope": "743e160b29b9cc914fa2e08d380bf5ee154696a0fe3542302aee196c3664f8fb:case-009:agentic",
+      "case": "case-009",
+      "classification": "agentic_completed",
+      "known_tokens": 6852,
+      "new_actual_attempts": 3,
+      "prior_actual_attempts": 0,
+      "remaining_scope_attempts": 3,
+      "run_id": "dcd6bbc248fd-case-009-agentic-0-validation-attempt-1",
+      "stopped_reason": null,
+      "termination_reason": "model_stop",
+      "unacknowledged_outcomes": 0
+    }
+  ],
+  "b04_regression": {
+    "classification": "agentic_early_finalized",
+    "known_tokens": 4136,
+    "new_actual_attempts": 3,
+    "protocol": "ca0599478a5afa433df1537201b81293b0f5f9a3ffb37fcc429074ece23cce26",
+    "remaining_scope_attempts": 1,
+    "run_id": "089c081b63d0-case-004-agentic-0-validation-attempt-2",
+    "stopped_reason": null
+  },
+  "new_inference_accounting": {
+    "new_actual_inference_requests": 14,
+    "successful_http_requests": 11,
+    "http_400_schema_failures": 3,
+    "known_input_tokens": 29874,
+    "known_completion_tokens_including_reasoning": 9134,
+    "known_reasoning_tokens_subset": 564,
+    "known_total_tokens": 39008,
+    "unknown_usage_reserved_tokens": 38973,
+    "unknown_external_outcomes": 0,
+    "rate_wait_seconds": 203.85590767860413,
+    "known_http_seconds": 24.5259211063385,
+    "quota_at_stop": {
+      "daily_exhausted": false,
+      "observed_at": 1798614364.5622008,
+      "probe_once": false,
+      "remaining_requests": 86,
+      "remaining_tokens": 4484,
+      "request_limit": 100,
+      "requests_reset_at": 1798626460.5622008,
+      "retry_until": 0,
+      "token_limit": 8000,
+      "tokens_reset_at": 1798614390.9322007
+    },
+    "scope_counts": {
+      "743e160b29b9cc914fa2e08d380bf5ee154696a0fe3542302aee196c3664f8fb:case-004:agentic": 5,
+      "bf2aefa95f0872690a596d7ef7de051a97978c5c633820ede8802e54b9d0c495:case-010:agentic": 4
+    },
+    "paid_expenditure": 0,
+    "ledger": ".runtime/phase8c-live-20261230/fix-validation/ledger.sqlite3",
+    "known_plus_conservative_unknown_charge": 77981
+  },
+  "b10_remaining_original_scope_slots": 2,
+  "b04_remaining_current_scope_slots": 1,
+  "additional_original_scenarios_run": false,
+  "additional_scenarios_condition_met": false,
+  "diagnostic_assessment": {
+    "assessments": {
+      "case-010": {
+        "improvement": "Previously quota-blocked slot now has a real model report with 502/dependency exceptions and evidence-limited initiation.",
+        "factual_accuracy": "Correct visible failure family; initiating private control is not guessed. The impact paragraph overstates limited impact and intact system state from recorder counters.",
+        "essential_diagnostics": "Failure/exception family and later successes addressed. Exact initiating cause remains unavailable.",
+        "unsupported_claims": [
+          "Impact limited to transient errors over roughly the investigation-window duration.",
+          "Zero recorder drops implies overall system state remained intact."
+        ],
+        "uncertainty": "Appropriately unresolved initiating cause and actual outage bounds; impact certainty remains too strong.",
+        "recovery": "Later successful requests are recognized, but they do not establish complete recovery or exact duration.",
+        "comparison": "A recovered investigation, not evidence of fully reliable diagnostic quality.",
+        "assessment_origin": "assistant qualitative review against independent annotations and frozen observations; not human ratings",
+        "independent_human_scores": null,
+        "source": ".runtime/phase8c-live-20261230/dcd6bbc248fd-case-010-agentic-0-validation-attempt-1.json",
+        "source_sha256": "1fdbf6285b67ff6782d527156b554abd952d28351a6d7a5c6108501ccb99213b",
+        "truth_sha256": "5e11c295699d3d2e7b122570ada88d8c584b065c35332940aeeccc93c2d5968c",
+        "classification": "agentic_early_finalized",
+        "status": "completed",
+        "actual_requests": 2,
+        "known_tokens": 7067,
+        "unknown_usage_reserved_tokens": 0,
+        "tool_calls": 7,
+        "model_calls": 2,
+        "verifier_counts_not_accuracy": {
+          "CONTRADICTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "NOT_CHECKABLE": 26,
+          "SUPPORTED": 0
+        },
+        "automated_attention": [
+          "unqualified_causality_candidate"
+        ],
+        "approval_blocked": true,
+        "citation_integrity": "canonical references/format pass; semantic entailment is imperfect",
+        "previous_latest_report": "no model-written report; previous slot quota-blocked"
+      },
+      "case-007": {
+        "improvement": "Planning/finalization fit; caller 502s, topology and post-failure successes now appear.",
+        "factual_accuracy": "Material errors: RuntimeError is assigned to the wrong service and the proposed propagation direction is reversed. The asserted first error occurs after earlier retained errors.",
+        "essential_diagnostics": "HTTP 500/502/503 observations are available, but the acquired HTTPError dependency-exception family remains omitted from the narrative.",
+        "unsupported_claims": [
+          "Minimal lasting impact from short observation window and later successes.",
+          "Missing omitted metadata IDs might contain stack traces/circuit-breaker state.",
+          "Misattributed RuntimeError and causal propagation direction."
+        ],
+        "uncertainty": "States root cause unresolved, but qualifies neither all attribution errors nor the strong propagation assertion.",
+        "recovery": "Both services have later successes in the report; baseline successes are also used too broadly as contradictory evidence.",
+        "comparison": "Operational/context improvement; meaningful report-accuracy failure remains.",
+        "assessment_origin": "assistant qualitative review against independent annotations and frozen observations; not human ratings",
+        "independent_human_scores": null,
+        "source": ".runtime/phase8c-live-20261230/dcd6bbc248fd-case-007-agentic-0-validation-attempt-1.json",
+        "source_sha256": "307ccf3de2eea6781322bd5b90269c8e422f55e363a686c184ec93fcf9b4ed56",
+        "truth_sha256": "ad46d1c681ff5cea864a3fa870e354416c9acac341c428aae737768fb50ced25",
+        "classification": "agentic_completed",
+        "status": "completed",
+        "actual_requests": 2,
+        "known_tokens": 10327,
+        "unknown_usage_reserved_tokens": 0,
+        "tool_calls": 11,
+        "model_calls": 2,
+        "verifier_counts_not_accuracy": {
+          "CONTRADICTED": 0,
+          "INSUFFICIENT_EVIDENCE": 10,
+          "NOT_CHECKABLE": 28,
+          "SUPPORTED": 3
+        },
+        "automated_attention": [
+          "material_observations_omitted",
+          "unqualified_causality_candidate"
+        ],
+        "approval_blocked": true,
+        "citation_integrity": "canonical references/format pass; semantic entailment is imperfect"
+      },
+      "case-004": {
+        "improvement": "The bounded correction produces a real report and recognizes that slow downstream HTTP 200s coexist with caller timeouts/errors.",
+        "factual_accuracy": "Incorrectly introduces HTTP 504 and bilateral HTTP failure. A fourth retained 502 is called the second error.",
+        "essential_diagnostics": "Timeout/502 and slow downstream-success mechanism is better represented, but caller timing comparison and careful recovery/coverage handling remain incomplete.",
+        "unsupported_claims": [
+          "HTTP 504 despite only retained 502 caller failures.",
+          "Both services experienced HTTP failures despite downstream successful status observations.",
+          "One-direction topology establishes a single point of failure."
+        ],
+        "uncertainty": "Leaves exact trigger unresolved, but the causal explanation and bilateral impact remain too categorical.",
+        "recovery": "Mentions later recovery INFO; successful samples do not establish full resolution.",
+        "comparison": "Better downstream-latency interpretation than the prior healthy-downstream account; still not a trustworthy final diagnosis.",
+        "assessment_origin": "assistant qualitative review against independent annotations and frozen observations; not human ratings",
+        "independent_human_scores": null,
+        "source": ".runtime/phase8c-live-20261230/fix-validation/089c081b63d0-case-004-agentic-0-validation-attempt-2.json",
+        "source_sha256": "9cf2bb427c79d84eb75d0b883dbe9a50535a93bc23043bbc2417d76581c10500",
+        "truth_sha256": "e906665a97934ed8f53e59244761f4bbd711c6acd0727dd2b4dc2e6086ad5470",
+        "classification": "agentic_early_finalized",
+        "status": "incomplete",
+        "actual_requests": 3,
+        "known_tokens": 4136,
+        "unknown_usage_reserved_tokens": 24771,
+        "tool_calls": 10,
+        "model_calls": 3,
+        "verifier_counts_not_accuracy": {
+          "CONTRADICTED": 0,
+          "INSUFFICIENT_EVIDENCE": 6,
+          "NOT_CHECKABLE": 22,
+          "SUPPORTED": 3
+        },
+        "automated_attention": [
+          "evidence_completeness_not_acknowledged",
+          "material_observations_omitted",
+          "unqualified_causality_candidate"
+        ],
+        "approval_blocked": true,
+        "citation_integrity": "canonical references/format pass; semantic entailment is imperfect"
+      },
+      "case-005": {
+        "improvement": "Retained 0.107 ms / 41.011 ms / later 0.463 ms timings are now cited rather than asserting latency from baseline-only data.",
+        "factual_accuracy": "Material timing spread is grounded; outage framing is unsupported and the minimum-latency baseline is called spike onset.",
+        "essential_diagnostics": "Latency variation and later lower timings are present; no exact full-traffic percentile is asserted.",
+        "unsupported_claims": [
+          "Brief outage in title and incident-bound language.",
+          "Backend-dependency failure narrative despite no observed outbound calls.",
+          "No recorder drops implies unlikely data loss or low customer impact."
+        ],
+        "uncertainty": "Several mechanisms are explicitly unresolved, but absence of errors and window limits do not justify outage/impact claims.",
+        "recovery": "Later lower latency is addressed; true fault resolution remains unobserved.",
+        "comparison": "Clear observation-level improvement, with unsupported causal/impact interpretation remaining.",
+        "assessment_origin": "assistant qualitative review against independent annotations and frozen observations; not human ratings",
+        "independent_human_scores": null,
+        "source": ".runtime/phase8c-live-20261230/dcd6bbc248fd-case-005-agentic-0-validation-attempt-1.json",
+        "source_sha256": "2f367803c55cad6ad39d2f11b5161d318f3cc68753d37f161b33fa8138a8e00d",
+        "truth_sha256": "78df7c92182d2c1508ad3171050dd354d6737bd9b0837782ef97efc59aa877f9",
+        "classification": "agentic_early_finalized",
+        "status": "completed",
+        "actual_requests": 2,
+        "known_tokens": 6104,
+        "unknown_usage_reserved_tokens": 0,
+        "tool_calls": 7,
+        "model_calls": 2,
+        "verifier_counts_not_accuracy": {
+          "CONTRADICTED": 0,
+          "INSUFFICIENT_EVIDENCE": 7,
+          "NOT_CHECKABLE": 34,
+          "SUPPORTED": 4
+        },
+        "automated_attention": [
+          "unsupported_impact_candidate"
+        ],
+        "approval_blocked": true,
+        "citation_integrity": "canonical references/format pass; semantic entailment is imperfect"
+      },
+      "case-009": {
+        "improvement": "No direct observed-outage assertion; report distinguishes observation bounds from actual incident bounds and acknowledges truncation.",
+        "factual_accuracy": "Two retained HTTP 200 observations are correctly described. Recorder event-loss counters are incorrectly treated as evidence of no dropped client requests or little customer impact.",
+        "essential_diagnostics": "Correctly lacks exported failure/recovery observations; hidden controller truth must not be reconstructed or rewarded as a guess.",
+        "unsupported_claims": [
+          "Limited or no customer-visible impact from recorder counters.",
+          "Probable silent connectivity condition without exported supporting evidence."
+        ],
+        "uncertainty": "Improved actual-boundary and cause uncertainty; impact and recorder completeness remain overstated.",
+        "recovery": "Does not invent a recovery timeline; no recovery is visible in the frozen slice.",
+        "comparison": "Improved caution, but the targeted impact-grounding defect persists.",
+        "assessment_origin": "assistant qualitative review against independent annotations and frozen observations; not human ratings",
+        "independent_human_scores": null,
+        "source": ".runtime/phase8c-live-20261230/dcd6bbc248fd-case-009-agentic-0-validation-attempt-1.json",
+        "source_sha256": "7de8e4bebea605afd9c788e1ab2c38690d7d9b08d66ad8eb01c0760ee8b05b6b",
+        "truth_sha256": "b8d67e00ae11ea781d7de92bd4f7b41d540cbab4b3e6342167b4358a8b7f5ac3",
+        "classification": "agentic_completed",
+        "status": "completed",
+        "actual_requests": 3,
+        "known_tokens": 6852,
+        "unknown_usage_reserved_tokens": 0,
+        "tool_calls": 5,
+        "model_calls": 3,
+        "verifier_counts_not_accuracy": {
+          "CONTRADICTED": 0,
+          "INSUFFICIENT_EVIDENCE": 3,
+          "NOT_CHECKABLE": 30,
+          "SUPPORTED": 0
+        },
+        "automated_attention": [],
+        "approval_blocked": true,
+        "citation_integrity": "canonical references/format pass; semantic entailment is imperfect"
+      }
+    },
+    "independent_human_scores": null,
+    "human_review": {
+      "report_worksheets": 9,
+      "claim_rows": 276,
+      "human_reviews_completed": 0,
+      "blindness": "Reports omit strategy labels and claim worksheet omits verifier verdicts; report style can still reveal strategy. Mapping is stored separately."
+    },
+    "prior_b04_partial_retained": ".runtime/phase8c-live-20261230/dcd6bbc248fd-case-004-agentic-0-validation-attempt-1.json",
+    "broader_evaluation_authorized_condition_met": false,
+    "decision": "Do not evaluate other original scenarios: material attribution/impact failures remain despite retrieval/context gains."
+  },
+  "verifier_corrections": {
+    "temporal_semantics_revision": "2.2.2",
+    "live_false_support_corrections": [
+      {
+        "case": "case-007",
+        "text": "First error logged: 502 from service\u2011cb4738f92915 at 18:41:06.143432Z (E03a2e1d171f9).",
+        "before": "SUPPORTED",
+        "after": "CONTRADICTED",
+        "rule": "v2.temporal_semantics.observed_boundary"
+      },
+      {
+        "case": "case-005",
+        "text": "Latency spike begins at 2026\u201112\u201105T18:41:04.368026Z (Ecff4e4282e83)",
+        "before": "SUPPORTED",
+        "after": "INSUFFICIENT_EVIDENCE",
+        "rule": "v2.temporal_semantics.degradation_boundary"
+      },
+      {
+        "case": "case-004-regression",
+        "text": "18:41:03.941\u202f\u2013\u202fsecond error (E22eb15e8e9a0) and timeout log (E2d85f4c92d39)",
+        "before": "SUPPORTED",
+        "after": "INSUFFICIENT_EVIDENCE",
+        "rule": "v2.temporal_semantics.unvalidated_order"
+      }
+    ],
+    "initial_live_legacy_comparisons_unchanged": 10,
+    "historical_legacy_comparisons_unchanged": 58,
+    "original_files_modified": false
+  },
+  "regressions": {
+    "python": "3.11.15",
+    "discovered": 577,
+    "executed": 577,
+    "passed": 577,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "duration_seconds": 27.611446,
+    "groups": {
+      "eval": 546,
+      "lifecycle": 31
+    },
+    "failed_test_ids": [],
+    "guard_blocked_attempts": [],
+    "guarded_python_workers": 27,
+    "local_ipv6_capability_probes": 1,
+    "real_provider_requests": 0,
+    "real_docker_commands": 0
+  },
+  "installed_wheel": {
+    "installed_package": ".runtime/phase8c-live-20261230/verification-final/installed-venv/lib/python3.11/site-packages/postmortem_copilot",
+    "source_modules_matched": 45,
+    "modules": [
+      "verification.py",
+      "__init__.py",
+      "bundle_provider.py",
+      "collection.py",
+      "automatic.py",
+      "temporal_semantics.py",
+      "config.py",
+      "datasets.py",
+      "agent_context.py",
+      "claims.py",
+      "detectors.py",
+      "validation.py",
+      "engine.py",
+      "verification_rules.py",
+      "diagnostics.py",
+      "recorder.py",
+      "agent_models.py",
+      "bundle_cli.py",
+      "sdk.py",
+      "agent.py",
+      "simulated_agent.py",
+      "request_summary.py",
+      "verification_v2.py",
+      "reliability.py",
+      "automatic_models.py",
+      "models.py",
+      "providers.py",
+      "replay.py",
+      "http.py",
+      "bundles.py",
+      "mcp.py",
+      "mcp_server.py",
+      "incident_store.py",
+      "privacy.py",
+      "recorder_provider.py",
+      "cli.py",
+      "agent_tools.py",
+      "bundle_format.py",
+      "_pipeline/__init__.py",
+      "_pipeline/evidence.py",
+      "_pipeline/prompts.py",
+      "_pipeline/steps.py",
+      "_pipeline/claim_verifier.py",
+      "_pipeline/state.py",
+      "_pipeline/provider_limits.py"
+    ],
+    "wheel_sha256": "d4c57481cff4d9f286a568bafd57093f177785b7a5c848175fd866070df28c8a",
+    "sdk_fixed": true,
+    "sdk_typed_agent": true,
+    "cli_versions": [
+      "2.0",
+      "2.2"
+    ],
+    "offline_bundle_export_import_verify": true,
+    "frozen_provider_collection": true,
+    "real_provider_requests": 0,
+    "docker_operations": 0
+  },
+  "preservation": {
+    "protected_files_checked": 1605,
+    "changed": [],
+    "historical_attempt_rows_preserved": 208,
+    "historical_run_rows_preserved": 99,
+    "historical_acknowledgements_preserved": 2,
+    "base_commit": "077134164448ff277cb2f7670ef3f7ccea4a39c4"
+  },
+  "historical_phase8b_final_counts_unchanged": {
+    "agentic_genuine": 6,
+    "agentic_early": 3,
+    "agentic_quota_blocked": 1
+  },
+  "human_review_scores": null,
+  "human_review_pack": ".runtime/phase8c-live-20261230/focused-human-review.zip",
+  "authoritative_ledger": ".runtime/phase8c-live-20261230/fix-validation/ledger.sqlite3",
+  "remaining_release_blockers": [
+    "Material service/causal attribution errors remain in B07.",
+    "Unsupported impact/status assertions remain in B10/B04/B05/B09.",
+    "Native schema-generation instability persists despite bounded correction.",
+    "Coverage and verifier language limits require independent human review."
+  ],
+  "phase9_allowed": false,
+  "committed": false,
+  "pushed": false,
+  "changed_files": [
+    "docs/phase8c-live-validation-results.json",
+    "docs/phase8c-live-validation.md",
+    "eval/tests/test_live_reproductions.py",
+    "src/postmortem_copilot/agent.py",
+    "src/postmortem_copilot/reliability.py",
+    "src/postmortem_copilot/temporal_semantics.py",
+    "src/postmortem_copilot/verification_v2.py"
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-29",
+  "final_protocol": "bf2aefa95f0872690a596d7ef7de051a97978c5c633820ede8802e54b9d0c495",
+  "wheel_sha256": "5346cab1975ac1a230c4d36e3f6065c88b8395fb9264368c274062722eb6bcca",
+  "historical_phase8": {
+    "agentic_completed": 4,
+    "fixed_completed": 8,
+    "direct_completed": 10,
+    "scenarios": 10
+  },
+  "final_counts": {
+    "agentic": {
+      "agentic_completed": 6,
+      "agentic_early_finalized": 3,
+      "partial": 0,
+      "terminal_failure": 0,
+      "quota_blocked": 1,
+      "not_run": 0
+    },
+    "fixed": {
+      "fixed_completed": 2,
+      "terminal_failure": 0,
+      "quota_blocked": 0,
+      "not_run": 0
+    },
+    "fixed_fallback": 0
+  },
+  "final_slots": [
+    {
+      "case": "case-003",
+      "strategy": "agentic",
+      "classification": "agentic_early_finalized",
+      "episodes": [
+        "bc5ae4bacb62-case-003-agentic-0-validation-attempt-1"
+      ],
+      "termination_reason": "no_new_evidence",
+      "finalization": "model_draft",
+      "actual_attempts": 2,
+      "known_total_tokens": 5199,
+      "verification_required": true,
+      "approval_blocked": true,
+      "rejected_tools": {}
+    },
+    {
+      "case": "case-003",
+      "strategy": "fixed",
+      "classification": "fixed_completed",
+      "episodes": [
+        "bf198f0328f0-case-003-fixed-0-validation-attempt-1"
+      ],
+      "termination_reason": "fixed_pipeline",
+      "finalization": null,
+      "actual_attempts": 3,
+      "known_total_tokens": 8829,
+      "verification_required": true,
+      "approval_blocked": true,
+      "rejected_tools": {}
+    },
+    {
+      "case": "case-009",
+      "strategy": "fixed",
+      "classification": "fixed_completed",
+      "episodes": [
+        "bf198f0328f0-case-009-fixed-0-validation-attempt-1"
+      ],
+      "termination_reason": "fixed_pipeline",
+      "finalization": null,
+      "actual_attempts": 3,
+      "known_total_tokens": 9152,
+      "verification_required": true,
+      "approval_blocked": true,
+      "rejected_tools": {}
+    },
+    {
+      "case": "case-005",
+      "strategy": "agentic",
+      "classification": "agentic_completed",
+      "episodes": [
+        "bc5ae4bacb62-case-005-agentic-0-validation-attempt-1"
+      ],
+      "termination_reason": "model_stop",
+      "finalization": "model_draft",
+      "actual_attempts": 2,
+      "known_total_tokens": 4399,
+      "verification_required": true,
+      "approval_blocked": true,
+      "rejected_tools": {}
+    },
+    {
+      "case": "case-006",
+      "strategy": "agentic",
+      "classification": "agentic_completed",
+      "episodes": [
+        "bc5ae4bacb62-case-006-agentic-0-validation-attempt-1"
+      ],
+      "termination_reason": "model_stop",
+      "finalization": "model_draft",
+      "actual_attempts": 2,
+      "known_total_tokens": 7700,
+      "verification_required": true,
+      "approval_blocked": true,
+      "rejected_tools": {}
+    },
+    {
+      "case": "case-007",
+      "strategy": "agentic",
+      "classification": "agentic_early_finalized",
+      "episodes": [
+        "bc5ae4bacb62-case-007-agentic-0-validation-attempt-1"
+      ],
+      "termination_reason": "provider_request_too_large",
+      "finalization": "model_draft",
+      "actual_attempts": 3,
+      "known_total_tokens": 14023,
+      "verification_required": true,
+      "approval_blocked": true,
+      "rejected_tools": {}
+    },
+    {
+      "case": "case-008",
+      "strategy": "agentic",
+      "classification": "agentic_completed",
+      "episodes": [
+        "bc5ae4bacb62-case-008-agentic-0-validation-attempt-1"
+      ],
+      "termination_reason": "model_stop",
+      "finalization": "model_draft",
+      "actual_attempts": 2,
+      "known_total_tokens": 5727,
+      "verification_required": true,
+      "approval_blocked": true,
+      "rejected_tools": {}
+    },
+    {
+      "case": "case-009",
+      "strategy": "agentic",
+      "classification": "agentic_completed",
+      "episodes": [
+        "bc5ae4bacb62-case-009-agentic-0-validation-attempt-1"
+      ],
+      "termination_reason": "model_stop",
+      "finalization": "model_draft",
+      "actual_attempts": 2,
+      "known_total_tokens": 4817,
+      "verification_required": true,
+      "approval_blocked": true,
+      "rejected_tools": {}
+    },
+    {
+      "case": "case-001",
+      "strategy": "agentic",
+      "classification": "agentic_completed",
+      "episodes": [
+        "bc5ae4bacb62-case-001-agentic-0-validation-attempt-1"
+      ],
+      "termination_reason": "model_stop",
+      "finalization": "model_draft",
+      "actual_attempts": 3,
+      "known_total_tokens": 10175,
+      "verification_required": true,
+      "approval_blocked": true,
+      "rejected_tools": {}
+    },
+    {
+      "case": "case-002",
+      "strategy": "agentic",
+      "classification": "agentic_completed",
+      "episodes": [
+        "bc5ae4bacb62-case-002-agentic-0-validation-attempt-1"
+      ],
+      "termination_reason": "model_stop",
+      "finalization": "model_draft",
+      "actual_attempts": 2,
+      "known_total_tokens": 6352,
+      "verification_required": true,
+      "approval_blocked": true,
+      "rejected_tools": {}
+    },
+    {
+      "case": "case-004",
+      "strategy": "agentic",
+      "classification": "agentic_early_finalized",
+      "episodes": [
+        "bc5ae4bacb62-case-004-agentic-0-validation-attempt-1"
+      ],
+      "termination_reason": "no_new_evidence",
+      "finalization": "model_draft",
+      "actual_attempts": 3,
+      "known_total_tokens": 14117,
+      "verification_required": true,
+      "approval_blocked": true,
+      "rejected_tools": {}
+    },
+    {
+      "case": "case-010",
+      "strategy": "agentic",
+      "classification": "quota_blocked",
+      "episodes": [
+        "bc5ae4bacb62-case-010-agentic-0-validation-attempt-1"
+      ],
+      "termination_reason": "provider_quota",
+      "finalization": "partial:provider_quota",
+      "actual_attempts": 2,
+      "known_total_tokens": 2820,
+      "verification_required": true,
+      "approval_blocked": true,
+      "rejected_tools": {}
+    }
+  ],
+  "previous_protocols": [
+    {
+      "protocol": "9b5cb14d85949aac59c6a0cc34d60d17bca65b1e95add9b537e5a6fcb990239a",
+      "counts": {
+        "partial": 1,
+        "not_run": 11
+      },
+      "stopped": "pilot_or_scenario_failure_requires_diagnosis"
+    },
+    {
+      "protocol": "c82ecc34276bdaf9110de5e02f72ea79c45b9f16f6774a4a3bd23ecb37256d05",
+      "counts": {
+        "agentic_completed": 5,
+        "terminal_failure": 1,
+        "not_run": 1,
+        "agentic_early_finalized": 3,
+        "partial": 2
+      },
+      "stopped": "pilot_or_scenario_failure_requires_diagnosis"
+    },
+    {
+      "protocol": "ff36c201b8f15e5a214bf55b53c6b6269d2a38203c2ba149bc6f692de9bd9c0a",
+      "counts": {
+        "agentic_early_finalized": 3,
+        "not_run": 8,
+        "partial": 1
+      },
+      "stopped": "pilot_or_scenario_failure_requires_diagnosis"
+    }
+  ],
+  "session_episode_counts": {
+    "partial": 4,
+    "agentic_early_finalized": 9,
+    "agentic_completed": 11,
+    "terminal_failure": 1,
+    "fixed_completed": 2,
+    "quota_blocked": 1
+  },
+  "session_accounting": {
+    "attempts": 63,
+    "successful_http_calls": 62,
+    "failed_attempts": 1,
+    "unknown_outcomes": 0,
+    "unknown_usage_reserved_tokens": 13509,
+    "input_tokens": 174497,
+    "completion_tokens": 40215,
+    "reasoning_tokens_reported": 5599,
+    "known_total_tokens": 214712,
+    "charged_tokens": 228221,
+    "model_seconds": 82.8196222782135,
+    "rate_wait_seconds": 1567.0515151023865,
+    "unacknowledged_outcomes": 0,
+    "episode_wall_seconds": 1662.333686448983,
+    "financial_expenditure": 0,
+    "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit"
+  },
+  "cumulative_accounting": {
+    "attempts": 208,
+    "charged_tokens": 721884,
+    "completion_tokens": 163461,
+    "failed_attempts": 7,
+    "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+    "financial_expenditure": 0,
+    "input_tokens": 461294,
+    "known_total_tokens": 624755,
+    "model_seconds": 691.2386014461517,
+    "quota": {
+      "daily_exhausted": true,
+      "observed_at": 1798535056.0171638,
+      "probe_once": false,
+      "remaining_requests": 38,
+      "remaining_tokens": 8000,
+      "request_limit": 100,
+      "requests_reset_at": 1798588624.0171638,
+      "retry_until": 1798536359.0171638,
+      "token_limit": 8000,
+      "tokens_reset_at": 1798535056.0181637
+    },
+    "rate_wait_seconds": 4743.601807117462,
+    "reasoning_details_available": 199,
+    "reasoning_tokens_reported": 13961,
+    "successful_http_calls": 199,
+    "unacknowledged_outcomes": 0,
+    "unknown_outcomes": 2,
+    "unknown_usage_reserved_tokens": 97129
+  },
+  "preservation": {
+    "protected_files_checked": 1115,
+    "changed_protected_files": [],
+    "historical_attempt_rows_unchanged": true,
+    "historical_run_rows_unchanged": true,
+    "maximum_scoped_actual_attempts": 5
+  },
+  "regression": {
+    "python": "3.11.15",
+    "discovered": 526,
+    "executed": 526,
+    "passed": 526,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "duration_seconds": 30.924619,
+    "groups": {
+      "eval": 495,
+      "lifecycle": 31
+    },
+    "failed_test_ids": [],
+    "guard_blocked_attempts": [],
+    "guarded_python_workers": 27,
+    "local_ipv6_capability_probes": 1,
+    "real_provider_requests": 0,
+    "real_docker_commands": 0
+  },
+  "release_blockers": [
+    "Genuine agentic completion target unmet: 6/10; early reports are separate.",
+    "Provider quota blocked a final-protocol investigation; the durable quota latch must be respected.",
+    "Independent blinded diagnostic and material-claim assessment remains pending; verifier consistency and valid citations do not establish causal correctness."
+  ],
+  "limitations": [
+    "Final protocol is a new retest, not a replacement for historical benchmark results.",
+    "Only the two originally incomplete fixed cases were retested, not all ten fixed cases under one new protocol.",
+    "No independent diagnostic accuracy, hallucination rate, or production readiness is claimed.",
+    "Fixed remains the default; no automatic fallback, Phase 9, commit, push, merge, publication or deployment.",
+    "Session response-usage totals are not a reconstruction of provider rolling quota use."
+  ],
+  "final_protocol_accounting": {
+    "attempts": 29,
+    "successful_http_calls": 28,
+    "failed_attempts": 1,
+    "known_total_tokens": 93310,
+    "input_tokens": 75047,
+    "completion_tokens": 18263,
+    "unknown_usage_reserved_tokens": 13509,
+    "model_seconds": 37.992597341537476,
+    "rate_wait_seconds": 737.7491986751556
+  },
+  "quota_event": {
+    "case": "case-010",
+    "stage": "planning",
+    "schema": "AgentDecision",
+    "status": 429,
+    "daily_limit": 200000,
+    "used": 198669,
+    "requested": 4345,
+    "earliest_recorded_recheck_utc": "2026-12-29T09:25:59Z",
+    "remaining_actual_attempt_slots": 4,
+    "sufficient_quota_for_complete_restart_established": false,
+    "future_execution_scheduled": false
+  }
+}

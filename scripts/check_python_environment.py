@@ -44,10 +44,13 @@ async def check():
             db.execute('CREATE TABLE logs (timestamp REAL,service TEXT,level TEXT,message TEXT,trace_id TEXT,extra TEXT)')
             db.execute("INSERT INTO logs VALUES (1,'cart-svc','INFO','disposable record',NULL,'{}')")
             db.commit()
-        # Explicit env is essential for LOG_DB_PATH; production currently omits it.
-        params = StdioServerParameters(command=sys.executable,
-                    args=['-B', '-m', 'app.mcp_server.server'], cwd=str(ROOT / 'backend'),
-                    env={'LOG_DB_PATH': str(path), 'PYTHONDONTWRITEBYTECODE': '1'})
+        # Exercise the exact production command/environment, changing only sources to disposable/disabled.
+        assert config['env']['LOG_DB_PATH']
+        assert not any(key in config['env'] for key in ['GROQ_API_KEY','INCIDENT_WEBHOOK_TOKEN','LANGSMITH_API_KEY'])
+        child_config = json.loads(config['env']['POSTMORTEM_CONFIG_JSON'])
+        child_config['evidence'].update(sqlite_path=str(path), metrics='disabled', runtime='disabled', alerts='disabled')
+        params = StdioServerParameters(command=config['command'], args=config['args'],
+                    env={**config['env'], 'POSTMORTEM_CONFIG_JSON':json.dumps(child_config), 'LOG_DB_PATH':str(path)})
         with patch.object(socket.socket, 'connect', side_effect=AssertionError('Environment check attempted network')):
             async with stdio_client(params) as (read, write):
                 async with ClientSession(read, write) as session:
@@ -60,10 +63,12 @@ async def check():
                             'start_time':'1970-01-01T00:00:00Z','end_time':'1970-01-01T00:00:02Z'})
                     assert not logs.isError
                     result = json.loads(''.join(c.text for c in logs.content if c.type == 'text'))
-                    assert len(result['logs']) == 1 and result['logs'][0]['message'] == 'disposable record'
+                    assert result['status'] == 'ok'
+                    assert len(result['data']['logs']) == 1 and result['data']['logs'][0]['message'] == 'disposable record'
     print(json.dumps({'python':sys.version.split()[0], 'isolated_imports':'passed',
           'production_mcp_uses_current_interpreter':True, 'mcp_stdio_and_disposable_log_query':'passed',
           'production_forwards_LOG_DB_PATH':bool(config.get('env', {}).get('LOG_DB_PATH')),
+          'credential_isolation':'passed',
           'sdk_inherited_variable_names':sorted(get_default_environment()),
           'provider_calls':0,'docker_commands':0,'active_databases_opened':0}, sort_keys=True))
 

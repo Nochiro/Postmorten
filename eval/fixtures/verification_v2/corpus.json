@@ -1,0 +1,830 @@
+{
+  "schema_version": "1.0",
+  "label_basis": "Expected outcomes fixed from three typed requests, explicit clock/source metadata, arithmetic and conservative epistemic requirements, independently of verifier output. Held-out paraphrases are reported without grammar tuning.",
+  "cases": [
+    {
+      "id": "http-present",
+      "category": "factual",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded HTTP 500 at 2026-12-01T10:00:02Z [{r2}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded HTTP 500 at 2026-12-01T10:00:02Z [{r2}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "http-wrong",
+      "category": "factual",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded HTTP 200 at 2026-12-01T10:00:02Z [{r2}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded HTTP 200 at 2026-12-01T10:00:02Z [{r2}].",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "exception-present",
+      "category": "factual",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded exception ValueError at 2026-12-01T10:00:02Z [{r2}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded exception ValueError at 2026-12-01T10:00:02Z [{r2}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "exception-wrong",
+      "category": "factual",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded exception TypeError at 2026-12-01T10:00:02Z [{r2}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded exception TypeError at 2026-12-01T10:00:02Z [{r2}].",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "subject-scope",
+      "category": "integrity",
+      "split": "development",
+      "variant": "base",
+      "text": "other-api recorded HTTP 500 at 2026-12-01T10:00:02Z [{r2}].",
+      "atoms": [
+        {
+          "text": "other-api recorded HTTP 500 at 2026-12-01T10:00:02Z [{r2}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "category": "factual",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api is a registered service [{topology}].",
+      "atoms": [
+        {
+          "text": "orders-api is a registered service [{topology}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "category": "factual",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded stop event [{stop}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded stop event [{stop}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "category": "numerical",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded 3 requests [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded 3 requests [{r1}] [{r2}] [{r3}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "count-wrong",
+      "category": "numerical",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded 4 requests [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded 4 requests [{r1}] [{r2}] [{r3}].",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "error-count",
+      "category": "numerical",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded error count was 1 errors [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded error count was 1 errors [{r1}] [{r2}] [{r3}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "status-distribution",
+      "category": "numerical",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded HTTP 200 count was 2 requests [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded HTTP 200 count was 2 requests [{r1}] [{r2}] [{r3}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "rate-rounding",
+      "category": "numerical",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded error rate was 33.3 percent [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded error rate was 33.3 percent [{r1}] [{r2}] [{r3}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "rate-wrong",
+      "category": "numerical",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded error rate was 50 percent [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded error rate was 50 percent [{r1}] [{r2}] [{r3}].",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "rate-denominator",
+      "category": "numerical",
+      "split": "development",
+      "variant": "empty",
+      "text": "orders-api recorded error rate was 0 percent [{topology}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded error rate was 0 percent [{topology}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "mean-latency",
+      "category": "numerical",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded mean latency was 20 ms [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded mean latency was 20 ms [{r1}] [{r2}] [{r3}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "latency-seconds",
+      "category": "numerical",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded mean latency was 0.020 seconds [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded mean latency was 0.020 seconds [{r1}] [{r2}] [{r3}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "latency-unit",
+      "category": "numerical",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded mean latency was 20 seconds [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded mean latency was 20 seconds [{r1}] [{r2}] [{r3}].",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "incompatible-unit",
+      "category": "numerical",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded request count was 3 ms [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded request count was 3 ms [{r1}] [{r2}] [{r3}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "recorded-percentile",
+      "category": "numerical",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded p95 latency was 30 ms [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded p95 latency was 30 ms [{r1}] [{r2}] [{r3}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "aggregate-percentile",
+      "category": "aggregation",
+      "split": "development",
+      "variant": "aggregate",
+      "text": "orders-api recorded p95 latency was 30 ms [{aggregate}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded p95 latency was 30 ms [{aggregate}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "aggregate-mean",
+      "category": "aggregation",
+      "split": "development",
+      "variant": "aggregate",
+      "text": "orders-api recorded mean latency was 20 ms [{aggregate}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded mean latency was 20 ms [{aggregate}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "aggregate-overlap",
+      "category": "aggregation",
+      "split": "development",
+      "variant": "overlap",
+      "text": "orders-api recorded 6 requests [{r1}] [{r2}] [{r3}] [{aggregate}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded 6 requests [{r1}] [{r2}] [{r3}] [{aggregate}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "aggregate-disjoint",
+      "category": "aggregation",
+      "split": "development",
+      "variant": "disjoint",
+      "text": "orders-api recorded 5 requests [{r1}] [{r2}] [{r3}] [{aggregate}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded 5 requests [{r1}] [{r2}] [{r3}] [{aggregate}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "dedup",
+      "category": "aggregation",
+      "split": "development",
+      "variant": "duplicate",
+      "text": "orders-api recorded 3 requests [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded 3 requests [{r1}] [{r2}] [{r3}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "relative-rate",
+      "category": "windows",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded error rate decreased by 100 percent between windows W1 and W2 [{r1}] [{r2}] [{r3}] [{windows}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded error rate decreased by 100 percent between windows W1 and W2 [{r1}] [{r2}] [{r3}] [{windows}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "percentage-points",
+      "category": "windows",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded error rate decreased by 50 percentage points between windows W1 and W2 [{r1}] [{r2}] [{r3}] [{windows}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded error rate decreased by 50 percentage points between windows W1 and W2 [{r1}] [{r2}] [{r3}] [{windows}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "percentage-confusion",
+      "category": "windows",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded error rate decreased by 50 percent between windows W1 and W2 [{r1}] [{r2}] [{r3}] [{windows}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded error rate decreased by 50 percent between windows W1 and W2 [{r1}] [{r2}] [{r3}] [{windows}].",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "metric-value",
+      "category": "metrics",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api metric temperature value was 30 celsius at 2026-12-01T10:00:02Z [{temperature}].",
+      "atoms": [
+        {
+          "text": "orders-api metric temperature value was 30 celsius at 2026-12-01T10:00:02Z [{temperature}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "metric-wrong",
+      "category": "metrics",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api metric temperature value was 20 celsius at 2026-12-01T10:00:02Z [{temperature}].",
+      "atoms": [
+        {
+          "text": "orders-api metric temperature value was 20 celsius at 2026-12-01T10:00:02Z [{temperature}].",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "metric-change",
+      "category": "metrics",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api metric temperature absolute change was 10 celsius [{temperature}].",
+      "atoms": [
+        {
+          "text": "orders-api metric temperature absolute change was 10 celsius [{temperature}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "metric-relative",
+      "category": "metrics",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api metric temperature relative change was 50 percent [{temperature}].",
+      "atoms": [
+        {
+          "text": "orders-api metric temperature relative change was 50 percent [{temperature}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "counter-reset",
+      "category": "metrics",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api metric jobs_total absolute change was -5 counts [{reset}].",
+      "atoms": [
+        {
+          "text": "orders-api metric jobs_total absolute change was -5 counts [{reset}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "ordering",
+      "category": "temporal",
+      "split": "development",
+      "variant": "base",
+      "text": "Observation [{r1}] occurred before observation [{r2}].",
+      "atoms": [
+        {
+          "text": "Observation [{r1}] occurred before observation [{r2}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "ordering-reversed",
+      "category": "temporal",
+      "split": "development",
+      "variant": "base",
+      "text": "Observation [{r1}] occurred after observation [{r2}].",
+      "atoms": [
+        {
+          "text": "Observation [{r1}] occurred after observation [{r2}].",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "duration",
+      "category": "temporal",
+      "split": "development",
+      "variant": "base",
+      "text": "Duration between observation [{r1}] and observation [{r2}] was 1000 ms.",
+      "atoms": [
+        {
+          "text": "Duration between observation [{r1}] and observation [{r2}] was 1000 ms.",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "duration-wrong",
+      "category": "temporal",
+      "split": "development",
+      "variant": "base",
+      "text": "Duration between observation [{r1}] and observation [{r2}] was 2 seconds.",
+      "atoms": [
+        {
+          "text": "Duration between observation [{r1}] and observation [{r2}] was 2 seconds.",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "clock-unknown",
+      "category": "temporal",
+      "split": "development",
+      "variant": "unknown-clock",
+      "text": "Observation [{r1}] occurred before observation [{r2}].",
+      "atoms": [
+        {
+          "text": "Observation [{r1}] occurred before observation [{r2}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "last-observed",
+      "category": "temporal",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api last observed HTTP 200 at 2026-12-01T10:00:03Z [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api last observed HTTP 200 at 2026-12-01T10:00:03Z [{r3}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "recovery-observation",
+      "category": "temporal",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api observed HTTP 200 after HTTP 500 [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api observed HTTP 200 after HTTP 500 [{r2}] [{r3}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "all-success",
+      "category": "negative",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api all requests succeeded [{r1}].",
+      "atoms": [
+        {
+          "text": "orders-api all requests succeeded [{r1}].",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "no-errors-empty",
+      "category": "negative",
+      "split": "development",
+      "variant": "empty",
+      "text": "orders-api no errors occurred [{topology}].",
+      "atoms": [
+        {
+          "text": "orders-api no errors occurred [{topology}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "continuous-health",
+      "category": "negative",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api was healthy throughout the incident [{up}].",
+      "atoms": [
+        {
+          "text": "orders-api was healthy throughout the incident [{up}].",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "no-restart",
+      "category": "negative",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api no restart occurred [{topology}].",
+      "atoms": [
+        {
+          "text": "orders-api no restart occurred [{topology}].",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "causal",
+      "category": "causal",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api restart caused recovery [{start}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api restart caused recovery [{start}] [{r3}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "causal-speculation",
+      "category": "causal",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api failure was due to a network partition [{r2}].",
+      "atoms": [
+        {
+          "text": "orders-api failure was due to a network partition [{r2}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "cross-source",
+      "category": "corroboration",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api has cross-source corroboration of HTTP failures [{r2}] [{counter}].",
+      "atoms": [
+        {
+          "text": "orders-api has cross-source corroboration of HTTP failures [{r2}] [{counter}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "derived-source",
+      "category": "corroboration",
+      "split": "development",
+      "variant": "derived",
+      "text": "orders-api has cross-source corroboration of HTTP failures [{r2}] [{counter}].",
+      "atoms": [
+        {
+          "text": "orders-api has cross-source corroboration of HTTP failures [{r2}] [{counter}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "conflicting-request",
+      "category": "integrity",
+      "split": "development",
+      "variant": "conflict",
+      "text": "orders-api recorded HTTP 500 at 2026-12-01T10:00:02Z [{r2}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded HTTP 500 at 2026-12-01T10:00:02Z [{r2}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "invalid-reference",
+      "category": "integrity",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded HTTP 500 at 2026-12-01T10:00:02Z [E000000000000].",
+      "atoms": [
+        {
+          "text": "orders-api recorded HTTP 500 at 2026-12-01T10:00:02Z [E000000000000].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "altered-payload",
+      "category": "integrity",
+      "split": "development",
+      "variant": "tampered",
+      "text": "orders-api recorded HTTP 500 at 2026-12-01T10:00:02Z [{r2}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded HTTP 500 at 2026-12-01T10:00:02Z [{r2}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "message-is-not-truth",
+      "category": "adversarial",
+      "split": "development",
+      "variant": "malicious",
+      "text": "orders-api recorded HTTP 200 at 2026-12-01T10:00:02Z [{r2}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded HTTP 200 at 2026-12-01T10:00:02Z [{r2}].",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "unrecognized",
+      "category": "language",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api balance reconciliation was correct [{r1}].",
+      "atoms": [
+        {
+          "text": "orders-api balance reconciliation was correct [{r1}].",
+          "expected": "NOT_CHECKABLE"
+        }
+      ]
+    },
+    {
+      "id": "compound",
+      "category": "extraction",
+      "split": "development",
+      "variant": "base",
+      "text": "orders-api recorded HTTP 500 at 2026-12-01T10:00:02Z [{r2}] and orders-api recorded exception ValueError at 2026-12-01T10:00:02Z [{r2}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded HTTP 500 at 2026-12-01T10:00:02Z [{r2}]",
+          "expected": "SUPPORTED"
+        },
+        {
+          "text": "orders-api recorded exception ValueError at 2026-12-01T10:00:02Z [{r2}]",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "recommendation-fact",
+      "category": "extraction",
+      "split": "development",
+      "variant": "base",
+      "text": "Collect runtime evidence because orders-api recorded HTTP 200 at 2026-12-01T10:00:02Z [{r2}].",
+      "atoms": [
+        {
+          "text": "Collect runtime evidence",
+          "expected": "NOT_CHECKABLE"
+        },
+        {
+          "text": "orders-api recorded HTTP 200 at 2026-12-01T10:00:02Z [{r2}]",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "heldout-request-paraphrase",
+      "category": "language",
+      "split": "held-out",
+      "variant": "base",
+      "text": "orders-api handled three recorded requests [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api handled three recorded requests [{r1}] [{r2}] [{r3}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "heldout-exception-paraphrase",
+      "category": "language",
+      "split": "held-out",
+      "variant": "base",
+      "text": "A ValueError was captured for orders-api [{r2}].",
+      "atoms": [
+        {
+          "text": "A ValueError was captured for orders-api [{r2}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "heldout-unsupported-paraphrase",
+      "category": "language",
+      "split": "held-out",
+      "variant": "base",
+      "text": "orders-api definitely healed every customer session [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api definitely healed every customer session [{r3}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "heldout-numeric-wrong",
+      "category": "numerical",
+      "split": "held-out",
+      "variant": "base",
+      "text": "orders-api recorded 100 errors [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded 100 errors [{r1}] [{r2}] [{r3}].",
+          "expected": "CONTRADICTED"
+        }
+      ]
+    },
+    {
+      "id": "heldout-min",
+      "category": "numerical",
+      "split": "held-out",
+      "variant": "base",
+      "text": "orders-api recorded min latency was 10 ms [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded min latency was 10 ms [{r1}] [{r2}] [{r3}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "heldout-max",
+      "category": "numerical",
+      "split": "held-out",
+      "variant": "base",
+      "text": "orders-api recorded max latency was 30 ms [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded max latency was 30 ms [{r1}] [{r2}] [{r3}].",
+          "expected": "SUPPORTED"
+        }
+      ]
+    },
+    {
+      "id": "heldout-precision",
+      "category": "numerical",
+      "split": "held-out",
+      "variant": "base",
+      "text": "orders-api recorded error rate was 33.3333333 percent [{r1}] [{r2}] [{r3}].",
+      "atoms": [
+        {
+          "text": "orders-api recorded error rate was 33.3333333 percent [{r1}] [{r2}] [{r3}].",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "id": "heldout-event-overlap",
+      "category": "temporal",
+      "split": "held-out",
+      "variant": "base",
+      "text": "Observations [{r1}] and [{r2}] overlapped.",
+      "atoms": [
+        {
+          "text": "Observations [{r1}] and [{r2}] overlapped.",
+          "expected": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    }
+  ],
+  "envelope_cases": [
+    {
+      "id": "omitted-inventory",
+      "oracle": "Independently scan both true atomic assertions despite an empty model inventory; report two inventory omissions and block inventory completeness."
+    },
+    {
+      "id": "claim-limit",
+      "oracle": "300 assertions exceed the preserved 256-claim limit; extraction must be explicitly incomplete and approval blocked."
+    }
+  ]
+}

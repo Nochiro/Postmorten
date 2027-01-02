@@ -1,0 +1,1627 @@
+{
+  "schema_version": "1.0",
+  "phase": "8E final acceptance",
+  "date": "2026-12-30",
+  "branch": "dev/phase8e",
+  "checkpoint": "a36d27abf6dee56b523f0de13cf5a2c3c516cb64",
+  "default_strategy": "fixed",
+  "model": "openai/gpt-oss-120b",
+  "free_tier_only": true,
+  "source_protocol": "0ddd2fc23d0f3741fa06db088b9b2e006da58f8da923d21f3820960a5d8cea0d",
+  "accounting": {
+    "actual_http_attempts": 7,
+    "http_200": 6,
+    "http_400": 1,
+    "http_429": 0,
+    "new_unknown_outcomes": 0,
+    "input_tokens": 19362,
+    "output_tokens": 3050,
+    "reasoning_tokens_included_in_output": 1173,
+    "known_total_tokens": 22412,
+    "unreported_usage_full_reserve": 15421,
+    "sum_original_request_reservations": 95660,
+    "sum_request_admission_estimates": 45230,
+    "maximum_admission_estimate": 7884,
+    "provider_response_seconds_excluding_wait": 30.808480978012085,
+    "rate_wait_seconds": 134.72513890266418,
+    "execution_seconds": 170.18941536800412,
+    "paid_expenditure": 0,
+    "known_plus_unreported_reserve": 37833
+  },
+  "attempts": [
+    {
+      "id": 242,
+      "run": "211c315dd052-case-007-agentic-0-validation-attempt-1",
+      "started": 1798658354.109954,
+      "reserved": 13942,
+      "estimated": 6243,
+      "output_cap": 1024,
+      "state": "success",
+      "usage": {
+        "input_tokens": 3773,
+        "completion_tokens": 349,
+        "reasoning_tokens": 141,
+        "total_tokens": 4122
+      },
+      "status": 200,
+      "latency": 6.1388161182403564,
+      "wait": 0.0
+    },
+    {
+      "id": 243,
+      "run": "211c315dd052-case-007-agentic-0-validation-attempt-1",
+      "started": 1798658391.9974747,
+      "reserved": 12791,
+      "estimated": 6397,
+      "output_cap": 2048,
+      "state": "success",
+      "usage": {
+        "input_tokens": 3267,
+        "completion_tokens": 282,
+        "reasoning_tokens": 139,
+        "total_tokens": 3549
+      },
+      "status": 200,
+      "latency": 3.834984302520752,
+      "wait": 31.529327154159546
+    },
+    {
+      "id": 244,
+      "run": "3480d642245d-case-004-fixed-0-validation-attempt-1",
+      "started": 1798658449.8005052,
+      "reserved": 15421,
+      "estimated": 6988,
+      "output_cap": 1280,
+      "state": "failed",
+      "usage": null,
+      "status": 400,
+      "latency": 2.0970051288604736,
+      "wait": 0.0
+    },
+    {
+      "id": 245,
+      "run": "3480d642245d-case-004-fixed-0-validation-attempt-1",
+      "started": 1798658483.9924664,
+      "reserved": 15679,
+      "estimated": 7091,
+      "output_cap": 1280,
+      "state": "success",
+      "usage": {
+        "input_tokens": 3907,
+        "completion_tokens": 810,
+        "reasoning_tokens": 373,
+        "total_tokens": 4717
+      },
+      "status": 200,
+      "latency": 2.3391547203063965,
+      "wait": 31.938803911209106
+    },
+    {
+      "id": 246,
+      "run": "3480d642245d-case-004-fixed-0-validation-attempt-1",
+      "started": 1798658518.7351456,
+      "reserved": 17662,
+      "estimated": 7884,
+      "output_cap": 1280,
+      "state": "success",
+      "usage": {
+        "input_tokens": 4433,
+        "completion_tokens": 999,
+        "reasoning_tokens": 224,
+        "total_tokens": 5432
+      },
+      "status": 200,
+      "latency": 3.583570957183838,
+      "wait": 32.04835844039917
+    },
+    {
+      "id": 247,
+      "run": "3480d642245d-case-004-fixed-0-validation-attempt-1",
+      "started": 1798658561.7319133,
+      "reserved": 12983,
+      "estimated": 6474,
+      "output_cap": 2048,
+      "state": "success",
+      "usage": {
+        "input_tokens": 2863,
+        "completion_tokens": 369,
+        "reasoning_tokens": 162,
+        "total_tokens": 3232
+      },
+      "status": 200,
+      "latency": 11.409742593765259,
+      "wait": 39.20864939689636
+    },
+    {
+      "id": 248,
+      "run": "0ddd2fc23d0f-case-009-report-only-1",
+      "started": 1798658655.2234976,
+      "reserved": 7182,
+      "estimated": 4153,
+      "output_cap": 2048,
+      "state": "success",
+      "usage": {
+        "input_tokens": 1119,
+        "completion_tokens": 241,
+        "reasoning_tokens": 134,
+        "total_tokens": 1360
+      },
+      "status": 200,
+      "latency": 1.4052071571350098,
+      "wait": 0.0
+    }
+  ],
+  "diagnostics": [
+    {
+      "attempt": 242,
+      "schema": "AgentDecision",
+      "status": 200,
+      "finish_reason": "stop",
+      "content_bytes": 682,
+      "content_sha256": "26cb9929f717f1e1f4b22518d938f84293cef91f93dd0d4c6190cbf273f4e78d",
+      "missing_fields": [],
+      "extra_field_count": 0,
+      "schema_valid": true,
+      "structured_content": {
+        "hypotheses": [
+          {
+            "id": "H1",
+            "category": "hypothesis",
+            "explanation": "Service service-cb4738f92915 calls service-8a3829c7b6f7; observed RuntimeError and HTTPError exceptions in both services during the incident window suggest a failure propagation from the callee to the caller.",
+            "supporting": [
+              "E3c59dad8efd7",
+              "Eca592bc52709",
+              "D0be1cb882f61"
+            ],
+            "contradictory": [],
+            "missing": [],
+            "alternatives": [],
+            "claims": [
+              "service-8a3829c7b6f7 experienced runtime failures",
+              "service-cb4738f92915 observed dependency call errors"
+            ]
+          }
+        ],
+        "actions": [],
+        "stop": true
+      }
+    },
+    {
+      "attempt": 243,
+      "schema": "ReportContribution",
+      "status": 200,
+      "finish_reason": "stop",
+      "content_bytes": 439,
+      "content_sha256": "afa2bc121088accf70667bb5d25d21e8af6b700ebcf23912cc2c4a019bcee58c",
+      "missing_fields": [],
+      "extra_field_count": 0,
+      "schema_valid": true,
+      "structured_content": {
+        "hypothesis": "A RuntimeError observed in service-cb4738f92915 may have caused the dependent service-8a3829c7b6f7 to fail.",
+        "fact_ids": [
+          "D1bd7df16d3be",
+          "D0be1cb882f61"
+        ],
+        "follow_up": [
+          "Collect additional logs from service-cb4738f92915 around the incident window.",
+          "Review correlation IDs linking the RuntimeError to downstream calls.",
+          "Measure latency spikes on service-8a3829c7b6f7 during the same period."
+        ]
+      }
+    },
+    {
+      "attempt": 244,
+      "schema": "CorrelationOutput",
+      "status": 400
+    },
+    {
+      "attempt": 245,
+      "schema": "CorrelationOutput",
+      "status": 200,
+      "finish_reason": "stop",
+      "content_bytes": 1529,
+      "content_sha256": "c043782af7b7ebbe94fcf9977830c37746bfad36d900952a2b21793b3a83d297",
+      "missing_fields": [],
+      "extra_field_count": 0,
+      "schema_valid": true,
+      "structured_content": {
+        "findings": [
+          {
+            "description": "Service **service-cb4738f92915** emitted two TimeoutError log entries during the investigation window, indicating a failure to complete a dependency call.",
+            "services_involved": [
+              "service-cb4738f92915"
+            ],
+            "evidence_ids": [
+              "E2d85f4c92d39",
+              "Ef9da24aec16b"
+            ],
+            "significance": "high"
+          },
+          {
+            "description": "A directed call from **service-8a3829c7b6f7** to **service-cb4738f92915** is recorded in the topology snapshot, confirming the dependency relationship but not establishing causality for the observed timeouts.",
+            "services_involved": [
+              "service-8a3829c7b6f7",
+              "service-cb4738f92915"
+            ],
+            "evidence_ids": [
+              "E8fde02c10dbd"
+            ],
+            "significance": "medium"
+          },
+          {
+            "description": "Request\u2011summary metrics for route *id-2d234c97703ce824* show six requests to **service-cb4738f92915** with two observed 502 responses, matching the timeout events and suggesting client\u2011visible failures.",
+            "services_involved": [
+              "service-cb4738f92915"
+            ],
+            "evidence_ids": [
+              "Ecffaf5b7b276",
+              "E3898748f47ff"
+            ],
+            "significance": "medium"
+          },
+          {
+            "description": "After the timeout events, a recovery observation was recorded for **service-cb4738f92915** at 1796496063.9466164\u202fUTC, indicating the service became reachable again, though the exact business\u2011impact recovery time remains uncertain.",
+            "services_involved": [
+              "service-cb4738f92915"
+            ],
+            "evidence_ids": [
+              "Ecffaf5b7b276"
+            ],
+            "significance": "low"
+          }
+        ]
+      }
+    },
+    {
+      "attempt": 246,
+      "schema": "HypothesisOutput",
+      "status": 200,
+      "finish_reason": "stop",
+      "content_bytes": 2832,
+      "content_sha256": "2eb4be75140549e5fc29d35d6f1351bf96ebf2f922bf8c10b6e5e016cad4e734",
+      "missing_fields": [],
+      "extra_field_count": 0,
+      "schema_valid": true,
+      "structured_content": {
+        "hypotheses": [
+          {
+            "root_cause": "service-cb4738f92915 emitted TimeoutError exceptions while handling calls from service-8a3829c7b6f7, leading to observed 502 responses; the initiator of the timeout (e.g., upstream dependency failure, internal resource stall, or external kill) cannot be determined from the retained data.",
+            "confidence": "medium",
+            "supporting_findings": [
+              "F97a971c6cc4a",
+              "F20f56212ecda",
+              "F99336b887689"
+            ],
+            "evidence_ids": [
+              "E2d85f4c92d39",
+              "E5cb83a69e9c7",
+              "E86fde98caa72",
+              "E3898748f47ff",
+              "E3e8603bf9211",
+              "E9151a63c7bd6"
+            ],
+            "contributing_factors": [
+              "Two TimeoutError log entries from service-cb4738f92915 at 2026-12-05T18:41:03.874172Z and 2026-12-05T18:41:03.941141Z indicate a failure to complete a dependency call.",
+              "Request\u2011summary metrics for route id-2d234c97703ce824 show six requests to service-cb4738f92915, of which two returned HTTP\u202f502, matching the timeout events.",
+              "Topology snapshot confirms a directed call from service-8a3829c7b6f7 to service-cb4738f92915, establishing the call path but not causality."
+            ],
+            "limitations": [
+              "Actual initiating cause (e.g., container stop, OOM, network partition) is not captured; only the symptom (TimeoutError) is observed.",
+              "Coverage gaps in log retrieval (largest observed log gap ~0.085\u202fs) may hide additional events.",
+              "Runtime coverage for both services reports errors retrieving live data, limiting visibility into process state."
+            ]
+          },
+          {
+            "root_cause": "A transient loss of reachability for service-cb4738f92915 caused the observed 502 responses; the service recovered by 1796496063.9466164\u202fUTC, but the precise business\u2011impact recovery time is unknown.",
+            "confidence": "low",
+            "supporting_findings": [
+              "F8f6dca4015bd",
+              "F20f56212ecda"
+            ],
+            "evidence_ids": [
+              "E8fde02c10dbd",
+              "E3db6daaf75d2",
+              "E0d167e7377a3",
+              "Efa37e1930815"
+            ],
+            "contributing_factors": [
+              "Recovery observation for service-cb4738f92915 recorded at 1796496063.9466164\u202fUTC shows the service became reachable again after the timeout period.",
+              "Topology confirms service-8a3829c7b6f7 calls service-cb4738f92915, so the outage affected the call chain."
+            ],
+            "limitations": [
+              "The exact moment when client\u2011visible failures ceased is uncertain; only the first successful scrape is known.",
+              "No evidence of the mechanism that caused the temporary unreachability (e.g., container stop, network glitch) is present.",
+              "Metrics and logs are limited to the retained investigation window; events outside this window are unknown."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "attempt": 247,
+      "schema": "ReportContribution",
+      "status": 200,
+      "finish_reason": "stop",
+      "content_bytes": 598,
+      "content_sha256": "805e17be38a66a33221d8826b0efc5293192d39df830fd20d1b36dd981cc307f",
+      "missing_fields": [],
+      "extra_field_count": 0,
+      "schema_valid": true,
+      "structured_content": {
+        "hypothesis": "The observed TimeoutError exceptions in service-cb4738f92915 may have caused the 502 responses, potentially propagated from its dependency on service-8a3829c7b6f7.",
+        "fact_ids": [
+          "D4f7a6ba50098",
+          "Dc144047a9a9c",
+          "D7f480476b953",
+          "D8e8ef2297a24",
+          "Dd7acb8db940a"
+        ],
+        "follow_up": [
+          "Collect full logs from service-cb4738f92915 around the exception timestamps.",
+          "Review dependency call traces between service-cb4738f92915 and service-8a3829c7b6f7.",
+          "Measure latency and error rates of service-8a3829c7b6f7 during the incident window."
+        ]
+      }
+    },
+    {
+      "attempt": 248,
+      "schema": "ReportContribution",
+      "status": 200,
+      "finish_reason": "stop",
+      "content_bytes": 407,
+      "content_sha256": "58b0853c2c929c8d057a671ce87aac00ee0b7c7f1b8dddae7354db77fc4893cc",
+      "missing_fields": [],
+      "extra_field_count": 0,
+      "schema_valid": true,
+      "structured_content": {
+        "hypothesis": "Potential intermittent logging loss caused by recorder truncation affecting observed request coverage.",
+        "fact_ids": [
+          "D1e635eb56d32",
+          "D3b217ac01feb",
+          "D75aad197c074"
+        ],
+        "follow_up": [
+          "Collect full recorder logs for the investigation window.",
+          "Review aggregation pipeline for truncation events.",
+          "Measure discrepancy between observed and expected request counts."
+        ]
+      }
+    }
+  ],
+  "findings": {
+    "facts_rendered": 95,
+    "facts_omitted": 0,
+    "automated_source_checked_facts": 68,
+    "source_field_or_arithmetic_mismatches": 0,
+    "attention_addressed": 26,
+    "attention_available": 26,
+    "unresolved_final_citation_identifiers": 0,
+    "invalid_acquired_fingerprints": 0,
+    "confirmed_material_errors_in_checked_established_findings": 0,
+    "native_contribution_attempts": 3,
+    "native_schema_successes": 3,
+    "accepted_hypotheses": 0,
+    "rejected_final_hypotheses": 3,
+    "retained_follow_up": 9,
+    "assembled_reports": 3,
+    "full_agentic_runs": 1,
+    "full_agentic_genuine": 0,
+    "full_agentic_early": 0,
+    "full_agentic_partial": 1,
+    "full_fixed_runs": 1,
+    "full_fixed_completed": 0,
+    "full_fixed_partial": 1,
+    "report_only_checks": 1,
+    "report_only_investigation_completions": 0,
+    "quota_blocked_runs": 0,
+    "reportless_failures": 0,
+    "new_terminal_failures": 0,
+    "independent_human_scores": null,
+    "interpretation": "Structural native successes and automated field checks are not independent human semantic acceptance or improved root-cause accuracy. Report-only B09 is excluded from full-investigation completion rates."
+  },
+  "comparisons": [
+    {
+      "case": "case-007",
+      "mode": "agentic",
+      "source": ".runtime/phase8e-acceptance-20261230/211c315dd052-case-007-agentic-0-validation-attempt-1.json",
+      "source_sha256": "dba76de4597f62f1561b9eaf3e5ab5df93ecb8924b72888043bb2e39ee166743",
+      "baseline": ".runtime/phase8d-live-20261230/39895bf345ab-case-007-agentic-0-validation-attempt-1.json",
+      "baseline_sha256": "6a49e947d8f5e6c74766855b630a907ca04912f0146fc461674485e58a5cb84e",
+      "identical_bundle": true,
+      "identical_facts": true,
+      "classification": "partial",
+      "report_status": {
+        "assembly": {
+          "facts_omitted": 0,
+          "facts_rendered": 50,
+          "status": "assembled"
+        },
+        "evidence_collection": {
+          "conflicting_evidence": false,
+          "scope": "configured acquired sources only; never complete traffic",
+          "source_gaps": [
+            "agent:Q15ef7bf12d9f",
+            "agent:Q19e78c08b77f",
+            "agent:Q3591b5caf1db",
+            "agent:Q394c85e15143",
+            "agent:Q400e965aa8a2",
+            "agent:Q446015ba9f54",
+            "agent:Q56352346d52b",
+            "agent:Q60bf3b18efcf",
+            "agent:Q9f7ba1eff345",
+            "agent:Qb25c8507b4b6",
+            "agent:Qb8702d2b3db7",
+            "logs:service-8a3829c7b6f7",
+            "logs:service-cb4738f92915",
+            "topology"
+          ],
+          "status": "incomplete"
+        },
+        "human_approval": {
+          "required": true,
+          "status": "blocked"
+        },
+        "investigation": {
+          "complete": false,
+          "outcome": "partial",
+          "scope": "existing investigation protocol; not proof of initiating cause",
+          "termination_reason": "fabricated_reference"
+        },
+        "model_contribution": {
+          "accepted_follow_up": 3,
+          "accepted_hypotheses": 0,
+          "failure_code": null,
+          "rejected": 1,
+          "status": "partially_validated"
+        },
+        "schema_version": "1.0",
+        "verification": {
+          "counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 5,
+            "NOT_CHECKABLE": 30,
+            "SUPPORTED": 71
+          },
+          "status": "blocked",
+          "version": "2.3"
+        }
+      },
+      "after": {
+        "run_id": "211c315dd052-case-007-agentic-0-validation-attempt-1",
+        "source_completion_class": "partial",
+        "status": "incomplete",
+        "termination_reason": "fabricated_reference",
+        "bundle_sha256": "96bae51afbc30a0f787263637cf8486086098cd7ebb2b946ca44edc35ba549f2",
+        "acquired_observation_groups": 13,
+        "addressed_observation_groups": 13,
+        "omitted_acquired_groups": [],
+        "frozen_material_families": [
+          [
+            "service-8a3829c7b6f7",
+            "status",
+            "200"
+          ],
+          [
+            "service-8a3829c7b6f7",
+            "status",
+            "503"
+          ],
+          [
+            "service-cb4738f92915",
+            "exception",
+            "HTTPError"
+          ],
+          [
+            "service-cb4738f92915",
+            "exception",
+            "RuntimeError"
+          ],
+          [
+            "service-cb4738f92915",
+            "status",
+            "200"
+          ],
+          [
+            "service-cb4738f92915",
+            "status",
+            "500"
+          ],
+          [
+            "service-cb4738f92915",
+            "status",
+            "502"
+          ]
+        ],
+        "missing_frozen_families_in_fact_snapshot": [],
+        "independent_factual_audit": {
+          "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+          "checked_facts": {
+            "recovery": 2,
+            "dependency": 1,
+            "exception": 6,
+            "request": 22,
+            "request_summary": 5,
+            "population": 2
+          },
+          "checked_total": 38,
+          "errors": [],
+          "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+        },
+        "construction": {
+          "assembly_complete": true,
+          "facts_omitted": 0,
+          "facts_rendered": 50,
+          "genuine_model_completion": false,
+          "incomplete": true,
+          "mode": "deterministic_facts_with_checked_proposals",
+          "model_contribution_status": "partially_validated",
+          "model_explanations_accepted": 0,
+          "model_follow_up_accepted": 3,
+          "model_response_received": true,
+          "rejected_sections": [
+            {
+              "reason": "invalid_or_unsupported_explanation",
+              "text": "A RuntimeError observed in service-cb4738f92915 may have caused the dependent service-8a3829c7b6f7 to fail. [E7b0da791b3ee] [Ea28a3e95cf9a]"
+            }
+          ],
+          "schema_version": "1.0"
+        },
+        "citation_identifiers": {
+          "distinct": 37,
+          "unresolved": [],
+          "wrong_acquired_fingerprints": [],
+          "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+        },
+        "verification": {
+          "version": "2.3",
+          "counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 5,
+            "NOT_CHECKABLE": 30,
+            "SUPPORTED": 71
+          },
+          "approval_blocked": true,
+          "human_review_required": true
+        },
+        "consumption": {
+          "accounting": {
+            "attempts": 2,
+            "charged_tokens": 7671,
+            "completion_tokens": 631,
+            "failed_attempts": 0,
+            "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+            "financial_expenditure": 0,
+            "input_tokens": 7040,
+            "known_total_tokens": 7671,
+            "model_seconds": 9.973800420761108,
+            "quota": {
+              "daily_exhausted": false,
+              "observed_at": 1798658395.832459,
+              "probe_once": false,
+              "remaining_requests": 97,
+              "remaining_tokens": 4384,
+              "request_limit": 100,
+              "requests_reset_at": 1798660987.832459,
+              "retry_until": 0,
+              "token_limit": 8000,
+              "tokens_reset_at": 1798658422.9524589
+            },
+            "rate_wait_seconds": 31.529327154159546,
+            "reasoning_details_available": 2,
+            "reasoning_tokens_reported": 280,
+            "successful_http_calls": 2,
+            "unacknowledged_outcomes": 0,
+            "unknown_outcomes": 0,
+            "unknown_usage_reserved_tokens": 0
+          },
+          "execution_seconds": 43.07974773499882,
+          "tool_calls": 11,
+          "model_calls": 2
+        },
+        "native_model_candidate": {
+          "fact_ids": [
+            "D1bd7df16d3be",
+            "D0be1cb882f61"
+          ],
+          "follow_up": [
+            "Collect additional logs from service-cb4738f92915 around the incident window.",
+            "Review correlation IDs linking the RuntimeError to downstream calls.",
+            "Measure latency spikes on service-8a3829c7b6f7 during the same period."
+          ],
+          "hypothesis": "A RuntimeError observed in service-cb4738f92915 may have caused the dependent service-8a3829c7b6f7 to fail."
+        },
+        "independent_human_scores": null
+      },
+      "before": {
+        "run_id": "39895bf345ab-case-007-agentic-0-validation-attempt-1",
+        "source_completion_class": "partial",
+        "status": "incomplete",
+        "termination_reason": "model_stop",
+        "bundle_sha256": "96bae51afbc30a0f787263637cf8486086098cd7ebb2b946ca44edc35ba549f2",
+        "acquired_observation_groups": 13,
+        "addressed_observation_groups": 13,
+        "omitted_acquired_groups": [],
+        "frozen_material_families": [
+          [
+            "service-8a3829c7b6f7",
+            "status",
+            "200"
+          ],
+          [
+            "service-8a3829c7b6f7",
+            "status",
+            "503"
+          ],
+          [
+            "service-cb4738f92915",
+            "exception",
+            "HTTPError"
+          ],
+          [
+            "service-cb4738f92915",
+            "exception",
+            "RuntimeError"
+          ],
+          [
+            "service-cb4738f92915",
+            "status",
+            "200"
+          ],
+          [
+            "service-cb4738f92915",
+            "status",
+            "500"
+          ],
+          [
+            "service-cb4738f92915",
+            "status",
+            "502"
+          ]
+        ],
+        "missing_frozen_families_in_fact_snapshot": [],
+        "independent_factual_audit": {
+          "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+          "checked_facts": {
+            "recovery": 2,
+            "dependency": 1,
+            "exception": 6,
+            "request": 22,
+            "request_summary": 5,
+            "population": 2
+          },
+          "checked_total": 38,
+          "errors": [],
+          "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+        },
+        "construction": {
+          "facts_omitted": 0,
+          "facts_rendered": 50,
+          "genuine_model_completion": false,
+          "incomplete": true,
+          "mode": "deterministic_facts_with_checked_proposals",
+          "model_explanations_accepted": 0,
+          "rejected_sections": [
+            {
+              "reason": "invalid_or_unsupported_explanation",
+              "text": "A transient runtime error in service\u2011cb4738f92915 (e.g., D1bd7df16d3be) may have caused it to abort the outbound call to service\u20118a3829c7b6f7, leading to the observed HTTPError in the downstream service. [E4ed8be657b0c] [E7b0da791b3ee] [Ea28a3e95cf9a]"
+            },
+            {
+              "reason": "invalid_or_unsupported_explanation",
+              "text": "An intermittent network glitch could have prevented the HTTP request from reaching service\u20118a3829c7b6f7, resulting in the HTTPError recorded (D80b33a41981c) without any recorded drops in the agent recorder coverage. [E7207f93f10d5] [Ea28a3e95cf9a] [Eca592bc52709]"
+            },
+            {
+              "reason": "invalid_or_unsupported_explanation",
+              "text": "A brief overload of service\u20118a3829c7b6f7 may have caused it to return HTTPError responses (D9416fe178f27) while its recorder reported zero dropped events, suggesting the error originated in the application layer rather than the transport. [E3c59dad8efd7] [E7207f93f10d5] [Ea28a3e95cf9a]"
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Query the tracing system for spans covering the outbound call from service\u2011cb4738f92915 to service\u20118a3829c7b6f7."
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Request the underlying infrastructure metrics (CPU, memory, network I/O) for both services during the incident window."
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Ask for the complete exception payloads and any inner\u2011exception details for the recorded RuntimeError events."
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Retrieve detailed request/response logs for the failing calls between the two services."
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Obtain network telemetry (latency, packet loss) for the time window of the incident."
+            }
+          ],
+          "schema_version": "1.0"
+        },
+        "citation_identifiers": {
+          "distinct": 37,
+          "unresolved": [],
+          "wrong_acquired_fingerprints": [],
+          "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+        },
+        "verification": {
+          "version": "2.3",
+          "counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 6,
+            "NOT_CHECKABLE": 19,
+            "SUPPORTED": 71
+          },
+          "approval_blocked": true,
+          "human_review_required": true
+        },
+        "consumption": {
+          "accounting": {
+            "attempts": 2,
+            "charged_tokens": 8123,
+            "completion_tokens": 804,
+            "failed_attempts": 0,
+            "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+            "financial_expenditure": 0,
+            "input_tokens": 7319,
+            "known_total_tokens": 8123,
+            "model_seconds": 2.1998913288116455,
+            "quota": {
+              "daily_exhausted": false,
+              "observed_at": 1798642796.7482336,
+              "probe_once": false,
+              "remaining_requests": 98,
+              "remaining_tokens": 4213,
+              "request_limit": 100,
+              "requests_reset_at": 1798644524.7482336,
+              "retry_until": 0,
+              "token_limit": 8000,
+              "tokens_reset_at": 1798642825.1502335
+            },
+            "rate_wait_seconds": 30.63600754737854,
+            "reasoning_details_available": 2,
+            "reasoning_tokens_reported": 201,
+            "successful_http_calls": 2,
+            "unacknowledged_outcomes": 0,
+            "unknown_outcomes": 0,
+            "unknown_usage_reserved_tokens": 0
+          },
+          "execution_seconds": 35.35262784399674,
+          "tool_calls": 11,
+          "model_calls": 2
+        },
+        "native_model_candidate": {
+          "explanations": [
+            {
+              "fact_ids": [
+                "D3b217ac01feb",
+                "D0be1cb882f61",
+                "D1bd7df16d3be"
+              ],
+              "text": "A transient runtime error in service\u2011cb4738f92915 (e.g., D1bd7df16d3be) may have caused it to abort the outbound call to service\u20118a3829c7b6f7, leading to the observed HTTPError in the downstream service."
+            },
+            {
+              "fact_ids": [
+                "D01291351f5e9",
+                "D80b33a41981c",
+                "D0be1cb882f61"
+              ],
+              "text": "An intermittent network glitch could have prevented the HTTP request from reaching service\u20118a3829c7b6f7, resulting in the HTTPError recorded (D80b33a41981c) without any recorded drops in the agent recorder coverage."
+            },
+            {
+              "fact_ids": [
+                "D01291351f5e9",
+                "D9416fe178f27",
+                "D0be1cb882f61"
+              ],
+              "text": "A brief overload of service\u20118a3829c7b6f7 may have caused it to return HTTPError responses (D9416fe178f27) while its recorder reported zero dropped events, suggesting the error originated in the application layer rather than the transport."
+            }
+          ],
+          "missing_evidence": [
+            "Retrieve detailed request/response logs for the failing calls between the two services.",
+            "Obtain network telemetry (latency, packet loss) for the time window of the incident.",
+            "Collect full stack traces for the RuntimeError events in service\u2011cb4738f92915."
+          ],
+          "next_steps": [
+            "Query the tracing system for spans covering the outbound call from service\u2011cb4738f92915 to service\u20118a3829c7b6f7.",
+            "Request the underlying infrastructure metrics (CPU, memory, network I/O) for both services during the incident window.",
+            "Ask for the complete exception payloads and any inner\u2011exception details for the recorded RuntimeError events."
+          ]
+        },
+        "independent_human_scores": null
+      },
+      "rejected_model_proposals": [
+        {
+          "reason": "invalid_or_unsupported_explanation",
+          "text": "A RuntimeError observed in service-cb4738f92915 may have caused the dependent service-8a3829c7b6f7 to fail. [E7b0da791b3ee] [Ea28a3e95cf9a]"
+        }
+      ],
+      "final_draft_contradictions": [],
+      "unverified_history_contradictions": [],
+      "comparison_limit": "Same frozen incident and strategy; one run each is not a statistical reliability or semantic-accuracy estimate.",
+      "human_scores": null
+    },
+    {
+      "case": "case-004",
+      "mode": "fixed",
+      "source": ".runtime/phase8e-acceptance-20261230/3480d642245d-case-004-fixed-0-validation-attempt-1.json",
+      "source_sha256": "9d67b230243627924817a2f31d3d5e9b55da0a9a1834b165cf87d4a3322484cc",
+      "baseline": ".runtime/phase8d-live-20261230/d7b0998edab8-case-004-fixed-0-validation-attempt-1.json",
+      "baseline_sha256": "e94ef6ca00c4a789b4bb17d28ead4075a70cc01f6ca5281d92128ffd25640c6f",
+      "identical_bundle": true,
+      "identical_facts": true,
+      "classification": "partial",
+      "report_status": {
+        "assembly": {
+          "facts_omitted": 0,
+          "facts_rendered": 37,
+          "status": "assembled"
+        },
+        "evidence_collection": {
+          "conflicting_evidence": false,
+          "scope": "configured acquired sources only; never complete traffic",
+          "source_gaps": [
+            "acquisition:0:service-cb4738f92915",
+            "acquisition:1:service-8a3829c7b6f7",
+            "acquisition:2:service-cb4738f92915",
+            "acquisition:3:service-8a3829c7b6f7",
+            "alerts",
+            "logs:service-8a3829c7b6f7",
+            "logs:service-cb4738f92915",
+            "runtime:service-8a3829c7b6f7",
+            "runtime:service-cb4738f92915",
+            "topology"
+          ],
+          "status": "incomplete"
+        },
+        "human_approval": {
+          "required": true,
+          "status": "blocked"
+        },
+        "investigation": {
+          "complete": false,
+          "outcome": "partial",
+          "scope": "existing investigation protocol; not proof of initiating cause",
+          "termination_reason": null
+        },
+        "model_contribution": {
+          "accepted_follow_up": 3,
+          "accepted_hypotheses": 0,
+          "failure_code": null,
+          "rejected": 1,
+          "status": "partially_validated"
+        },
+        "schema_version": "1.0",
+        "verification": {
+          "counts": {
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 8,
+            "NOT_CHECKABLE": 37,
+            "SUPPORTED": 56
+          },
+          "status": "blocked",
+          "version": "2.3"
+        }
+      },
+      "after": {
+        "run_id": "3480d642245d-case-004-fixed-0-validation-attempt-1",
+        "source_completion_class": "partial",
+        "status": "completed",
+        "termination_reason": "fixed_pipeline",
+        "bundle_sha256": "5349e85f52ce62f0b91953fe8e6ff594cb350a5e7e90a6829502c18189de5c9e",
+        "acquired_observation_groups": 12,
+        "addressed_observation_groups": 12,
+        "omitted_acquired_groups": [],
+        "frozen_material_families": [
+          [
+            "service-8a3829c7b6f7",
+            "status",
+            "200"
+          ],
+          [
+            "service-cb4738f92915",
+            "exception",
+            "TimeoutError"
+          ],
+          [
+            "service-cb4738f92915",
+            "status",
+            "200"
+          ],
+          [
+            "service-cb4738f92915",
+            "status",
+            "502"
+          ]
+        ],
+        "missing_frozen_families_in_fact_snapshot": [],
+        "independent_factual_audit": {
+          "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+          "checked_facts": {
+            "exception": 2,
+            "recovery": 1,
+            "dependency": 1,
+            "request": 17,
+            "request_summary": 3,
+            "population": 2
+          },
+          "checked_total": 26,
+          "errors": [],
+          "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+        },
+        "construction": {
+          "assembly_complete": true,
+          "facts_omitted": 0,
+          "facts_rendered": 37,
+          "genuine_model_completion": false,
+          "incomplete": true,
+          "mode": "deterministic_facts_with_checked_proposals",
+          "model_contribution_status": "partially_validated",
+          "model_explanations_accepted": 0,
+          "model_follow_up_accepted": 3,
+          "model_response_received": true,
+          "rejected_sections": [
+            {
+              "reason": "invalid_or_unsupported_explanation",
+              "text": "The observed TimeoutError exceptions in service-cb4738f92915 may have caused the 502 responses, potentially propagated from its dependency on service-8a3829c7b6f7. [E16f037db7ba9] [E1e13e83e4560] [E23d0371bf6d1] [E2d85f4c92d39] [E369203499208] [E5556603f52ec] [E624875bc0667] [E8fde02c10dbd] [E93cc9715f02c] [Ec45c2dc9b24f] [Ef9da24aec16b]"
+            }
+          ],
+          "schema_version": "1.0"
+        },
+        "citation_identifiers": {
+          "distinct": 31,
+          "unresolved": [],
+          "wrong_acquired_fingerprints": [],
+          "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+        },
+        "verification": {
+          "version": "2.3",
+          "counts": {
+            "CONTRADICTED": 1,
+            "INSUFFICIENT_EVIDENCE": 8,
+            "NOT_CHECKABLE": 37,
+            "SUPPORTED": 56
+          },
+          "approval_blocked": true,
+          "human_review_required": true
+        },
+        "consumption": {
+          "accounting": {
+            "attempts": 4,
+            "charged_tokens": 28802,
+            "completion_tokens": 2178,
+            "failed_attempts": 1,
+            "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+            "financial_expenditure": 0,
+            "input_tokens": 11203,
+            "known_total_tokens": 13381,
+            "model_seconds": 19.429473400115967,
+            "quota": {
+              "daily_exhausted": false,
+              "observed_at": 1798658573.141656,
+              "probe_once": false,
+              "remaining_requests": 93,
+              "remaining_tokens": 4788,
+              "request_limit": 100,
+              "requests_reset_at": 1798664621.141656,
+              "retry_until": 0,
+              "token_limit": 8000,
+              "tokens_reset_at": 1798658597.2316558
+            },
+            "rate_wait_seconds": 103.19581174850464,
+            "reasoning_details_available": 3,
+            "reasoning_tokens_reported": 759,
+            "successful_http_calls": 3,
+            "unacknowledged_outcomes": 0,
+            "unknown_outcomes": 0,
+            "unknown_usage_reserved_tokens": 15421
+          },
+          "execution_seconds": 124.87094347100356,
+          "tool_calls": 10,
+          "model_calls": 4
+        },
+        "native_model_candidate": {
+          "fact_ids": [
+            "D4f7a6ba50098",
+            "Dc144047a9a9c",
+            "D7f480476b953",
+            "D8e8ef2297a24",
+            "Dd7acb8db940a"
+          ],
+          "follow_up": [
+            "Collect full logs from service-cb4738f92915 around the exception timestamps.",
+            "Review dependency call traces between service-cb4738f92915 and service-8a3829c7b6f7.",
+            "Measure latency and error rates of service-8a3829c7b6f7 during the incident window."
+          ],
+          "hypothesis": "The observed TimeoutError exceptions in service-cb4738f92915 may have caused the 502 responses, potentially propagated from its dependency on service-8a3829c7b6f7."
+        },
+        "independent_human_scores": null
+      },
+      "before": {
+        "run_id": "d7b0998edab8-case-004-fixed-0-validation-attempt-1",
+        "source_completion_class": "partial",
+        "status": "completed",
+        "termination_reason": "fixed_pipeline",
+        "bundle_sha256": "5349e85f52ce62f0b91953fe8e6ff594cb350a5e7e90a6829502c18189de5c9e",
+        "acquired_observation_groups": 12,
+        "addressed_observation_groups": 12,
+        "omitted_acquired_groups": [],
+        "frozen_material_families": [
+          [
+            "service-8a3829c7b6f7",
+            "status",
+            "200"
+          ],
+          [
+            "service-cb4738f92915",
+            "exception",
+            "TimeoutError"
+          ],
+          [
+            "service-cb4738f92915",
+            "status",
+            "200"
+          ],
+          [
+            "service-cb4738f92915",
+            "status",
+            "502"
+          ]
+        ],
+        "missing_frozen_families_in_fact_snapshot": [],
+        "independent_factual_audit": {
+          "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+          "checked_facts": {
+            "exception": 2,
+            "recovery": 1,
+            "dependency": 1,
+            "request": 17,
+            "request_summary": 3,
+            "population": 2
+          },
+          "checked_total": 26,
+          "errors": [],
+          "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+        },
+        "construction": {
+          "facts_omitted": 0,
+          "facts_rendered": 37,
+          "genuine_model_completion": false,
+          "incomplete": true,
+          "mode": "deterministic_facts_with_checked_proposals",
+          "model_explanations_accepted": 3,
+          "rejected_sections": [
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Request complete, untruncated log extracts from the flight recorder for the period surrounding 1796496063.87\u20131796496063.95."
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Obtain system\u2011wide request volume statistics to compute true failure rates."
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Review the recovery timeline to confirm when normal service levels were restored."
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Detailed logs from the underlying Disposable SDK flight recorder covering the exact time window of the timeout."
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Network latency and error metrics for the call between service-cb4738f92915 and service-8a3829c7b6f7."
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Full traffic denominator to contextualize the observed failure fraction against overall request volume."
+            }
+          ],
+          "schema_version": "1.0"
+        },
+        "citation_identifiers": {
+          "distinct": 31,
+          "unresolved": [],
+          "wrong_acquired_fingerprints": [],
+          "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+        },
+        "verification": {
+          "version": "2.3",
+          "counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 5,
+            "NOT_CHECKABLE": 31,
+            "SUPPORTED": 56
+          },
+          "approval_blocked": true,
+          "human_review_required": true
+        },
+        "consumption": {
+          "accounting": {
+            "attempts": 4,
+            "charged_tokens": 29005,
+            "completion_tokens": 2369,
+            "failed_attempts": 1,
+            "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+            "financial_expenditure": 0,
+            "input_tokens": 11215,
+            "known_total_tokens": 13584,
+            "model_seconds": 6.236114025115967,
+            "quota": {
+              "daily_exhausted": false,
+              "observed_at": 1798643195.864981,
+              "probe_once": false,
+              "remaining_requests": 87,
+              "remaining_tokens": 3650,
+              "request_limit": 100,
+              "requests_reset_at": 1798654427.864981,
+              "retry_until": 0,
+              "token_limit": 8000,
+              "tokens_reset_at": 1798643228.489981
+            },
+            "rate_wait_seconds": 118.36816716194153,
+            "reasoning_details_available": 3,
+            "reasoning_tokens_reported": 696,
+            "successful_http_calls": 3,
+            "unacknowledged_outcomes": 0,
+            "unknown_outcomes": 0,
+            "unknown_usage_reserved_tokens": 15421
+          },
+          "execution_seconds": 126.52161439300107,
+          "tool_calls": 10,
+          "model_calls": 4
+        },
+        "native_model_candidate": {
+          "explanations": [
+            {
+              "fact_ids": [
+                "D4f7a6ba50098",
+                "Dc144047a9a9c",
+                "D7f480476b953"
+              ],
+              "text": "A TimeoutError was observed in service-cb4738f92915 (D4f7a6ba50098, Dc144047a9a9c) concurrent with a brief spike in 502 responses (D7f480476b953), suggesting a possible transient overload or downstream dependency latency."
+            },
+            {
+              "fact_ids": [
+                "D8e8ef2297a24"
+              ],
+              "text": "The dependency call from service-cb4738f92915 to service-8a3829c7b6f7 (D8e8ef2297a24) may have contributed to the timeout, but causality is not established in the current evidence."
+            },
+            {
+              "fact_ids": [
+                "D4f81644eb562"
+              ],
+              "text": "Recovery observations (D4f81644eb562) indicate that the service resumed normal operation shortly after the failure, though the exact incident end time remains unknown."
+            }
+          ],
+          "missing_evidence": [
+            "Detailed logs from the underlying Disposable SDK flight recorder covering the exact time window of the timeout.",
+            "Network latency and error metrics for the call between service-cb4738f92915 and service-8a3829c7b6f7.",
+            "Full traffic denominator to contextualize the observed failure fraction against overall request volume."
+          ],
+          "next_steps": [
+            "Request complete, untruncated log extracts from the flight recorder for the period surrounding 1796496063.87\u20131796496063.95.",
+            "Collect end\u2011to\u2011end tracing data for calls from service-cb4738f92915 to service-8a3829c7b6f7.",
+            "Obtain system\u2011wide request volume statistics to compute true failure rates.",
+            "Review the recovery timeline to confirm when normal service levels were restored."
+          ]
+        },
+        "independent_human_scores": null
+      },
+      "rejected_model_proposals": [
+        {
+          "reason": "invalid_or_unsupported_explanation",
+          "text": "The observed TimeoutError exceptions in service-cb4738f92915 may have caused the 502 responses, potentially propagated from its dependency on service-8a3829c7b6f7. [E16f037db7ba9] [E1e13e83e4560] [E23d0371bf6d1] [E2d85f4c92d39] [E369203499208] [E5556603f52ec] [E624875bc0667] [E8fde02c10dbd] [E93cc9715f02c] [Ec45c2dc9b24f] [Ef9da24aec16b]"
+        }
+      ],
+      "final_draft_contradictions": [],
+      "unverified_history_contradictions": [
+        {
+          "text": "handling calls from service-8a3829c7b6f7, leading to observed 502 responses",
+          "origin": "hypotheses[0].root_cause",
+          "status": "CONTRADICTED"
+        }
+      ],
+      "comparison_limit": "Same frozen incident and strategy; one run each is not a statistical reliability or semantic-accuracy estimate.",
+      "human_scores": null
+    },
+    {
+      "case": "case-009",
+      "mode": "report_only",
+      "source": ".runtime/phase8e-acceptance-20261230/0ddd2fc23d0f-case-009-report-only-1.json",
+      "source_sha256": "fa96f0aae3146d09d477f7ac1a5287806ffc3053dac4fd7e8e613400cc206fdd",
+      "baseline": ".runtime/phase8d-live-20261230/39895bf345ab-case-009-agentic-0-validation-attempt-1.json",
+      "baseline_sha256": "8e7d83516b570d0ae646e2444c9982a934d5693a823a3dab37c64da014ed4999",
+      "identical_bundle": true,
+      "identical_facts": true,
+      "classification": "partial",
+      "report_status": {
+        "assembly": {
+          "facts_omitted": 0,
+          "facts_rendered": 8,
+          "status": "assembled"
+        },
+        "evidence_collection": {
+          "conflicting_evidence": false,
+          "scope": "configured acquired sources only; never complete traffic",
+          "source_gaps": [
+            "agent:Q89624fd191fc",
+            "agent:Qb43646090596",
+            "agent:Qb43feb2d7102",
+            "agent:Qb7853e2ab4e3",
+            "agent:Qc1edfb543f10",
+            "logs:service-cb4738f92915",
+            "topology"
+          ],
+          "status": "incomplete"
+        },
+        "human_approval": {
+          "required": true,
+          "status": "blocked"
+        },
+        "investigation": {
+          "complete": false,
+          "outcome": "partial",
+          "scope": "existing investigation protocol; not proof of initiating cause",
+          "termination_reason": null
+        },
+        "model_contribution": {
+          "accepted_follow_up": 3,
+          "accepted_hypotheses": 0,
+          "failure_code": null,
+          "rejected": 1,
+          "status": "partially_validated"
+        },
+        "schema_version": "1.0",
+        "verification": {
+          "counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 5,
+            "NOT_CHECKABLE": 30,
+            "SUPPORTED": 15
+          },
+          "status": "blocked",
+          "version": "2.3"
+        }
+      },
+      "after": {
+        "run_id": "0ddd2fc23d0f-case-009-report-only-1",
+        "source_completion_class": "partial",
+        "status": "report_delivered",
+        "termination_reason": "report_only_no_new_investigation",
+        "bundle_sha256": "883edd31223f5d3eb9322754cb8fbb7f38d24ce575493dc15936ef19e3a8c994",
+        "acquired_observation_groups": 1,
+        "addressed_observation_groups": 1,
+        "omitted_acquired_groups": [],
+        "frozen_material_families": [
+          [
+            "service-cb4738f92915",
+            "status",
+            "200"
+          ]
+        ],
+        "missing_frozen_families_in_fact_snapshot": [],
+        "independent_factual_audit": {
+          "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+          "checked_facts": {
+            "population": 1,
+            "request": 2,
+            "request_summary": 1
+          },
+          "checked_total": 4,
+          "errors": [],
+          "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+        },
+        "construction": {
+          "assembly_complete": true,
+          "facts_omitted": 0,
+          "facts_rendered": 8,
+          "genuine_model_completion": false,
+          "incomplete": true,
+          "mode": "deterministic_facts_with_checked_proposals",
+          "model_contribution_status": "partially_validated",
+          "model_explanations_accepted": 0,
+          "model_follow_up_accepted": 3,
+          "model_response_received": true,
+          "rejected_sections": [
+            {
+              "reason": "invalid_or_unsupported_explanation",
+              "text": "Potential intermittent logging loss caused by recorder truncation affecting observed request coverage. [E4ed8be657b0c] [E97e787a8c510] [Eaf56d93058d0] [Eeebd0e183d58]"
+            }
+          ],
+          "schema_version": "1.0"
+        },
+        "citation_identifiers": {
+          "distinct": 6,
+          "unresolved": [],
+          "wrong_acquired_fingerprints": [],
+          "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+        },
+        "verification": {
+          "version": "2.3",
+          "counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 5,
+            "NOT_CHECKABLE": 30,
+            "SUPPORTED": 15
+          },
+          "approval_blocked": true,
+          "human_review_required": true
+        },
+        "consumption": {
+          "accounting": {
+            "attempts": 1,
+            "charged_tokens": 1360,
+            "completion_tokens": 241,
+            "failed_attempts": 0,
+            "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+            "financial_expenditure": 0,
+            "input_tokens": 1119,
+            "known_total_tokens": 1360,
+            "model_seconds": 1.4052071571350098,
+            "quota": {
+              "daily_exhausted": false,
+              "observed_at": 1798658656.6287048,
+              "probe_once": false,
+              "remaining_requests": 92,
+              "remaining_tokens": 6512,
+              "request_limit": 100,
+              "requests_reset_at": 1798665568.6287048,
+              "retry_until": 0,
+              "token_limit": 8000,
+              "tokens_reset_at": 1798658667.7887049
+            },
+            "rate_wait_seconds": 0,
+            "reasoning_details_available": 1,
+            "reasoning_tokens_reported": 134,
+            "successful_http_calls": 1,
+            "unacknowledged_outcomes": 0,
+            "unknown_outcomes": 0,
+            "unknown_usage_reserved_tokens": 0
+          },
+          "execution_seconds": 2.238724162001745,
+          "tool_calls": 0,
+          "model_calls": 1
+        },
+        "native_model_candidate": {
+          "fact_ids": [
+            "D1e635eb56d32",
+            "D3b217ac01feb",
+            "D75aad197c074"
+          ],
+          "follow_up": [
+            "Collect full recorder logs for the investigation window.",
+            "Review aggregation pipeline for truncation events.",
+            "Measure discrepancy between observed and expected request counts."
+          ],
+          "hypothesis": "Potential intermittent logging loss caused by recorder truncation affecting observed request coverage."
+        },
+        "independent_human_scores": null
+      },
+      "before": {
+        "run_id": "39895bf345ab-case-009-agentic-0-validation-attempt-1",
+        "source_completion_class": "partial",
+        "status": "incomplete",
+        "termination_reason": "fabricated_reference",
+        "bundle_sha256": "883edd31223f5d3eb9322754cb8fbb7f38d24ce575493dc15936ef19e3a8c994",
+        "acquired_observation_groups": 1,
+        "addressed_observation_groups": 1,
+        "omitted_acquired_groups": [],
+        "frozen_material_families": [
+          [
+            "service-cb4738f92915",
+            "status",
+            "200"
+          ]
+        ],
+        "missing_frozen_families_in_fact_snapshot": [],
+        "independent_factual_audit": {
+          "method": "Independent field comparisons and arithmetic over immutable frozen JSON; does not use verifier entailment results.",
+          "checked_facts": {
+            "population": 1,
+            "request": 2,
+            "request_summary": 1
+          },
+          "checked_total": 4,
+          "errors": [],
+          "coverage_rows_separately_scoped": "Provider-derived coverage metadata is fingerprint-checked but not treated as independent outage or loss evidence."
+        },
+        "construction": {
+          "facts_omitted": 0,
+          "facts_rendered": 8,
+          "genuine_model_completion": false,
+          "incomplete": true,
+          "mode": "deterministic_facts_with_checked_proposals",
+          "model_explanations_accepted": 2,
+          "rejected_sections": [
+            {
+              "reason": "invalid_or_unsupported_explanation",
+              "text": "A transient loss of the service's flight\u2011recorder data (evidence D6f1ea1411201) may have prevented detection of a brief internal error, leading to an unobserved outage. [Eab4fc8f9dee0]"
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Query the original Disposable SDK recorder for missing entries."
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Request the full source status snapshot referenced by evidence D1e635eb56d32."
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Gather customer\u2011reported error reports from the incident timeframe."
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Retrieve full, untruncated flight\u2011recorder logs for the incident window."
+            },
+            {
+              "reason": "non_proposal_in_action_field",
+              "text": "Obtain complete application error logs for service\u2011cb4738f92915."
+            }
+          ],
+          "schema_version": "1.0"
+        },
+        "citation_identifiers": {
+          "distinct": 6,
+          "unresolved": [],
+          "wrong_acquired_fingerprints": [],
+          "limitation": "Identifier validity is separate from proposition entailment. Provider-derived metadata is distinguishable from frozen source rows."
+        },
+        "verification": {
+          "version": "2.3",
+          "counts": {
+            "CONTRADICTED": 0,
+            "INSUFFICIENT_EVIDENCE": 4,
+            "NOT_CHECKABLE": 21,
+            "SUPPORTED": 15
+          },
+          "approval_blocked": true,
+          "human_review_required": true
+        },
+        "consumption": {
+          "accounting": {
+            "attempts": 2,
+            "charged_tokens": 4367,
+            "completion_tokens": 737,
+            "failed_attempts": 0,
+            "financial_basis": "operator-confirmed Free plan; no payment information or paid billing; not an invoice audit",
+            "financial_expenditure": 0,
+            "input_tokens": 3630,
+            "known_total_tokens": 4367,
+            "model_seconds": 5.2701263427734375,
+            "quota": {
+              "daily_exhausted": false,
+              "observed_at": 1798654610.8887515,
+              "probe_once": false,
+              "remaining_requests": 95,
+              "remaining_tokens": 3974,
+              "request_limit": 100,
+              "requests_reset_at": 1798658930.8887515,
+              "retry_until": 0,
+              "token_limit": 8000,
+              "tokens_reset_at": 1798654641.0837514
+            },
+            "rate_wait_seconds": 0,
+            "reasoning_details_available": 2,
+            "reasoning_tokens_reported": 140,
+            "successful_http_calls": 2,
+            "unacknowledged_outcomes": 0,
+            "unknown_outcomes": 0,
+            "unknown_usage_reserved_tokens": 0
+          },
+          "execution_seconds": 6.522615373003646,
+          "tool_calls": 5,
+          "model_calls": 2
+        },
+        "native_model_candidate": {
+          "explanations": [
+            {
+              "fact_ids": [
+                "D6f1ea1411201"
+              ],
+              "text": "A transient loss of the service's flight\u2011recorder data (evidence D6f1ea1411201) may have prevented detection of a brief internal error, leading to an unobserved outage."
+            },
+            {
+              "fact_ids": [
+                "D29b054535ecd"
+              ],
+              "text": "Insufficient log coverage for service\u2011cb4738f92915 (evidence D29b054535ecd) could mean that an internal exception occurred but was not captured in the retained logs."
+            },
+            {
+              "fact_ids": [
+                "Df16a4f59ee47"
+              ],
+              "text": "The observed request summary shows only two successful requests (evidence Df16a4f59ee47) within the investigation window, suggesting that traffic was minimal and any failure may have gone unnoticed."
+            }
+          ],
+          "missing_evidence": [
+            "Retrieve full, untruncated flight\u2011recorder logs for the incident window.",
+            "Obtain complete application error logs for service\u2011cb4738f92915.",
+            "Collect network trace data covering the start and end timestamps."
+          ],
+          "next_steps": [
+            "Query the original Disposable SDK recorder for missing entries.",
+            "Request the full source status snapshot referenced by evidence D1e635eb56d32.",
+            "Gather customer\u2011reported error reports from the incident timeframe."
+          ]
+        },
+        "independent_human_scores": null
+      },
+      "rejected_model_proposals": [
+        {
+          "reason": "invalid_or_unsupported_explanation",
+          "text": "Potential intermittent logging loss caused by recorder truncation affecting observed request coverage. [E4ed8be657b0c] [E97e787a8c510] [Eaf56d93058d0] [Eeebd0e183d58]"
+        }
+      ],
+      "final_draft_contradictions": [],
+      "unverified_history_contradictions": [],
+      "comparison_limit": "Report-only B09 reuses prior acquired evidence and is not an end-to-end cost/completion comparison.",
+      "human_scores": null
+    }
+  ],
+  "original_b09_outcome": {
+    "state": "unknown",
+    "reserved": 11765,
+    "status": null,
+    "usage": null,
+    "parent_ledger_unacknowledged": true,
+    "copy_acknowledged_after_manual_review": true,
+    "remote_outcome_resolved": false,
+    "replayed": false,
+    "review": ".runtime/phase8e-acceptance-20261230/prior-b09-review.json"
+  },
+  "b10": {
+    "original_used": 4,
+    "original_remaining": 2,
+    "new_requests": 0
+  },
+  "parent_ledger_sha256": "13b99ea8aa8e00a0018c09033c583b5f218a2bff1f71a995ae7aeef581555056",
+  "historical_attempt_rows_and_runs_identical": true,
+  "historical_classifications_changed": false,
+  "regression": {
+    "baseline": {
+      "python": "3.11.15",
+      "discovered": 658,
+      "executed": 658,
+      "passed": 658,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failures": 0,
+      "unexpected_successes": 0,
+      "duration_seconds": 36.936266,
+      "groups": {
+        "eval": 627,
+        "lifecycle": 31
+      },
+      "failed_test_ids": [],
+      "guard_blocked_attempts": [],
+      "guarded_python_workers": 27,
+      "local_ipv6_capability_probes": 1,
+      "real_provider_requests": 0,
+      "real_docker_commands": 0
+    },
+    "suite_repeated": false,
+    "critical_source_fixes": [],
+    "reason": "All tested source files still match the 658-test checkpoint; only acceptance artifacts added."
+  },
+  "remaining_issues": [
+    "B07 agentic planning fabricated a reference and native causal proposal was quarantined.",
+    "B04 correlation needed one bounded schema correction; wrong-direction hypothesis history remains rejected/unverified.",
+    "B09 logging-loss mechanism was not established and was quarantined.",
+    "Provider-side outcome of historical B09 attempt 241 remains unknown; reservation and original ledger state preserved.",
+    "Independent semantic ratings remain blank; no general false-support rate established."
+  ],
+  "recommendation": {
+    "status": "conditionally_ready_for_phase9_preparation_after_human_acceptance",
+    "known_critical_implementation_defects": [],
+    "human_semantic_acceptance": "pending",
+    "condition": "A human reviewer must check the supplied evidence, causal separation and usefulness, and the operator must approve proceeding. No Phase 9 work starts automatically. Unsupported material assertions presented as established facts remain blockers.",
+    "root_cause_perfection_required": false,
+    "all_genuine_completions_required": false
+  },
+  "review": {
+    "worksheet": "docs/phase8e-acceptance-review.md",
+    "ratings": "docs/phase8e-acceptance-ratings.csv",
+    "packet": ".runtime/phase8e-acceptance-20261230/human-review.zip",
+    "separate_answer_key": ".runtime/phase8e-acceptance-20261230/human-review-answer-key.json",
+    "independent_human_ratings_entered": 0
+  }
+}

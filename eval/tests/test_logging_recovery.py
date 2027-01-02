@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import threading
 import unittest
 from contextlib import closing
 from pathlib import Path
@@ -80,6 +81,35 @@ assert logger.flush(10)
             self.assertEqual(conn.execute("SELECT service, COUNT(*) FROM logs GROUP BY service").fetchall(),
                              [("cart-svc", 40), ("checkout-svc", 40), ("frontend-svc", 40)])
 
+    def test_transient_initialization_lock_retries_before_insert(self):
+        # Direct writer test uses only disposable state; the three-process test
+        # below continues to check the real worker/stderr path without relaxation.
+        sys.path.insert(0,str(ROOT/'demo-services'))
+        from shared import logger
+        entered=threading.Event();release=threading.Event();ready=threading.Event();failures=[]
+        def holder():
+            try:
+                with closing(sqlite3.connect(self.db)) as db:
+                    db.execute('BEGIN IMMEDIATE');ready.set();release.wait(2);db.rollback()
+            except BaseException as error:failures.append(error);ready.set()
+        worker=threading.Thread(target=holder);worker.start();self.assertTrue(ready.wait(1))
+        real=sqlite3.connect;begins=[]
+        class Probe(sqlite3.Connection):
+            def execute(self,sql,*args,**kwargs):
+                if sql=='BEGIN IMMEDIATE':begins.append(sql)
+                try:return super().execute(sql,*args,**kwargs)
+                except sqlite3.OperationalError:
+                    if sql=='BEGIN IMMEDIATE':entered.set();release.set();worker.join(2)
+                    raise
+        def connect(*args,**kwargs):return real(*args,**dict(kwargs,factory=Probe))
+        record=dict(timestamp=time.time(),service='cart-svc',level='INFO',message='one',trace_id='one',extra=None)
+        try:
+            with patch.object(logger,'DB_PATH',self.db),patch.object(logger.sqlite3,'connect',side_effect=connect):
+                logger._write_record(record)
+        finally:release.set();worker.join(2)
+        self.assertFalse(failures);self.assertTrue(entered.is_set());self.assertGreaterEqual(len(begins),2)
+        with closing(real(self.db)) as db:self.assertEqual(db.execute('SELECT COUNT(*) FROM logs').fetchone(),(1,))
+
     def test_threaded_logging_preserves_records(self):
         self.run_python("""
 from concurrent.futures import ThreadPoolExecutor
@@ -89,6 +119,58 @@ with ThreadPoolExecutor(max_workers=8) as pool:
 assert logger.flush(5)
 """)
         self.assertEqual(len(self.query()["logs"]), 160)
+
+    def test_transient_busy_commit_keeps_transaction_and_does_not_reinsert(self):
+        self.seed()
+        sys.path.insert(0, str(ROOT / 'demo-services'))
+        from shared import logger
+        real = sqlite3.connect
+        reader = real(self.db)
+        reader.execute('BEGIN')
+        reader.execute('SELECT * FROM logs').fetchall()
+        inserts = []; commits = []; busy = []
+        class Probe(sqlite3.Connection):
+            def execute(self, sql, *args, **kwargs):
+                if sql.startswith('INSERT INTO logs'): inserts.append(sql)
+                return super().execute(sql, *args, **kwargs)
+            def commit(self):
+                commits.append(self.in_transaction)
+                try: return super().commit()
+                except sqlite3.OperationalError as error:
+                    busy.append((error.sqlite_errorcode, self.in_transaction))
+                    reader.rollback()
+                    raise
+        def connect(*args, **kwargs):
+            return real(*args, **dict(kwargs, factory=Probe))
+        record = dict(timestamp=time.time(), service='cart-svc', level='INFO',
+                      message='commit once', trace_id='one', extra=None)
+        try:
+            with patch.object(logger, 'DB_PATH', self.db), patch.object(logger.sqlite3, 'connect', side_effect=connect):
+                logger._write_record(record)
+        finally: reader.close()
+        self.assertEqual(busy, [(sqlite3.SQLITE_BUSY, True)])
+        self.assertEqual(commits, [True, True]); self.assertEqual(len(inserts), 1)
+        with closing(real(self.db)) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM logs WHERE message='commit once'").fetchone(), (1,))
+
+    def test_lock_retry_uses_bounded_deadline_without_lockstep_backoff(self):
+        sys.path.insert(0, str(ROOT / 'demo-services'))
+        from shared import logger
+        now = [0.0]; attempts = []
+        error = sqlite3.OperationalError('database is locked')
+        error.sqlite_errorcode = sqlite3.SQLITE_BUSY
+        def busy():
+            attempts.append(now[0]); raise error
+        def advance(seconds): now[0] += seconds
+        with patch.object(logger.time, 'monotonic', side_effect=lambda: now[0]), \
+                patch.object(logger.time, 'sleep', side_effect=advance), \
+                patch.object(logger.random, 'uniform', return_value=.75) as jitter:
+            with self.assertRaises(sqlite3.OperationalError):
+                logger._acquire_or_commit(busy, logger.LOCK_DEADLINE_SECONDS)
+        self.assertAlmostEqual(now[0], logger.LOCK_DEADLINE_SECONDS)
+        self.assertGreater(len(attempts), 9)
+        self.assertLessEqual(len(attempts), logger.MAX_LOCK_ATTEMPTS)
+        jitter.assert_called_with(.5, 1)
 
     def test_lock_wait_is_short_and_recovers(self):
         self.seed()

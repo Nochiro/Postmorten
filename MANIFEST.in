@@ -1,0 +1,15 @@
+# Source distribution intentionally excludes the internal demo and historical evidence.
+exclude *
+include pyproject.toml README.md LICENSE THIRD_PARTY_NOTICES.md CHANGELOG.md SECURITY.md CONTRIBUTING.md MANIFEST.in
+recursive-include src/postmortem_copilot *.py
+recursive-include src/postmortem_copilot.egg-info *.txt PKG-INFO
+recursive-include docs/sdk *.md
+recursive-include examples/standalone *.py *.md
+recursive-exclude * __pycache__ *.pyc
+prune backend
+prune frontend
+prune demo
+prune infra
+prune eval
+prune .runtime
+prune tests

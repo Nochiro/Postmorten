@@ -1,0 +1,991 @@
+{
+  "schema_version": "1.0",
+  "date": "2027-01-02",
+  "candidate_commit": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+  "branch": "dev/phase10",
+  "baseline_ci": {
+    "run_id": 53264417137,
+    "run_number": 5,
+    "url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137",
+    "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+    "conclusion": "success",
+    "jobs": {
+      "total_count": 14,
+      "jobs": [
+        {
+          "id": 164950520607,
+          "name": "distributions",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950520607"
+        },
+        {
+          "id": 164950520789,
+          "name": "guarded-regression (3.12)",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950520789"
+        },
+        {
+          "id": 164950520883,
+          "name": "guarded-regression (3.14)",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950520883"
+        },
+        {
+          "id": 164950520916,
+          "name": "guarded-regression (3.11)",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950520916"
+        },
+        {
+          "id": 164950520955,
+          "name": "guarded-regression (3.13)",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950520955"
+        },
+        {
+          "id": 164950628865,
+          "name": "dependency-audit",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950628865"
+        },
+        {
+          "id": 164950629014,
+          "name": "installed-applications (ubuntu-latest, 3.11)",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950629014"
+        },
+        {
+          "id": 164950629037,
+          "name": "installed-applications (ubuntu-latest, 3.12)",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950629037"
+        },
+        {
+          "id": 164950629043,
+          "name": "installed-applications (windows-latest, 3.11)",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950629043"
+        },
+        {
+          "id": 164950629044,
+          "name": "installed-applications (windows-latest, 3.14)",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950629044"
+        },
+        {
+          "id": 164950629058,
+          "name": "installed-applications (ubuntu-latest, 3.13)",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950629058"
+        },
+        {
+          "id": 164950629072,
+          "name": "installed-applications (ubuntu-latest, 3.14)",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950629072"
+        },
+        {
+          "id": 164950629076,
+          "name": "installed-applications (windows-latest, 3.12)",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950629076"
+        },
+        {
+          "id": 164950629132,
+          "name": "installed-applications (windows-latest, 3.13)",
+          "head_sha": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/Nochiro/Postmorten/actions/runs/53264417137/job/164950629132"
+        }
+      ]
+    }
+  },
+  "package": {
+    "name": "postmortem-copilot",
+    "version": "0.9.0b1",
+    "requires_python": ">=3.11",
+    "license_expression": "MIT",
+    "copyright_holder": "Parth Ramesh Mokashi",
+    "requires_dist": [
+      "pydantic<3,>=2.13.4",
+      "Flask<4,>=3.1.3; extra == \"flask\"",
+      "fastapi<1,>=0.141.1; extra == \"fastapi\"",
+      "httpx<1,>=0.28.1; extra == \"fastapi\"",
+      "httpx<1,>=0.28.1; extra == \"evidence\"",
+      "langgraph<2,>=1.2.11; extra == \"engine\"",
+      "mcp<2,>=1.28; extra == \"mcp\"",
+      "langchain-mcp-adapters==0.3.2; extra == \"mcp\"",
+      "langchain-groq==1.1.3; extra == \"groq\"",
+      "fastapi<1,>=0.141.1; extra == \"http\"",
+      "uvicorn<1,>=0.52.1; extra == \"http\""
+    ],
+    "entry_point": "postmortem=postmortem_copilot.cli:main",
+    "default_strategy": "fixed",
+    "name_checks": {
+      "pypi_json": {
+        "http_status": 404,
+        "project_exists": false
+      },
+      "pypi_simple": {
+        "http_status": 404,
+        "project_exists": false
+      },
+      "testpypi_json": {
+        "http_status": 404,
+        "project_exists": false
+      }
+    },
+    "name_guaranteed_or_reserved": false,
+    "pyproject_unchanged": true,
+    "readme_long_description_updated": true
+  },
+  "integration": {
+    "base": "84e5db66cfaf7bfd74f9c313d64dc48525d8389e",
+    "merge_parent": "0df0b15dc867e9b805c217d7e0c3cb324a8b345b",
+    "merge_base": "68f023c978f7b2d58f031c4f93d76c363d8de614",
+    "existing_phase2a_pr_already_in_main": true,
+    "development_commits_preserved": [
+      "ee41cd3bc37f7892f5135debe5ebc1208f7fe25d Introduce installable Python package and reusable investigation engine",
+      "66a0db98d290db0cc68204dfbfc8d46eafa5dbfb Add Python instrumentation and durable priority-aware incident flight recorder",
+      "aad2ae84bfbc8ce9429040a833fbee42e88285b0 Improve flight recorder throughput with adaptive aggregation and priority eviction",
+      "3a44da636cbffb7a44d990db620b089e76e1dd43 Implement standalone automatic incident detection and durable investigation lifecycle",
+      "18fd9f2a2b990f53809ae6a9652cd2c13d5c7952 Implement bounded verification-driven agentic incident investigation",
+      "017ac886bb6abda74ccd40138540e9af1916617d Implement advanced deterministic claim verification with atomic claims and evidence coverage",
+      "88a97a1a570474d8a874bd7cd02427abb1b1d193 Implement portable incident evidence bundles and reproducible investigation replay",
+      "d99b19a6f280572f6d2d58c6bbd1c7f06fb4adb5 Add real-model incident benchmarking and comparative evaluation infrastructure",
+      "792b0c3078591fab01ab262c4418fccb07d7535f Improve agentic investigation reliability and add resumable live validation",
+      "077134164448ff277cb2f7670ef3f7ccea4a39c4 Improve verification correctness, diagnostic coverage and investigation context efficiency",
+      "0dd53f793fae154637c8d1964a2bcc5b6e446660 Preserve Phase 8C live validation corrections and results",
+      "d24d86cda52f72e19a83b9c0f3886a9f66ca69fa Introduce deterministic incident facts and evidence-grounded diagnostic validation",
+      "a36d27abf6dee56b523f0de13cf5a2c3c516cb64 Implement reliable evidence-backed report assembly and explicit completion states",
+      "cdba23d2e89c67103ce3bb98e4cc2ceed64a7349 Record Phase 8E acceptance validation and review evidence",
+      "ab711714757a8fead0a0c7ae030705803d8d74ad Prepare installable SDK beta with documentation, CI and integration validation",
+      "32beded39a30806ef2b48d55d6ad5cf92977c516 Fix cross-platform offline acceptance and incident-store contention",
+      "3f17acb22dc5e4df05add0865b80cbda8c26e13d Resolve recorder lifecycle and concurrent SQLite reliability failures",
+      "4bb7bda24671993aeae393f8278671ec04851140 Fix stale capture timing and retain safe operational diagnostics",
+      "0df0b15dc867e9b805c217d7e0c3cb324a8b345b Harden per-store concurrency and capture snapshot reliability"
+    ],
+    "expected_new_commits_count": 19,
+    "initial_merged_tree_matches_candidate": true,
+    "conflicts": 0,
+    "additional_preparation_files": [
+      "README.md",
+      "CHANGELOG.md",
+      "docs/release/publish.yml.example",
+      "docs/sdk/beta-demo.md",
+      "docs/phase10-human-review.md",
+      "docs/phase10.md",
+      "docs/phase10-results.json"
+    ],
+    "rewritten_commits": false,
+    "push_performed": false,
+    "pr_submitted": false,
+    "main_modified": false,
+    "proposed_changed_paths_from_main": [
+      ".github/workflows/ci.yml",
+      ".gitignore",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "MANIFEST.in",
+      "README.md",
+      "SECURITY.md",
+      "THIRD_PARTY_NOTICES.md",
+      "backend/app/_package.py",
+      "backend/app/agent/claim_verifier.py",
+      "backend/app/agent/evidence.py",
+      "backend/app/agent/graph.py",
+      "backend/app/agent/nodes.py",
+      "backend/app/agent/prompts.py",
+      "backend/app/agent/provider_limits.py",
+      "backend/app/agent/state.py",
+      "backend/app/automation/models.py",
+      "backend/app/automation/service.py",
+      "backend/app/demo.py",
+      "backend/app/investigation.py",
+      "backend/app/mcp_server/server.py",
+      "backend/app/mcp_server/tools_logs.py",
+      "backend/app/mcp_server/tools_metrics.py",
+      "backend/app/mcp_server/tools_runtime.py",
+      "demo-services/shared/logger.py",
+      "docs/agent.md",
+      "docs/automatic.md",
+      "docs/benchmark.md",
+      "docs/bundles.md",
+      "docs/package.md",
+      "docs/phase10-human-review.md",
+      "docs/phase10-results.json",
+      "docs/phase10.md",
+      "docs/phase2b.md",
+      "docs/phase3.md",
+      "docs/phase3b.md",
+      "docs/phase4.md",
+      "docs/phase5.md",
+      "docs/phase6.md",
+      "docs/phase7.md",
+      "docs/phase8-results.json",
+      "docs/phase8.md",
+      "docs/phase8b-diagnostic-quality.md",
+      "docs/phase8b-live-validation-results.json",
+      "docs/phase8b-live-validation.md",
+      "docs/phase8b-results.json",
+      "docs/phase8b.md",
+      "docs/phase8c-context-results.json",
+      "docs/phase8c-context.md",
+      "docs/phase8c-live-validation-results.json",
+      "docs/phase8c-live-validation.md",
+      "docs/phase8c-results.json",
+      "docs/phase8c.md",
+      "docs/phase8d-human-review.csv",
+      "docs/phase8d-live-human-review.csv",
+      "docs/phase8d-live-validation-results.json",
+      "docs/phase8d-live-validation.md",
+      "docs/phase8d-results.json",
+      "docs/phase8d.md",
+      "docs/phase8e-acceptance-ratings.csv",
+      "docs/phase8e-acceptance-results.json",
+      "docs/phase8e-acceptance-review.md",
+      "docs/phase8e-acceptance.md",
+      "docs/phase8e-human-review.csv",
+      "docs/phase8e-results.json",
+      "docs/phase8e.md",
+      "docs/phase9-ci-2-results.json",
+      "docs/phase9-ci-2.md",
+      "docs/phase9-ci-3-results.json",
+      "docs/phase9-ci-3.md",
+      "docs/phase9-ci-results.json",
+      "docs/phase9-ci.md",
+      "docs/phase9-concurrency-results.json",
+      "docs/phase9-concurrency.md",
+      "docs/phase9-results.json",
+      "docs/phase9.md",
+      "docs/recorder.md",
+      "docs/release/publish.yml.example",
+      "docs/sdk/api.md",
+      "docs/sdk/architecture.md",
+      "docs/sdk/beta-demo.md",
+      "docs/sdk/cli.md",
+      "docs/sdk/limitations.md",
+      "docs/sdk/privacy.md",
+      "docs/sdk/providers.md",
+      "docs/sdk/quickstart.md",
+      "docs/verification.md",
+      "eval/agent_scenarios.py",
+      "eval/benchmark/__init__.py",
+      "eval/benchmark/__main__.py",
+      "eval/benchmark/budget.py",
+      "eval/benchmark/corpus.py",
+      "eval/benchmark/failures.py",
+      "eval/benchmark/model.py",
+      "eval/benchmark/rubric.json",
+      "eval/benchmark/runner.py",
+      "eval/benchmark/safety.py",
+      "eval/benchmark/scoring.py",
+      "eval/benchmark/service.py",
+      "eval/benchmark/validate_live.py",
+      "eval/benchmark_recorder.py",
+      "eval/benchmark_recorder_overload.py",
+      "eval/benchmark_recorder_throughput.py",
+      "eval/bundle_scenarios.py",
+      "eval/check_agent_distribution.py",
+      "eval/check_automatic_distribution.py",
+      "eval/check_benchmark_distribution.py",
+      "eval/check_bundle_distribution.py",
+      "eval/check_distribution.py",
+      "eval/check_recorder_distribution.py",
+      "eval/check_reliability_distribution.py",
+      "eval/check_verification_distribution.py",
+      "eval/context_budget.py",
+      "eval/fixtures/bundle_dataset/README.md",
+      "eval/fixtures/bundle_dataset/annotations.json",
+      "eval/fixtures/bundle_dataset/source.json",
+      "eval/fixtures/phase8d-admission/README.md",
+      "eval/fixtures/phase8d-admission/agentic-retained.json",
+      "eval/fixtures/phase8d-admission/case-004-fixed.json",
+      "eval/fixtures/phase8d-admission/case-007-fixed.json",
+      "eval/fixtures/verification_v2/README.md",
+      "eval/fixtures/verification_v2/corpus.json",
+      "eval/offline_guard.py",
+      "eval/phase8c.py",
+      "eval/phase8d.py",
+      "eval/phase8d_context.py",
+      "eval/phase8e.py",
+      "eval/profile_recorder.py",
+      "eval/test_offline.py",
+      "eval/tests/test_acceptance_diagnostics.py",
+      "eval/tests/test_advanced_verification.py",
+      "eval/tests/test_agentic.py",
+      "eval/tests/test_automatic_lifecycle.py",
+      "eval/tests/test_benchmark.py",
+      "eval/tests/test_bundles.py",
+      "eval/tests/test_citation_validation.py",
+      "eval/tests/test_claim_gate_workflow.py",
+      "eval/tests/test_claim_verifier.py",
+      "eval/tests/test_context_budget.py",
+      "eval/tests/test_investigation_reliability.py",
+      "eval/tests/test_live_reproductions.py",
+      "eval/tests/test_live_validation.py",
+      "eval/tests/test_logging_recovery.py",
+      "eval/tests/test_package_engine.py",
+      "eval/tests/test_phase8c.py",
+      "eval/tests/test_phase8d.py",
+      "eval/tests/test_phase8d_admission.py",
+      "eval/tests/test_phase8e.py",
+      "eval/tests/test_recorder.py",
+      "eval/tests/test_recorder_aggregation.py",
+      "eval/tests/test_recorder_overload.py",
+      "eval/tests/test_release_portability.py",
+      "eval/tests/test_release_reliability.py",
+      "eval/verification_corpus.py",
+      "examples/agentic_incident.py",
+      "examples/automatic_incident.py",
+      "examples/benchmark_automatic.py",
+      "examples/external_app/README.md",
+      "examples/external_app/config.json",
+      "examples/external_app/investigate.py",
+      "examples/external_app/request.json",
+      "examples/flight_recorder.py",
+      "examples/portable_incident.py",
+      "examples/standalone/README.md",
+      "examples/standalone/fastapi_app.py",
+      "examples/standalone/flask_app.py",
+      "examples/standalone/offline_network.py",
+      "examples/verified_incident.py",
+      "pyproject.toml",
+      "scripts/check_python_environment.py",
+      "scripts/release/inspect_dist.py",
+      "scripts/release/installed_acceptance.py",
+      "scripts/release/requirements-ci.txt",
+      "src/postmortem_copilot/__init__.py",
+      "src/postmortem_copilot/_locking.py",
+      "src/postmortem_copilot/_operation_error.py",
+      "src/postmortem_copilot/_pipeline/__init__.py",
+      "src/postmortem_copilot/_pipeline/claim_verifier.py",
+      "src/postmortem_copilot/_pipeline/evidence.py",
+      "src/postmortem_copilot/_pipeline/prompts.py",
+      "src/postmortem_copilot/_pipeline/provider_limits.py",
+      "src/postmortem_copilot/_pipeline/state.py",
+      "src/postmortem_copilot/_pipeline/steps.py",
+      "src/postmortem_copilot/_storage_lock.py",
+      "src/postmortem_copilot/_version.py",
+      "src/postmortem_copilot/agent.py",
+      "src/postmortem_copilot/agent_context.py",
+      "src/postmortem_copilot/agent_models.py",
+      "src/postmortem_copilot/agent_tools.py",
+      "src/postmortem_copilot/automatic.py",
+      "src/postmortem_copilot/automatic_models.py",
+      "src/postmortem_copilot/bundle_cli.py",
+      "src/postmortem_copilot/bundle_format.py",
+      "src/postmortem_copilot/bundle_provider.py",
+      "src/postmortem_copilot/bundles.py",
+      "src/postmortem_copilot/claims.py",
+      "src/postmortem_copilot/cli.py",
+      "src/postmortem_copilot/collection.py",
+      "src/postmortem_copilot/config.py",
+      "src/postmortem_copilot/datasets.py",
+      "src/postmortem_copilot/detectors.py",
+      "src/postmortem_copilot/diagnostics.py",
+      "src/postmortem_copilot/engine.py",
+      "src/postmortem_copilot/facts.py",
+      "src/postmortem_copilot/grounding.py",
+      "src/postmortem_copilot/http.py",
+      "src/postmortem_copilot/incident_store.py",
+      "src/postmortem_copilot/mcp.py",
+      "src/postmortem_copilot/mcp_server.py",
+      "src/postmortem_copilot/models.py",
+      "src/postmortem_copilot/privacy.py",
+      "src/postmortem_copilot/providers.py",
+      "src/postmortem_copilot/recorder.py",
+      "src/postmortem_copilot/recorder_provider.py",
+      "src/postmortem_copilot/reliability.py",
+      "src/postmortem_copilot/replay.py",
+      "src/postmortem_copilot/reporting.py",
+      "src/postmortem_copilot/request_summary.py",
+      "src/postmortem_copilot/sdk.py",
+      "src/postmortem_copilot/simulated_agent.py",
+      "src/postmortem_copilot/temporal_semantics.py",
+      "src/postmortem_copilot/validation.py",
+      "src/postmortem_copilot/verification.py",
+      "src/postmortem_copilot/verification_rules.py",
+      "src/postmortem_copilot/verification_v2.py"
+    ]
+  },
+  "artifacts": [
+    {
+      "file": "postmortem_copilot-0.9.0b1-py3-none-any.whl",
+      "bytes": 181977,
+      "sha256": "5e6e74f2420a5839d555dfa6b242a788e8584eae4d36976198bd199a3cf405df",
+      "members": 59,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    },
+    {
+      "file": "postmortem_copilot-0.9.0b1.tar.gz",
+      "bytes": 175728,
+      "sha256": "59b6db215e1de94f9d387a5806ce9eed1413b48cf3831cb31c208166998fcabb",
+      "members": 80,
+      "allowlist_passed": true,
+      "credential_path_scan_passed": true
+    }
+  ],
+  "candidate_checks": {
+    "sdk_modules_unchanged": 52,
+    "wheel_source_and_installed_modules_match": true,
+    "sdk_documents_match_sdist": true,
+    "human_packet_references": {
+      "R1": {
+        "cited_evidence": 37,
+        "catalog_entries": 38,
+        "all_report_references_resolve": true
+      },
+      "R2": {
+        "cited_evidence": 31,
+        "catalog_entries": 33,
+        "all_report_references_resolve": true
+      },
+      "R3": {
+        "cited_evidence": 6,
+        "catalog_entries": 8,
+        "all_report_references_resolve": true
+      },
+      "R4": {
+        "cited_evidence": 9,
+        "catalog_entries": 12,
+        "all_report_references_resolve": true
+      }
+    },
+    "pyproject_unchanged": true,
+    "ci_matrix_unchanged": true
+  },
+  "sdk_module_hashes": {
+    "postmortem_copilot/verification.py": "33e1fb3069e6b3fbde277d710068309fa9337992f59036e33ea1a3a72323b20e",
+    "postmortem_copilot/__init__.py": "21d3c783966348bcbef6eb66a81b4e947f88db21ff06cd0d1cfaa6b60c7e93b6",
+    "postmortem_copilot/bundle_provider.py": "055bf2a17b18352bf350af018e1fd93a027e2cb195f0acd1c44065a571f41bc9",
+    "postmortem_copilot/collection.py": "0dd1b9fdd867c24addc9738dab22766aa56acefc2309ccaea3bb01c3eb4632b4",
+    "postmortem_copilot/automatic.py": "612e689a38e8ab366e426e3eba27af72ad33730c5a180064d3bc748c07283839",
+    "postmortem_copilot/temporal_semantics.py": "a549bbabc8e87067ca317fe991abd90d7f4f54bba8420e61c7b902efcf107829",
+    "postmortem_copilot/config.py": "a40ef36994282ec2bc401cc5e734de98089e26d3d3998fb23db9304503f1991c",
+    "postmortem_copilot/datasets.py": "e420e64c57df858bb7c49d74b5159d44987c294e8603794930b2443cd771d1fa",
+    "postmortem_copilot/agent_context.py": "12ae259be45c636549a42d5d79f4b439e81723dd77c229a5ffaad99e21092733",
+    "postmortem_copilot/claims.py": "82ac2f69877a64d54d04d95ae064c7865913937f544a417e4ae0b69b05f8e523",
+    "postmortem_copilot/detectors.py": "e4ff5d9e183e68c990f6936320945fdaf26eb4d9b77e3b143e8f4f7fa0655438",
+    "postmortem_copilot/facts.py": "ea0292bf81e9360ee8806bcd7cee29e4e64f5660e26835ac8fbaf4308fc09bf3",
+    "postmortem_copilot/validation.py": "e62945a8664b12eba27136226c40525b486a06d4cb9b75d26986e741d3fb097f",
+    "postmortem_copilot/engine.py": "4c023a3dd00909490902fb892ee60315a1b307d059b0e296debf4ac881d844db",
+    "postmortem_copilot/verification_rules.py": "eeabee01f2de4dd515bb36a2bd0f70f634856d250d52e821e753e9b6964e9fc4",
+    "postmortem_copilot/diagnostics.py": "855af63ac3f1079ffdd945199814193f1a0fab60b02c00f0576f9c82a439097a",
+    "postmortem_copilot/recorder.py": "c1064ba35e9dfb572ccb16b3600f2c6963ef5ce754bc22644fce85a80faa420b",
+    "postmortem_copilot/agent_models.py": "ad75fb8f7f7a7a3a095f139425b3e67728fe06d0b0ac2b84cf8866fb4bb3f7f6",
+    "postmortem_copilot/_locking.py": "1dc821c7d48d18bd67526ca096afa52e48e315c617c34bf26e4b72121bf9f536",
+    "postmortem_copilot/grounding.py": "ee6f0a5ec99c5c180cafad65aa652ad86ac4ed3cac0ff15f32dee9490a56fa7d",
+    "postmortem_copilot/bundle_cli.py": "7d66152c89c8f275b082b4f86f6891a69acdcc540ee9630c3f3b8201a56a9ece",
+    "postmortem_copilot/sdk.py": "a2c4c75c3ce97e3e217ffe5570612383092e4fbbde47e1c923b7cc0cbb2f7ca9",
+    "postmortem_copilot/agent.py": "48e4cbd398858a64ffe65cce88a0f5a3daabc93b68563cfffb75a230d500e347",
+    "postmortem_copilot/simulated_agent.py": "fd00a44fb18950ecd9effe5d793f6cdade83c988cef6eb20529579a4954f5042",
+    "postmortem_copilot/request_summary.py": "4fe58c052e5ec5274d63d90709a7ba9538dfebe970ce58e75a34d4a4857400bd",
+    "postmortem_copilot/verification_v2.py": "3f570c1bdefabd2d9ad5eac5db2eab91fbf0a76b8fb4da072dd501af5cd325ff",
+    "postmortem_copilot/reliability.py": "fbdb5bad8a9efd1af488f565be9c41fafd04e51143acef2e8f68ede7d89b4a67",
+    "postmortem_copilot/automatic_models.py": "483f735a029fd0862a69793057aca77e358e1842d14f7db02059f47b75956781",
+    "postmortem_copilot/models.py": "b1b978308478cdd5d7653aa7df5d9ba2f2b2ed98a19e86c9cf70de8c125d0466",
+    "postmortem_copilot/providers.py": "5ae9f2f47874bae159bcebf2b681d687d97fb101505da956664ebe525ef3a474",
+    "postmortem_copilot/_operation_error.py": "78f69835ce6d95c80e76daefea7ae8b98320b2a83823fec9f925ad7e9fb7211e",
+    "postmortem_copilot/_storage_lock.py": "75d7b8e3d9175e8f00dfbc2aac3509b0928b0c8ca97ecf72977618024f0fa50b",
+    "postmortem_copilot/replay.py": "13363caa19fd14c61556ffc451d3972a2abd2471472c306212604902008371ae",
+    "postmortem_copilot/http.py": "9ebafe29bb70f5e2b6619f9c352cf063c88c3837fb9c97df66415111ef4efb91",
+    "postmortem_copilot/reporting.py": "da6ec0158671dbb15b5017f20aa3fc89ce0c9611c026ff4d049bffc0177b1464",
+    "postmortem_copilot/bundles.py": "3ed3a7433c93bcd8ea0c137207d6e35b02cc53eaf14d478f4dae1bae8eaf2686",
+    "postmortem_copilot/mcp.py": "08560868355883aa3568bf6510deaaff6ffb4e03315c0045223f7e97fee127d9",
+    "postmortem_copilot/mcp_server.py": "75a5f72e2bb31bbdb83aa737704b752f6a9b7ecf63d2595dcca237ce15162929",
+    "postmortem_copilot/incident_store.py": "299057eb80c3a5b7ba0759c977e01a28dd40be9dab86cf40d90d12f59ce84ff3",
+    "postmortem_copilot/privacy.py": "e22ea8448bd87e013140e7fcb717bad0267fdc8c44295191064761519277b410",
+    "postmortem_copilot/recorder_provider.py": "411e90c3203d6d3aa83d47bfe660d80e1cbab41e4f805e087873c00c16464a1a",
+    "postmortem_copilot/_version.py": "6722d49207118796545c63ba7dcf18f87d25c4d22d8c64e86156591e06556cd6",
+    "postmortem_copilot/cli.py": "4c4439e1e1b3b8d1ae414a23c9cdbe0ace26879d6a25a035ea89144a366e9937",
+    "postmortem_copilot/agent_tools.py": "1b2e2ef0cf630fd98917643cb3796b63d7d5aab25713a4081e7be1c759f7efc6",
+    "postmortem_copilot/bundle_format.py": "730b38382b6c3ee1b66272137b4110edb252b74b8504eb27ce73f7aba7aba3df",
+    "postmortem_copilot/_pipeline/__init__.py": "c792b054c34f350cd8a7b8ffd721c7d6ce6575eec466b06ea89d2bbda9e1de3c",
+    "postmortem_copilot/_pipeline/evidence.py": "6c89e0beddf3d6afa3ef6cd6c6b4aabc40a9002448965d2e6c3ef65be62f2eea",
+    "postmortem_copilot/_pipeline/prompts.py": "ead6cef06e76ac175639b12788bddbb4a809106d9727f42206adf060a160fba6",
+    "postmortem_copilot/_pipeline/steps.py": "e4a35034ce967cfe23523b10b27faef08c4820b0d089c178a5836a715a6e8c88",
+    "postmortem_copilot/_pipeline/claim_verifier.py": "bd665d69c931c10b50f660f3319b86e9721b431578e5ba79af430ac97392a725",
+    "postmortem_copilot/_pipeline/state.py": "7c1f92586b935e7b7b8306c22179833d4250518c21b3d3c046f48fa41a267ee6",
+    "postmortem_copilot/_pipeline/provider_limits.py": "d455d0081fcda93536f959eb3a94abdba6db11c822e47edcb5da784ce3e9d0da"
+  },
+  "installed_acceptance": {
+    "core": {
+      "status": "passed",
+      "real_provider_requests": 0,
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "version_command": "0.9.0b1",
+      "core_only": true,
+      "editable_install": false,
+      "repository_sdk_imports": false,
+      "copied_sdk_source": false
+    },
+    "apps": {
+      "status": "passed",
+      "real_provider_requests": 0,
+      "package": {
+        "version": "0.9.0b1",
+        "python": "3.11.15",
+        "platform": "linux",
+        "installed_under_venv": true,
+        "lazy_optional_imports": true
+      },
+      "version_command": "0.9.0b1",
+      "offline_network": {
+        "blocked_events": 8,
+        "private_socketpair": true,
+        "asyncio_ready": true,
+        "actual_external_connections": 0
+      },
+      "flask": {
+        "id": "sdk-28bc0bfa52f74be2b8aa978db0affbf8",
+        "simulated": true,
+        "automatic": true,
+        "persisted_report": true,
+        "restart_match": true,
+        "shutdown": true,
+        "human_review_required": true,
+        "management_busy_reads": 0,
+        "report_assembly": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 35,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "alerts",
+              "runtime:standalone-api"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "partially_validated",
+            "failure_code": null,
+            "accepted_hypotheses": 0,
+            "accepted_follow_up": 1,
+            "rejected": 2
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": null,
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 45,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 5,
+              "NOT_CHECKABLE": 30
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "investigation": "partial",
+        "installed_cli_inspected": true,
+        "bundle_integrity_validated": true,
+        "bundle_verification_executed": true,
+        "citations_resolve": true,
+        "rendered_facts_not_omitted": true,
+        "recorded_requests": 21,
+        "recorded_failure": true,
+        "recorded_latency": true,
+        "recorded_exception": true
+      },
+      "fastapi": {
+        "id": "sdk-8fb46c6aabfb40e5aaf12350783e8a41",
+        "simulated": true,
+        "automatic": true,
+        "persisted_report": true,
+        "restart_match": true,
+        "shutdown": true,
+        "human_review_required": true,
+        "management_busy_reads": 0,
+        "report_assembly": {
+          "schema_version": "1.0",
+          "assembly": {
+            "status": "assembled",
+            "facts_rendered": 35,
+            "facts_omitted": 0
+          },
+          "evidence_collection": {
+            "status": "incomplete",
+            "scope": "configured acquired sources only; never complete traffic",
+            "source_gaps": [
+              "alerts",
+              "runtime:standalone-api"
+            ],
+            "conflicting_evidence": false
+          },
+          "model_contribution": {
+            "status": "partially_validated",
+            "failure_code": null,
+            "accepted_hypotheses": 0,
+            "accepted_follow_up": 1,
+            "rejected": 2
+          },
+          "investigation": {
+            "outcome": "partial",
+            "complete": false,
+            "termination_reason": null,
+            "scope": "existing investigation protocol; not proof of initiating cause"
+          },
+          "verification": {
+            "status": "blocked",
+            "version": "2.3",
+            "counts": {
+              "SUPPORTED": 45,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 5,
+              "NOT_CHECKABLE": 30
+            }
+          },
+          "human_approval": {
+            "status": "blocked",
+            "required": true
+          }
+        },
+        "investigation": "partial",
+        "installed_cli_inspected": true,
+        "bundle_integrity_validated": true,
+        "bundle_verification_executed": true,
+        "citations_resolve": true,
+        "rendered_facts_not_omitted": true,
+        "recorded_requests": 21,
+        "recorded_failure": true,
+        "recorded_latency": true,
+        "recorded_exception": true
+      },
+      "editable_install": false,
+      "repository_sdk_imports": false,
+      "copied_sdk_source": false
+    }
+  },
+  "publication_template": {
+    "file": "docs/release/publish.yml.example",
+    "active": false,
+    "official_action": {
+      "sha": "7245906fb61fa33a13554f9d5fb856fe61758086",
+      "html_url": "https://github.com/pypa/gh-action-pypi-publish/commit/7245906fb61fa33a13554f9d5fb856fe61758086"
+    },
+    "checks": {
+      "checks": [
+        {
+          "check": "inactive_location",
+          "status": "passed"
+        },
+        {
+          "check": "manual_dispatch_only",
+          "status": "passed"
+        },
+        {
+          "check": "main_and_explicit_repository_gate",
+          "status": "passed"
+        },
+        {
+          "check": "protected_target_environment",
+          "status": "passed"
+        },
+        {
+          "check": "oidc_only_in_publish",
+          "status": "passed"
+        },
+        {
+          "check": "all_actions_pinned",
+          "status": "passed"
+        },
+        {
+          "check": "valid_main_fixture",
+          "status": "passed"
+        },
+        {
+          "check": "wrong_confirmation",
+          "status": "passed"
+        },
+        {
+          "check": "wrong_requested_commit",
+          "status": "passed"
+        },
+        {
+          "check": "wrong_run_commit",
+          "status": "passed"
+        },
+        {
+          "check": "wrong_run_branch",
+          "status": "passed"
+        },
+        {
+          "check": "failed_run",
+          "status": "passed"
+        },
+        {
+          "check": "missing_job",
+          "status": "passed"
+        },
+        {
+          "check": "failed_job",
+          "status": "passed"
+        },
+        {
+          "check": "unexpected_job",
+          "status": "passed"
+        },
+        {
+          "check": "identical_artifacts_accepted",
+          "status": "passed"
+        },
+        {
+          "check": "altered_artifact_rejected",
+          "status": "passed"
+        }
+      ],
+      "real_network_requests": 0,
+      "real_uploads": 0,
+      "fixture_is_human_approval": false
+    },
+    "ordinary_pushes_or_prs_can_publish": false,
+    "settings_changed": false,
+    "publisher_created": false,
+    "upload_performed": false
+  },
+  "human_acceptance": {
+    "status": "pending",
+    "ratings_filled": false,
+    "explicit_bounded_beta_decision": null,
+    "packet": "local ignored runtime archive; not in repository or distributions",
+    "packet_sha256": "3fbdd4641e854fbbcbbcde73bd68142e1ac605cf4860805eedf46a10c296118c",
+    "source_packet_sha256": "40769258f7f7f19ec8ff73821bdf57ebdc8fd78b5be1e621e711cd39d99428e2",
+    "preserved_members_count": 18,
+    "scenario_specific_rubric_excluded_from_evidence_first_packet": true,
+    "operator_answer_key_separate": true,
+    "source_evidence_or_reports_changed": false
+  },
+  "publication_safety": {
+    "initial_scan": {
+      "tracked_files": 309,
+      "current_findings": [
+        {
+          "path": ".env.example",
+          "kind": "credential_assignment",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "path": "eval/tests/test_benchmark.py",
+          "kind": "personal_path",
+          "lines": [
+            73
+          ]
+        },
+        {
+          "path": "eval/tests/test_bundles.py",
+          "kind": "personal_path",
+          "lines": [
+            109,
+            112,
+            210
+          ]
+        }
+      ],
+      "current_binary_archives_or_databases": [],
+      "history_blobs_scanned": 538,
+      "historical_findings": [
+        {
+          "blob": "c18fe88cc8e6c964b3af6d0f582804ac2b81bcdb",
+          "paths": [
+            ".env.example"
+          ],
+          "kinds": [
+            "credential_assignment"
+          ]
+        },
+        {
+          "blob": "70dfeb70efefc990b55b849ae0d4ddae22baccb4",
+          "paths": [
+            "eval/tests/test_benchmark.py"
+          ],
+          "kinds": [
+            "personal_path"
+          ]
+        },
+        {
+          "blob": "7af3b55be69ef793565806431ccebc8630a59bc0",
+          "paths": [
+            "eval/tests/test_bundles.py"
+          ],
+          "kinds": [
+            "personal_path"
+          ]
+        },
+        {
+          "blob": "546b5596cf52b5d9caa2f3d7a13844edab9ed175",
+          "paths": [
+            "eval/tests/test_bundles.py"
+          ],
+          "kinds": [
+            "personal_path"
+          ]
+        },
+        {
+          "blob": "0e23675bc68035439e7ada7c79898d3e226d184b",
+          "paths": [
+            "eval/tests/test_bundles.py"
+          ],
+          "kinds": [
+            "personal_path"
+          ]
+        }
+      ]
+    },
+    "resolved_findings": [
+      "Empty .env.example key: initial regex crossed newline into model setting. No key present.",
+      "Personal-path matches are deliberately synthetic privacy regression fixtures."
+    ],
+    "live_credentials_identified": false,
+    "protected_files_expected": 9568,
+    "historical_results_modified": false,
+    "full_regression_or_stress_campaign_repeated": false,
+    "real_provider_requests": 0,
+    "paid_expenditure": 0,
+    "final_precommit_scan": {
+      "tracked_files": 313,
+      "current_findings": [
+        {
+          "path": ".env.example",
+          "kind": "credential_assignment",
+          "lines": [
+            3
+          ]
+        },
+        {
+          "path": "eval/tests/test_benchmark.py",
+          "kind": "personal_path",
+          "lines": [
+            73
+          ]
+        },
+        {
+          "path": "eval/tests/test_bundles.py",
+          "kind": "personal_path",
+          "lines": [
+            109,
+            112,
+            210
+          ]
+        }
+      ],
+      "current_binary_archives_or_databases": [],
+      "history_blobs_scanned": 538,
+      "historical_findings": [
+        {
+          "blob": "c18fe88cc8e6c964b3af6d0f582804ac2b81bcdb",
+          "paths": [
+            ".env.example"
+          ],
+          "kinds": [
+            "credential_assignment"
+          ]
+        },
+        {
+          "blob": "70dfeb70efefc990b55b849ae0d4ddae22baccb4",
+          "paths": [
+            "eval/tests/test_benchmark.py"
+          ],
+          "kinds": [
+            "personal_path"
+          ]
+        },
+        {
+          "blob": "7af3b55be69ef793565806431ccebc8630a59bc0",
+          "paths": [
+            "eval/tests/test_bundles.py"
+          ],
+          "kinds": [
+            "personal_path"
+          ]
+        },
+        {
+          "blob": "546b5596cf52b5d9caa2f3d7a13844edab9ed175",
+          "paths": [
+            "eval/tests/test_bundles.py"
+          ],
+          "kinds": [
+            "personal_path"
+          ]
+        },
+        {
+          "blob": "0e23675bc68035439e7ada7c79898d3e226d184b",
+          "paths": [
+            "eval/tests/test_bundles.py"
+          ],
+          "kinds": [
+            "personal_path"
+          ]
+        }
+      ],
+      "historical_binary_archives_or_databases": []
+    },
+    "scoped_preparation_whitespace_passed": true,
+    "preserved_historical_whitespace_warnings": [
+      "docs/phase8d-human-review.csv",
+      "docs/phase8d-live-human-review.csv",
+      "docs/phase8e-acceptance-review.md"
+    ],
+    "protected_files_checked": 9568,
+    "protected_files_changed": 0,
+    "original_worktree_status_unchanged": true
+  },
+  "remaining_gates": [
+    "Actual human semantic review and explicit bounded-beta decision.",
+    "Operator review and manual PR/merge authorization; full CI for resulting main SHA.",
+    "Recheck package name/ownership; explicitly authorize namespace and trusted-publisher setup.",
+    "Configure actual protected environments/reviewers; separately approve activation.",
+    "Separately authorize TestPyPI and production uploads; approve exact artifacts per dispatch."
+  ],
+  "recommendation": "Prepared for integration and human review; public upload is not yet approved."
+}

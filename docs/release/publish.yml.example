@@ -1,0 +1,136 @@
+# INACTIVE: deliberately outside .github/workflows. Do not move or enable without
+# separate authorization. No push, PR, tag or release event can publish this template.
+# After approval: configure protected testpypi/pypi environments and trusted
+# publishers; copy to .github/workflows/publish.yml; enable PUBLICATION_ENABLED.
+name: Approved SDK publication
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Explicitly approved destination
+        type: choice
+        options: [testpypi, pypi]
+        required: true
+      release_commit:
+        description: Full approved main commit SHA (must equal dispatched main HEAD)
+        type: string
+        required: true
+      acceptance_run_id:
+        description: Successful 14-job SDK offline acceptance run for that exact SHA
+        type: string
+        required: true
+      confirmation:
+        description: 'Type PUBLISH postmortem-copilot 0.9.0b1 TO followed by the target'
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: sdk-publication
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main' && vars.PUBLICATION_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      hashes: ${{ steps.hashes.outputs.hashes }}
+    steps:
+      - name: Verify explicit approval and exact hosted baseline
+        env:
+          TARGET: ${{ inputs.target }}
+          RELEASE_COMMIT: ${{ inputs.release_commit }}
+          ACCEPTANCE_RUN_ID: ${{ inputs.acceptance_run_id }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json, os, re, urllib.request
+          assert os.environ['TARGET'] in ('testpypi', 'pypi')
+          assert os.environ['CONFIRMATION'] == 'PUBLISH postmortem-copilot 0.9.0b1 TO ' + os.environ['TARGET']
+          sha = os.environ['RELEASE_COMMIT']
+          assert re.fullmatch('[0-9a-f]{40}', sha) and sha == os.environ['GITHUB_SHA']
+          run_id = os.environ['ACCEPTANCE_RUN_ID']
+          assert re.fullmatch('[0-9]+', run_id)
+          base = 'https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY'] + '/actions/runs/' + run_id
+          def get(url):
+              req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  return json.load(response)
+          run = get(base)
+          assert run['head_sha'] == sha and run['head_branch'] == 'main'
+          assert run['path'] == '.github/workflows/ci.yml' and run['conclusion'] == 'success'
+          jobs = get(base + '/jobs?per_page=100')
+          expected = {'distributions', 'dependency-audit'}
+          expected |= {'guarded-regression (' + v + ')' for v in ('3.11', '3.12', '3.13', '3.14')}
+          expected |= {'installed-applications (' + platform + ', ' + v + ')' for platform in ('ubuntu-latest', 'windows-latest') for v in ('3.11', '3.12', '3.13', '3.14')}
+          assert jobs['total_count'] == 14 and {j['name'] for j in jobs['jobs']} == expected
+          assert all(j['head_sha'] == sha and j['conclusion'] == 'success' for j in jobs['jobs'])
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --upgrade 'pip>=26.2' 'setuptools>=84.1' build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - run: python scripts/release/inspect_dist.py dist/* --report candidate-checks.json
+      - name: Freeze artifact hashes and candidate metadata
+        id: hashes
+        shell: python
+        run: |
+          import email.parser, hashlib, json, os, pathlib, zipfile
+          files = sorted(pathlib.Path('dist').iterdir())
+          assert len(files) == 2 and {p.suffix for p in files} == {'.whl', '.gz'}
+          wheel = next(p for p in files if p.suffix == '.whl')
+          with zipfile.ZipFile(wheel) as archive:
+              member = next(n for n in archive.namelist() if n.endswith('.dist-info/METADATA'))
+              metadata = email.parser.BytesParser().parsebytes(archive.read(member))
+              assert metadata['Name'] == 'postmortem-copilot' and metadata['Version'] == '0.9.0b1'
+          hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+          pathlib.Path('SHA256SUMS').write_text(''.join(value + '  ' + name + '\n' for name, value in hashes.items()))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('hashes=' + json.dumps(hashes) + '\n')
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: approved-candidate-input
+          path: dist/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: candidate-review-manifest
+          path: |
+            candidate-checks.json
+            SHA256SUMS
+          if-no-files-found: error
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    # A human must inspect the artifacts/hashes and approve this protected environment.
+    environment: ${{ inputs.target }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: approved-candidate-input
+          path: dist
+      - name: Check reviewed artifact identity
+        env:
+          EXPECTED_HASHES: ${{ needs.package.outputs.hashes }}
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib
+          expected = json.loads(os.environ['EXPECTED_HASHES'])
+          actual = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in pathlib.Path('dist').iterdir()}
+          assert actual == expected
+      # Official release/v1 ref rechecked during Phase 10 preparation.
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: dist/
+          repository-url: ${{ inputs.target == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
+          skip-existing: false
+          attestations: true
