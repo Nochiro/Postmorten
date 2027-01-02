@@ -1,7 +1,6 @@
 """Standalone detector coordinator and owned durable background worker."""
 import asyncio
 from collections import Counter,deque
-from contextlib import closing
 from dataclasses import replace
 from ._locking import exclusive
 import json
@@ -15,11 +14,12 @@ import threading
 import time
 import uuid
 from .automatic_models import AutomaticSettings
+from ._operation_error import operational_failure
 from .config import CopilotConfig,ServiceRegistry
 from .detectors import Detectors
-from .incident_store import LifecycleStore,TERMINAL
+from .incident_store import LifecycleStore,TERMINAL,busy
 from .privacy import Privacy
-from .recorder import inspect_storage,utc
+from .recorder import inspect_storage,utc,writer_active
 
 
 def automatic_config(service,storage):
@@ -38,34 +38,6 @@ class ResultLimitError(ValueError):
     def __init__(self, code, actual, limit):
         self.code=code;self.actual=actual;self.limit=limit
         super().__init__(code)
-
-
-def operational_failure(error,stage):
-    """Bounded operation metadata; never exception text, SQL, paths or locals."""
-    stages={'worker_heartbeat','engine_initialization','investigation_execution','claim_verification',
-            'incident_snapshot','lifecycle_status','result_sanitization','result_persistence'}
-    known=(sqlite3.Error,sqlite3.DatabaseError,sqlite3.OperationalError,sqlite3.IntegrityError,
-           sqlite3.ProgrammingError,sqlite3.InterfaceError,sqlite3.DataError,sqlite3.NotSupportedError,
-           OSError,PermissionError,FileNotFoundError,ValueError,TypeError,KeyError,RuntimeError,TimeoutError,ImportError)
-    failure=dict(stage=stage if stage in stages else 'unknown',code='operation_failed',
-                 error_type=type(error).__name__ if type(error) in known else 'Exception')
-    number=getattr(error,'sqlite_errorcode',None)
-    if isinstance(error,sqlite3.Error) and type(number) is int and 0<=number<=65535:
-        primary=number&255
-        names=('ERROR','BUSY','LOCKED','READONLY','IOERR','CORRUPT','FULL','CANTOPEN','SCHEMA',
-               'CONSTRAINT','MISUSE','NOTADB','PERM','NOMEM','INTERRUPT','ABORT','PROTOCOL','TOOBIG','AUTH')
-        name=next(('SQLITE_'+name for name in names if getattr(sqlite3,'SQLITE_'+name)==primary),'SQLITE_UNKNOWN')
-        failure.update(code='sqlite_error',sqlite_errorcode=number,sqlite_primary_code=primary,sqlite_errorname=name)
-    frames=[];tb=error.__traceback__;package=Path(__file__).resolve().parent
-    while tb:
-        path=Path(tb.tb_frame.f_code.co_filename).resolve()
-        if path.is_relative_to(package):
-            relative=path.relative_to(package).with_suffix('');function=tb.tb_frame.f_code.co_name
-            if re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]{0,63}',function):
-                frames.append(dict(module='postmortem_copilot.'+'.'.join(relative.parts),function=function,line=tb.tb_lineno))
-        tb=tb.tb_next
-    failure['sdk_frames']=frames[-8:]
-    return failure
 
 
 def sanitized_result(result,privacy,limit):
@@ -105,6 +77,7 @@ class AutomaticWorker:
         self.store=store;self.config=config;self.settings=settings;self.clock=clock;self.privacy=privacy or Privacy()
         self.engine=engine;self.owner=uuid.uuid4().hex;self.lease=None;self.closed=threading.Event();self.thread=None;self.errors=0;self.tick_lock=threading.Lock()
         self._startup_done=threading.Event();self.startup_error=None;self.last_error=None;self.status_persistence_failed=False
+        self.last_failure=None;self.last_failure_id=None
     def acquire(self):
         if self.lease and not self.lease.closed:return
         if not self.settings.automatic_model:raise ValueError('automatic model execution requires explicit opt-in')
@@ -136,19 +109,28 @@ class AutomaticWorker:
         now=self.clock()
         # If the SDK owner died, the hard deadline can still finalize known captures.
         for record in self.store.list(self.settings.max_incidents,active=True):
+            if record['state'] not in ('detected','capturing','waiting'):continue
+            # An elapsed capture deadline is not proof that its recorder owner
+            # died. A live owner must finish its FIFO barrier before publication.
+            if writer_active(self.store.directory):continue
             if record['state']=='detected' and now>=record['capture_deadline']:
                 self.store.capture(record['id'],'owner interrupted before capture acknowledgement',now)
-            self.store.advance(record['id'],now,deadline_only=True)
+            self.store.advance(record['id'],now,deadline_only=True,publish=False)
+            frozen=self.store.get(record['id'])
+            if frozen['state']=='waiting' and frozen['end_time'] is not None:
+                self.store.finish_capture(record['id'],now,None)
         # No prior tick is executing here; an owned running row means persistence failed.
-        with closing(self.store.connect(True)) as db:
-            stuck=[row[0] for row in db.execute("SELECT id FROM jobs WHERE state='running' AND owner=?",(self.owner,))]
-        for ident in stuck:self.store.finish(ident,self.owner,now,error='Previous result persistence uncertain; no automatic replay')
+        stuck=self.store.running_jobs(self.owner)
+        for ident in stuck:self.store.finish(ident,self.owner,now,error='Previous result persistence uncertain; no automatic replay',
+            failure=self.last_failure if self.last_failure_id==ident else None)
         self.heartbeat('idle')
         record=self.store.claim(self.owner,now)
         if not record:return False
         ident=record['id'];stage='worker_heartbeat'
         try:
             self.heartbeat('investigating')
+            stage='capture_finalization'
+            if record.get('capture_finalization',{}).get('status')=='failed':raise RuntimeError('capture finalization failed')
             stage='engine_initialization'
             if self.engine is None:
                 from .engine import InvestigationEngine
@@ -175,8 +157,14 @@ class AutomaticWorker:
             # The canonical engine already executes the deterministic verifier. Keep actual
             # claim results, and additionally block if capture/reset/concurrent signals are uncertain.
             stage='incident_snapshot'
-            current=self.store.get(ident)
-            gaps=[]
+            gaps=[];read_failures=[];snapshot_version=None
+            try:
+                current=self.store.get(ident);snapshot_version=current['version']
+            except sqlite3.OperationalError as error:
+                if not busy(error):raise
+                current=dict(record,recovery_status='unknown_storage_busy')
+                gaps.append('Latest incident state unavailable after bounded storage contention; snapshot currency unknown.')
+                read_failures.append(operational_failure(error,stage))
             try:
                 captured=inspect_storage(self.store.directory,'inspect',incident_id=record['capture_id'],limit=1)
                 capture=captured['capture']
@@ -184,7 +172,12 @@ class AutomaticWorker:
             except (ValueError,OSError,sqlite3.Error):gaps.append('Capture unavailable; evidence absence is unknown.')
             if current['version']!=record['version']:gaps.append('New signals arrived during investigation; snapshot may be stale.')
             stage='lifecycle_status'
-            detector_metadata=self.store.status()['metadata'].get('detector',{})
+            try:detector_metadata=self.store.status()['metadata'].get('detector',{})
+            except sqlite3.OperationalError as error:
+                if not busy(error):raise
+                detector_metadata={}
+                gaps.append('Detector status unavailable after bounded storage contention; coverage unknown.')
+                read_failures.append(operational_failure(error,stage))
             if detector_metadata.get('signal_drops'):gaps.append('Detector signal loss reported; coverage incomplete.')
             if detector_metadata.get('epoch')!=record['observation'].get('epoch'):gaps.append('Counter epoch changed or detector observation unavailable.')
             if not record['observation'].get('complete'):gaps.append('Detector observation window incomplete or signal-only.')
@@ -192,7 +185,9 @@ class AutomaticWorker:
                 result['claim_verification']['approval_blocked']=True
                 result['claim_verification'].setdefault('gate_errors',[]).extend(gaps)
             result['automatic_context']=dict(capture_id=record['capture_id'],signals=record['signals'],observation=record['observation'],
-                recovery_status=current['recovery_status'],attempt=record['attempts'],duplicate_call_risk=record.get('duplicate_call_risk',False),coverage_gaps=gaps)
+                recovery_status=current['recovery_status'],attempt=record['attempts'],duplicate_call_risk=record.get('duplicate_call_risk',False),coverage_gaps=gaps,
+                snapshot_version=snapshot_version,snapshot_epoch=detector_metadata.get('epoch'),
+                operational_failures=read_failures,capture_finalization=record.get('capture_finalization'))
             stage='result_sanitization'
             result=sanitized_result(result,self.privacy,self.settings.max_result_bytes)
             stage='result_persistence'
@@ -207,8 +202,10 @@ class AutomaticWorker:
             self.store.finish(ident,self.owner,self.clock(),
                 error=f'Investigation failed: {error.code} ({error.actual} > {error.limit})',failure=failure)
         except Exception as error:
-            self.store.finish(ident,self.owner,self.clock(),error='Investigation failed: '+type(error).__name__,
-                              failure=operational_failure(error,stage))
+            self.last_failure=operational_failure(error,stage);self.last_failure_id=ident;self.last_error=self.last_failure['error_type']
+            try:self.store.finish(ident,self.owner,self.clock(),error='Investigation failed: '+type(error).__name__,failure=self.last_failure)
+            except Exception:
+                self.status_persistence_failed=True;raise
         return True
     async def run(self):
         while not self.closed.is_set():
@@ -318,10 +315,12 @@ class AutomaticLifecycle:
             rate_ok=all(recovered.get(kind,False) for kind in kinds if kind in ('http_5xx','latency'))
             quiet_ok=not kinds.intersection({'exception','explicit'}) or now-record['last_signal_at']>=self.settings.quiet_seconds
             is_recovered=rate_ok and quiet_ok
-            self.store.advance(ident,now,recovered=is_recovered,recovery_status='observed_recovery' if kinds.intersection({'http_5xx','latency'}) else 'observed_quiet')
+            self.store.advance(ident,now,recovered=is_recovered,recovery_status='observed_recovery' if kinds.intersection({'http_5xx','latency'}) else 'observed_quiet',publish=False)
             current=self.store.get(ident)
-            if current.get('end_time') and record.get('end_time') is None:
-                self.copilot.recorder.complete(ident)
+            if current['state']=='waiting' and current.get('end_time') is not None:
+                # Do not hold an incident-store lock across this recorder wait.
+                acknowledged=self.copilot.recorder.complete(ident)
+                self.store.finish_capture(ident,self.clock(),acknowledged)
         with self.store.transaction() as db:self.store._status(db,'detector',dict(at=now,observation_status=self.detectors.status,resets=self.detectors.resets,signal_drops=self.signal_drops,errors=self.errors,epoch=counters['epoch']))
     def _run(self):
         while not self.closed.wait(self.settings.poll_seconds):
@@ -346,4 +345,5 @@ class AutomaticLifecycle:
         return dict(self.store.status(),monitor_alive=bool(self.thread and self.thread.is_alive()),storage_errors=self.errors,signal_drops=self.signal_drops,
                     worker_alive=bool(worker and worker.thread and worker.thread.is_alive()),
                     worker_error_type=worker.last_error if worker else None,
-                    worker_status_persistence_failed=bool(worker and worker.status_persistence_failed))
+                    worker_status_persistence_failed=bool(worker and worker.status_persistence_failed),
+                    worker_failure=worker.last_failure if worker else None)

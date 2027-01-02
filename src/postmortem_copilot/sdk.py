@@ -35,7 +35,8 @@ class Copilot:
             if counter_observed:self.recorder.observe_request(internal.get('status'),internal.get('duration_ms'))
             if not isinstance(name, str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_.-]{0,63}', name):
                 self.recorder._loss('normal','invalid'); return False
-            event = dict(timestamp=time.time(), timestamp_utc=utc(), service=self.service_name, event=name,
+            timestamp=time.time()
+            event = dict(timestamp=timestamp, timestamp_utc=utc(timestamp), service=self.service_name, event=name,
                          level=level if level in ('DEBUG','INFO','WARNING','ERROR','CRITICAL') else 'INFO',
                          metadata=self.privacy.metadata(metadata))
             context = _context.get()

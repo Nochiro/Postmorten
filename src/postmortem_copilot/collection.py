@@ -67,6 +67,8 @@ async def collect(config, providers, request):
         except Exception as exc:
             value = EvidenceResult('failed', {}, 'provider', 'source retrieval failed: ' + type(exc).__name__)
         result['collection_status'][key] = {'status': value.status, 'source': value.source[:120], 'detail': value.detail[:200]}
+        if isinstance(value.data.get('read_failure'),dict):
+            result['collection_status'][key]['failure']=copy.deepcopy(value.data['read_failure'])
         data = value.data
         retrieved_bytes+=max(received_size,encoded_size(data))
         if retrieved_bytes>limits.total_bytes or encoded_size(result) + encoded_size(data) + 256 > limits.total_bytes:

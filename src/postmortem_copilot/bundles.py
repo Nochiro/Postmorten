@@ -1,6 +1,5 @@
 """Privacy-conscious snapshot export and pure offline verification. No live collection."""
 from collections import Counter
-from contextlib import closing
 import copy
 from dataclasses import dataclass
 from datetime import datetime,timezone
@@ -242,12 +241,10 @@ def export_incident(storage,incident_id,target,**options):
     from .automatic_models import AutomaticSettings
     store=storage if isinstance(storage,LifecycleStore) else LifecycleStore(storage,AutomaticSettings(),initialize=False)
     limits=options.get('limits') or BundleLimits()
-    with closing(store.connect(True)) as db:
-        db.execute('BEGIN')
-        row=db.execute('SELECT substr(body,1,?),length(CAST(body AS BLOB)) FROM incidents WHERE id=?',(limits.file_bytes+1,incident_id)).fetchone()
-        if not row:raise BundleError('export.incident_not_found')
-        if row[1]>limits.file_bytes:raise BundleError('export.snapshot_limit')
-        record=json.loads(row[0]);db.rollback()
+    row=store.export_snapshot(incident_id,limits.file_bytes)
+    if not row:raise BundleError('export.incident_not_found')
+    if row[1]>limits.file_bytes:raise BundleError('export.snapshot_limit')
+    record=json.loads(row[0])
     return export_record(record,target,**options)
 
 

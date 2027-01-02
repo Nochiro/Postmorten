@@ -1,5 +1,5 @@
 """Single-process SQLite flight recorder; no network and no implicit discovery."""
-from contextlib import closing
+from contextlib import closing,contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from ._locking import exclusive
@@ -15,6 +15,7 @@ import time
 import uuid
 from .privacy import Privacy
 from .request_summary import RequestSummary
+from ._storage_lock import storage_mutex,serialized
 
 SCHEMA = 1
 
@@ -27,9 +28,19 @@ def database(storage):
     return Path(storage).resolve() / 'recorder.sqlite3'
 
 
-def read(storage):
+def writer_active(storage):
+    """Probe an existing nonblocking lease; never write/create a lease file."""
+    try:file=(Path(storage)/'writer.lock').open('r+b')
+    except FileNotFoundError:return False
+    with file:
+        try:exclusive(file)
+        except BlockingIOError:return True
+    return False
+
+
+def read(storage,*,timeout=.1):
     path = database(storage)
-    db = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True, timeout=.1)
+    db = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True, timeout=timeout)
     try:
         db.execute('PRAGMA query_only=ON')
         db.set_progress_handler(lambda: int(time.monotonic() > deadline), 1000)
@@ -125,6 +136,7 @@ class Recorder:
         self.settings = settings or RecorderSettings(); self.privacy = privacy or Privacy()
         self.storage = Path(storage).resolve(); self.storage.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.pid = os.getpid(); self._closed = False
+        self._database_mutex=storage_mutex(database(self.storage))
         self._lock = threading.RLock(); self._stats = dict(submitted=0, committed=0, dropped=0, storage_errors=0, rejected_captures=0, pruned=0, queue_high_water=0)
         self._stats.update({f'drop_{priority}_{kind}':0 for priority in PRIORITIES for kind in EVENT_TYPES})
         self._stats.update(dict(attempted=0,evicted=0,evicted_to_aggregate=0,evicted_to_loss=0,aggregated=0,aggregate_committed=0,aggregate_lost=0))
@@ -135,7 +147,7 @@ class Recorder:
             exclusive(self._lease)
             descriptor = os.open(database(self.storage), os.O_CREAT | os.O_RDWR, 0o600)
             os.close(descriptor)
-            self._initialize()
+            with serialized(self._database_mutex,time.monotonic()+self.settings.shutdown_seconds):self._initialize()
         except BaseException:
             self._lease.close(); raise
         self._ready = threading.Event()
@@ -144,6 +156,10 @@ class Recorder:
         self._ready.wait(self.settings.shutdown_seconds)
 
     def _connect(self):
+        with serialized(storage_mutex(database(self.storage)),time.monotonic()+self.settings.shutdown_seconds):
+            return self._open_connection()
+
+    def _open_connection(self):
         db = sqlite3.connect(database(self.storage), timeout=.1)
         try:
             db.execute('PRAGMA journal_mode=DELETE'); db.execute('PRAGMA synchronous=FULL')
@@ -156,6 +172,13 @@ class Recorder:
             return db
         except BaseException:
             db.close();raise
+
+    @contextmanager
+    def _database_access(self,db):
+        with serialized(self._database_mutex,time.monotonic()+self.settings.shutdown_seconds):
+            try:yield
+            except BaseException:
+                db.rollback();raise
 
     def _initialize(self):
         with closing(self._connect()) as db:
@@ -330,14 +353,15 @@ class Recorder:
                     try: item = self._queue.get(timeout=self.settings.flush_interval)
                     except queue.Empty:
                         try:
-                            self._drain_summaries(db)
-                            pruned = self._prune(db)
-                            count = db.execute('SELECT count(*) FROM events').fetchone()[0]
-                            maintenance = time.monotonic()+self.settings.flush_interval
-                            if self._closed:
-                                db.execute("UPDATE captures SET state='interrupted' WHERE state='collecting'")
-                                stop = True
-                            self._save(db, pruned=pruned); db.commit(); self._inc('pruned', pruned)
+                            with self._database_access(db):
+                                self._drain_summaries(db)
+                                pruned = self._prune(db)
+                                count = db.execute('SELECT count(*) FROM events').fetchone()[0]
+                                maintenance = time.monotonic()+self.settings.flush_interval
+                                if self._closed:
+                                    db.execute("UPDATE captures SET state='interrupted' WHERE state='collecting'")
+                                    stop = True
+                                self._save(db, pruned=pruned); db.commit(); self._inc('pruned', pruned)
                         except sqlite3.Error:
                             db.rollback(); self._inc('storage_errors')
                             stop = self._closed
@@ -348,44 +372,45 @@ class Recorder:
                         except queue.Empty: break
                     acknowledgements = []; committed = pruned = 0; rejected_rows = set(); details_committed=False
                     try:
-                        maintenance_due=time.monotonic() >= maintenance or any(item[0]!='event' for item in batch)
-                        if maintenance_due:
-                            pruned += self._prune(db)
-                            count = db.execute('SELECT count(*) FROM events').fetchone()[0]
-                            maintenance = time.monotonic()+self.settings.flush_interval
-                        if all(item[0]=='event' for item in batch) and count+len(batch)<=self.settings.max_events:
-                            db.execute('INSERT INTO events(timestamp,service,payload) VALUES '+','.join(['(?,?,?)']*len(batch)), tuple(value for item in batch for value in item[1][:3]))
-                            committed = len(batch); count += committed
-                            work = []
-                        else: work = batch
-                        for kind, data, ack in work:
-                            success = True
-                            if kind == 'event':
-                                if count >= self.settings.max_events:
-                                    pruned += self._prune(db, reserve=1)
-                                    count = db.execute('SELECT count(*) FROM events').fetchone()[0]
-                                if count >= self.settings.max_events:
-                                    self._loss(data[3],data[4]); rejected_rows.add(id(data))
-                                else:
-                                    db.execute('INSERT INTO events(timestamp,service,payload) VALUES(?,?,?)', data[:3]); committed += 1; count += 1
-                            elif kind == 'capture':
-                                if db.execute('SELECT count(*) FROM captures').fetchone()[0] >= self.settings.max_captures: success = False
-                                else:
-                                    first = db.execute('SELECT min(timestamp) FROM events WHERE service=?', (data[1],)).fetchone()[0]
-                                    db.execute('INSERT INTO captures VALUES(?,?,?,?,?,?,?,?,?)', (*data, 'collecting' if data[4]>time.time() else 'complete', self.stats()['dropped'], int(first is None or first>data[3])))
-                            elif kind == 'complete':
-                                db.execute("UPDATE captures SET state=CASE WHEN end>? THEN 'partial' ELSE 'complete' END WHERE id=?", (time.time(), data))
-                            elif kind == 'delete': db.execute('DELETE FROM captures WHERE id=?', (data,))
-                            if ack:
-                                if kind == 'capture' and not success and ack[0] is None:
-                                    self._inc('rejected_captures'); self._loss('critical','capture')
-                                acknowledgements.append((ack, success))
-                        db.commit();details_committed=True
-                        self._inc('committed', committed); self._inc('pruned', pruned)
-                        if maintenance_due:
-                            if not self._drain_summaries(db): raise sqlite3.OperationalError('summary persistence incomplete')
-                            count=db.execute('SELECT count(*) FROM events').fetchone()[0]
-                            self._save(db);db.commit()
+                        with self._database_access(db):
+                            maintenance_due=time.monotonic() >= maintenance or any(item[0]!='event' for item in batch)
+                            if maintenance_due:
+                                pruned += self._prune(db)
+                                count = db.execute('SELECT count(*) FROM events').fetchone()[0]
+                                maintenance = time.monotonic()+self.settings.flush_interval
+                            if all(item[0]=='event' for item in batch) and count+len(batch)<=self.settings.max_events:
+                                db.execute('INSERT INTO events(timestamp,service,payload) VALUES '+','.join(['(?,?,?)']*len(batch)), tuple(value for item in batch for value in item[1][:3]))
+                                committed = len(batch); count += committed
+                                work = []
+                            else: work = batch
+                            for kind, data, ack in work:
+                                success = True
+                                if kind == 'event':
+                                    if count >= self.settings.max_events:
+                                        pruned += self._prune(db, reserve=1)
+                                        count = db.execute('SELECT count(*) FROM events').fetchone()[0]
+                                    if count >= self.settings.max_events:
+                                        self._loss(data[3],data[4]); rejected_rows.add(id(data))
+                                    else:
+                                        db.execute('INSERT INTO events(timestamp,service,payload) VALUES(?,?,?)', data[:3]); committed += 1; count += 1
+                                elif kind == 'capture':
+                                    if db.execute('SELECT count(*) FROM captures').fetchone()[0] >= self.settings.max_captures: success = False
+                                    else:
+                                        first = db.execute('SELECT min(timestamp) FROM events WHERE service=?', (data[1],)).fetchone()[0]
+                                        db.execute('INSERT INTO captures VALUES(?,?,?,?,?,?,?,?,?)', (*data, 'collecting' if data[4]>time.time() else 'complete', self.stats()['dropped'], int(first is None or first>data[3])))
+                                elif kind == 'complete':
+                                    db.execute("UPDATE captures SET state=CASE WHEN end>? THEN 'partial' ELSE 'complete' END WHERE id=?", (time.time(), data))
+                                elif kind == 'delete': db.execute('DELETE FROM captures WHERE id=?', (data,))
+                                if ack:
+                                    if kind == 'capture' and not success and ack[0] is None:
+                                        self._inc('rejected_captures'); self._loss('critical','capture')
+                                    acknowledgements.append((ack, success))
+                            db.commit();details_committed=True
+                            self._inc('committed', committed); self._inc('pruned', pruned)
+                            if maintenance_due:
+                                if not self._drain_summaries(db): raise sqlite3.OperationalError('summary persistence incomplete')
+                                count=db.execute('SELECT count(*) FROM events').fetchone()[0]
+                                self._save(db);db.commit()
                     except sqlite3.Error:
                         db.rollback(); self._inc('storage_errors')
                         count = -1
@@ -431,39 +456,66 @@ class Recorder:
     def __exit__(self, *args): self.close()
 
 
+def _read_operation(storage,query):
+    deadline=time.monotonic()+.4
+    with serialized(storage_mutex(database(storage)),deadline):
+        for attempt in range(8):
+            try:
+                with closing(read(storage,timeout=0)) as db:return query(db)
+            except sqlite3.OperationalError as error:
+                remaining=deadline-time.monotonic()
+                if (getattr(error,'sqlite_errorcode',0)&255) not in (sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED) or attempt==7 or remaining<=0:raise
+                time.sleep(min(.01*2**min(attempt,2),.05,remaining))
+
+
 def inspect_storage(storage, operation='status', *, service=None, start=0, end=None, limit=100, incident_id=None, levels=(), statuses=(), event_kind=None,exception_only=False):
     if not 1 <= limit <= 1000: raise ValueError('limit must be 1..1000')
-    with closing(read(storage)) as db:
-        if operation == 'status':
-            health = db.execute('SELECT payload FROM health WHERE id=1').fetchone()
-            return dict(schema=SCHEMA, events=db.execute('SELECT count(*) FROM events').fetchone()[0], captures=db.execute('SELECT count(*) FROM captures').fetchone()[0], persisted_stats=json.loads(health[0]) if health else {}, database_bytes=database(storage).stat().st_size)
-        if operation == 'captures':
-            return [dict(row) for row in db.execute('SELECT * FROM captures ORDER BY detected,id LIMIT ?', (limit,))]
-        if incident_id:
-            capture = db.execute('SELECT * FROM captures WHERE id=?', (incident_id,)).fetchone()
-            if not capture: raise ValueError('missing capture')
-            service, start, end = capture['service'], capture['start'], capture['end']
-        clauses=['(? IS NULL OR service=?)','(timestamp BETWEEN ? AND ? OR (json_extract(payload,"$.event")="http.aggregate" AND json_extract(payload,"$.summary.window_start")<=? AND json_extract(payload,"$.summary.window_end")>=?))']
-        until=time.time() if end is None else end
-        params=[service,service,start,until,until,start]
-        if len(levels)>5 or any(level not in ('DEBUG','INFO','WARNING','ERROR','CRITICAL') for level in levels):raise ValueError('invalid level filter')
-        if len(statuses)>8 or any(type(status) is not int or not 100<=status<=599 for status in statuses):raise ValueError('invalid status filter')
-        for values,column in ((levels,'level'),(statuses,'status')):
-            if values:
-                clauses.append('json_extract(payload, ? ) IN ('+','.join('?' for _ in values)+')');params.extend(['$.'+column,*values])
-        if event_kind is not None:
-            if event_kind not in ('http.request','http.aggregate'):raise ValueError('invalid event kind')
-            clauses.append('json_extract(payload, ?) = ?');params.extend(['$.event',event_kind])
-        if exception_only:clauses.append("json_type(payload, '$.exception')='object'")
-        params.append(limit+1)
-        rows=db.execute('SELECT id,substr(payload,1,65536) AS payload FROM events WHERE '+' AND '.join(clauses)+' ORDER BY timestamp,id LIMIT ?',params).fetchall()
-        events = [dict(json.loads(row['payload']), recorder_id=row['id']) for row in rows[:limit]]
-        result = dict(events=events, truncated=len(rows)>limit)
-        if incident_id:
-            result['capture'] = dict(capture)
-            stats = db.execute('SELECT payload FROM health WHERE id=1').fetchone()
-            counters = json.loads(stats[0]) if stats else {}
-            result['capture']['dropped_since_marker'] = max(0, counters.get('dropped',0)-capture['drops']) if stats else None
-            result['capture']['loss_counters'] = {k:v for k,v in counters.items() if k.startswith('drop_')}
-            result['capture']['evidence_complete'] = bool(stats and capture['state']=='complete' and not capture['missing_pre'] and not counters.get('dropped') and not counters.get('storage_errors') and not counters.get('rejected_captures') and not counters.get('aggregated'))
-        return result
+    return _read_operation(storage,lambda db:_inspect(db,storage,operation,service=service,start=start,end=end,limit=limit,incident_id=incident_id,levels=levels,statuses=statuses,event_kind=event_kind,exception_only=exception_only))
+
+
+def read_evidence(storage,*,service,start,end,limit,levels=(),statuses=(),event_kind=None,exception_only=False):
+    def query(db):
+        db.execute('BEGIN')
+        try:
+            events=_inspect(db,storage,'events',service=service,start=start,end=end,limit=limit,levels=levels,statuses=statuses,event_kind=event_kind,exception_only=exception_only)
+            health=_inspect(db,storage,'status')
+            captures=_inspect(db,storage,'captures',limit=64)
+            return events,health,captures
+        finally:db.rollback()
+    return _read_operation(storage,query)
+
+
+def _inspect(db,storage,operation='status',*,service=None,start=0,end=None,limit=100,incident_id=None,levels=(),statuses=(),event_kind=None,exception_only=False):
+    if operation == 'status':
+        health = db.execute('SELECT payload FROM health WHERE id=1').fetchone()
+        return dict(schema=SCHEMA, events=db.execute('SELECT count(*) FROM events').fetchone()[0], captures=db.execute('SELECT count(*) FROM captures').fetchone()[0], persisted_stats=json.loads(health[0]) if health else {}, database_bytes=database(storage).stat().st_size)
+    if operation == 'captures':
+        return [dict(row) for row in db.execute('SELECT * FROM captures ORDER BY detected,id LIMIT ?', (limit,))]
+    if incident_id:
+        capture = db.execute('SELECT * FROM captures WHERE id=?', (incident_id,)).fetchone()
+        if not capture: raise ValueError('missing capture')
+        service, start, end = capture['service'], capture['start'], capture['end']
+    clauses=['(? IS NULL OR service=?)','(timestamp BETWEEN ? AND ? OR (json_extract(payload,"$.event")="http.aggregate" AND json_extract(payload,"$.summary.window_start")<=? AND json_extract(payload,"$.summary.window_end")>=?))']
+    until=time.time() if end is None else end
+    params=[service,service,start,until,until,start]
+    if len(levels)>5 or any(level not in ('DEBUG','INFO','WARNING','ERROR','CRITICAL') for level in levels):raise ValueError('invalid level filter')
+    if len(statuses)>8 or any(type(status) is not int or not 100<=status<=599 for status in statuses):raise ValueError('invalid status filter')
+    for values,column in ((levels,'level'),(statuses,'status')):
+        if values:
+            clauses.append('json_extract(payload, ? ) IN ('+','.join('?' for _ in values)+')');params.extend(['$.'+column,*values])
+    if event_kind is not None:
+        if event_kind not in ('http.request','http.aggregate'):raise ValueError('invalid event kind')
+        clauses.append('json_extract(payload, ?) = ?');params.extend(['$.event',event_kind])
+    if exception_only:clauses.append("json_type(payload, '$.exception')='object'")
+    params.append(limit+1)
+    rows=db.execute('SELECT id,substr(payload,1,65536) AS payload FROM events WHERE '+' AND '.join(clauses)+' ORDER BY timestamp,id LIMIT ?',params).fetchall()
+    events = [dict(json.loads(row['payload']), recorder_id=row['id']) for row in rows[:limit]]
+    result = dict(events=events, truncated=len(rows)>limit)
+    if incident_id:
+        result['capture'] = dict(capture)
+        stats = db.execute('SELECT payload FROM health WHERE id=1').fetchone()
+        counters = json.loads(stats[0]) if stats else {}
+        result['capture']['dropped_since_marker'] = max(0, counters.get('dropped',0)-capture['drops']) if stats else None
+        result['capture']['loss_counters'] = {k:v for k,v in counters.items() if k.startswith('drop_')}
+        result['capture']['evidence_complete'] = bool(stats and capture['state']=='complete' and not capture['missing_pre'] and not counters.get('dropped') and not counters.get('storage_errors') and not counters.get('rejected_captures') and not counters.get('aggregated'))
+    return result

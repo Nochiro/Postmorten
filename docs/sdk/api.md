@@ -37,6 +37,8 @@ the worker stage, standard exception type, SQLite numeric/primary code when
 available, and SDK-only module/function/line locations. Exception messages, SQL,
 absolute paths and frame locals are excluded. These diagnostics identify failed
 operations; they do not authorize an automatic retry or establish model-call safety.
+Recorder retrieval failures retain the same safe diagnostic under `read_failure`
+and the collector's source status. A failed source remains failed, not empty.
 
 For exception and explicit signals, `detected_at` records the source signal time;
 `processed_at` records when the coordinator created the incident. Capture start
@@ -47,6 +49,11 @@ recorder counters; an accepted signal does not guarantee complete evidence.
 The coordinator samples processing time after collecting counters and pending
 signals, so a scheduling pause cannot move newly admitted signals into a stale
 capture window that ended before their observation.
+`capture_finalization` distinguishes an acknowledged recorder barrier, failed
+barrier and owner-interrupted recovery. Jobs are published after the barrier;
+failed acknowledgement stops before model execution. Post-model storage-read
+limitations appear in `automatic_context.operational_failures` and block approval.
+Final persistence rechecks `snapshot_version` and `snapshot_epoch` atomically.
 
 ## Explicit investigation
 

@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing,ExitStack
 from dataclasses import replace
 import json
+import math
 from pathlib import Path
 import re
 import runpy
@@ -29,6 +30,47 @@ from postmortem_copilot.recorder import Recorder, RecorderSettings, database, in
 from postmortem_copilot.recorder_provider import RecorderProvider
 
 MEASUREMENTS = {}
+
+
+def exception_journey(cp,row,admissions,queued,barriers,provider_calls,expected):
+    from postmortem_copilot.validation import parse_timestamp
+    result=(row or {}).get('result') or {};recorded=result.get('logs',{}).get('continuous-api',{}).get('logs',[])
+    start=parse_timestamp(result['start_time']).timestamp() if result.get('start_time') else (row or {}).get('start_time')
+    end=parse_timestamp(result['end_time']).timestamp() if result.get('end_time') else (row or {}).get('end_time')
+    acked=[b for b in barriers if b['capture_id']==(row or {}).get('capture_id') and b['_ack'][0]]
+    cutoff=max((b['sequence'] for b in acked),default=None)
+    trace=dict(exception_admissions=list(admissions),queue_admissions=list(queued),
+        barriers=[{k:v for k,v in b.items() if k!='_ack'}|{'acknowledged':b['_ack'][0]} for b in barriers],
+        selected_incident=None if row is None else {k:row.get(k) for k in ('id','state','signals','detected_at','processed_at','capture_deadline','capture_finalization','failure')},
+        investigation_start=start,investigation_end=end,provider_calls=list(provider_calls),
+        returned_exception_ids=[r['extra'].get('recorder_id') for r in recorded if r.get('extra',{}).get('exception')],
+        returned_request_ids=[r['extra'].get('request_id') for r in recorded if r.get('extra',{}).get('exception')],
+        recorder_counters={k:cp.stats()[k] for k in ('dropped','storage_errors','committed','aggregated','evicted','pruned')})
+    try:
+        view=inspect_storage(cp.recorder.storage,'events',limit=1000)
+        raw={e.get('request_id'):e for e in view['events'] if e.get('exception')}
+        trace['persisted_exceptions']=[dict(id=e['recorder_id'],request_id=e.get('request_id'),timestamp=e['timestamp'],priority=e['collection_priority'],
+            in_investigation_window=None if start is None or end is None else start<=e['timestamp']<=end) for e in raw.values()]
+        trace['raw_snapshot_truncated']=view['truncated']
+    except sqlite3.Error as error:
+        raw={};trace.update(raw_snapshot_unavailable=True,sqlite_errorcode=getattr(error,'sqlite_errorcode',None))
+    admitted={a['request_id']:a for a in admissions};queue={q['request_id']:q for q in queued};journeys=[]
+    for ident in sorted(expected):
+        a=admitted.get(ident);q=queue.get(ident);e=raw.get(ident)
+        scope=None if not a or start is None or end is None else start<=a['timestamp']<=end
+        prefix=None if not q or cutoff is None else q['sequence']<cutoff
+        acquired=any(ident in call['exception_request_ids'] for call in provider_calls if call['incident_id']==(row or {}).get('id'))
+        returned=ident in trace['returned_request_ids']
+        stage=('instrumentation_missing' if not a else 'admission_rejected' if not a['accepted'] else
+               'persisted_observation_unavailable' if not e else 'outside_source_window' if scope is False else
+               'after_capture_barrier' if prefix is False else 'provider_query_missing' if not acquired else
+               'collector_state_missing' if not returned else 'returned')
+        journeys.append(dict(request_id=ident,instrumented=bool(a),admitted=bool(a and a['accepted']),
+            source_timestamp=None if a is None else a['timestamp'],queue_sequence=None if q is None else q['sequence'],
+            recorder_id=None if e is None else e['recorder_id'],inside_source_window=scope,before_capture_barrier=prefix,
+            acquired=acquired,returned=returned,stage=stage))
+    trace['expected_exception_journeys']=journeys
+    return trace
 
 
 def settings(**options):
@@ -389,13 +431,29 @@ class ReleaseReliabilityTests(unittest.TestCase):
 
     def test_continuous_http_traffic_during_background_investigation(self):
         cp=self.copilot();self.addCleanup(cp.close)
-        admissions=[];original_submit=cp.recorder.submit
+        admissions=[];queued=[];barriers=[];provider_calls=[];sequence=[0];original_submit=cp.recorder.submit
         def submit(event,**kwargs):
             accepted=original_submit(event,**kwargs)
             if event.get('exception'):
-                admissions.append(dict(timestamp=event['timestamp'],accepted=accepted,type=event['exception']['type']))
+                admissions.append(dict(timestamp=event['timestamp'],accepted=accepted,type=event['exception']['type'],request_id=event.get('request_id'),
+                    admitted_at_wall=time.time(),admitted_at_monotonic=time.monotonic()))
             return accepted
         recorder_probe=patch.object(cp.recorder,'submit',side_effect=submit);recorder_probe.start();self.addCleanup(recorder_probe.stop)
+        put=cp.recorder._queue.put_nowait
+        def put_nowait(item):
+            put(item);sequence[0]+=1
+            if item[0]=='event':
+                event=json.loads(item[1][2])
+                if event.get('exception'):queued.append(dict(sequence=sequence[0],request_id=event.get('request_id'),timestamp=event['timestamp'],priority=item[1][3]))
+            elif item[0]=='complete':barriers.append(dict(sequence=sequence[0],capture_id=item[1],enqueue_wall=time.time(),_ack=item[2][1]))
+        queue_probe=patch.object(cp.recorder._queue,'put_nowait',side_effect=put_nowait);queue_probe.start();self.addCleanup(queue_probe.stop)
+        query=RecorderProvider.query
+        async def observed_query(provider,service,scope,**kwargs):
+            value=await query(provider,service,scope,**kwargs)
+            provider_calls.append(dict(incident_id=scope.get('incident_id'),start=scope['start_time'],end=scope['end_time'],status=value.status,failure=value.data.get('read_failure'),
+                filters=kwargs,exception_request_ids=[r.get('extra',{}).get('request_id') for r in value.data.get('logs',[]) if r.get('extra',{}).get('exception')]))
+            return value
+        provider_probe=patch.object(RecorderProvider,'query',observed_query);provider_probe.start();self.addCleanup(provider_probe.stop)
         auto=cp.enable_automatic_investigation(settings(window_seconds=.2,pre_seconds=.3,
             deadline_seconds=1.5,settling_seconds=.05,max_result_bytes=524288))
         app=Flask('continuous-background');app.testing=True;cp.instrument(app)
@@ -405,8 +463,9 @@ class ReleaseReliabilityTests(unittest.TestCase):
         client=app.test_client()
         for _ in range(12):
             self.assertEqual(client.get('/ok').status_code,200);time.sleep(.025)
-        for _ in range(5):
-            with self.assertRaises(RuntimeError):client.get('/failure')
+        expected={'expected-exception-'+str(i) for i in range(5)}
+        for ident in sorted(expected):
+            with self.assertRaises(RuntimeError):client.get('/failure',headers={'X-Request-ID':ident})
             time.sleep(.025)
         stop=threading.Event();responses=[];durations=[];failures=[]
         def traffic():
@@ -434,31 +493,20 @@ class ReleaseReliabilityTests(unittest.TestCase):
             'state':row['state'],'error':row.get('error'),'failure':row.get('failure'),
             'attempts':row['attempts'],'signals':row['signals'],'capture_start':row['start_time'],
             'capture_end':row['end_time'],'capture_deadline':row['capture_deadline']}
+        flushed=cp.flush()
+        diagnostic=exception_journey(cp,row,admissions,queued,barriers,provider_calls,expected)
+        diagnostic['flush_ack']=flushed
+        MEASUREMENTS['exception_lifecycle']=diagnostic
         self.assertFalse(producer.is_alive());self.assertFalse(failures)
         self.assertIsNotNone(row);self.assertEqual(row['state'],'completed',(row.get('error'),row.get('failure')))
         self.assertTrue(responses);self.assertEqual(set(responses),{200})
-        self.assertTrue(cp.flush());self.assertEqual(cp.stats()['request_counters']['requests'],17+len(responses))
+        self.assertTrue(flushed);self.assertEqual(cp.stats()['request_counters']['requests'],17+len(responses))
         result=row['result'];self.assertTrue(result['claim_verification']['human_review_required'])
         self.assertTrue(result['model_metadata']['simulated']);self.assertEqual(row['attempts'],1)
         recorded=result['logs']['continuous-api']['logs']
-        from postmortem_copilot.validation import parse_timestamp
-        start=parse_timestamp(result['start_time']).timestamp();end=parse_timestamp(result['end_time']).timestamp()
-        diagnostic=dict(exception_admissions=admissions,detected_at=row['detected_at'],processed_at=row.get('processed_at'),
-                        capture_start=row['start_time'],capture_deadline=row['capture_deadline'],capture_end=row['end_time'],
-                        investigation_start=start,investigation_end=end,signals=row['signals'],
-                        returned_exception_ids=[r['extra']['recorder_id'] for r in recorded if r.get('extra',{}).get('exception')],
-                        returned_records=len(recorded),collection_status=result.get('collection_status'),
-                        recorder_counters={key:cp.stats()[key] for key in ('dropped','storage_errors','committed','aggregated','evicted','pruned')})
-        try:
-            view=inspect_storage(self.path,'events',limit=1000)
-            exceptions=[dict(id=e['recorder_id'],timestamp=e['timestamp'],priority=e['collection_priority'],
-                             in_investigation_window=start<=e['timestamp']<=end) for e in view['events'] if e.get('exception')]
-            diagnostic.update(persisted_exceptions=exceptions,raw_snapshot_truncated=view['truncated'])
-        except sqlite3.Error as error:
-            diagnostic.update(raw_snapshot_unavailable=True,sqlite_errorcode=getattr(error,'sqlite_errorcode',None))
-        # Persist stage counts even when the following original assertion fails.
-        MEASUREMENTS['exception_lifecycle']=diagnostic
-        self.assertTrue(any(r.get('extra',{}).get('exception',{}).get('type')=='RuntimeError' for r in recorded))
+        self.assertTrue(any(r.get('extra',{}).get('exception',{}).get('type')=='RuntimeError' for r in recorded),diagnostic)
+        members=[j for j in diagnostic['expected_exception_journeys'] if j['inside_source_window'] and j['before_capture_barrier']]
+        self.assertTrue(members,diagnostic);self.assertTrue(all(j['returned'] for j in members),diagnostic)
         self.assertEqual(result['incident_facts']['omitted_facts'],0)
         MEASUREMENTS['continuous_background']={'total_requests':17+len(responses),'concurrent_requests':len(responses),
             'maximum_request_seconds':max(durations),'management_busy_reads':busy_reads,'attempts':1,
@@ -611,6 +659,422 @@ class ReleaseReliabilityTests(unittest.TestCase):
             with self.subTest(operation=operation),patch('sqlite3.connect',return_value=db):
                 with self.assertRaises(sqlite3.OperationalError):operation()
                 db.close.assert_called_once()
+
+    def competing_writer_after_model(self,stage):
+        """Force a short SDK writer into every uncoordinated read attempt."""
+        from postmortem_copilot import InvestigationEngine
+        cp=self.copilot();now=time.time()
+        auto=AutomaticLifecycle(cp,settings(max_result_bytes=524288),clock=lambda:now,embedded_worker=False)
+        self.assertTrue(cp.record_event('ordinary'));self.assertTrue(cp.flush())
+        auto.offer('explicit');auto.tick();row=auto.store.list()[0];now+=1;auto.store.advance(row['id'],now)
+        writer=LifecycleStore(self.path,auto.settings,initialize=False);real_engine=InvestigationEngine(auto.config)
+        armed=[stage=='pre_model'];calls=[];threads=[];releases=[];failures=[];raw_busy=[]
+        class Engine:
+            async def ainvestigate(self,request):
+                calls.append(1)
+                # Another thread can access the store during model execution.
+                await asyncio.to_thread(auto.store.status)
+                result=await real_engine.ainvestigate(request);armed[0]=True;return result
+        real_connect=sqlite3.connect
+        target='SELECT body FROM incidents WHERE id=?' if stage=='incident_snapshot' else 'SELECT count(*) FROM incidents'
+        class Probe(sqlite3.Connection):
+            def execute(self,sql,*args,**kwargs):
+                match=sql.startswith('SELECT body FROM incidents WHERE state NOT IN') if stage=='pre_model' else sql==target
+                if not armed[0] or not match:return super().execute(sql,*args,**kwargs)
+                entered=threading.Event();release=threading.Event();releases.append(release)
+                def hold():
+                    try:
+                        with writer.transaction() as db:
+                            db.commit();db.execute('BEGIN EXCLUSIVE');entered.set();release.wait(2)
+                    except BaseException as error:failures.append(type(error).__name__);entered.set()
+                thread=threading.Thread(target=hold);threads.append(thread);thread.start()
+                # Without shared serialization this writer enters SQLite first.
+                # With it, the reader owns the operation until this SELECT closes.
+                entered.wait(.05)
+                try:return super().execute(sql,*args,**kwargs)
+                except sqlite3.OperationalError as error:
+                    raw_busy.append(getattr(error,'sqlite_errorcode',None));raise
+                finally:release.set()
+        def connect(database,*args,**kwargs):
+            if kwargs.get('uri') and str(database).startswith(auto.store.path.as_uri()):kwargs['factory']=Probe
+            return real_connect(database,*args,**kwargs)
+        worker=AutomaticWorker(auto.store,auto.config,auto.settings,clock=lambda:now,engine=Engine());worker.acquire()
+        try:
+            with patch('sqlite3.connect',side_effect=connect):self.assertTrue(asyncio.run(worker.tick()))
+        finally:
+            for release in releases:release.set()
+            for thread in threads:thread.join(2);self.assertFalse(thread.is_alive())
+            self.assertTrue(worker.close())
+        finished=auto.store.get(row['id'])
+        MEASUREMENTS['competing_writer_'+stage]={'state':finished['state'],'failure':finished.get('failure'),
+            'raw_sqlite_busy':raw_busy,'writer_errors':failures,'engine_calls':len(calls),'attempts':finished['attempts']}
+        self.assertEqual(finished['state'],'completed',(finished.get('error'),finished.get('failure')))
+        self.assertFalse(raw_busy);self.assertFalse(failures);self.assertEqual(len(calls),1);self.assertEqual(finished['attempts'],1)
+
+    def test_sdk_writer_cannot_starve_post_model_incident_snapshot(self):
+        self.competing_writer_after_model('incident_snapshot')
+
+    def test_sdk_writer_cannot_starve_post_model_lifecycle_status(self):
+        self.competing_writer_after_model('lifecycle_status')
+
+    def test_pre_model_read_contention_does_not_consume_a_second_attempt(self):
+        self.competing_writer_after_model('pre_model')
+
+    def test_busy_commit_preserves_model_result_without_reexecuting_body(self):
+        from postmortem_copilot import InvestigationEngine
+        cp=self.copilot();now=time.time()
+        auto=AutomaticLifecycle(cp,settings(max_result_bytes=524288),clock=lambda:now,embedded_worker=False)
+        self.assertTrue(cp.record_event('ordinary'));self.assertTrue(cp.flush())
+        auto.offer('explicit');auto.tick();row=auto.store.list()[0];now+=1;auto.store.advance(row['id'],now)
+        real_engine=InvestigationEngine(auto.config);real_connect=sqlite3.connect;readers=[];calls=[];commits=[];inserts=[]
+        class Engine:
+            async def ainvestigate(self,request):
+                calls.append(1);result=await real_engine.ainvestigate(request)
+                reader=real_connect(auto.store.path);reader.execute('BEGIN');reader.execute('SELECT * FROM incidents').fetchall();readers.append(reader)
+                return result
+        class Probe(sqlite3.Connection):
+            def execute(self,sql,*args,**kwargs):
+                if readers and sql.startswith('INSERT OR REPLACE INTO incidents'):inserts.append(sql)
+                return super().execute(sql,*args,**kwargs)
+            def commit(self):
+                try:return super().commit()
+                except sqlite3.OperationalError as error:
+                    commits.append({'code':error.sqlite_errorcode,'active':self.in_transaction})
+                    for reader in readers:reader.rollback()
+                    raise
+        def connect(database,*args,**kwargs):
+            if str(database)==str(auto.store.path) and not kwargs.get('uri'):kwargs['factory']=Probe
+            return real_connect(database,*args,**kwargs)
+        worker=AutomaticWorker(auto.store,auto.config,auto.settings,clock=lambda:now,engine=Engine());worker.acquire()
+        try:
+            with patch('sqlite3.connect',side_effect=connect):self.assertTrue(asyncio.run(worker.tick()))
+        finally:
+            for reader in readers:reader.close()
+            self.assertTrue(worker.close())
+        finished=auto.store.get(row['id'])
+        MEASUREMENTS['commit_contention']={'state':finished['state'],'failure':finished.get('failure'),
+            'busy_commits':commits,'body_inserts':len(inserts),'engine_calls':len(calls),'attempts':finished['attempts']}
+        self.assertEqual(finished['state'],'completed',(finished.get('error'),finished.get('failure')))
+        self.assertTrue(finished['result']['draft']);self.assertEqual(len(inserts),1)
+        self.assertEqual(commits,[{'code':sqlite3.SQLITE_BUSY,'active':True}]);self.assertEqual(len(calls),1);self.assertEqual(finished['attempts'],1)
+
+    def test_capture_job_is_not_visible_before_recorder_barrier_acknowledgement(self):
+        from postmortem_copilot import InvestigationEngine
+        cp=self.copilot();now=time.time()
+        auto=AutomaticLifecycle(cp,settings(max_result_bytes=524288),clock=lambda:now,embedded_worker=False);cp.automatic=auto
+        self.assertTrue(cp.record_event('ordinary'));self.assertTrue(cp.flush())
+        auto.offer('explicit','availability');auto.tick();initial=cp.incidents()[0]
+        writer_entered=threading.Event();release_writer=threading.Event();barrier_entered=threading.Event();release_barrier=threading.Event()
+        prune=cp.recorder._prune;complete=cp.recorder.complete;errors=[];calls=[];real=InvestigationEngine(auto.config)
+        def paused_writer(*args,**kwargs):
+            writer_entered.set()
+            if not release_writer.wait(5):raise AssertionError('writer gate timed out')
+            return prune(*args,**kwargs)
+        def paused_barrier(ident):
+            barrier_entered.set()
+            if not release_barrier.wait(5):raise AssertionError('barrier gate timed out')
+            return complete(ident)
+        def tick():
+            try:auto.tick()
+            except BaseException as error:errors.append(type(error).__name__)
+        class Engine:
+            async def ainvestigate(self,request):calls.append(1);return await real.ainvestigate(request)
+        worker=AutomaticWorker(auto.store,auto.config,auto.settings,clock=lambda:now,engine=Engine());worker.acquire()
+        first_executed=None;flush_results=[];flusher=None
+        try:
+            with patch.object(cp.recorder,'_prune',side_effect=paused_writer),patch.object(cp.recorder,'complete',side_effect=paused_barrier):
+                flusher=threading.Thread(target=lambda:flush_results.append(cp.flush()));flusher.start()
+                self.assertTrue(writer_entered.wait(1))
+                self.assertTrue(cp.record_event('http.request',status=500,duration_ms=1,exception=RuntimeError('disposable')))
+                now+=1
+                coordinator=threading.Thread(target=tick);coordinator.start();self.assertTrue(barrier_entered.wait(1))
+                try:first_executed=asyncio.run(worker.tick())
+                finally:
+                    release_writer.set();release_barrier.set();coordinator.join(5);flusher.join(5)
+                self.assertFalse(coordinator.is_alive());self.assertFalse(errors)
+                self.assertEqual(flush_results,[True])
+            if not first_executed:self.assertTrue(asyncio.run(worker.tick()))
+            final=auto.store.get(initial['id']);returned=(final.get('result') or {}).get('logs',{}).get('continuous-api',{}).get('logs',[])
+            raw=inspect_storage(self.path,'events')['events']
+            MEASUREMENTS['capture_barrier']={'executed_before_ack':first_executed,'model_calls':len(calls),'attempts':final['attempts'],'state':final['state'],'failure':final.get('failure'),'error':final.get('error'),
+                'persisted_exceptions':sum(bool(e.get('exception')) for e in raw),
+                'returned_exceptions':sum(bool(e.get('extra',{}).get('exception')) for e in returned),'dropped':cp.stats()['dropped']}
+            self.assertFalse(first_executed);self.assertEqual(final['state'],'completed',final.get('error'))
+            self.assertTrue(any(e.get('extra',{}).get('exception',{}).get('type')=='RuntimeError' for e in returned))
+            self.assertEqual(len(calls),1);self.assertEqual(final['attempts'],1)
+        finally:
+            release_writer.set();release_barrier.set()
+            if flusher:flusher.join(5)
+            self.assertTrue(worker.close())
+
+    def test_sdk_reader_pause_does_not_drop_admitted_exceptions(self):
+        reader_entered=threading.Event();release_reader=threading.Event();errors=[];busy_commits=[]
+        path=database(self.path);real_connect=sqlite3.connect;rows=[]
+        class Cursor:
+            def __init__(self,cursor):self.cursor=cursor
+            def fetchall(self):
+                reader_entered.set()
+                if not release_reader.wait(2):raise AssertionError('reader scheduling gate timed out')
+                return self.cursor.fetchall()
+        class ReadProbe(sqlite3.Connection):
+            def execute(self,sql,*args,**kwargs):
+                cursor=super().execute(sql,*args,**kwargs)
+                return Cursor(cursor) if sql.startswith('SELECT id,substr(payload') else cursor
+        class WriteProbe(sqlite3.Connection):
+            def commit(self):
+                # Force the real BUSY boundary rather than relying on platform
+                # native busy-sleep resolution during this deliberate pause.
+                if reader_entered.is_set() and not release_reader.is_set():self.execute('PRAGMA busy_timeout=0')
+                try:return super().commit()
+                except sqlite3.OperationalError as error:busy_commits.append(error.sqlite_errorcode);raise
+        def connect(database,*args,**kwargs):
+            if str(database).startswith(path.as_uri()) and kwargs.get('uri'):kwargs['factory']=ReadProbe
+            elif str(database)==str(path):kwargs['factory']=WriteProbe
+            return real_connect(database,*args,**kwargs)
+        def read_rows():
+            try:rows.extend(inspect_storage(self.path,'events')['events'])
+            except BaseException as error:errors.append(type(error).__name__)
+        with patch('sqlite3.connect',side_effect=connect):
+            cp=self.copilot();self.assertTrue(cp.record_event('ordinary'));self.assertTrue(cp.flush())
+            reader=threading.Thread(target=read_rows);reader.start();self.assertTrue(reader_entered.wait(1))
+            timer=threading.Timer(.25,release_reader.set);timer.start()
+            try:
+                for index in range(5):
+                    self.assertTrue(cp.record_event('http.request',status=500,duration_ms=1,metadata={'operation':'exception-'+str(index)},exception=RuntimeError('disposable')))
+                flushed=cp.flush()
+            finally:release_reader.set();timer.join(1);reader.join(2)
+        self.assertFalse(reader.is_alive());self.assertFalse(errors)
+        persisted=inspect_storage(self.path,'events',limit=1000)['events']
+        count=sum(bool(row.get('exception')) for row in persisted)
+        MEASUREMENTS['reader_writer_contention']={'flush_ack':flushed,'busy_commits':busy_commits,'admitted_exceptions':5,
+            'persisted_exceptions':count,'dropped':cp.stats()['dropped'],'storage_errors':cp.stats()['storage_errors']}
+        self.assertTrue(flushed);self.assertEqual(count,5);self.assertEqual(cp.stats()['dropped'],0);self.assertFalse(busy_commits)
+
+    def test_same_store_instances_share_mutex_without_blocking_other_stores(self):
+        one=LifecycleStore(self.path,settings());two=LifecycleStore(self.path,settings(),initialize=False)
+        self.assertIs(one._mutex,two._mutex)
+        with tempfile.TemporaryDirectory() as directory:
+            other=LifecycleStore(directory,settings());self.assertIsNot(one._mutex,other._mutex)
+            entered=threading.Event();release=threading.Event();failures=[]
+            def hold():
+                try:
+                    with one.transaction():entered.set();release.wait(2)
+                except BaseException as error:failures.append(type(error).__name__)
+            thread=threading.Thread(target=hold);thread.start();self.assertTrue(entered.wait(1))
+            try:self.assertEqual(other.status()['records'],0)
+            finally:release.set();thread.join(2)
+            self.assertFalse(failures);self.assertFalse(thread.is_alive())
+
+    def test_store_startup_waits_for_transient_external_transaction(self):
+        original=LifecycleStore(self.path,settings());row=original.signal('continuous-api','held','explicit',time.time(),{})[0]
+        thread,release,failures=self.held_store(original,5)
+        timer=threading.Timer(.1,release.set);timer.start()
+        try:reopened=LifecycleStore(self.path,settings())
+        finally:release.set();timer.join(1);thread.join(2)
+        self.assertFalse(failures);self.assertEqual(reopened.get(row['id'])['attempts'],0)
+
+    def test_post_model_busy_metadata_read_retains_report_and_blocks_review(self):
+        from postmortem_copilot import InvestigationEngine
+        for stage in ('incident_snapshot','lifecycle_status'):
+            with self.subTest(stage=stage),tempfile.TemporaryDirectory() as directory,Copilot('metadata-api',directory) as cp:
+                now=time.time();auto=AutomaticLifecycle(cp,settings(max_result_bytes=524288),clock=lambda:now,embedded_worker=False)
+                self.assertTrue(cp.record_event('ordinary'));self.assertTrue(cp.flush())
+                auto.offer('explicit');auto.tick();row=auto.store.list()[0];now+=1;auto.store.advance(row['id'],now)
+                engine=InvestigationEngine(auto.config);calls=[]
+                # A real SQLite error object, but injected only at the exhausted
+                # read boundary; the write/persistence path remains available.
+                db=sqlite3.connect(auto.store.path);db.execute('BEGIN EXCLUSIVE')
+                try:
+                    probe=sqlite3.connect(auto.store.path,timeout=0)
+                    try:probe.execute('SELECT * FROM incidents').fetchall()
+                    except sqlite3.OperationalError as error:fault=error
+                    finally:probe.close()
+                finally:db.rollback();db.close()
+                expected_code=sqlite3.SQLITE_BUSY
+                if stage=='lifecycle_status':
+                    locked=sqlite3.connect(':memory:');locked.execute('CREATE TABLE held(x)')
+                    locked.executemany('INSERT INTO held VALUES(?)',[(1,),(2,)])
+                    cursor=locked.execute('SELECT * FROM held');cursor.fetchone()
+                    try:locked.execute('DROP TABLE held')
+                    except sqlite3.OperationalError as error:fault=error
+                    finally:cursor.close();locked.close()
+                    expected_code=sqlite3.SQLITE_LOCKED
+                class Engine:
+                    async def ainvestigate(self,request):calls.append(1);return await engine.ainvestigate(request)
+                worker=AutomaticWorker(auto.store,auto.config,auto.settings,clock=lambda:now,engine=Engine());worker.acquire()
+                try:
+                    with patch.object(auto.store,'get' if stage=='incident_snapshot' else 'status',side_effect=fault):
+                        self.assertTrue(asyncio.run(worker.tick()))
+                    final=auto.store.get(row['id']);result=final['result']
+                    self.assertEqual(final['state'],'completed',final.get('error'));self.assertTrue(result['draft'])
+                    self.assertTrue(result['claim_verification']['approval_blocked']);self.assertTrue(result['claim_verification']['human_review_required'])
+                    self.assertEqual(result['review_status'],'blocked')
+                    self.assertEqual(result['automatic_context']['operational_failures'][0]['stage'],stage)
+                    self.assertEqual(result['automatic_context']['operational_failures'][0]['sqlite_primary_code'],expected_code)
+                    self.assertEqual(len(calls),1);self.assertEqual(final['attempts'],1);self.assertFalse(asyncio.run(worker.tick()))
+                finally:self.assertTrue(worker.close())
+
+    def test_signals_after_verification_are_blocked_atomically_at_persistence(self):
+        store=LifecycleStore(self.path,settings());now=time.time()
+        row=store.signal('continuous-api','availability','explicit',now,{})[0]
+        store.capture(row['id'],'acknowledged',now);store.advance(row['id'],now+1);claimed=store.claim('owner',now+1)
+        result={'draft':'Observed evidence; human review required.',
+            'claim_verification':{'approval_blocked':False,'human_review_required':True,'gate_errors':[]},
+            'automatic_context':{'snapshot_version':claimed['version']},'review_status':'needs_review'}
+        store.signal('continuous-api','availability','exception',now+1.1,{})
+        self.assertTrue(store.finish(row['id'],'owner',now+1.2,result=result))
+        final=store.get(row['id']);self.assertTrue(final['result']['claim_verification']['approval_blocked'])
+        self.assertIn('after verification',' '.join(final['result']['claim_verification']['gate_errors']))
+        self.assertEqual(final['attempts'],1)
+        other=store.signal('continuous-api','epoch','explicit',now+2,{})[0]
+        store.capture(other['id'],'acknowledged',now+2);store.advance(other['id'],now+3);claimed=store.claim('second',now+3)
+        result={'draft':'Observed evidence; human review required.',
+            'claim_verification':{'approval_blocked':False,'human_review_required':True,'gate_errors':[]},
+            'automatic_context':{'snapshot_version':claimed['version'],'snapshot_epoch':'before'},'review_status':'needs_review'}
+        with store.transaction() as db:store._status(db,'detector',{'epoch':'after'})
+        self.assertTrue(store.finish(other['id'],'second',now+3.1,result=result))
+        final=store.get(other['id']);self.assertTrue(final['result']['claim_verification']['approval_blocked'])
+        self.assertIn('Detector observation changed',' '.join(final['result']['claim_verification']['gate_errors']))
+
+    def test_live_owner_must_finalize_before_worker_deadline_recovery(self):
+        from postmortem_copilot import InvestigationEngine
+        cp=self.copilot();now=time.time();auto=AutomaticLifecycle(cp,settings(max_result_bytes=524288),clock=lambda:now,embedded_worker=False)
+        self.assertTrue(cp.record_event('ordinary'));self.assertTrue(cp.flush());auto.offer('explicit');auto.tick();row=auto.store.list()[0]
+        now+=1;engine=InvestigationEngine(auto.config);calls=[]
+        class Engine:
+            async def ainvestigate(self,request):calls.append(1);return await engine.ainvestigate(request)
+        worker=AutomaticWorker(auto.store,auto.config,auto.settings,clock=lambda:now,engine=Engine());worker.acquire()
+        try:
+            self.assertFalse(asyncio.run(worker.tick()));self.assertEqual(auto.store.get(row['id'])['attempts'],0)
+            self.assertTrue(cp.close());self.assertTrue(asyncio.run(worker.tick()))
+            final=auto.store.get(row['id']);self.assertEqual(final['state'],'completed',final.get('error'))
+            self.assertEqual(final['capture_finalization']['status'],'owner_interrupted')
+            self.assertTrue(final['result']['claim_verification']['approval_blocked']);self.assertEqual(len(calls),1)
+        finally:self.assertTrue(worker.close())
+
+    def test_failed_capture_barrier_is_explicit_and_never_calls_model(self):
+        cp=self.copilot();now=time.time();auto=AutomaticLifecycle(cp,settings(),clock=lambda:now,embedded_worker=False)
+        self.assertTrue(cp.record_event('ordinary'));self.assertTrue(cp.flush());auto.offer('explicit');auto.tick();row=auto.store.list()[0];now+=1
+        with patch.object(cp.recorder,'complete',return_value=False):auto.tick()
+        engine=Mock();worker=AutomaticWorker(auto.store,auto.config,auto.settings,clock=lambda:now,engine=engine);worker.acquire()
+        try:
+            self.assertTrue(asyncio.run(worker.tick()));final=auto.store.get(row['id'])
+            self.assertEqual(final['state'],'failed');self.assertEqual(final['failure']['stage'],'capture_finalization')
+            self.assertEqual(final['attempts'],1);engine.ainvestigate.assert_not_called();self.assertFalse(asyncio.run(worker.tick()))
+        finally:self.assertTrue(worker.close())
+
+    def test_late_exception_outside_frozen_scope_remains_visible_and_unreplayed(self):
+        from postmortem_copilot import InvestigationEngine
+        cp=self.copilot();now=time.time();auto=AutomaticLifecycle(cp,settings(quiet_seconds=10,max_result_bytes=524288),clock=lambda:now,embedded_worker=False);cp.automatic=auto
+        self.assertTrue(cp.record_event('ordinary'));self.assertTrue(cp.flush());auto.offer('explicit','availability');auto.tick();row=cp.incidents()[0]
+        now+=1;auto.tick();worker=AutomaticWorker(auto.store,auto.config,auto.settings,clock=lambda:now,engine=InvestigationEngine(auto.config));worker.acquire()
+        try:
+            self.assertTrue(asyncio.run(worker.tick()));finished=cp.incidents()[0];frozen=finished['end_time']
+            source=frozen+.1
+            with patch('postmortem_copilot.sdk.time',SimpleNamespace(time=lambda:source,monotonic=time.monotonic)):
+                self.assertTrue(cp.record_event('http.request',status=500,duration_ms=1,exception=RuntimeError('outside scope')))
+            self.assertTrue(cp.flush());now+=.1;auto.tick();late=cp.incidents()[0]
+            raw=inspect_storage(self.path,'events',end=source+1)['events'];errors=[e for e in raw if e.get('exception')]
+            self.assertEqual(len(errors),1);self.assertGreater(errors[0]['timestamp'],frozen)
+            self.assertEqual(late['id'],row['id']);self.assertEqual(late['end_time'],frozen);self.assertEqual(cp.stats()['dropped'],0)
+            self.assertFalse(any(r.get('extra',{}).get('exception') for r in late['result']['logs']['continuous-api']['logs']))
+            self.assertIn('Late signals outside finalized snapshot', ' '.join(late['result']['claim_verification']['gate_errors']))
+            self.assertFalse(asyncio.run(worker.tick()));self.assertEqual(late['attempts'],1)
+        finally:self.assertTrue(worker.close())
+
+    def test_shutdown_during_sdk_transaction_is_bounded_and_recovers(self):
+        cp=self.copilot();auto=cp.enable_automatic_investigation(settings(automatic_model=False))
+        entered=threading.Event();release=threading.Event();failures=[]
+        def hold():
+            try:
+                with auto.store.transaction():entered.set();release.wait(3)
+            except BaseException as error:failures.append(type(error).__name__)
+        thread=threading.Thread(target=hold);thread.start();self.assertTrue(entered.wait(1))
+        try:
+            started=time.monotonic();self.assertFalse(cp.close());self.assertLess(time.monotonic()-started,1.5)
+        finally:release.set();thread.join(2)
+        self.assertFalse(failures);self.assertTrue(cp.close());self.assertFalse(cp.stats()['writer_alive'])
+        with Copilot('continuous-api',self.path) as reopened:self.assertTrue(reopened.flush())
+
+    def test_external_process_persistent_lock_is_bounded_and_does_not_claim(self):
+        import subprocess,os
+        store=LifecycleStore(self.path,settings());row=store.signal('continuous-api','held','explicit',time.time(),{})[0]
+        ready=self.path/'ready';release=self.path/'release'
+        code="""import sqlite3,os,time
+from pathlib import Path
+db=sqlite3.connect(os.environ['FAULT_DB']);db.execute('BEGIN EXCLUSIVE');Path(os.environ['FAULT_READY']).write_text('ready')
+deadline=time.monotonic()+5
+while not Path(os.environ['FAULT_RELEASE']).exists():
+ assert time.monotonic()<deadline
+ time.sleep(.005)
+db.rollback();db.close()
+"""
+        process=subprocess.Popen([sys.executable,'-c',code],env=dict(os.environ,FAULT_DB=str(store.path),FAULT_READY=str(ready),FAULT_RELEASE=str(release)),stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        try:
+            deadline=time.monotonic()+3
+            while not ready.exists():
+                self.assertLess(time.monotonic(),deadline);threading.Event().wait(.005)
+            started=time.monotonic()
+            with self.assertRaises(sqlite3.OperationalError):store.get(row['id'])
+            self.assertLess(time.monotonic()-started,1.5)
+        finally:
+            release.write_text('release')
+            try:stdout,stderr=process.communicate(timeout=6)
+            finally:
+                if process.poll() is None:process.kill();process.communicate()
+        self.assertEqual(process.returncode,0,stdout+stderr);self.assertEqual(store.get(row['id'])['attempts'],0)
+
+    def test_sdk_writer_pause_cannot_hide_persisted_exceptions_from_provider(self):
+        cp=self.copilot();since=time.time()-1;self.assertTrue(cp.record_event('ordinary'))
+        for index in range(5):self.assertTrue(cp.record_event('http.request',status=500,duration_ms=1,exception=RuntimeError('disposable')))
+        self.assertTrue(cp.flush());entered=threading.Event();release=threading.Event();flushes=[];failures=[]
+        original=cp.recorder._prune;real_connect=sqlite3.connect
+        def pause(db,*args,**kwargs):
+            db.commit();db.execute('BEGIN EXCLUSIVE');entered.set()
+            if not release.wait(2):raise AssertionError('writer scheduling gate timed out')
+            db.rollback();return original(db,*args,**kwargs)
+        def flush():
+            try:flushes.append(cp.flush())
+            except BaseException as error:failures.append(type(error).__name__)
+        def connect(database,*args,**kwargs):
+            if kwargs.get('uri') and str(database).startswith(cp.recorder.storage.as_uri()):kwargs['timeout']=0
+            return real_connect(database,*args,**kwargs)
+        auto=AutomaticLifecycle(cp,settings(),embedded_worker=False)
+        with patch.object(cp.recorder,'_prune',side_effect=pause),patch('sqlite3.connect',side_effect=connect):
+            thread=threading.Thread(target=flush);thread.start();self.assertTrue(entered.wait(1))
+            timer=threading.Timer(.25,release.set);timer.start()
+            try:
+                result=asyncio.run(RecorderProvider(auto.config).logs(auto.config.services[0],{'start_time':utc(since),'end_time':utc(time.time()+1)}))
+            finally:release.set();timer.join(1);thread.join(3)
+        raw=inspect_storage(self.path,'events',limit=1000)['events'];returned=result.data.get('logs',[])
+        count=sum(bool(e.get('extra',{}).get('exception')) for e in returned)
+        MEASUREMENTS['provider_contention']={'status':result.status,'read_failure':result.data.get('read_failure'),
+            'persisted_exceptions':sum(bool(e.get('exception')) for e in raw),'returned_exceptions':count,
+            'dropped':cp.stats()['dropped'],'storage_errors':cp.stats()['storage_errors']}
+        self.assertFalse(failures);self.assertEqual(flushes,[True]);self.assertEqual(count,5)
+        self.assertNotEqual(result.status,'failed');self.assertEqual(cp.stats()['dropped'],0)
+
+    def test_event_utc_and_numeric_timestamp_share_one_source_sample(self):
+        cp=self.copilot();timestamp=time.time()+2
+        with patch('postmortem_copilot.sdk.time',SimpleNamespace(time=lambda:timestamp,monotonic=time.monotonic)):
+            self.assertTrue(cp.record_event('single-clock'))
+        self.assertTrue(cp.flush());event=inspect_storage(self.path,'events',end=timestamp+1)['events'][0]
+        self.assertEqual(event['timestamp'],timestamp);self.assertEqual(event['timestamp_utc'],utc(timestamp))
+
+    def test_capture_query_boundaries_are_inclusive_without_outside_evidence(self):
+        cp=self.copilot();base=int(time.time())-1;start=base+.125;end=base+.875
+        points=[('before',math.nextafter(start,-math.inf)),('at-start',start),('at-end',end),('after',math.nextafter(end,math.inf))]
+        for ident,stamp in points:
+            self.assertTrue(cp.recorder.submit(dict(timestamp=stamp,timestamp_utc=utc(stamp),service=cp.service_name,event='http.request',level='ERROR',
+                metadata={},request_id='boundary-'+ident,status=500,duration_ms=1,exception={'type':'RuntimeError','frames':[]})))
+        self.assertTrue(cp.flush());self.assertEqual(cp.mark_incident('boundary',pre_seconds=.375,post_seconds=.375,detected_at=utc(base+.5)),'boundary')
+        auto=AutomaticLifecycle(cp,settings(),embedded_worker=False)
+        value=asyncio.run(RecorderProvider(auto.config).logs(auto.config.services[0],{'start_time':utc(start),'end_time':utc(end)}))
+        ids={r['extra']['request_id'] for r in value.data['logs']}
+        self.assertEqual(ids,{'boundary-at-start','boundary-at-end'});self.assertEqual(cp.stats()['dropped'],0)
+        raw=inspect_storage(self.path,'events',limit=1000)['events'];self.assertEqual(len(raw),4)
+        capture=inspect_storage(self.path,'inspect',incident_id='boundary',limit=1000)
+        self.assertEqual({r['request_id'] for r in capture['events']},ids)
 
 
 if __name__=='__main__':

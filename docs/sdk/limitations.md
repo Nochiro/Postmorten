@@ -41,10 +41,14 @@ coordination. Management reads may raise SQLite BUSY/LOCKED; evidence-provider
 reads return `failed`, never an empty/healthy interpretation. A management retry
 must have an explicit deadline and must not turn busy reads into absent incidents.
 
-Recorder connections use a nominal 0.1-second SQLite busy timeout; lifecycle
-writes use 0.2 seconds. Native busy waits may overshoot on Windows. These are
-not end-to-end latency SLOs; management reads use the bounded policy below. Evidence
-reads also have a progress bound and investigation/tool timeouts. Request hooks
+Recorder writes retain their nominal 0.1-second external SQLite busy timeout;
+native busy waits can overshoot on Windows. Incident-store operations instead
+use native timeout zero and a 0.4-second shared waiting budget for their per-path
+lock and safe SQLite retries. These are not end-to-end latency SLOs. Recorder
+evidence reads use a 0.4-second lock/retry budget, plus their existing progress
+bound and investigation/tool timeouts. The recorder writer waits for SDK-owned
+read snapshots within its existing `shutdown_seconds` budget; application
+submission does not wait on that database lock. Request hooks
 perform no SQLite queries. Under pressure, flush may return false and loss counters
 remain cumulative after recovery. A successful `close()` means threads stopped,
 not that recording was lossless. Check flush, storage errors, drops and retained
@@ -70,10 +74,34 @@ makes an investigation diagnostically complete. Native Windows and unexecuted
 Python versions remain subject to platform CI.
 
 Incident-store management reads retry only SQLite BUSY/LOCKED, using at most three
-fresh read-only connections with native timeout zero and two 0.2-second
-Python backoffs, avoiding Windows native busy-sleep overshoot. JSON decoding happens after connection close. Persistent
+fresh read-only connections with native timeout zero and up to two 0.2-second
+Python backoffs within the shared waiting budget. JSON decoding happens after connection close. Persistent
 contention still raises the original error; no empty/cache fallback is returned.
-Other errors, writes, model requests and uncertain persistence are not replayed.
+Transactions may retry connection setup/BEGIN before the body executes, and BUSY
+COMMIT only while its same transaction is still active. The body is never replayed.
+Other errors, model requests and uncertain persistence are not replayed.
 Worker startup now reports loop initialization failures synchronously, records a
 safe error type where storage permits and releases its lease; it does not leave
 startup failure indistinguishable from an idle queue.
+
+If a bounded post-model incident/status read cannot complete, an available report
+can still be stored with explicit operational diagnostics, unknown coverage and
+approval blocked. This is report delivery, not diagnostic completion. Persistent
+write failure remains an explicit failure; if it prevents writing the failure row,
+the worker retains safe in-memory diagnostics and flags failed status persistence.
+Owned unresolved attempts are failed when storage becomes available, with no
+model replay. External processes do not share the Python lock; they must obey the
+same single-writer leases, short transactions and bounded SQLite contention limits.
+
+Raw captures pin their service's numeric source-time window. Acquisition uses the
+effective validated RFC3339 query bounds compared inclusively against numeric
+timestamps and the committed rows visible in its read snapshot. The acknowledged
+FIFO prefix guarantees that prior admitted, in-scope events are durable before
+job publication, subject to the limits and losses below. Later admitted in-scope
+events may be visible to a later read, but cannot retroactively change a report.
+The trace records native capture bounds, serialized query bounds and queue order. Resource
+limits, aggregation, pruning and losses still restrict accessible evidence and must
+be inspected explicitly. Later admission cannot retroactively alter a model's
+snapshot; late signals are disclosed and block approval. Do not treat source
+timestamps outside a frozen window as missing in-scope evidence. RFC3339 timestamps
+have microsecond precision; numeric observations can retain finer platform precision.

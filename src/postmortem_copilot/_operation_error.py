@@ -1,0 +1,32 @@
+"""Safe storage/worker failure metadata without SQL, paths, messages or locals."""
+from pathlib import Path
+import re
+import sqlite3
+
+
+def operational_failure(error,stage):
+    """Bounded operation metadata; never exception text, SQL, paths or locals."""
+    stages={'worker_heartbeat','capture_finalization','engine_initialization','investigation_execution','claim_verification',
+            'incident_snapshot','lifecycle_status','result_sanitization','result_persistence','recorder_snapshot','recorder_presence'}
+    known=(sqlite3.Error,sqlite3.DatabaseError,sqlite3.OperationalError,sqlite3.IntegrityError,
+           sqlite3.ProgrammingError,sqlite3.InterfaceError,sqlite3.DataError,sqlite3.NotSupportedError,
+           OSError,PermissionError,FileNotFoundError,ValueError,TypeError,KeyError,RuntimeError,TimeoutError,ImportError)
+    failure=dict(stage=stage if stage in stages else 'unknown',code='operation_failed',
+                 error_type=type(error).__name__ if type(error) in known else 'Exception')
+    number=getattr(error,'sqlite_errorcode',None)
+    if isinstance(error,sqlite3.Error) and type(number) is int and 0<=number<=65535:
+        primary=number&255
+        names=('ERROR','BUSY','LOCKED','READONLY','IOERR','CORRUPT','FULL','CANTOPEN','SCHEMA',
+               'CONSTRAINT','MISUSE','NOTADB','PERM','NOMEM','INTERRUPT','ABORT','PROTOCOL','TOOBIG','AUTH')
+        name=next(('SQLITE_'+name for name in names if getattr(sqlite3,'SQLITE_'+name)==primary),'SQLITE_UNKNOWN')
+        failure.update(code='sqlite_error',sqlite_errorcode=number,sqlite_primary_code=primary,sqlite_errorname=name)
+    frames=[];tb=error.__traceback__;package=Path(__file__).resolve().parent
+    while tb:
+        path=Path(tb.tb_frame.f_code.co_filename).resolve()
+        if path.is_relative_to(package):
+            relative=path.relative_to(package).with_suffix('');function=tb.tb_frame.f_code.co_name
+            if re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]{0,63}',function):
+                frames.append(dict(module='postmortem_copilot.'+'.'.join(relative.parts),function=function,line=tb.tb_lineno))
+        tb=tb.tb_next
+    failure['sdk_frames']=frames[-8:]
+    return failure

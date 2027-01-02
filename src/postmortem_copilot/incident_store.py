@@ -8,10 +8,23 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import random
 import time
 import uuid
+from ._storage_lock import storage_mutex,serialized
 
 APPLICATION_ID=0x504D4304
+WAIT_SECONDS=.4
+
+
+def busy(error):
+    return isinstance(error,sqlite3.OperationalError) and (getattr(error,'sqlite_errorcode',0)&255) in (sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED)
+
+
+def wait_busy(error,deadline,attempt):
+    remaining=deadline-time.monotonic()
+    if not busy(error) or remaining<=0 or attempt>=31:raise error
+    time.sleep(min(remaining,min(.01*2**min(attempt,2),.025)*random.uniform(.5,1)))
 
 TERMINAL={'completed','failed','cancelled','captured'}
 TRANSITIONS={'detected':{'capturing','cancelled'},'capturing':{'waiting','cancelled'},
@@ -22,7 +35,11 @@ TRANSITIONS={'detected':{'capturing','cancelled'},'capturing':{'waiting','cancel
 class LifecycleStore:
     def __init__(self,storage,settings,*,initialize=True):
         self.directory=Path(storage).resolve();self.path=self.directory/'sdk_incidents.sqlite3';self.settings=settings;self._initializing=False
+        self._mutex=storage_mutex(self.path)
         if not initialize:return
+        with self.serialized(time.monotonic()+WAIT_SECONDS):self._initialize()
+
+    def _initialize(self):
         self.directory.mkdir(parents=True,exist_ok=True,mode=0o700)
         if self.path.is_symlink() or self.path.exists() and self.path.stat().st_nlink!=1:raise ValueError('aliased lifecycle storage')
         if self.path.exists() and self.path.stat().st_size:
@@ -31,8 +48,16 @@ class LifecycleStore:
                 raise ValueError('unknown lifecycle database; no migration attempted')
         os.close(os.open(self.path,os.O_CREAT|os.O_RDWR,0o600))
         self._initializing=True
-        with closing(self.connect()) as db:
-            version=db.execute('PRAGMA user_version').fetchone()[0];tables=db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+        deadline=time.monotonic()+WAIT_SECONDS;db=None
+        for attempt in range(32):
+            try:
+                db=self.connect()
+                version=db.execute('PRAGMA user_version').fetchone()[0];tables=db.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+                break
+            except BaseException as error:
+                if db is not None:db.close();db=None
+                wait_busy(error,deadline,attempt)
+        with closing(db):
             if version not in (0,1) or version==0 and tables:raise ValueError('unknown lifecycle schema')
             if not tables:
                 db.execute('PRAGMA auto_vacuum=FULL')
@@ -52,11 +77,13 @@ class LifecycleStore:
             with self.path.open('rb') as source:header=source.read(100)
             if len(header)<100 or header[:16]!=b'SQLite format 3\x00' or int.from_bytes(header[60:64],'big')!=1 or int.from_bytes(header[68:72],'big')!=APPLICATION_ID:
                 raise ValueError('unsupported lifecycle store; no mutation attempted')
-        db=sqlite3.connect(self.path.as_uri()+'?mode=ro',uri=True,timeout=0) if readonly else sqlite3.connect(self.path,timeout=.2)
+        db=sqlite3.connect(self.path.as_uri()+'?mode=ro',uri=True,timeout=0) if readonly else sqlite3.connect(self.path,timeout=0)
         try:
             if readonly:db.execute('PRAGMA query_only=ON')
             else:
-                db.execute('PRAGMA journal_mode=DELETE');db.execute('PRAGMA synchronous=FULL');db.execute('PRAGMA journal_size_limit=0')
+                if self._initializing:db.execute('PRAGMA journal_mode=DELETE')
+                elif db.execute('PRAGMA journal_mode').fetchone()[0]!='delete':raise ValueError('unsupported lifecycle journal mode')
+                db.execute('PRAGMA synchronous=FULL');db.execute('PRAGMA journal_size_limit=0')
                 if db.execute('PRAGMA page_size').fetchone()[0]!=4096:raise ValueError('unsupported page size')
                 cap=db.execute(f'PRAGMA max_page_count={self.settings.max_database_bytes//4096}').fetchone()[0]
                 if cap*4096>self.settings.max_database_bytes:raise ValueError('existing lifecycle DB exceeds cap')
@@ -65,10 +92,31 @@ class LifecycleStore:
             db.close();raise
 
     @contextmanager
+    def serialized(self,deadline):
+        with serialized(self._mutex,deadline):yield
+
+    @contextmanager
     def transaction(self):
-        with closing(self.connect()) as db:
-            try:db.execute('BEGIN IMMEDIATE');yield db;db.commit()
+        deadline=time.monotonic()+WAIT_SECONDS
+        with self.serialized(deadline):
+            db=None
+            for attempt in range(32):
+                try:
+                    db=self.connect();db.execute('BEGIN IMMEDIATE');break
+                except BaseException as error:
+                    if db is not None:db.close();db=None
+                    wait_busy(error,deadline,attempt)
+            try:
+                # The body executes exactly once. Retrying an active BUSY COMMIT
+                # continues this transaction, never its statements or model call.
+                yield db
+                for attempt in range(32):
+                    try:db.commit();break
+                    except sqlite3.OperationalError as error:
+                        if (getattr(error,'sqlite_errorcode',0)&255)!=sqlite3.SQLITE_BUSY or not db.in_transaction:raise
+                        wait_busy(error,deadline,attempt)
             except BaseException:db.rollback();raise
+            finally:db.close()
 
     def _get(self,db,ident):
         row=db.execute('SELECT body FROM incidents WHERE id=?',(ident,)).fetchone()
@@ -88,15 +136,20 @@ class LifecycleStore:
     def _read(self,query):
         # Retry only pure reads, each on a fresh connection. Never replay a write,
         # claim, model request or uncertain result persistence operation.
-        for attempt in range(3):
-            try:
-                with closing(self.connect(True)) as db:return query(db)
-            except sqlite3.OperationalError as error:
-                if (getattr(error,'sqlite_errorcode',0)&255) not in (sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED) or attempt==2:
-                    raise
-                # Native Windows SQLite busy sleeps can overshoot their nominal
-                # budget. Reads use timeout=0 and exactly two bounded backoffs.
-                time.sleep(.2)
+        deadline=time.monotonic()+WAIT_SECONDS
+        with self.serialized(deadline):
+            for attempt in range(3):
+                try:
+                    with closing(self.connect(True)) as db:return query(db)
+                except sqlite3.OperationalError as error:
+                    if not busy(error) or attempt==2:raise
+                    time.sleep(max(0,min(.2,deadline-time.monotonic())))
+
+    def running_jobs(self,owner):
+        return [row[0] for row in self._read(lambda db:db.execute("SELECT id FROM jobs WHERE state='running' AND owner=?",(owner,)).fetchall())]
+
+    def export_snapshot(self,ident,limit):
+        return self._read(lambda db:db.execute('SELECT substr(body,1,?),length(CAST(body AS BLOB)) FROM incidents WHERE id=?',(limit+1,ident)).fetchone())
 
     def list(self,limit=50,*,active=False):
         if not 1<=limit<=1000:raise ValueError('limit must be 1..1000')
@@ -165,7 +218,21 @@ class LifecycleStore:
             record['capture_status']=status
             self._transition(record,'capturing',now,'capture '+status);self._save(db,record)
 
-    def advance(self,ident,now,*,recovered=False,deadline_only=False,recovery_status='observed_recovery'):
+    def _publish(self,db,record,now):
+        if self.settings.automatic_model:
+            self._transition(record,'queued',now,'capture bounded');record['investigation_status']='queued'
+            db.execute("INSERT OR IGNORE INTO jobs VALUES(?,'queued',NULL,NULL,0,?)",(record['id'],now))
+        else:self._transition(record,'captured',now,'detection only; model execution disabled')
+
+    def finish_capture(self,ident,now,acknowledged):
+        with self.transaction() as db:
+            record=self._get(db,ident)
+            if not record or record['state']!='waiting' or record['end_time'] is None:return False
+            status='acknowledged' if acknowledged is True else 'failed' if acknowledged is False else 'owner_interrupted'
+            record['capture_finalization']=dict(status=status,at=now)
+            self._publish(db,record,now);self._save(db,record);return True
+
+    def advance(self,ident,now,*,recovered=False,deadline_only=False,recovery_status='observed_recovery',publish=True):
         with self.transaction() as db:
             record=self._get(db,ident)
             if not record:return
@@ -179,12 +246,9 @@ class LifecycleStore:
                 ready=record['recovered_at'] is not None and now>=max(record['detected_at']+self.settings.post_seconds,record['recovered_at']+self.settings.settling_seconds)
                 if now>=record['capture_deadline'] or ready and not deadline_only:
                     changed=True
-                    record['end_time']=min(now,record['capture_deadline'])
+                    if record['end_time'] is None:record['end_time']=min(now,record['capture_deadline'])
                     if record['recovery_status']=='firing':record['recovery_status']='unknown_at_deadline'
-                    if self.settings.automatic_model:
-                        self._transition(record,'queued',now,'capture bounded');record['investigation_status']='queued'
-                        db.execute("INSERT OR IGNORE INTO jobs VALUES(?,'queued',NULL,NULL,0,?)",(ident,now))
-                    else:self._transition(record,'captured',now,'detection only; model execution disabled')
+                    if publish:self._publish(db,record,now)
             if changed:self._save(db,record)
 
     def claim(self,owner,now):
@@ -212,6 +276,23 @@ class LifecycleStore:
             job=db.execute('SELECT owner,state FROM jobs WHERE id=?',(ident,)).fetchone()
             if not job or job!=(owner,'running'):return False
             record=self._get(db,ident)
+            if result and 'automatic_context' in result:
+                context=result['automatic_context'];expected=context.get('snapshot_version')
+                stale=[]
+                if expected is None or expected!=record['version']:
+                    stale.append('Incident changed after verification or snapshot currency is unknown; retained report requires human review.')
+                if 'snapshot_epoch' in context:
+                    metadata=db.execute("SELECT body FROM status WHERE name='detector'").fetchone()
+                    epoch=json.loads(metadata[0]).get('epoch') if metadata else None
+                    if epoch!=context['snapshot_epoch']:stale.append('Detector observation changed after verification; coverage unknown.')
+                for message in stale:
+                    gate=result['claim_verification'];gate['approval_blocked']=True;gate['human_review_required']=True
+                    if message not in gate.setdefault('gate_errors',[]):gate['gate_errors'].append(message)
+                    result['review_status']='blocked'
+                actual=len(json.dumps(result,default=str).encode())
+                if actual>self.settings.max_result_bytes:
+                    from .automatic import ResultLimitError
+                    raise ResultLimitError('result_byte_limit',actual,self.settings.max_result_bytes)
             state='completed' if result and not error else 'failed';self._transition(record,state,now,'generation '+state)
             record.update(result=result,error=error,investigation_status=state,human_review_status='required')
             if failure is not None:record['failure']=failure

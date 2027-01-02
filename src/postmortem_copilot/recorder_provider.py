@@ -4,9 +4,10 @@ import json
 import math
 import sqlite3
 from .privacy import Privacy
-from .recorder import inspect_storage
+from .recorder import read_evidence
 from .providers import EvidenceResult
 from .validation import parse_timestamp
+from ._operation_error import operational_failure
 
 
 class RecorderProvider:
@@ -19,11 +20,12 @@ class RecorderProvider:
         if end <= start or end-start > self.config.limits.max_window_seconds: raise ValueError('invalid recorder window')
         def collect():
             path = self.config.evidence.recorder_path
-            if path is None or not (path / 'recorder.sqlite3').exists():
-                return EvidenceResult('unavailable', {}, 'local flight recorder', 'missing recorder database')
+            stage='recorder_presence'
             try:
-                result = inspect_storage(path, 'events', service=service.name, start=start, end=end, limit=min(1000,self.config.limits.log_records,limit or self.config.limits.log_records),levels=levels,statuses=statuses,event_kind=event_kind,exception_only=exception_only)
-                health = inspect_storage(path)
+                if path is None or not (path / 'recorder.sqlite3').exists():
+                    return EvidenceResult('unavailable', {}, 'local flight recorder', 'missing recorder database')
+                stage='recorder_snapshot'
+                result,health,captures = read_evidence(path, service=service.name, start=start, end=end, limit=min(1000,self.config.limits.log_records,limit or self.config.limits.log_records),levels=levels,statuses=statuses,event_kind=event_kind,exception_only=exception_only)
                 logs = []; aggregates=[]; size = 0
                 for event in result['events']:
                     if event.get('event')=='http.aggregate':
@@ -52,13 +54,12 @@ class RecorderProvider:
                     size += len(json.dumps(row).encode())
                     if size>self.config.limits.log_bytes: result['truncated']=True; break
                     logs.append(row)
-                captures = inspect_storage(path, 'captures', limit=64)
                 captures = [capture for capture in captures if capture['service']==service.name and capture['start']<=end and capture['end']>=start]
                 gaps = any(capture['state'] in ('interrupted','partial') or capture['missing_pre'] for capture in captures)
                 losses = health['persisted_stats'].get('dropped',0) or health['persisted_stats'].get('storage_errors',0) or health['persisted_stats'].get('rejected_captures',0) or gaps or aggregates
                 return EvidenceResult('truncated' if result['truncated'] or losses else 'ok' if logs else 'empty',
                     {'logs':logs, 'request_aggregates':aggregates, 'aggregate_semantics':'coarse bounded windows, not individual requests; min/max/sum/count only, no percentiles', 'recorder_health':health, 'capture_coverage':[{'state':c['state'],'missing_pre':bool(c['missing_pre'])} for c in captures], 'coverage':'rolling local observations only; process downtime and unflushed memory are unknown'},
                     'local flight recorder schema=1; stable recorder_id plus service/timestamp', 'recorded loss, capture gap or query limit' if losses or result['truncated'] else '')
-            except (OSError, sqlite3.Error, ValueError, KeyError):
-                return EvidenceResult('failed', {}, 'local flight recorder', 'recorder read failed; no absence inference')
+            except (OSError, sqlite3.Error, ValueError, KeyError) as error:
+                return EvidenceResult('failed', {'read_failure':operational_failure(error,stage)}, 'local flight recorder', 'recorder read failed; no absence inference')
         return await asyncio.to_thread(collect)

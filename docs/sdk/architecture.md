@@ -34,3 +34,16 @@ through counters and lifecycle status. Portable bundles are bounded unsigned
 archives with integrity validation; replay is isolated from original stores.
 The optional HTTP/dashboard and development evaluation infrastructure are not
 part of the wheel.
+
+SQL operations share a process-local lock per canonical database path, including
+separate `LifecycleStore` instances and recorder evidence readers. Unrelated paths
+use independent locks. The locks cover local SQL work and connection cleanup;
+request submission, model inference, network tools and recorder queue waits never
+hold an incident-store lock. The recorder writer keeps its own thread/connection;
+evidence events, health and capture metadata are fetched in one read transaction.
+
+The coordinator freezes source-time bounds, waits for its recorder FIFO barrier,
+then publishes a job. A worker does not mistake a live recorder's slow coordinator
+for a dead owner. Owner-interrupted recovery uses only durable data and remains
+explicitly incomplete. Version and detector-epoch checks happen again atomically
+when the result is stored, so late changes cannot escape the review gate.
